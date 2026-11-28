@@ -12,6 +12,15 @@ class Xerj < Formula
     regex(/^v?(\d+(?:\.\d+)+(?:-rc\.\d+)?)$/i)
   end
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "3bbb6e7bf552cae4028dae0441530f49f00d21e2f12701bfa820bccc223f9df5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "6a10d94f87f3ca6bbbce901268fca8f8acbe52e6a8fc358f5c7154719714d969"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "6818252c431bae963cf031a34b0463793374893ed2767ecd4606a57a858abbe6"
+    sha256 cellar: :any,                 arm64_linux:   "926d0904fe5688404901d7dc595476600d274a35885a3f892b206f4ea4d46bed"
+    sha256 cellar: :any,                 x86_64_linux:  "ff4b1f2facae800ba8dae05b578cd8424a5b991bfacd06d2309e51b5b3a51958"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "openssl@4"
