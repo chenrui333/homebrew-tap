@@ -37,6 +37,7 @@ class Pgdog < Formula
 
   def install
     ENV["SDKROOT"] = MacOS.sdk_path if OS.mac?
+    ENV["GIT_HASH"] = version.to_s unless build.head?
     if OS.linux?
       # Use Homebrew's toolchain instead of the upstream Linux image's clang and mold.
       inreplace ".cargo/config.toml", <<~OLD, <<~NEW
