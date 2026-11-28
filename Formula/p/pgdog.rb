@@ -65,8 +65,18 @@ class Pgdog < Formula
   test do
     assert_match version.to_s, shell_output("#{bin}/pgdog --version")
 
-    sql = "CREATE TABLE test_table (id SERIAL PRIMARY KEY, name TEXT);"
-    output = shell_output("#{bin}/pgdog fingerprint --query \"#{sql}\"")
-    assert_match "eab97bf582f0c0c9 [16913686169960628425]", output
+    (testpath/"pgdog.toml").write <<~TOML
+      [[databases]]
+      name = "postgres"
+      host = "127.0.0.1"
+      port = 5432
+    TOML
+    (testpath/"users.toml").write <<~TOML
+      [[users]]
+      name = "postgres"
+      database = "postgres"
+      password = "test-fixture"
+    TOML
+    assert_match "config valid", shell_output("#{bin}/pgdog configcheck 2>&1")
   end
 end
