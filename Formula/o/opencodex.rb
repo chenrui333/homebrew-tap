@@ -3,17 +3,18 @@ class Opencodex < Formula
   homepage "https://github.com/lidge-jun/opencodex"
   # The compatibility manifest hashes Git-tracked source files.
   url "https://github.com/lidge-jun/opencodex.git",
-      tag:      "v2.95.0",
-      revision: "9df4f6a56483ffe62526e29c7d9c6eeed3e742f4"
+      tag:      "v2.100.11",
+      revision: "5c350d013261e84fd1b2d965c5b08976a8b7da24"
   license "MIT"
   head "https://github.com/lidge-jun/opencodex.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any, arm64_tahoe:   "cd22ad0d5fc84ee4609f01a47d06e677a1187c26deef183285dfe7a9714b9a8b"
-    sha256 cellar: :any, arm64_sequoia: "b21bdf3329654c0faafecd6d779c51e83131666efd8d036019deea6b9bd1756b"
-    sha256 cellar: :any, arm64_linux:   "8a873293f4a56489df0784839f99fa3e8857eb97d9dc4fea9b42df1e725b8475"
-    sha256 cellar: :any, x86_64_linux:  "da4841fa51f9779bfd609d55109a004ffdcdc0d5c34e96285be371eb87f9f8e6"
+    manifest_sha256 "b812bc014222673332df376028771a8b6480c0d0a6902b734586da20ca5341cf"
+    sha256 cellar: :any, arm64_tahoe:   "d6f6b831ecf4ee9df60c29a5957629c96f57fb4cb13a2c83931278a0c6dfca3e"
+    sha256 cellar: :any, arm64_sequoia: "459082781aa408805315349e514539a2c9f394e5c8f54dbd572da8e4fa1930ba"
+    sha256 cellar: :any, arm64_linux:   "3311fd62d5fcee6b6417a945e7e85d437c8a0c195b749795895dd9a579bf86b1"
+    sha256 cellar: :any, x86_64_linux:  "289c42d8cb137d748a62715562579bd3ebfd4ec12285d50a721eedb50f4e8acf"
   end
 
   depends_on "cmake" => :build
@@ -40,6 +41,7 @@ class Opencodex < Formula
 
   def install
     ENV["LIBCLANG_PATH"] = formula_opt_lib("llvm").to_s if OS.linux?
+    system "bun", "scripts/release-version-sources.ts", "sync", version.to_s unless build.head?
     system "bun", "install", "--frozen-lockfile", "--ignore-scripts"
     resource("keyring").stage do
       # The library archive omits Cargo.lock; generate one before the locked source build.
@@ -55,9 +57,12 @@ class Opencodex < Formula
       target.glob("*.node").each { |path| rm path }
       target.install native => "wreq-js.node"
     end
-    platform = "#{OS.mac? ? "darwin" : "linux"}-#{Hardware::CPU.arm? ? "arm64" : "x64"}"
-    system "cargo", "install", *std_cargo_args(path: "native/remote-workspace-helper", root: libexec/"helper")
-    (buildpath/"native-bin/#{platform}").install libexec/"helper/bin/opencodex-remote-workspace-helper"
+    os = OS.mac? ? "darwin" : "linux"
+    arch = Hardware::CPU.arm? ? "arm64" : "x64"
+    platform = "#{os}-#{arch}"
+    helper = buildpath/"helper"
+    system "cargo", "install", *std_cargo_args(path: "native/remote-workspace-helper", root: helper)
+    (buildpath/"native-bin/#{platform}").install helper/"bin/opencodex-remote-workspace-helper"
     cd "gui" do
       system "bun", "install", "--frozen-lockfile", "--ignore-scripts"
       system "bun", "run", "build"
@@ -71,14 +76,13 @@ class Opencodex < Formula
     rm_r (libexec/"node_modules/@oven").glob("bun-*")
     rm_r (libexec/"node_modules/.bun").glob("@oven+bun-*")
     (libexec/"node_modules/@napi-rs").glob("keyring-*").each { |path| rm_r path }
-    %w[ocx opencodex].each do |name|
-      (bin/name).write <<~SH
-        #!/bin/bash
-        export NAPI_RS_NATIVE_LIBRARY_PATH="#{opt_libexec}/native/keyring.node"
-        exec "#{formula_opt_bin("bun")}/bun" "#{libexec}/src/cli/index.ts" "$@"
-      SH
-      chmod 0755, bin/name
-    end
+    (bin/"ocx").write <<~SH
+      #!/bin/bash
+      export NAPI_RS_NATIVE_LIBRARY_PATH="#{opt_libexec}/native/keyring.node"
+      exec "#{formula_opt_bin("bun")}/bun" "#{opt_libexec}/src/cli/index.ts" "$@"
+    SH
+    chmod 0755, bin/"ocx"
+    bin.install_symlink bin/"ocx" => "opencodex"
   end
 
   def caveats
