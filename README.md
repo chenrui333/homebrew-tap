@@ -1184,6 +1184,7 @@ brew install --cask <tool>
 - `wut-cli`
 - `xcpkg`
 - `xdgctl`
+- `xerj`
 - `xled`
 - `xmlformatter`
 - `xpdig`
