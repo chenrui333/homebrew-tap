@@ -12,11 +12,11 @@ class Sonarqube < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any,                 arm64_tahoe:   "c8ec58f0dda1f725b0abd708fc464f0f76084a09734788dab3cf221247678893"
-    sha256 cellar: :any,                 arm64_sequoia: "c8ec58f0dda1f725b0abd708fc464f0f76084a09734788dab3cf221247678893"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "c2856d1a944454479c4dc2aca8bf0c1f253a3ce268cced731c492cc2efd01c90"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "2a0a1c5055eedc16e1daae442e43bc4d445bb04cb300a1a4a74681b1f1f0863e"
+    manifest_sha256 "c1b935e8600bcc93bc06b8d1bfb85c9dc77e7c70d20d999314a741bbfa61057b"
+    sha256 cellar: :any,                 arm64_tahoe:   "7ff207c3f0d9804a5ac23b492c787e9ded737435e438b634c34df815949ca909"
+    sha256 cellar: :any,                 arm64_sequoia: "7ff207c3f0d9804a5ac23b492c787e9ded737435e438b634c34df815949ca909"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "d4b75549fbfdc454dc1ae27584b542c38b24ef9d5c30ed8774ed56ee18587f7b"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "b4e038e793b966e7153cb1978992eedb703065372922ca45384d5a2e9bfa60bd"
   end
 
   depends_on "openjdk@21"
