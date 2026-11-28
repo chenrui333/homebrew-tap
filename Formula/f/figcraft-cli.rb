@@ -1,8 +1,9 @@
 class FigcraftCli < Formula
   desc "Headless FigCraft design tool to inspect, export and script files, with MCP"
   homepage "https://getartcraft.com/apps/figcraft"
-  url "https://github.com/storytold/figcraft/archive/refs/tags/v0.18.1.tar.gz"
-  sha256 "809f52ffc049bfc05e3a297c8794a789199d4548ada5113048e235a3bfea4efb"
+  url "https://github.com/storytold/figcraft/archive/refs/tags/v0.18.1-nightly.20261128.46175678174.1.gda542e24d01d.tar.gz"
+  version "0.18.1-nightly.20261128.46175678174.1.gda542e24d01d"
+  sha256 "6ab5bfabf94b30046b0be940e138bb1fa243dd8d205386c634de8c15cbb6cb91"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/storytold/figcraft.git", branch: "main"
 
