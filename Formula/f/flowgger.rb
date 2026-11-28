@@ -1,10 +1,9 @@
 class Flowgger < Formula
   desc "Fast data collector in Rust"
   homepage "https://github.com/awslabs/flowgger"
-  url "https://static.crates.io/crates/flowgger/flowgger-0.3.2.crate"
-  sha256 "1632216db85102f900fdcffca6cac777b298dd0ce1d890a0646309dd411bda75"
+  url "https://static.crates.io/crates/flowgger/flowgger-0.3.3.crate"
+  sha256 "6fe2398084c8a90f3f58637e2254b14c9c4377597cc6520431e1bf9c1e279389"
   license "ISC"
-  revision 1
   head "https://github.com/awslabs/flowgger.git", branch: "master"
 
   bottle do
