@@ -6,6 +6,15 @@ class Pgboxdb < Formula
   license "AGPL-3.0-only"
   head "https://github.com/pgrundev/pgboxdb.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "287e59f53f66446390b9dc8e06a96298d45cafdc74e02bf67ba17b5c0da1cc5a"
+    sha256               arm64_tahoe:   "7d2c4767ac26c3a5ec95b18839eba5e041c500674527d88c3aa79e897b4e9f66"
+    sha256               arm64_sequoia: "6f07d0c55b106bb72ffa3a6845a0265deb9ce3353fc50f4e363141c96711714b"
+    sha256 cellar: :any, arm64_linux:   "fe0f95c08d25439ae1421b2d2a75f185f73bd57bc2f2c5a425bfdcc97f304657"
+    sha256 cellar: :any, x86_64_linux:  "8e49262f610e484b0edf7f72632cab848b7353335af255a0bcca010fdf923ea3"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "postgresql@18" => :build
   depends_on "rust" => :build
