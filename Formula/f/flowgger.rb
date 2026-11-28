@@ -9,10 +9,11 @@ class Flowgger < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any,                 arm64_sequoia: "e0af914d3fc758c871e7e00af9fe8b8c5db4691c1be6cfc2c02e46f67a47aad6"
-    sha256 cellar: :any,                 arm64_sonoma:  "b126cfb6e44872b7e480e00418e9bbab4790d75ed5b3153402776d697e056e00"
-    sha256 cellar: :any,                 ventura:       "1ba756ca381b69a1e320faee3068be33c02bfa55fc86caa8adc77f1d8c55bd30"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "c1898e8b1d02d1b5b7f544b584b27727526649f605efa2006bbbcbaed048a825"
+    manifest_sha256 "798594a0f1c2870770b866067d00cc1e93d1a5f97ddaaae998f290e55c032ad3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "898ab1249618d47e220e14089840815179c39f89f410d31a16995504aaa79008"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "18883f2bb543d874ea10b3c82fa02b6ae34642231f717a4b37578d90880cddbc"
+    sha256 cellar: :any,                 arm64_linux:   "647e0f7cf7d0bf3e691c96eb6e5696264ad5db5f5335f9f0445afaecb1b2fe96"
+    sha256 cellar: :any,                 x86_64_linux:  "9575d42761f8bab06afe78ec5381297e1afbd71691f662090f8cdb9dfc7552de"
   end
 
   depends_on "capnp" => :build
