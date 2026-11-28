@@ -8,10 +8,11 @@ class Pgdog < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "63f7675eb10a52c59fc20bae7236d910af7af7845670221c92af2259ab587137"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "d1583f041a99922a46a322cb4530f5007a73135fe6b844e4eb9021481549d0ff"
-    sha256 cellar: :any,                 x86_64_linux:  "c51a60fec3203f027feac568cc279351d2796f06db1299e46962f399e10fbc3b"
+    manifest_sha256 "0131c62557a83319ba3aa88414386bccf30a9a5eaef471c3e1ff2befa3763cf1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f70beae074b911ed73b3c0d8d032668ebd7e43eed99e64ba493bd64068c51ecf"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "49dec517315fd482d5d76310ba643388f3033393825825a9bed7e2c9591a53d0"
+    sha256 cellar: :any,                 arm64_linux:   "00eb74f938bf98479a16acf9a6b342f8b991c8246d8ad7a6719e3acf5b1376bc"
+    sha256 cellar: :any,                 x86_64_linux:  "ec5e290b8e3d0e813ab64d6dc03ade5f26c3fdf00effdbc608646a9c49dbcf7d"
   end
 
   depends_on "cmake" => :build
