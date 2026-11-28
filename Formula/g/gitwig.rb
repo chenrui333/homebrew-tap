@@ -1,17 +1,18 @@
 class Gitwig < Formula
   desc "Terminal interface for Git"
   homepage "https://github.com/tareqmy/gitwig"
-  url "https://github.com/tareqmy/gitwig/archive/refs/tags/v2.6.7.tar.gz"
-  sha256 "11282639bbafdb1dbb0f2e9498fb65e594b2d1d09840eb348bb874d7e192cb16"
+  url "https://github.com/tareqmy/gitwig/archive/refs/tags/v2.8.3.tar.gz"
+  sha256 "15a03cc01f528bd2e915c170e1a1c0a7c2800fa5efbbe41769c3eba50cbbd163"
   license "MIT"
   head "https://github.com/tareqmy/gitwig.git", branch: "master"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f8a6ef054b703dd0fb06586903547d9eabf40dd5f524338d29e1b3cfd9da51d8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "25f939d09164da60750702c9b61a7c75fad6b4c569acf2c0ecb5e7ab05690326"
-    sha256 cellar: :any,                 arm64_linux:   "2ff659cba8164272d0d0f9bc2c0e5d16bba7f0a6b5b7662ccc66555d241f6227"
-    sha256 cellar: :any,                 x86_64_linux:  "679040a615990453e3fe4cbc43cd244a7321f6189e3d778c8c300c77928c3b21"
+    manifest_sha256 "8ab6e7642587487e393aa738c8a8207300a22b56988ed8a60f9f73c1794613a5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "a8675843d6fd34dc660b86ecea8a7f38696bda728896746383d1eda553380f33"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "4388b16da5ad0d75a09af70ea085317430f858fca98e3ec5f94825f36ea8d2ff"
+    sha256 cellar: :any,                 arm64_linux:   "1ca8855847b86c2a786f936d1fa986577034bd9ebda3458386f4e8fd0a4784b7"
+    sha256 cellar: :any,                 x86_64_linux:  "92bc265d50dfe9a62b0958b86e78b0cf9f02ae17f7354338f9c9d3ebea194d69"
   end
 
   depends_on "pkgconf" => :build

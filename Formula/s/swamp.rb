@@ -2,20 +2,20 @@ class Swamp < Formula
   desc "Deterministic automation framework for AI agents"
   homepage "https://swamp-club.com"
   url "https://git.swamp-club.com/swamp-club/swamp.git",
-      tag:      "v20261124.230941.0-sha.6a630211",
-      revision: "6a630211d87c81e7ea13cf89793e665ce2e924ba"
-  version "20261124.230941.0-sha.6a630211"
+      tag:      "v20261128.085411.0-sha.6ccc52dc",
+      revision: "6ccc52dc684e6257bb57fc982e0b6043eba1a87c"
+  version "20261128.085411.0-sha.6ccc52dc"
   # Upstream also grants the additional permissions in COPYING-EXCEPTION.
   license "AGPL-3.0-only"
   head "https://git.swamp-club.com/swamp-club/swamp.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "d10e9893dc7598fd70c781f6b0ce18fc3269881c63aa7947a9beb2aed128d14d"
-    sha256 cellar: :any,                 arm64_tahoe:   "e862e745fbdc995b9a9a0ed824239ee90459ba1f18ccb9ba48cd0e486d814421"
-    sha256 cellar: :any,                 arm64_sequoia: "05f2ee53096b12a62c656485842a31ee02e0bc5435bab321c8f51291df2cef9f"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "c24fd68ff28f1d066091eb8f88a2dee28223c6b23971dd5f4c809ee0257574c9"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "9dc4451a4924e8a6d7dc51e94e11b46a86785fca9a7dcd04c06f26bb1250c8e1"
+    manifest_sha256 "cb4ceec8cc5754869618fce0b566219f9fb1275d7a1c6ca6e83f9f03b3016aff"
+    sha256 cellar: :any,                 arm64_tahoe:   "1141ced7da58c5919352d92b9b26d2003b95a9b1da6ec58ef90cc4d13037483e"
+    sha256 cellar: :any,                 arm64_sequoia: "b0f3d8cdee4588d523b8c4fa7edc420bdd332723434c35abef1ed11887597f9f"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "2d96e5f281b6743cfe167cff3f5a3583a03634a77dc1c4456cab75958d61cba1"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "772e4305e48ab5f8f0d9c76fe6fef5d8b63c42dae11d5e647f7d67ed0ca62252"
   end
 
   depends_on "node" => :build

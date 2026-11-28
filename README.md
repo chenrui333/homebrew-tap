@@ -18,6 +18,8 @@ without redirecting an existing formula or alias. Both require current-head
 `cask-route-verification` for native old-name/upstream checks. Renames require full
 cask CI, not `CI-syntax-only`.
 
+Maintainers: see [tap setup and bottle publishing](docs/tap-maintenance.md).
+
 ## Installation
 
 ```bash
@@ -46,7 +48,6 @@ brew install --cask <tool>
 - `adbtop`
 - `adbtuifm`
 - `adsb-tui`
-- `agent-deck`
 - `agent-pd`
 - `agent-slack`
 - `agentcarousel`
@@ -84,7 +85,6 @@ brew install --cask <tool>
 - `asmdiff`
 - `astro-language-server`
 - `atlassian-cli`
-- `aube`
 - `auggie`
 - `auox`
 - `austin-tui`
@@ -107,14 +107,12 @@ brew install --cask <tool>
 - `az-tui`
 - `azazel`
 - `azure-pipelines-language-server`
-- `b4n`
 - `backport`
 - `balcony`
 - `base-mcp-server`
 - `bash-script-tools`
 - `batctl`
 - `bb-app`
-- `bbrew`
 - `bearer`
 - `beelzebub`
 - `bernstein`
@@ -146,9 +144,7 @@ brew install --cask <tool>
 - `brunette`
 - `bsky-cli`
 - `btczee`
-- `bttf`
 - `budgetclaw`
-- `buffa`
 - `bufisk`
 - `bullmq-dash`
 - `bunsen`
@@ -196,7 +192,6 @@ brew install --cask <tool>
 - `chanfana`
 - `chatlog`
 - `chatuino`
-- `checksec`
 - `chess-tui`
 - `cheznav`
 - `chock`
@@ -260,7 +255,6 @@ brew install --cask <tool>
 - `comchan`
 - `comhad`
 - `conan-mcp`
-- `container2wasm`
 - `context-analyzer`
 - `context-file-manager`
 - `context-hub`
@@ -271,8 +265,8 @@ brew install --cask <tool>
 - `cozypkg`
 - `cpa-usage-keeper`
 - `cpg`
-- `cpx`
 - `cpx11`
+- `cpx`
 - `crates-lsp`
 - `creanote`
 - `create-mcp-use-app`
@@ -312,8 +306,6 @@ brew install --cask <tool>
 - `defaults-rs`
 - `dela`
 - `deletor`
-- `depsguard`
-- `designcraft-cli`
 - `dg`
 - `dgen`
 - `dgop`
@@ -343,9 +335,7 @@ brew install --cask <tool>
 - `dvm`
 - `dxt`
 - `e2c`
-- `eas-cli`
 - `easy-llm-cli`
-- `ec`
 - `ec2-ami-tools`
 - `eca`
 - `ecscope`
@@ -355,7 +345,6 @@ brew install --cask <tool>
 - `effectcraft-cli`
 - `eilmeldung`
 - `elastop`
-- `elio`
 - `emoj`
 - `emplace`
 - `enola`
@@ -388,7 +377,6 @@ brew install --cask <tool>
 - `fftext`
 - `figcraft-cli`
 - `filessh`
-- `filmcraft-cli`
 - `firectl`
 - `firm`
 - `fission-cli`
@@ -435,7 +423,6 @@ brew install --cask <tool>
 - `git-surgeon`
 - `git-vain`
 - `git-x`
-- `gita`
 - `gitact`
 - `gitagent`
 - `gitcredits`
@@ -455,12 +442,12 @@ brew install --cask <tool>
 - `gloomberb`
 - `glsl-analyzer`
 - `gnat`
-- `gnhf`
 - `gno`
 - `go-eagle`
 - `go-envsubst`
 - `go-getter`
 - `go-junit-report`
+- `go-zzz`
 - `gobgp`
 - `goboscript`
 - `gofakeit`
@@ -470,13 +457,11 @@ brew install --cask <tool>
 - `gommit`
 - `gorae`
 - `gowebly`
-- `gpk`
 - `gptop`
 - `graphjin`
 - `graphlit-mcp-server`
 - `graphtage`
 - `grcov`
-- `gridcraft-cli`
 - `gritql`
 - `grmon`
 - `grut`
@@ -504,6 +489,7 @@ brew install --cask <tool>
 - `helius-personal-finance-tracker`
 - `hello`
 - `herald`
+- `herdr-core`
 - `hermes-hud`
 - `hexora`
 - `hexowl`
@@ -552,7 +538,6 @@ brew install --cask <tool>
 - `iptraf-ng`
 - `iris-disasm`
 - `jaggr`
-- `jarl`
 - `jelly`
 - `jetzig`
 - `jiggy`
@@ -565,7 +550,6 @@ brew install --cask <tool>
 - `jolt`
 - `jonquil`
 - `jotbird`
-- `jotter`
 - `journalot`
 - `jplot`
 - `jsmin`
@@ -575,7 +559,6 @@ brew install --cask <tool>
 - `jules`
 - `junit2html`
 - `justray`
-- `jwt-ui`
 - `k10s`
 - `k8sql`
 - `kafka`
@@ -603,12 +586,10 @@ brew install --cask <tool>
 - `knip`
 - `konfigo`
 - `kplane`
-- `kpt`
 - `krr`
 - `krs`
 - `kt`
 - `ktx`
-- `ku`
 - `kube-role-gen`
 - `kube2pulumi`
 - `kubedog`
@@ -630,7 +611,6 @@ brew install --cask <tool>
 - `lazyenv`
 - `lazyjira`
 - `lazykiq`
-- `lazymake`
 - `lazynpm`
 - `lazytail`
 - `lazytilt`
@@ -638,10 +618,9 @@ brew install --cask <tool>
 - `lean-ctx`
 - `lemonade`
 - `leveldb-cli`
-- `lfk`
+- `lib-x`
 - `librarian-mcp`
 - `license-scanner`
-- `lightcraft-cli`
 - `lightpanda-v8`
 - `lightpanda`
 - `lin`
@@ -667,7 +646,6 @@ brew install --cask <tool>
 - `lsv`
 - `luaformatter`
 - `luvus`
-- `lib-x`
 - `macfan`
 - `macime`
 - `magic-mcp-server`
@@ -676,6 +654,7 @@ brew install --cask <tool>
 - `marchat`
 - `mardi-gras`
 - `markdownify`
+- `markmark`
 - `markpdf`
 - `matcha`
 - `matterhorn`
@@ -686,15 +665,12 @@ brew install --cask <tool>
 - `mcp-manager`
 - `mcp-obsidian`
 - `mcp-reasoner`
-- `mcp-remote`
 - `mcp-server-airbnb`
 - `mcp-server-cloudflare`
 - `mcp-server-tester`
 - `mcp-use`
-- `mcpc`
 - `mcpd`
 - `mcporter`
-- `mcpsnoop`
 - `mcptoon`
 - `mdbook-linkcheck`
 - `mdns-scanner`
@@ -730,7 +706,6 @@ brew install --cask <tool>
 - `motus`
 - `mpfshell`
 - `mqtt-cli`
-- `msgvault`
 - `mtef`
 - `mult`
 - `multica`
@@ -739,8 +714,6 @@ brew install --cask <tool>
 - `mvt`
 - `mynav`
 - `myx`
-- `oceanbase-mcp-server`
-- `markmark`
 - `namespace-cli`
 - `nano-agent`
 - `nanobrew`
@@ -755,7 +728,6 @@ brew install --cask <tool>
 - `needs`
 - `nest-cli`
 - `netperf`
-- `netwatch`
 - `newsjack`
 - `newsnow-mcp-server`
 - `nexus`
@@ -769,7 +741,6 @@ brew install --cask <tool>
 - `nless`
 - `no-mistakes`
 - `nocc`
-- `noodle`
 - `nosy`
 - `npkill`
 - `npm-np`
@@ -778,6 +749,7 @@ brew install --cask <tool>
 - `nvrs`
 - `oatmeal`
 - `obelisk`
+- `oceanbase-mcp-server`
 - `octelium`
 - `octoscope`
 - `octotype`
@@ -793,9 +765,7 @@ brew install --cask <tool>
 - `omnictl`
 - `omo-ai`
 - `omp-manager`
-- `omp`
 - `opamui`
-- `open-code-review`
 - `openclacky`
 - `opencli`
 - `opencodex`
@@ -824,7 +794,6 @@ brew install --cask <tool>
 - `oyo`
 - `oysttyer`
 - `oyui`
-- `plutov-oq`
 - `packemon`
 - `pal-mcp-server`
 - `pam`
@@ -867,12 +836,14 @@ brew install --cask <tool>
 - `pls`
 - `pluqqy`
 - `pluralith`
+- `plutov-oq`
 - `pmx`
 - `podcli`
 - `polymaster`
 - `pom`
 - `pomo`
 - `pomossh`
+- `ponytail`
 - `poop`
 - `pphack`
 - `pproftui`
@@ -894,13 +865,11 @@ brew install --cask <tool>
 - `pubmed-mcp-server`
 - `purple`
 - `putzen`
-- `pv-migrate`
 - `pwdsafety`
 - `pygitzen`
 - `pyink`
 - `pyment`
 - `pysentation`
-- `ponytail`
 - `qmassa`
 - `qmd`
 - `que`
@@ -933,7 +902,6 @@ brew install --cask <tool>
 - `remark-cli`
 - `rendy`
 - `renux`
-- `repeater`
 - `repology`
 - `repos`
 - `reqlog`
@@ -960,7 +928,6 @@ brew install --cask <tool>
 - `rustfilt`
 - `rusticon`
 - `rustlens`
-- `rustnet`
 - `rustormy`
 - `rwx`
 - `sakimori`
@@ -989,7 +956,6 @@ brew install --cask <tool>
 - `seastar`
 - `secco`
 - `seednaut`
-- `sem-cli`
 - `semaphore`
 - `sephera`
 - `sflowtool`
@@ -1032,7 +998,6 @@ brew install --cask <tool>
 - `speedtest`
 - `spiffe-spike`
 - `splashboard`
-- `splitrail`
 - `spok`
 - `spor`
 - `spotatui`
@@ -1068,14 +1033,12 @@ brew install --cask <tool>
 - `swaptop`
 - `swpui`
 - `systeroid`
-- `tftargets`
 - `t3code`
 - `tabminal`
 - `tako-vm`
 - `tangent-cli`
 - `tantivy-cli`
 - `tapflow`
-- `taproom`
 - `tars`
 - `tascli`
 - `task-master-ai`
@@ -1116,12 +1079,12 @@ brew install --cask <tool>
 - `tfjournal`
 - `tfreveal`
 - `tftarget`
+- `tftargets`
 - `tftree`
 - `tfui`
 - `tgrab`
 - `thanks-stars`
 - `theattyr`
-- `threatdeck`
 - `ticker`
 - `tickrs`
 - `tiki`
@@ -1184,7 +1147,6 @@ brew install --cask <tool>
 - `usort`
 - `vapi-mcp-server`
 - `vaults3`
-- `vectorcraft-cli`
 - `vectorize-mcp-server`
 - `venom`
 - `vento`
@@ -1196,7 +1158,6 @@ brew install --cask <tool>
 - `vimalender`
 - `vitepress`
 - `viwo`
-- `vortix`
 - `voxtype`
 - `vsg`
 - `wakey`
@@ -1209,17 +1170,14 @@ brew install --cask <tool>
 - `weekly-git-summary`
 - `werk`
 - `wiki-tui`
-- `wild`
 - `wiremix`
 - `wisu`
 - `wolfpack`
-- `wordcraft-cli`
 - `wozz`
 - `wpscan`
 - `wut-cli`
 - `xcpkg`
 - `xdgctl`
-- `xfr`
 - `xled`
 - `xmlformatter`
 - `xpdig`
@@ -1239,7 +1197,6 @@ brew install --cask <tool>
 - `ytm-player`
 - `ytsurf`
 - `ytunnel`
-- `go-zzz`
 - `zaly`
 - `zat`
 - `zero`
@@ -1250,7 +1207,6 @@ brew install --cask <tool>
 - `zig@0.12`
 - `zig@0.13`
 - `zigfetch`
-- `ziggy`
 - `ziglint`
 - `zigscient`
 - `zmate`
@@ -1262,6 +1218,31 @@ brew install --cask <tool>
 - `zu`
 - `zuse`
 - `zware`
+
+</details>
+
+<details>
+<summary>Cask List</summary>
+
+- `accomplish`
+- `agent-sessions`
+- `cc-hdrm`
+- `claude-control`
+- `cleanboard`
+- `dhictl`
+- `docker-scout-cli`
+- `excalidraw`
+- `exort`
+- `focus-editor`
+- `guildly`
+- `holaclaw`
+- `lanes`
+- `mightygrep`
+- `multica-app`
+- `piebald`
+- `proton-pass-cli`
+- `speaktype`
+- `wechat@3.8`
 
 </details>
 <!-- FORMULAE-LIST-END -->

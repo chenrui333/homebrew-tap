@@ -55,7 +55,7 @@
   "https://terminaltrove.com/bugstalker/": "https://github.com/godzie44/BugStalker",
   "https://terminaltrove.com/buku/": "https://github.com/jarun/buku",
   "https://terminaltrove.com/calcure/": "https://github.com/anufrievroman/calcure",
-  "https://terminaltrove.com/calcurse/": "https://git.calcurse.org/",
+  "https://terminaltrove.com/calcurse/": "https://calcurse.org/",
   "https://terminaltrove.com/caligula/": "https://github.com/ifd3f/caligula",
   "https://terminaltrove.com/caps-log/": "https://github.com/NikolaDucak/caps-log",
   "https://terminaltrove.com/cargo-geiger/": "https://github.com/geiger-rs/cargo-geiger",
@@ -960,5 +960,11 @@
   "https://terminaltrove.com/ipatool/": "https://github.com/majd/ipatool/",
   "https://terminaltrove.com/ytunnel/": "https://github.com/yetidevworks/ytunnel/",
   "https://terminaltrove.com/llm-visuals/": "https://github.com/DingoOz/llm-visuals/",
-  "https://terminaltrove.com/gnat/": "https://github.com/galaxy-io/gnat/"
+  "https://terminaltrove.com/gnat/": "https://github.com/galaxy-io/gnat/",
+  "https://terminaltrove.com/trurl/": "https://github.com/curl/trurl",
+  "https://terminaltrove.com/tokui/": "https://github.com/zdyxry/tokui",
+  "https://terminaltrove.com/rustic/": "http://github.com/rustic-rs/rustic",
+  "https://terminaltrove.com/slackdump/": "https://github.com/rusq/slackdump",
+  "https://terminaltrove.com/sipnab/": "https://github.com/NormB/sipnab",
+  "https://terminaltrove.com/rmpc/": "https://github.com/mierak/rmpc"
 }

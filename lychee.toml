@@ -13,25 +13,10 @@ remap = [
 ]
 
 # Exclude placeholder URLs used in documentation examples.
-# Temporary baseline exclusions tracked in:
-# https://github.com/chenrui333/homebrew-tap/issues/4237
+# Keep exceptions for known unavailable or intermittently unreachable links.
 exclude = [
   "^https://\\.\\.\\./?$",
-  "^https://alanza\\.xyz/?$",
-  "^https://docs\\.horusec\\.io/docs/cli/overview/?$",
-  "^https://git\\.calcurse\\.org/?$",
-  "^https://twilioalpha\\.com/mcp/?$",
-  "^https://github\\.com/zonay/public-ollama-finder/?$",
-  "^https://github\\.com/stripe/agent-toolkit/tree/main/modelcontextprotocol/?$",
   "^https://github\\.com/wssheldon/osintui/?$",
-  "^https://www\\.vibekit\\.sh/?$",
-  "^https://github\\.com/sindresorhus/ni/?$",
-  "^https://github\\.com/Herdora/chisel/?$",
-  "^https://github\\.com/yeoman/emoj/?$",
-  "^https://docs\\.nhost\\.io/platform/cli/overview(?:#.*)?$",
-  "^https://github\\.com/ascorbic/mapscii/?$",
-  "^https://rustwasm\\.github\\.io/twiggy/?$",
-  "^https://github\\.com/ODwyerSoftware/brunette/?$",
   "^https://beelzebub-honeypot\\.com/?$",
   "^https://fnc\\.bsdbox\\.org/index/?$",
   "^https://www\\.gnu\\.org/software/hello/?$",
@@ -43,7 +28,6 @@ exclude = [
   "^https://taskbook\\.sh/?$",
   "^https://chiselapp\\.com/user/MistressRemilia/repository/benben/?$",
   "^https://yeetfile\\.com/?$",
-  "^https://github\\.com/ingero-io/ingero/?$",
   # Known unavailable or persistently unreachable links in generated inventories.
   "^https://codeberg\\.org/ncts/drft/?$",
   "^https://github\\.com/Zuhaitz-dev/fat/?$",

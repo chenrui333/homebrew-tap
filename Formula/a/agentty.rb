@@ -2,18 +2,18 @@ class Agentty < Formula
   desc "Terminal AI pair programmer written in modern C++"
   homepage "https://github.com/agentty-org/agentty"
   url "https://github.com/agentty-org/agentty.git",
-      tag:      "v0.9.62",
-      revision: "5365695bdea5d9dc98f8d22ae338f74078a062e2"
+      tag:      "v0.9.65",
+      revision: "ee20610564790e996265cb373c22133261741f61"
   license "MIT"
   head "https://github.com/agentty-org/agentty.git", branch: "master"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "818aeb6f83992e29abd7899bdd0c179d93a510635330c45528cc0ada909a335e"
-    sha256               arm64_tahoe:   "cafbdce531c1690767a0be0b41e2544cd4275211220a15849f23c16562fc2b2b"
-    sha256               arm64_sequoia: "3ee70b5b8e66ec0549737fc2831e6e015eeef63bd8bce4a55f31853777e76499"
-    sha256 cellar: :any, arm64_linux:   "cc264f64d1a888761ec42d9ad8478b871d06b1282d4c529e1f9f3e1fb06479fe"
-    sha256 cellar: :any, x86_64_linux:  "49cefb83673986dd369ec14976c92ee8fe928d55afbfc10047aa893aba188d6a"
+    manifest_sha256 "87f52254ebf128496f961fd546d9c6d7a587200e8faae424e0786679ea9553f8"
+    sha256               arm64_tahoe:   "2abb143726c81276a92e6c721d0c52fc3cad1aaeab5a304d02dfcbec96cc7208"
+    sha256               arm64_sequoia: "663395d12a3a911ffe54a6d8517301a36deddf554c2ed36bc3ffa70774a92f6b"
+    sha256 cellar: :any, arm64_linux:   "f33fb2e7dd1587d5194c7629d0e0f0d1fa504bd17b03c460bd542b47c2ff0f95"
+    sha256 cellar: :any, x86_64_linux:  "95f58c2b2e097f4b50e1c099a87bcb4ff8e28a23d485d184049b4fb7cd3e7341"
   end
 
   depends_on "cmake" => :build

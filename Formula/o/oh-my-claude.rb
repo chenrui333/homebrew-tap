@@ -1,17 +1,18 @@
 class OhMyClaude < Formula
   desc "Teams-first multi-agent orchestration for Claude Code"
   homepage "https://github.com/Yeachan-Heo/oh-my-claudecode"
-  url "https://registry.npmjs.org/oh-my-claude-sisyphus/-/oh-my-claude-sisyphus-5.8.4.tgz"
-  sha256 "11e314f73dec9caccc3eace6eec1594a12c1f915515e8b138e8a436a83efcb1a"
+  url "https://registry.npmjs.org/oh-my-claude-sisyphus/-/oh-my-claude-sisyphus-5.8.9.tgz"
+  sha256 "c58da8c814b99b4d970616bc13e0a316b61aed9dc0d3d4fff05160b7c6af6afb"
   license "MIT"
   head "https://github.com/Yeachan-Heo/oh-my-claudecode.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any, arm64_tahoe:   "4c2a4b7788299cae113ef0968bd0c40b63e767677977b53f3e4df09608a0e8ea"
-    sha256 cellar: :any, arm64_sequoia: "4c2a4b7788299cae113ef0968bd0c40b63e767677977b53f3e4df09608a0e8ea"
-    sha256 cellar: :any, arm64_linux:   "9f28518b170d5d72aec2437950b14d15c2860d49a3305b0c67d9e613eb8ae934"
-    sha256 cellar: :any, x86_64_linux:  "43a196a65123349d23941e9eb0119414d23dc398b9373bd2a24611f44c9f6852"
+    manifest_sha256 "dc6be4ba7b540222b632fa59930412c24cdc354aa47834b9746449ff89078f86"
+    sha256 cellar: :any, arm64_tahoe:   "b7cc6a91fc0a88ccae3ecc3571b0470c230dda1718d9e4cf919605511d188cd9"
+    sha256 cellar: :any, arm64_sequoia: "b7cc6a91fc0a88ccae3ecc3571b0470c230dda1718d9e4cf919605511d188cd9"
+    sha256 cellar: :any, arm64_linux:   "6cc3804d9ef2cbd38504aa649e9b6179dc99bee573230f1c65595a6ddf87aee1"
+    sha256 cellar: :any, x86_64_linux:  "294788f47928b41b5333c25c1ac82a6adfddb1d4ce73d67ecad24572758a70f0"
   end
 
   depends_on "node"
