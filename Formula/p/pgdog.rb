@@ -1,45 +1,83 @@
 class Pgdog < Formula
   desc "Automatic sharding for PostgreSQL"
   homepage "https://pgdog.dev/"
-  url "https://github.com/levkk/pgdog/archive/7e63ac492be1784db772ac1180a3f70c207e9b40.tar.gz"
-  version "0.1.0"
-  sha256 "153a0d5089b0e3deb123aa248802bc0b0c6a0d29710befc5bb8a5306269094eb"
+  url "https://github.com/pgdogdev/pgdog/archive/refs/tags/v0.1.66.tar.gz"
+  sha256 "c91a93af3ac49233bca54d62cc0b4b9cf6a8dad46fd314126a56eb38cf3fb600"
   license "AGPL-3.0-only"
-  head "https://github.com/levkk/pgdog.git", branch: "main"
-
-  livecheck do
-    skip "no tagged releases"
-  end
+  head "https://github.com/pgdogdev/pgdog.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "63f7675eb10a52c59fc20bae7236d910af7af7845670221c92af2259ab587137"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "d1583f041a99922a46a322cb4530f5007a73135fe6b844e4eb9021481549d0ff"
-    sha256 cellar: :any,                 x86_64_linux:  "c51a60fec3203f027feac568cc279351d2796f06db1299e46962f399e10fbc3b"
+    manifest_sha256 "0131c62557a83319ba3aa88414386bccf30a9a5eaef471c3e1ff2befa3763cf1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f70beae074b911ed73b3c0d8d032668ebd7e43eed99e64ba493bd64068c51ecf"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "49dec517315fd482d5d76310ba643388f3033393825825a9bed7e2c9591a53d0"
+    sha256 cellar: :any,                 arm64_linux:   "00eb74f938bf98479a16acf9a6b342f8b991c8246d8ad7a6719e3acf5b1376bc"
+    sha256 cellar: :any,                 x86_64_linux:  "ec5e290b8e3d0e813ab64d6dc03ade5f26c3fdf00effdbc608646a9c49dbcf7d"
   end
 
   depends_on "cmake" => :build
+  depends_on "icu4c@79" => :build
+  depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
-  uses_from_macos "llvm" => :build # for libclang, used by `pg_query` bindgen
+  uses_from_macos "bison" => :build
+  uses_from_macos "flex" => :build
+  uses_from_macos "llvm" => :build # for libclang, used by bindgen
+  uses_from_macos "perl" => :build
+
+  on_linux do
+    depends_on "readline" => :build
+    depends_on "zlib-ng-compat" => :build
+  end
 
   deny_network_access!
 
   def fetch
-    # Upstream gitignores Cargo.lock; resolve once during fetch so the build stays offline.
-    system "cargo", "generate-lockfile"
     system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install
     ENV["SDKROOT"] = MacOS.sdk_path if OS.mac?
+    ENV["GIT_HASH"] = version.to_s unless build.head?
+    if OS.linux?
+      # Use Homebrew's toolchain instead of the upstream Linux image's clang and mold.
+      inreplace ".cargo/config.toml", <<~OLD, <<~NEW
+        [target.x86_64-unknown-linux-gnu]
+        linker = "/usr/bin/clang"
+        rustflags = ["-C", "link-arg=--ld-path=/usr/bin/mold"]
+
+        [target.aarch64-unknown-linux-gnu]
+        linker = "/usr/bin/clang"
+        rustflags = [
+            "-C",
+            "link-arg=--ld-path=/usr/bin/mold",
+            "-C",
+            "target-feature=+lse",
+        ]
+      OLD
+        [target.aarch64-unknown-linux-gnu]
+        rustflags = ["-C", "target-feature=+lse"]
+      NEW
+    end
+
     system "cargo", "install", *std_cargo_args(path: "pgdog")
   end
 
   test do
-    sql = "CREATE TABLE test_table (id SERIAL PRIMARY KEY, name TEXT);"
-    output = shell_output("#{bin}/pgdog fingerprint --query \"#{sql}\"")
-    assert_match "eab97bf582f0c0c9 [16913686169960628425]", output
+    assert_match version.to_s, shell_output("#{bin}/pgdog --version")
+
+    (testpath/"pgdog.toml").write <<~TOML
+      [[databases]]
+      name = "postgres"
+      host = "127.0.0.1"
+      port = 5432
+    TOML
+    (testpath/"users.toml").write <<~TOML
+      [[users]]
+      name = "postgres"
+      database = "postgres"
+      password = "test-fixture"
+    TOML
+    assert_match "config valid", shell_output("#{bin}/pgdog configcheck 2>&1")
   end
 end
