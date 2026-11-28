@@ -1,8 +1,8 @@
 class Bootvine < Formula
   desc "Live tree of systemd boot and shutdown jobs on the console"
   homepage "https://codeberg.org/wvhulle/bootvine"
-  url "https://codeberg.org/wvhulle/bootvine/archive/v0.1.5.tar.gz"
-  sha256 "7f6caf1ca56bf6ea25be74197c6723da49cfa3c9af365372022371ac40bffcad"
+  url "https://codeberg.org/wvhulle/bootvine/archive/v0.1.6.tar.gz"
+  sha256 "991c5c6fe8a2b312205c66c86a5cd59fa0c7fb445240fc7cd064909b8b6a08cf"
   license "GPL-3.0-or-later"
   head "https://codeberg.org/wvhulle/bootvine.git", branch: "main"
 
