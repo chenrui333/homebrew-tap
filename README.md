@@ -259,6 +259,7 @@ brew install --cask <tool>
 - `context-file-manager`
 - `context-hub`
 - `context42`
+- `continue-cli`
 - `cooldeck`
 - `copilot-cli`
 - `countryfetch`
@@ -389,6 +390,7 @@ brew install --cask <tool>
 - `flow-editor`
 - `flow-network`
 - `flowgger`
+- `floww`
 - `fnc`
 - `fnug`
 - `fontliberator`
@@ -577,6 +579,7 @@ brew install --cask <tool>
 - `keyhunter`
 - `keyward`
 - `khaos-cli`
+- `kido`
 - `kilocode-cli`
 - `kimiflare`
 - `kite-tui`
@@ -679,6 +682,7 @@ brew install --cask <tool>
 - `memora`
 - `memtui`
 - `mercat`
+- `metal2vulkan`
 - `meteor`
 - `mfa`
 - `mimirs`
@@ -913,6 +917,7 @@ brew install --cask <tool>
 - `rip`
 - `riskkernel`
 - `rkik`
+- `roc`
 - `rogallo`
 - `rovr`
 - `rs-poker`
@@ -1011,6 +1016,7 @@ brew install --cask <tool>
 - `sshmail`
 - `ssl-checker`
 - `ssm`
+- `ssx`
 - `starcharts`
 - `starlit`
 - `statoscope`
