@@ -8,10 +8,11 @@ class SoundcraftCli < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "ff68191db7eb819265521dd308b895dc0f7505a7839f7805ce2955485108ae35"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "834acd76ec6ef65abb86146db80465e94012a8312918ade49542c6dcba3c1dd0"
-    sha256 cellar: :any,                 arm64_linux:   "d6d7392005df682be51c471e01b7ba8ea12493bf3215048cb40821324be19077"
-    sha256 cellar: :any,                 x86_64_linux:  "82b82181f824cbbcd9a0eec9b60980786b1d0479b395ec81928b7e2ff087989b"
+    manifest_sha256 "8bd3c0ea0ffa3ba279c7163888945f239f6d9b921c561570b1a8ac71dbbf7b9f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "0a4772ec74c3503ca17a4faa1fc49d463219ffc30a046a81b8e9b6f9bc47d29e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "560b68a150e7d89f3bd6479e956d684ec68e01c4947c43b38120ae126801a924"
+    sha256 cellar: :any,                 arm64_linux:   "be92e7a9d863468cd8d4f1a01a089414b6822ffa5c2b0faa0bd0e18ba9db206f"
+    sha256 cellar: :any,                 x86_64_linux:  "5495a6974c33fae595cc01954de67d521748b5418fcd127612522d701b99ce79"
   end
 
   depends_on "rust" => :build
