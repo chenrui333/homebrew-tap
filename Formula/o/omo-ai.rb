@@ -1,8 +1,8 @@
 class OmoAi < Formula
   desc "Standalone Oh My OpenAgent coding agent, Senpi edition"
   homepage "https://github.com/code-yeongyu/oh-my-openagent"
-  url "https://github.com/code-yeongyu/oh-my-openagent/archive/refs/tags/v5.1.86.tar.gz"
-  sha256 "2ccfbdcab3aac2a05e61cadcb578fc4000ff43ca3c76711df424678874a31de7"
+  url "https://github.com/code-yeongyu/oh-my-openagent/archive/refs/tags/v5.1.87.tar.gz"
+  sha256 "c4335764c90b81374f057bd563d17ede4cfe225b23f3643937dfc91e79c6b4ee"
   # The launcher/engine are MIT; the bundled OpenAgent plugin is SUL-1.0.
   license :cannot_represent
   head "https://github.com/code-yeongyu/oh-my-openagent.git", branch: "dev"
@@ -37,10 +37,10 @@ class OmoAi < Formula
     sha256 "6f3854e067fd34abc31c1d3360a00ff65ca13df734b34dc09b23137dec5c4e86"
   end
 
-  # npm provenance maps @code-yeongyu/senpi@2026.11.5-1 to this immutable source commit.
+  # npm provenance maps @code-yeongyu/senpi@2026.11.28-2 to this immutable source commit.
   resource "senpi" do
-    url "https://github.com/code-yeongyu/senpi/archive/c130b2d8b99ed0c3dc42a2c5b3a49959aa5ce018.tar.gz"
-    sha256 "3ee1e44a1bcb3db7b34a5e1e3de4c731d9a3d3799786cc6370f3dfa38cb4a80f"
+    url "https://github.com/code-yeongyu/senpi/archive/51d08fe6dfed11880f285e6caef62cac5f0fee2d.tar.gz"
+    sha256 "e788867c2addce0f870498fa029ec58ae01196cd3c9e67e196afcc0b1344378f"
   end
 
   resource "sandbox-helper-sources" do
@@ -93,6 +93,11 @@ class OmoAi < Formula
     platform = OS.mac? ? "darwin" : "linux"
     arch = Hardware::CPU.arm? ? "arm64" : "x64"
     host = "#{platform}-#{arch}"
+    # The launcher imports the exact engine release it locks; fail early when the resource lags a bump.
+    locked_engine = JSON.parse((buildpath/"packages/omo-native/package.json").read)
+                        .dig("dependencies", "@code-yeongyu/senpi")
+    staged_engine = JSON.parse((buildpath/"senpi/packages/coding-agent/package.json").read).fetch("version")
+    odie "Senpi resource #{staged_engine} does not match locked #{locked_engine}" if staged_engine != locked_engine
     # Compile the real native core, including audio/Yoga integrations, with relocatable Mach-O padding.
     native_name = OS.mac? ? "libopentui.dylib" : "libopentui.so"
     native_arch = Hardware::CPU.arm? ? "aarch64" : "x86_64"
