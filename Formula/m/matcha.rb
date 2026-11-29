@@ -13,11 +13,11 @@ class Matcha < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "51bdc7cd1ec1c643a572d8e17f950c335a81725bcd300b7ad715ebb3757f04b1"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "865d058ae249ba1d934ba928727c90def3a3f9b1d4c63d04ac3f275297a1c3b2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "9ac440d01b46ce1204fb162119ae9a03d6d8816918eb41f8727b6aac25a16852"
-    sha256 cellar: :any,                 arm64_linux:   "48e45bb22e873ce12496ca15f41ab9492d5f51190aebf3c90ec1dcc7746afb77"
-    sha256 cellar: :any,                 x86_64_linux:  "6fe6f2843e346ea29f227da732f9f28c2ddf49e4df6b347c77c09a35ae710f5e"
+    manifest_sha256 "57ffeb1200f29b4d025b58e055b6044d96d0f582c07d7458bb59d89285d90ae2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "25d7c1bcc6398efebf37b5208ff082a5ad9fdd3623d760d1d659ff103feaa74e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "806f30edcc4da9850cb8acb24492beabd31f5f5c8ac903c1ff5e8811fb6443b1"
+    sha256 cellar: :any,                 arm64_linux:   "e1b40f51a9fb0e100fe081110b8abe7b80a1a5274340d2e66538f19dc7018e06"
+    sha256 cellar: :any,                 x86_64_linux:  "1787ee34059c6324bf35e7f7413b29ea7d0be23fc5eca1719b36410a283486f5"
   end
 
   depends_on "go" => :build
