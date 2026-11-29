@@ -1,8 +1,9 @@
 class CadcraftCli < Formula
   desc "Headless CADCraft 2D CAD tool to inspect, convert and script DXF, with MCP"
   homepage "https://getartcraft.com/apps/cadcraft"
-  url "https://github.com/storytold/cadcraft/archive/refs/tags/v0.21.0.tar.gz"
-  sha256 "e498ea16f8ff5dafe5cd34535aa4e0f36480b0ef909cd4535e21a2c08c8959b2"
+  url "https://github.com/storytold/cadcraft/archive/refs/tags/v0.21.0-nightly.20261129.46221593489.1.g32ad922df5ad.tar.gz"
+  version "0.21.0-nightly.20261129.46221593489.1.g32ad922df5ad"
+  sha256 "330f0d8ae5e9bbcae288bba9a415b559f3e29dcdeec510a957255ff0c78d2327"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/storytold/cadcraft.git", branch: "main"
 
