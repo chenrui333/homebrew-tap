@@ -8,11 +8,11 @@ class Agentcarousel < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "21feb8f8efd03dfe1a7cefee98e83d3fab8bc8a0779c270a2e9e2859dcdb226c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b98df03ccad34358e677636b10d0585082415dafdd39042790d47b3d3d0995fa"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "19883cc4788865a20473159a6f8825827f37ef238ec93ee89a4f1cc3986ca257"
-    sha256 cellar: :any,                 arm64_linux:   "ddbdb5f305b7173bd98a5389f140da1349e1b52c8f3d6c27cc2d5f1e9d32c939"
-    sha256 cellar: :any,                 x86_64_linux:  "44aeaec46cf335351b4352b44fcd6b98b80ce5f87f5d6bda8f3d53ca13c48b59"
+    manifest_sha256 "eaea96c599f11366b53f544300e20214a5b51f29f0ae5b4660249da215d339b9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e36134248b5d1d2c6910fe517b732132eca22a7b229dd5a12dfaa2be38954bcd"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "3595d43ac22a2897109eb9cb8fd58156c7f54a8a6563096a63e27df9427d5080"
+    sha256 cellar: :any,                 arm64_linux:   "222b90ba295600d0c8c74b74a9087a55097295b504c894d757e64d27ed67c125"
+    sha256 cellar: :any,                 x86_64_linux:  "67d10d6ad7730531e8dd1311daec7cfab11cecc8d2a09a40bc180b2c26be332f"
   end
 
   depends_on "rust" => :build
