@@ -3,8 +3,8 @@ class Fdir < Formula
 
   desc "Search language for your filesystem"
   homepage "https://github.com/VG-dev1/fdir"
-  url "https://github.com/VG-dev1/fdir/archive/refs/tags/v3.3.1.tar.gz"
-  sha256 "8fc0f78ee9206fb4d42dcc3cead83023cefa5445879eb3829d577d036f968670"
+  url "https://github.com/VG-dev1/fdir/archive/refs/tags/v3.3.2.tar.gz"
+  sha256 "bb4d10b78735af3c7f9b6110e124d455ab5822bdf5ca724a5276f9dfdc43b7ce"
   license "MIT"
   head "https://github.com/VG-dev1/fdir.git", branch: "main"
 
