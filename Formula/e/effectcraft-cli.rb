@@ -8,11 +8,11 @@ class EffectcraftCli < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "75277b72ad18a3aea8c178249f3b1e2bccfbc53923f9f0e4354d67d7b56299e0"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "3b8c0f231e29b0e96e8bddbbe17942a5403a151f78c4cb59ad49cd22b26090bf"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "16f04dc0a8f13d899e4f0af83294ea20bb9469414ddfee5bd560ce2c4b37d4d0"
-    sha256 cellar: :any,                 arm64_linux:   "0e4bb751a7ef48a336805a15e2fbecc81688ad3f6cf04710bcea59ed5fe49206"
-    sha256 cellar: :any,                 x86_64_linux:  "315b65b904ccc6e1207acdc9b77cf7df3e287475fae19a869db1347af3fc7d31"
+    manifest_sha256 "56605500e3ba8cca69bcb5d02e2489f2e74f990e29bfa03effb157d330a3fab3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "bfe72cdf2fef8bdc22cdd14a549143ea87a73c982259034ad09368805b3991b8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "85a5bf63d789a4139463d6608c938d05d8ae02ff512bf69227120ab63bc83436"
+    sha256 cellar: :any,                 arm64_linux:   "0b6668f0743444dd6c183eedf05d43fefa15041eb56520a53c467e5003ca19f0"
+    sha256 cellar: :any,                 x86_64_linux:  "ff19e15c0025f0b1db9c586c97b45628c6d98614c54ac40e4ea78cbd3c3b1802"
   end
 
   depends_on "rust" => :build
