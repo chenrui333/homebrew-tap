@@ -2,18 +2,18 @@ class PicoclawAfjcjsbx < Formula
   desc "Actively maintained PicoClaw fork with local and cloud AI agents"
   homepage "https://github.com/afjcjsbx/picoclaw"
   url "https://github.com/afjcjsbx/picoclaw.git",
-      tag:      "v0.5.6",
-      revision: "43001a01030a87d025625b147fdbc1d304ff2f55"
+      tag:      "v0.5.7",
+      revision: "670beb872db70b2433632148e2da36e109a195f8"
   license "MIT"
   head "https://github.com/afjcjsbx/picoclaw.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "02b5f8e68a03432d4581c14458e04c7efa8761f868911e24d21e11c54338c114"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d78ddb8b489b7798f41fb3abc2d802a4ba1c512e89665bdf5d3bf1b0b880156c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "d78ddb8b489b7798f41fb3abc2d802a4ba1c512e89665bdf5d3bf1b0b880156c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "ac57437422116bafc85d22057e5989db636f2b96de9b69ef2c03bd01ca242a72"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "13d217a5fb21309ea1ad3d32729fdafc6ca6de86c5d9a5966c0f68113fcc68f8"
+    manifest_sha256 "bf76af76b47435313f86da99b543de7f207fbd81433309f6f0ca1a5ca91023ce"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "6bcc186edb96d4eb6583d57027febed602159c1aab48cae5c4158a16371d51e3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "6bcc186edb96d4eb6583d57027febed602159c1aab48cae5c4158a16371d51e3"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "df8d4d3518116bcdf0b280d517e61d8065262e6596d3b541aeb7748878160ab6"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "0ee0ecda4e1b3618ebe4f7ab7f3dbc7266bdafe00f938532b1165b11a781db1a"
   end
 
   depends_on "go" => :build
