@@ -1,8 +1,8 @@
 class Justray < Formula
   desc "Terminal VPN client"
   homepage "https://github.com/luynrs/justray"
-  url "https://github.com/luynrs/justray/archive/refs/tags/v1.9.3.tar.gz"
-  sha256 "6783b00b01d530607681ab37435a3802ecf1ad79176473d6a10e1c4687e0b530"
+  url "https://github.com/luynrs/justray/archive/refs/tags/v1.9.4.tar.gz"
+  sha256 "c8e69bbe9abe7241f1fa40b653512494a0dd0d118c23a021751f7dba496e2135"
   license "GPL-3.0-only"
   head "https://github.com/luynrs/justray.git", branch: "main"
 
