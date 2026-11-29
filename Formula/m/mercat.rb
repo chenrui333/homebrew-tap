@@ -1,17 +1,18 @@
 class Mercat < Formula
   desc "Render Markdown and Mermaid diagrams in the terminal"
   homepage "https://github.com/tawago/mercat"
-  url "https://github.com/tawago/mercat/archive/refs/tags/v0.3.8.tar.gz"
-  sha256 "bca35f10da27c4e936b6d8b56b1b9d4634cf23cfb22f42886f53af4cc376d6ee"
+  url "https://github.com/tawago/mercat/archive/refs/tags/v0.3.9.tar.gz"
+  sha256 "36606e60e0247b49374f8a46c2f7ad707e2f91fd987945716d218c6f7f5889e6"
   license "GPL-3.0-or-later"
   head "https://github.com/tawago/mercat.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d4a156b82de57fc086117d6753b493944662bd9d6aeef5a7e3fa0239c4bcd18a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "44840a189325c57217ce09430293a51f4a5629a7cdc302416fc1ab0c1dfc0001"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "6873a4eaf1f12e2b4914c28bae0ae55cd4951e12930587b3bfaf75edcba3cd3d"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "d3c9a19d61ad4c3aa967474766fa9faa7544ec00f9b79c68237680033e459487"
+    manifest_sha256 "fe17de3920555f09dab32682db3aa1195ac14b4bf5dcdf9d19758c4af1c866a5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "294ede7b865e90cebec4c99e4cc41325c3d64c5975ec892d53cf89b5815b2c31"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "c20c887e5f33e24192b9a8e0723d382106d92d0a2c00877b8f9e4c81ddb485d5"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "055b8f67afca5d69fe1a633c174aabd7530d05273a98182e135469e090e92571"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "3867f8b34099a9cfda431dce3a12790bb3d1b57b13aed9176fc36e75e7063f0c"
   end
 
   depends_on "zig" => :build
