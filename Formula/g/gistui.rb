@@ -8,10 +8,11 @@ class Gistui < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "50e907e684bb77b6747619efde7f138ff34e233e9be38f4491f19112e6f070f9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "4d3a8fb242fca5269edd5dee1d3cd7b1b72d0f562cd0768a35d4dabf9b820f6e"
-    sha256 cellar: :any,                 arm64_linux:   "7d653ade175059d05448b98e6a3a1d7d08d9cfa66f5745fcfa3c1dd0e2668476"
-    sha256 cellar: :any,                 x86_64_linux:  "0d9481b5a0743d66d0fae26ef6969412be1d0bd866d49496744d66ef0430eea3"
+    manifest_sha256 "cd6ccc2c19ccca59583addca00845c6073ee2b0c22efa7b684a07eaacb1a6580"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "180765b03ea56ca9cfacfec86f21e3004a231c1b9a23e3396045d47b5d618f6b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "c0c19807d02e4946dfba849d8660172a589f238c529e99d58793852c91f4e515"
+    sha256 cellar: :any,                 arm64_linux:   "e90e432e4e8796d97f8521b037a8e01d011044731cee854d12fb44581a1839af"
+    sha256 cellar: :any,                 x86_64_linux:  "e21cc0c54e4b1c64546c3fa8a3ebdaf7369f8abacdfecaebd5fe2fe6129982d0"
   end
 
   depends_on "rust" => :build
