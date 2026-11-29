@@ -9,11 +9,11 @@ class TangentCli < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "485b93eef42a23e417c6813a223a8acb5c955938b3f4cabf2724ae350b0b7d2c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "82bb014ba63f3fde95631f1b84aed2565887babedf301b67a427f657f5aa52b5"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2e8178a9daaacaff1913ec2357ea0a953353d6c403bdac3ef9db1b15ef9a2af2"
-    sha256 cellar: :any,                 arm64_linux:   "22cddbe6386d510adb5de37527fc2fbafd8f302b412a41e20860392cdc89072a"
-    sha256 cellar: :any,                 x86_64_linux:  "c589477d3a653430af3c60eeb37fc3f66172fe8750edded2eaeebc98260a99ac"
+    manifest_sha256 "7ac9500289a6710b4e47e2862e3db66c1186b0a55551b84ab22cfa6b12795a96"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "01981476c4b12eab2eaa6d447bc7183364810ddf65d3a921e73e6676df0a9453"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "4303cabef3f9642cff8562a24bb6c005207b50fe8f0a9887d233231728a46d79"
+    sha256 cellar: :any,                 arm64_linux:   "a1a10f55edf067b1ce910d8912b2d08ac47372a548d98d092a7aea0953f8c6cd"
+    sha256 cellar: :any,                 x86_64_linux:  "080807761efe90b45a6fdbaacd9adb96231a0369be13da9bd2bc4403edbe004f"
   end
 
   depends_on "cmake" => :build # for rdkafka-sys
