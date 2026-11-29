@@ -8,10 +8,11 @@ class CadcraftCli < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "22514527bec4bc6af83c1110fcabbbe579936bbddb39c93d3d9ffd69c7cad5ad"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "0a2dbcce0c439b9e8adb23cd749d570b61068e4a1fbc4116f61379c44d9e7c1a"
-    sha256 cellar: :any,                 arm64_linux:   "a63444f322c662eb8ae911aba5624d61453ffb23ee4fa83052cbfa10f29883ea"
-    sha256 cellar: :any,                 x86_64_linux:  "adb78ff979e594c5612d87362533f22bf300a4708c6144a3e2d57f16834f9e4c"
+    manifest_sha256 "8bc2569556a747eeee075a927d9801e254ba92744817569961bc79ffee44c4e9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "6999fc476e7e7d24f4b249934d3564be5d42f4f4bd4df3d7e42df2909532053b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ec34b995237cfc85baf46d0833348236235ff6cc53f7088279131fa7ec4af6a7"
+    sha256 cellar: :any,                 arm64_linux:   "547dfc4125fdce513683d28e32cdeff87e7b3b784f5ed5aa561f9311f1899efa"
+    sha256 cellar: :any,                 x86_64_linux:  "2a13b80133ca391a28d2a13f412069ffa026fd2b68f2048383b5859803d59c8b"
   end
 
   depends_on "rust" => :build
