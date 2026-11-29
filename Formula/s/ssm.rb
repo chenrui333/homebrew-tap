@@ -1,8 +1,8 @@
 class Ssm < Formula
   desc "Terminal Secure Shell Manager"
   homepage "https://github.com/lfaoro/ssm"
-  url "https://github.com/lfaoro/ssm/archive/refs/tags/2.6.0.tar.gz"
-  sha256 "342d3359d80d979858b48b0df1047bc93331c229ad1dbe8cb43dc511ab004007"
+  url "https://github.com/lfaoro/ssm/archive/refs/tags/2.6.1.tar.gz"
+  sha256 "808482609217d7010cbcc003135d9e9cea6be561c796325ab5b9c11f04df8e70"
   license "BSD-3-Clause"
   head "https://github.com/lfaoro/ssm.git", branch: "main"
 
