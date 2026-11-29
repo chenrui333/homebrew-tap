@@ -1,8 +1,8 @@
 class InstagramCli < Formula
   desc "Unofficial CLI and terminal client for Instagram"
   homepage "https://github.com/supreme-gg-gg/instagram-cli"
-  url "https://github.com/supreme-gg-gg/instagram-cli/archive/refs/tags/ts-v2.1.0.tar.gz"
-  sha256 "018d78532416f596aebd70fb3a95381560f28edab882192a10cfd124a8b49292"
+  url "https://github.com/supreme-gg-gg/instagram-cli/archive/refs/tags/ts-v2.2.0.tar.gz"
+  sha256 "ef9e0623d9705bdb86a566f7ba944dcd509eb63543de162bab5ffee0d40c5ccc"
   license "MIT"
   head "https://github.com/supreme-gg-gg/instagram-cli.git", branch: "main"
 
@@ -17,6 +17,8 @@ class InstagramCli < Formula
 
   def fetch
     system "npm", "ci", "--no-audit", "--no-fund"
+    # The release workflow stamps the tag version at publish time; the tagged source keeps the previous one.
+    system "npm", "version", version.to_s, "--no-git-tag-version", "--allow-same-version" unless head?
     system "npm", "install", *std_npm_args(prefix: buildpath/"npm-fetch", ignore_scripts: false)
   end
 
