@@ -1,8 +1,8 @@
 class Mercat < Formula
   desc "Render Markdown and Mermaid diagrams in the terminal"
   homepage "https://github.com/tawago/mercat"
-  url "https://github.com/tawago/mercat/archive/refs/tags/v0.3.8.tar.gz"
-  sha256 "bca35f10da27c4e936b6d8b56b1b9d4634cf23cfb22f42886f53af4cc376d6ee"
+  url "https://github.com/tawago/mercat/archive/refs/tags/v0.3.9.tar.gz"
+  sha256 "36606e60e0247b49374f8a46c2f7ad707e2f91fd987945716d218c6f7f5889e6"
   license "GPL-3.0-or-later"
   head "https://github.com/tawago/mercat.git", branch: "main"
 
