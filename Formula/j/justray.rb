@@ -1,18 +1,18 @@
 class Justray < Formula
   desc "Terminal VPN client"
   homepage "https://github.com/luynrs/justray"
-  url "https://github.com/luynrs/justray/archive/refs/tags/v1.9.3.tar.gz"
-  sha256 "6783b00b01d530607681ab37435a3802ecf1ad79176473d6a10e1c4687e0b530"
+  url "https://github.com/luynrs/justray/archive/refs/tags/v1.9.4.tar.gz"
+  sha256 "c8e69bbe9abe7241f1fa40b653512494a0dd0d118c23a021751f7dba496e2135"
   license "GPL-3.0-only"
   head "https://github.com/luynrs/justray.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "22e6d71caaa1a915d7290ca4c99e4a0737147d5141dc3104298230fcc28b3a15"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e2d181d46ba89cc0d9ee5bf0b8860c0ef706453aca6d00bd62cbac473c869f9d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "dc26aa00f4358c444085300da94809b720e626387b4638b231f86eab42046722"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "e462240df3ef7e8755c60a95d146a67ae582145ad7c9596b863373724a5ced01"
-    sha256 cellar: :any,                 x86_64_linux:  "6c03fd7f6bab2cd46f5135e04722a578e9815a201da2adae851da391285e7163"
+    manifest_sha256 "f0089ce42989886366a63920c7929c42a98f6bc730a9350c575616c5f7259247"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d4323fb3cab2e6612a527d72a2bfa3f256cf59a00cd7192fddbe80d21a9d238e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2b5fe5ec4a779ab72a323eb2702c9a54cf43fb66af63dc9889514b7c0ed0df8c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "1cf42b0073be2c240939e8c4966b0d91daa524c15a8f7ed5776739c727b59be2"
+    sha256 cellar: :any,                 x86_64_linux:  "8130bffa8528f5cb6a6fb51b351c36a25fa76d07fcd52a672b932cdbaeb22a26"
   end
 
   # Match upstream release CI; sing-box relies on private HTTP/2 symbols.
