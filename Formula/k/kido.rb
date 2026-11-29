@@ -1,8 +1,8 @@
 class Kido < Formula
   desc "Run macOS command-line tools in small Darwin virtual machines"
   homepage "https://kido.sh/"
-  url "https://github.com/kido-sh/kido/archive/refs/tags/v0.5.0.tar.gz"
-  sha256 "311b55c85d64f29506b8d1bae24b2620ca1211d8ef9941cb47e86ce4235c1991"
+  url "https://github.com/kido-sh/kido/archive/refs/tags/v0.6.0.tar.gz"
+  sha256 "a01492ed87166852134cb722b53340fd304f70abedf382e7a796ae67f60f944f"
   license "Apache-2.0"
   head "https://github.com/kido-sh/kido.git", branch: "main"
 
