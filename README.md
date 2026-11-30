@@ -816,6 +816,7 @@ brew install --cask <tool>
 - `perch`
 - `percollate`
 - `perfops`
+- `pgboxdb`
 - `pgdog`
 - `pgterm`
 - `pho`
@@ -1246,6 +1247,7 @@ brew install --cask <tool>
 - `lanes`
 - `mightygrep`
 - `multica-app`
+- `opencode-rune`
 - `piebald`
 - `proton-pass-cli`
 - `speaktype`
