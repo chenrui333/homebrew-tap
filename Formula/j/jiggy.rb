@@ -1,8 +1,8 @@
 class Jiggy < Formula
   desc "Minimalistic cross-platform mouse jiggler written in Rust"
   homepage "https://0xdeadbeef.info/"
-  url "https://github.com/0xdea/jiggy/archive/refs/tags/v2.0.0.tar.gz"
-  sha256 "401d5ad5efabfebdbce2ae3c9aa3466c017a30b3af598f616d94c7ec57e47b1b"
+  url "https://github.com/0xdea/jiggy/archive/refs/tags/v2.0.1.tar.gz"
+  sha256 "ef6deced3bc492dcf3bdbeb7673312670b7ef5410ec319334417458ece0bcb29"
   license "MIT"
 
   bottle do
