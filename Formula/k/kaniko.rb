@@ -1,8 +1,8 @@
 class Kaniko < Formula
   desc "Build Container Images In Kubernetes"
   homepage "https://github.com/chainguard-dev/kaniko"
-  url "https://github.com/chainguard-dev/kaniko/archive/refs/tags/v1.25.24.tar.gz"
-  sha256 "6ab71a06441d40bfdbc21a6bb482a6361c0e3bb7a6bec8828543bbfb15198bc3"
+  url "https://github.com/chainguard-dev/kaniko/archive/refs/tags/v1.25.25.tar.gz"
+  sha256 "2ec0523e5940210c109752217e3267177eddf8f782484be1e00d9f45819d6e2b"
   license "Apache-2.0"
   head "https://github.com/chainguard-dev/kaniko.git", branch: "main"
 
