@@ -1,8 +1,9 @@
 class EffectcraftCli < Formula
   desc "Headless EffectCraft motion graphics renderer and scripting tool, with MCP"
   homepage "https://getartcraft.com/apps/effectcraft"
-  url "https://github.com/storytold/effectcraft/archive/refs/tags/v0.26.0.tar.gz"
-  sha256 "c63bc708a0190b54ac14d059d80e24530eb6e60367274380738322a0d5954ec7"
+  url "https://github.com/storytold/effectcraft/archive/refs/tags/v0.26.0-nightly.20261130.46338349682.1.g3e98b2377c86.tar.gz"
+  version "0.26.0-nightly.20261130.46338349682.1.g3e98b2377c86"
+  sha256 "84bffc2438b6c4d2a47fd2e1ed2c3a3f9b57c74a2ca77b687022b8308ee72616"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/storytold/effectcraft.git", branch: "main"
 
