@@ -1,8 +1,8 @@
 class Floci < Formula
   desc "Open-source local AWS emulator"
   homepage "https://github.com/floci-io/floci"
-  url "https://github.com/floci-io/floci/archive/refs/tags/2.5.0.tar.gz"
-  sha256 "fb2f551d271248198f4f710162311313eb5928591f4d0a3de2d75b6949dd2c01"
+  url "https://github.com/floci-io/floci/archive/refs/tags/2.6.0.tar.gz"
+  sha256 "39efe3046709c8c824a31fb931576fb9c8d6e887e27680783bbda484a7c9e9bc"
   license "MIT"
   head "https://github.com/floci-io/floci.git", branch: "main"
 
@@ -22,7 +22,37 @@ class Floci < Formula
   def fetch
     ENV["JAVA_HOME"] = Language::Java.java_home("25")
 
-    system formula_opt_bin("maven")/"mvn", "--batch-mode", "-DskipTests", "package"
+    # Maven Central throttles shared CI egress addresses with HTTP 429, so resolve through
+    # Google's Maven Central mirror first; Central itself remains the fallback repository.
+    (buildpath/"homebrew-settings.xml").write <<~XML
+      <settings>
+        <profiles>
+          <profile>
+            <id>central-mirror</id>
+            <repositories>
+              <repository>
+                <id>google-maven-central</id>
+                <url>https://maven-central.storage-download.googleapis.com/maven2/</url>
+                <snapshots><enabled>false</enabled></snapshots>
+              </repository>
+            </repositories>
+            <pluginRepositories>
+              <pluginRepository>
+                <id>google-maven-central</id>
+                <url>https://maven-central.storage-download.googleapis.com/maven2/</url>
+                <snapshots><enabled>false</enabled></snapshots>
+              </pluginRepository>
+            </pluginRepositories>
+          </profile>
+        </profiles>
+        <activeProfiles>
+          <activeProfile>central-mirror</activeProfile>
+        </activeProfiles>
+      </settings>
+    XML
+
+    system formula_opt_bin("maven")/"mvn", "--batch-mode", "--settings", "homebrew-settings.xml",
+           "-DskipTests", "package"
   end
 
   def install
@@ -30,7 +60,9 @@ class Floci < Formula
 
     (var/"floci/data").mkpath
 
-    system formula_opt_bin("maven")/"mvn", "--batch-mode", "--offline", "-DskipTests", "package"
+    # Reuse the fetch settings so offline resolution accepts artifacts recorded from the mirror.
+    system formula_opt_bin("maven")/"mvn", "--batch-mode", "--offline", "--settings", "homebrew-settings.xml",
+           "-DskipTests", "package"
 
     libexec.install Dir["target/quarkus-app/*"]
     java_home = Language::Java.overridable_java_home_env("25")[:JAVA_HOME]
