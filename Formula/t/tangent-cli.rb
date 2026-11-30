@@ -2,18 +2,18 @@ class TangentCli < Formula
   desc "Stream processing with real languages, not DSLs"
   homepage "https://github.com/EthanBlackburn/tangent"
   url "https://github.com/EthanBlackburn/tangent.git",
-      tag:      "v0.3.5",
-      revision: "2d37f529c00cae3f3ea6ffcef4f8b427710f7f73"
+      tag:      "v0.3.6",
+      revision: "db147c07921d14bbed197c13cd6e5e707388d029"
   license "MPL-2.0"
   head "https://github.com/EthanBlackburn/tangent.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "7ac9500289a6710b4e47e2862e3db66c1186b0a55551b84ab22cfa6b12795a96"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "01981476c4b12eab2eaa6d447bc7183364810ddf65d3a921e73e6676df0a9453"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "4303cabef3f9642cff8562a24bb6c005207b50fe8f0a9887d233231728a46d79"
-    sha256 cellar: :any,                 arm64_linux:   "a1a10f55edf067b1ce910d8912b2d08ac47372a548d98d092a7aea0953f8c6cd"
-    sha256 cellar: :any,                 x86_64_linux:  "080807761efe90b45a6fdbaacd9adb96231a0369be13da9bd2bc4403edbe004f"
+    manifest_sha256 "043979af2de30e0d0d45e127f7f207d011ce62ef5b03300acf3955fdd5ee48ec"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "4655884e206c6b6a2ebad8deb474fdc465452eb9811391cbb456c58d988fb463"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "0917fb86f46c199193629c7c3e38c41114632c938858709dfc957c03ae4aa254"
+    sha256 cellar: :any,                 arm64_linux:   "2ee767744986499f7154dfcc01c2de42d2191165c30494f5b6387952ec6e98e2"
+    sha256 cellar: :any,                 x86_64_linux:  "75e60619681d0de2257f57c4b8924a912828ae8afbdf5e6c66c39785ca85a451"
   end
 
   depends_on "cmake" => :build # for rdkafka-sys
