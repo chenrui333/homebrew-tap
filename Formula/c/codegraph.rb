@@ -1,8 +1,8 @@
 class Codegraph < Formula
   desc "Local code intelligence and knowledge graph for AI coding agents"
   homepage "https://github.com/colbymchenry/codegraph"
-  url "https://github.com/colbymchenry/codegraph/archive/refs/tags/v1.6.6.tar.gz"
-  sha256 "2f66970fb73a257b6051ff69e1d6e3ba5ab5622ff3c1f9fcfdabfbc20b8f0b89"
+  url "https://github.com/colbymchenry/codegraph/archive/refs/tags/v1.6.7.tar.gz"
+  sha256 "268bceedeac62d145b7ab62a4bab66baa8cf83ddaea12867d80db8af49fa8cec"
   license "MIT"
   head "https://github.com/colbymchenry/codegraph.git", branch: "main"
 
