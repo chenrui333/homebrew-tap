@@ -8,8 +8,9 @@ class Kaniko < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_linux:  "aafe3930d412cd850d0cb2221164901c2cf0da223b871ec099eebbb8c0b71854"
-    sha256 cellar: :any,                 x86_64_linux: "2a55b971a77b69bdbf98781ad746a38c86e56c3bafa4a8d08c52e2c3c7472485"
+    manifest_sha256 "ef87ebe9dc0841ad06228372e3d97c3d557c499d8eb7f4fdbe2a48818b7c491e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:  "77c180743c410f5220cd0df3e8d60a24502cae20feffdc15294b9329c758508b"
+    sha256 cellar: :any,                 x86_64_linux: "335e2b358103465c7fcd2bbc847264e3ab0adc1398afd4576dee37a5f0dff83d"
   end
 
   depends_on "go" => :build
