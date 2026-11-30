@@ -1,8 +1,8 @@
 class Psq < Formula
   desc "Lightweight postgres monitor for the terminal"
   homepage "https://github.com/benjaminsanborn/psq"
-  url "https://github.com/benjaminsanborn/psq/archive/refs/tags/v1.11.0.tar.gz"
-  sha256 "817f1a0f862cbe922d03f233b9df1e31c951daec679df1353033650b693c0b48"
+  url "https://github.com/benjaminsanborn/psq/archive/refs/tags/v1.12.0.tar.gz"
+  sha256 "ccd4b471b4578e02f34b04d4cbb1a91c67c74b50b172d556f9a281b0ece04c32"
   license "Apache-2.0"
 
   bottle do
