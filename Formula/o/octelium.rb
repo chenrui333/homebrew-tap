@@ -8,11 +8,11 @@ class Octelium < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "85ba49f6444f636d55743116e28e5705e62a97a4abe24256ee006d341ec34a8b"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "ac8b3ce3e687686e88236d946bd8b842f44aed32df73bbcdf7a18f49a3b5de18"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ac8b3ce3e687686e88236d946bd8b842f44aed32df73bbcdf7a18f49a3b5de18"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "3e1e94850beb0ff9281791079a2e287bbcc0076436f8220d377b462ee521d0cf"
-    sha256 cellar: :any,                 x86_64_linux:  "245e01533bfd067d7166e5b7ec3eecfa503bdba3a02da449a0f0b2143991f11c"
+    manifest_sha256 "8d74d00b6854fa4eb1ae2587927bbe52d8ec4bea15faaa0a616fc178ee9fbf9d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "dbf486ab939a6d9092832fc38928c728b2acc2c18a526ade0d24db2e965652a5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "dbf486ab939a6d9092832fc38928c728b2acc2c18a526ade0d24db2e965652a5"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "be7b4b9423f1b447457d10bc896984e7c0b92051baac73f0d74bedf06bff3e89"
+    sha256 cellar: :any,                 x86_64_linux:  "6de08f9a1763ca3c072d912c8c243acc943d7f8c665f891d69b634930165353f"
   end
 
   depends_on "go" => :build
