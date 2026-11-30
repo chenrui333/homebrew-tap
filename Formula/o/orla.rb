@@ -1,8 +1,8 @@
 class Orla < Formula
   desc "High-performance execution engine for open-source agents"
   homepage "https://github.com/dorcha-inc/orla"
-  url "https://github.com/dorcha-inc/orla/archive/refs/tags/v1.3.1.tar.gz"
-  sha256 "394294af0c45db3977f28264e7bf5e15b437ddb141f4958f97e26eafcc87783f"
+  url "https://github.com/dorcha-inc/orla/archive/refs/tags/v1.4.0.tar.gz"
+  sha256 "3514092a5b631b199aa6ec078cf89b95bca128de9eb1f0cbb097039392031877"
   license "MIT"
   head "https://github.com/dorcha-inc/orla.git", branch: "main"
 
