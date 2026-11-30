@@ -2,11 +2,11 @@ cask "proton-pass-cli" do
   arch arm: "aarch64", intel: "x86_64"
   os macos: "macos", linux: "linux"
 
-  version "2.7.1"
-  sha256 arm:          "0f5f749372c77f279f92463c56c3dda777fc3157e5f90ef49ade17bca7e46ba3",
-         intel:        "ea3a6a133292230008e577ebcdf1a0a604177fd9107fdee287c8ed84ef164cd9",
-         arm64_linux:  "43616b8c38b44dae702679b376726889a1f9dc767cf86932b29b03d89a93b283",
-         x86_64_linux: "3e9520fe79ab4698e03905c8bf0fff4889b3028975e832a5f801a9c82008b612"
+  version "2.8.0"
+  sha256 arm:          "f3eb26e5c9d76a737dc239921378f2f6220c82c2950589aedee79653d6b6d5b8",
+         intel:        "fa1b772a7368ace9299681dc1f58117c7396f2a3868add59dace77089ad72dc2",
+         arm64_linux:  "f58e879d9c5d8dae2357958e8184c2b3c462b8cdae3828a44c30294947d169ca",
+         x86_64_linux: "8219088a3cb3ec75f2e3001aff18b92939b0f5f957603109c65c09910f4cd0a6"
 
   url "https://proton.me/download/pass-cli/#{version}/pass-cli-#{os}-#{arch}"
   name "Proton Pass CLI"
