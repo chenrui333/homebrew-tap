@@ -2,8 +2,8 @@
 class Pike < Formula
   desc "Tool for determining the permissions or policy required for IAC code"
   homepage "https://github.com/jamesWoolfenden/pike"
-  url "https://github.com/JamesWoolfenden/pike/archive/refs/tags/v1.0.15.tar.gz"
-  sha256 "da0fa4c61672d792d0819122463a54b2da0ababd4ce5a3ecb40946de632b7822"
+  url "https://github.com/JamesWoolfenden/pike/archive/refs/tags/v1.0.17.tar.gz"
+  sha256 "6fac6f32bff7c8845fc4fe884d0e418706a04e3be1c1825e7e23263297c07e87"
   license "Apache-2.0"
   head "https://github.com/jamesWoolfenden/pike.git", branch: "master"
 
