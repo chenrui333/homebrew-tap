@@ -1,17 +1,18 @@
 class Orla < Formula
   desc "High-performance execution engine for open-source agents"
   homepage "https://github.com/dorcha-inc/orla"
-  url "https://github.com/dorcha-inc/orla/archive/refs/tags/v1.3.1.tar.gz"
-  sha256 "394294af0c45db3977f28264e7bf5e15b437ddb141f4958f97e26eafcc87783f"
+  url "https://github.com/dorcha-inc/orla/archive/refs/tags/v1.4.0.tar.gz"
+  sha256 "3514092a5b631b199aa6ec078cf89b95bca128de9eb1f0cbb097039392031877"
   license "MIT"
   head "https://github.com/dorcha-inc/orla.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "5dc7f75473626b6409b583d26b5afac0a55a6036acdb8e2675a22f0bd1255441"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "c7c1dd80b661f349562a914a9b55e3a0b30f7980f9455c62066a60abdeffea50"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "191760e0406b7b8e6bf59739f34c855bfb6635fa9daa9a1009e5c582bac94706"
-    sha256 cellar: :any,                 x86_64_linux:  "50ecbe65a8fe72041f09572a97a6654d33f1d0a0fceb20c537d28f753237f6fa"
+    manifest_sha256 "aea8bafba2da922b409329e6295d385c0d1d09123cd66cc9d052a276aab62def"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b16830ae2469f7d3882bc5ef468fa2fb5cabd6e18a106c421787fe0afedc9a7a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "0da27e2ddc260eaac57f3fdc94cdecdf759d8eeb8dc79b526a0bcf083ee089f2"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "1b6515bab8eb75bc6e77a43a0819e7edd20caf85d0f0147b7571ea5429b55e42"
+    sha256 cellar: :any,                 x86_64_linux:  "082b99d2d6414188959a1b2abc85790b03601cd48242c69ba6c9596b0cc8ecf5"
   end
 
   depends_on "go" => :build
