@@ -1,17 +1,18 @@
 class Termtastic < Formula
   desc "Meshtastic console client"
   homepage "https://github.com/acelot/termtastic"
-  url "https://github.com/acelot/termtastic/archive/refs/tags/v1.0.0-alpha7.tar.gz"
-  sha256 "b1d852b1f219b81ca1f7e7a083b7b0ef461e37fadf1adce3f93789ec15b9e078"
+  url "https://github.com/acelot/termtastic/archive/refs/tags/v1.0.0.tar.gz"
+  sha256 "82742fece2a41763c945aea9f9b28f95148fe0cbc1701733088f6e92a14f8e4d"
   license "GPL-3.0-only"
   head "https://github.com/acelot/termtastic.git", branch: "master"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "7a70380c06886a2a9d9b48b2d2825297a6e015e164ff1ad56cafcc195eafc1d1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "f7455241d4ae0bdb19a882b6e8a1e31c879e98871e399845b548dd2a3ed726ee"
-    sha256 cellar: :any,                 arm64_linux:   "aef95d740f8b9c57fb4c51f4e439457a8a3bf8b1cf0172a66e287fb5fccbd73d"
-    sha256 cellar: :any,                 x86_64_linux:  "24d8276ef0a4f618ea8f1232e0bcbfcdcc636290f7aa9936bd2e26f05b96d978"
+    manifest_sha256 "6c1c92fd6af1711dd5d8da76e7091d0ed62533b92185e0483a1e369dab6dd862"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "8c7668843f989e1b62917a8ee2322816c6386c84362d47f89b5e4f0d7c42eb79"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "6206d4e022729fb9c4a8d739c0ebf4479f799b448dc8c0cd220a0156c7c02ccd"
+    sha256 cellar: :any,                 arm64_linux:   "b8097b96f7c98e83d9fb1b2b2a51782b3689f8b553414d41a8c815956601c530"
+    sha256 cellar: :any,                 x86_64_linux:  "c220de4d4bed61e0df7e194574e259b161dc83b8bbf13c36ddbfa68f9b131c59"
   end
 
   depends_on "pkgconf" => :build
