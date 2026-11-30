@@ -21,6 +21,7 @@ Versions and lifecycle status reflect Homebrew metadata on the report runner.
 | `lanes` | 0.50.2 | [https://lanes.sh/](<https://lanes.sh/>) | Active |
 | `mightygrep` | 0.14.0 | [https://ksylvestre.itch.io/mightygrep](<https://ksylvestre.itch.io/mightygrep>) | Active |
 | `multica-app` | 0.13.0 | [https://github.com/multica-ai/multica](<https://github.com/multica-ai/multica>) | Active |
+| `opencode-rune` | 0.0.0-dev-509 | [https://github.com/anomalyco/opencode-rune](<https://github.com/anomalyco/opencode-rune>) | Active |
 | `piebald` | 0.9.0 | [https://piebald.ai/](<https://piebald.ai/>) | Active |
 | `proton-pass-cli` | 2.7.1 | [https://protonpass.github.io/pass-cli/](<https://protonpass.github.io/pass-cli/>) | Active |
 | `speaktype` | 2.0.0 | [https://tryspeaktype.com/](<https://tryspeaktype.com/>) | Active |
