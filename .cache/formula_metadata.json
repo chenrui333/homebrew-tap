@@ -1661,6 +1661,12 @@
     "last_release": "2025-07-16",
     "stars": 462
   },
+  "github:andreimerlescu/roc": {
+    "forks": 1,
+    "last_commit": "2026-10-30",
+    "last_release": "2026-10-30",
+    "stars": 4
+  },
   "github:andrewmd5/dawn": {
     "forks": 11,
     "last_commit": "2026-01-01",
@@ -2537,6 +2543,12 @@
     "last_release": null,
     "stars": 69
   },
+  "github:continuedev/continue": {
+    "forks": 5600,
+    "last_commit": "2026-11-29",
+    "last_release": "2026-06-19",
+    "stars": 36592
+  },
   "github:continusec/htvend": {
     "forks": 0,
     "last_commit": "2026-02-10",
@@ -2626,6 +2638,12 @@
     "last_commit": "2025-12-08",
     "last_release": "2025-08-19",
     "stars": 3543
+  },
+  "github:dagimg-dot/floww": {
+    "forks": 2,
+    "last_commit": "2026-08-01",
+    "last_release": "2026-08-01",
+    "stars": 24
   },
   "github:dagimg-dot/gitsnip": {
     "forks": 3,
@@ -4241,6 +4259,12 @@
     "last_release": "2026-10-17",
     "stars": 367
   },
+  "github:kido-sh/kido": {
+    "forks": 15,
+    "last_commit": "2026-11-29",
+    "last_release": "2026-11-28",
+    "stars": 480
+  },
   "github:kitproj/junit2html": {
     "forks": 10,
     "last_commit": "2025-11-18",
@@ -5579,6 +5603,18 @@
     "last_release": "2026-06-04",
     "stars": 87
   },
+  "github:pgdogdev/pgdog": {
+    "forks": 328,
+    "last_commit": "2026-11-30",
+    "last_release": "2026-11-19",
+    "stars": 5671
+  },
+  "github:pgrundev/pgboxdb": {
+    "forks": 38,
+    "last_commit": "2026-11-23",
+    "last_release": "2026-11-23",
+    "stars": 751
+  },
   "github:phlx0/snip": {
     "forks": 1,
     "last_commit": "2026-03-19",
@@ -6449,6 +6485,12 @@
     "last_release": "2025-04-05",
     "stars": 1565
   },
+  "github:steelbrain/metal2vulkan": {
+    "forks": 65,
+    "last_commit": "2026-11-28",
+    "last_release": "2026-07-22",
+    "stars": 352
+  },
   "github:stefanlogue/meteor": {
     "forks": 22,
     "last_commit": "2025-09-24",
@@ -7133,6 +7175,12 @@
     "last_release": "2025-01-01",
     "stars": 136
   },
+  "github:vimiix/ssx": {
+    "forks": 8,
+    "last_commit": "2026-03-09",
+    "last_release": "2025-12-05",
+    "stars": 36
+  },
   "github:vincelwt/gloomberb": {
     "forks": 34,
     "last_commit": "2026-05-17",
@@ -7288,6 +7336,12 @@
     "last_commit": "2026-02-22",
     "last_release": "2026-02-22",
     "stars": 271
+  },
+  "github:xerj-org/xerj": {
+    "forks": 1379,
+    "last_commit": "2026-11-30",
+    "last_release": "2026-11-23",
+    "stars": 22974
   },
   "github:xplshn/dbin": {
     "forks": 7,
@@ -7474,6 +7528,9 @@
   },
   "npm:@code-pushup/cli": {
     "repo": "github:code-pushup/cli"
+  },
+  "npm:@continuedev/cli": {
+    "repo": "github:continuedev/continue"
   },
   "npm:@debugg-ai/debugg-ai-mcp": {
     "repo": "github:debugg-ai/debugg-ai-mcp"
