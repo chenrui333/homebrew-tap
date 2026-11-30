@@ -1,17 +1,18 @@
 class FigcraftCli < Formula
   desc "Headless FigCraft design tool to inspect, export and script files, with MCP"
   homepage "https://getartcraft.com/apps/figcraft"
-  url "https://github.com/storytold/figcraft/archive/refs/tags/v0.18.1.tar.gz"
-  sha256 "809f52ffc049bfc05e3a297c8794a789199d4548ada5113048e235a3bfea4efb"
+  url "https://github.com/storytold/figcraft/archive/refs/tags/v0.19.0.tar.gz"
+  sha256 "c1e8f78dfdff6b1f695a89073b0d11fb85a690f896d38f9bb558e1514a457f3e"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/storytold/figcraft.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "652d04ec3021b45cf12c66274096e1ed4c149588c797e86d9a19b118515d3b83"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "6b733e970aef2e3652b822e34abbbdf759b862e4c3b209e262ef86737f6c0006"
-    sha256 cellar: :any,                 arm64_linux:   "1392596f391ca83a55932bf986519964c4de7a2518bf0128df0c80dd7b9f37d8"
-    sha256 cellar: :any,                 x86_64_linux:  "83ab32334e38b76c5a237ab78320bdf3dfd16db959fc2a130006f9f50169ca7f"
+    manifest_sha256 "7a6e2170ccd992bbd0e1d62830d861859666a2517935c02eb06c6daa55117fdd"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d9da238f90035c0b9f68b3d481882ee422d824b5c28e00a9111e661da7caa0ae"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a8a58f54131cd173994522cb99d18a23368d41873b0841159cbb12197eb6718d"
+    sha256 cellar: :any,                 arm64_linux:   "26f343c370d8029966bd2180472170ff316d22727c0df2f0d2864b7ce95540cd"
+    sha256 cellar: :any,                 x86_64_linux:  "157ac6065ae932bd552b1cccee9f897a603f3ffbca9bdf1f311a414a0394e174"
   end
 
   depends_on "rust" => :build
