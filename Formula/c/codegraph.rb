@@ -1,18 +1,18 @@
 class Codegraph < Formula
   desc "Local code intelligence and knowledge graph for AI coding agents"
   homepage "https://github.com/colbymchenry/codegraph"
-  url "https://github.com/colbymchenry/codegraph/archive/refs/tags/v1.6.5.tar.gz"
-  sha256 "970c5106b48630d5250ffaebcf348350142ebd25074eb52b928e0c883c71187e"
+  url "https://github.com/colbymchenry/codegraph/archive/refs/tags/v1.6.6.tar.gz"
+  sha256 "2f66970fb73a257b6051ff69e1d6e3ba5ab5622ff3c1f9fcfdabfbc20b8f0b89"
   license "MIT"
   head "https://github.com/colbymchenry/codegraph.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "d4ab24d7ee2c8fba92e7f798f7e35b21302995c4a21b4616fd71a9ba424fdf70"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "751a43b738c1b7d242f4de05806acd2518a021e7a5c106453410d85a6fc71e9d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "77291abab43b72b928017bfd56d461a8d6959a82a584b1b470107fee62638ad0"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "2bb8e626e580b56becbb99fc33ff7ce81065f02135ce76742ff9f4bc686210bb"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "c6616def51a82b5b79016dba6c93035553a562aaebebc59b6a3a9f3c2a8f1156"
+    manifest_sha256 "4d3422e2a2f4bfc34cb66e74e13a3f073f237084c5660981beb2a466461df697"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "50666cca3c160d34a17b354d6cf5bb8b374f536cae6abb72e15bec24136b2598"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "5823cdf25e4a404f0a4c1ec790202efa918c5f8134bbcb7d13bca8e976c4937f"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "e61e422d41266b3fa683a8cebbccb57ce072de63625c34bfc73883f4df894b6f"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "2f301304ef22201ea15d0fd0ef7182e0a49e645dfea205dff7b2fd0709df28cb"
   end
 
   # Upstream blocks Node >=25 because its tree-sitter WASM grammars can crash V8.
