@@ -1,8 +1,8 @@
 class Gloomberb < Formula
   desc "Extensive financial terminal, in your terminal"
   homepage "https://github.com/gloom-sh/gloomberb"
-  url "https://github.com/gloom-sh/gloomberb/archive/refs/tags/v0.20.23.tar.gz"
-  sha256 "cfe5b7285b8a3705519fcb47aab1296de82b9c1d577ec5c7391ef91b2384c5f4"
+  url "https://github.com/gloom-sh/gloomberb/archive/refs/tags/v0.20.24.tar.gz"
+  sha256 "08e8e2162ee92975c3dd859edd01f25fc87668a97a3fe13d5b4eaf08a583d6cd"
   license "MIT"
 
   livecheck do
@@ -93,15 +93,14 @@ class Gloomberb < Formula
 
       # Run the Nehalem smoke check against the brewed binary and host libraries without a container.
       inreplace "scripts/build.ts" do |s|
-        s.gsub! "const oldCpu = await oldCpuRunner(runner, smokeDir, emulator);",
-                'const oldCpu = Bun.which("qemu-x86_64");'
+        s.gsub! "oldCpuRunner(runner, smokeDir, emulator, containerReady),", 'Bun.which("qemu-x86_64"),'
         s.gsub! <<-OLD, <<-NEW
-      runner: oldCpu,
-      runnerIsContainer: true,
-      command: CONTAINER_EMULATOR,
+        runner: oldCpu,
+        runnerIsContainer: true,
+        command: CONTAINER_EMULATOR,
         OLD
-      runner: [],
-      command: oldCpu,
+        runner: [],
+        command: oldCpu,
         NEW
       end
     end
