@@ -7,11 +7,11 @@ class DoryCli < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "a37fa767701cf18f0e0f928fb50fa8f8251de25e926906154b7011845fb03515"
-    sha256 cellar: :any,                 arm64_tahoe:   "f920697f03f1d34bd49dceee907de9b4bc594a5863ae967bc6222cf295262a21"
-    sha256 cellar: :any,                 arm64_sequoia: "f920697f03f1d34bd49dceee907de9b4bc594a5863ae967bc6222cf295262a21"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "e219a1da64410e394986eafe9074c6796a2c90edbc6998a07da0621631a742f0"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "50416cd3b24f7b291c325c930d19058c8755805effe483f3cf15cdcae2ea672f"
+    manifest_sha256 "8caafe6a489258239c9c6a3cf7ecb09ada70e6f51f5dae14c426904b32c7dc90"
+    sha256 cellar: :any,                 arm64_tahoe:   "f6daaeaef5f69504567482a1ef1030622018662b5b7aa353765fa8fd4d347666"
+    sha256 cellar: :any,                 arm64_sequoia: "f6daaeaef5f69504567482a1ef1030622018662b5b7aa353765fa8fd4d347666"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "eabb2fa45fd856e85416f75d824b796b4fa160746f4ca4717c3be3835fbddd75"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "888d7c5abd4158526ef4a12253c0c63e3c0c9ae71754850c29746ee6a616ea23"
   end
 
   depends_on "node"
