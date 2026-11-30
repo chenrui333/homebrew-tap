@@ -1,8 +1,8 @@
 class Rustel < Formula
   desc "Terminal live coding studio for the Strudel music pattern language"
   homepage "https://github.com/tzfm/rustel"
-  url "https://github.com/tzfm/rustel/archive/refs/tags/v0.1.10.tar.gz"
-  sha256 "7081abf4f6547f8863b11bec156278ebbab961129d44477f253727e4baad2bb6"
+  url "https://github.com/tzfm/rustel/archive/refs/tags/v0.1.11.tar.gz"
+  sha256 "1f99f3b64757582fc01e2aa0ae8e44adeb2199de0a51c7f5ae6d72fbecab636e"
   license "AGPL-3.0-or-later"
   head "https://github.com/tzfm/rustel.git", branch: "main"
 
