@@ -1,8 +1,8 @@
 class GhDash < Formula
   desc "Terminal UI for GitHub"
   homepage "https://github.com/dlvhdr/gh-dash"
-  url "https://github.com/dlvhdr/gh-dash/archive/refs/tags/v4.26.3.tar.gz"
-  sha256 "bed2fb9d856ba15c721d32a8c62f49aefe0ab869703e5941e447e287705c3a60"
+  url "https://github.com/dlvhdr/gh-dash/archive/refs/tags/v4.27.0.tar.gz"
+  sha256 "d2271ac65fd2719d080560e1b5a86804f6095b903ec62beaf5fea213838ec156"
   license "MIT"
 
   bottle do
