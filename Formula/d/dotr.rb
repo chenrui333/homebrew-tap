@@ -1,8 +1,8 @@
 class Dotr < Formula
   desc "Dotfiles manager that is as dear as a daughter"
   homepage "https://github.com/uroybd/DotR"
-  url "https://github.com/uroybd/DotR/archive/refs/tags/v2.5.1.tar.gz"
-  sha256 "6e1ad348fd83fc35dc9041ad9e49c1165e8f819367171601365816b4c00396f9"
+  url "https://github.com/uroybd/DotR/archive/refs/tags/v2.6.0.tar.gz"
+  sha256 "7103a2735390d35d27c965551fae7bc608a9878dee99cbfcd51cf281d6ca4af3"
   license "MIT"
   head "https://github.com/uroybd/DotR.git", branch: "main"
 
