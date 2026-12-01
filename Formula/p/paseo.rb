@@ -1,8 +1,8 @@
 class Paseo < Formula
   desc "Control your AI coding agents from the command-line"
   homepage "https://github.com/getpaseo/paseo"
-  url "https://registry.npmjs.org/@getpaseo/cli/-/cli-0.18.1.tgz"
-  sha256 "360c7f81260d43b39f106cfe3a5a829f35daccc0daa06b1d371997479fbf41f7"
+  url "https://registry.npmjs.org/@getpaseo/cli/-/cli-0.18.2.tgz"
+  sha256 "9058e84b68cb8bbfdac386ea8eeb6a6aed8f04bc01c32a677b07694c5872b3e4"
   license "AGPL-3.0-only"
 
   bottle do
