@@ -1,8 +1,8 @@
 class Tabminal < Formula
   desc "Cloud-Native, Proactive AI Integrated Terminal works in modern browsers"
   homepage "https://github.com/Leask/Tabminal"
-  url "https://registry.npmjs.org/tabminal/-/tabminal-3.0.42.tgz"
-  sha256 "818d32e685945e9ebfdd62c524339987ae96b801d97b08b2c784f40edf309107"
+  url "https://registry.npmjs.org/tabminal/-/tabminal-3.0.43.tgz"
+  sha256 "00757fdcd41c157de6397064fbab0320b88b8d62e5e8f234dbd1d2d67e386b67"
   license "MIT"
 
   bottle do
