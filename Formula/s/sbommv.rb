@@ -1,8 +1,8 @@
 class Sbommv < Formula
   desc "Transfers SBOMs between folders, GitHub, S3, Dependency-Track and Interlynk"
   homepage "https://github.com/interlynk-io/sbommv"
-  url "https://github.com/interlynk-io/sbommv/archive/refs/tags/v1.0.2.tar.gz"
-  sha256 "986358c83d8a66b2dc06053b761500adb69b9e9f4fec7562444069d9d850b15e"
+  url "https://github.com/interlynk-io/sbommv/archive/refs/tags/v1.0.3.tar.gz"
+  sha256 "2023dc1b0b8db6259ad59d4be63bcfbef5172bcb682c39ea98863c9bcfe72dd5"
   license "Apache-2.0"
   head "https://github.com/interlynk-io/sbommv.git", branch: "main"
 
