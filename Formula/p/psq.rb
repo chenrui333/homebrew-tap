@@ -7,10 +7,11 @@ class Psq < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "0247a4900999cdc49d1f8042898a8d4dfd75c474b6471769c1bbae1bf3436612"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "0247a4900999cdc49d1f8042898a8d4dfd75c474b6471769c1bbae1bf3436612"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "d80d9061f9db4394d616b9caee63c78e8e0e73a6d89752a8d36ac4a8a1d0b60c"
-    sha256 cellar: :any,                 x86_64_linux:  "2f649c5cc496cd20450d3371115efefbff8483e92957a9f554dd78840b0922b1"
+    manifest_sha256 "2e801342abafa3079dd067a1dfde44cab15e458ed9ad228750cbd3ed9f4868ac"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "03de1d640ca7225a2b9eeff043f47f523549ca75e605f7fdbebc7df0af4edaa3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "03de1d640ca7225a2b9eeff043f47f523549ca75e605f7fdbebc7df0af4edaa3"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "bcf6d338d830682d44ec17c94cf5c230b28f3ccbfefce6bb098e34c0dd053d22"
+    sha256 cellar: :any,                 x86_64_linux:  "a20f98a924ba9aa5560cf626839399282944aba14b9f530041c999e1cfa1065a"
   end
 
   depends_on "go" => :build
