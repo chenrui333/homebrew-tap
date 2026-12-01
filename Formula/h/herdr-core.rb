@@ -1,8 +1,8 @@
 class HerdrCore < Formula
   desc "Terminal runtime for coding agents"
   homepage "https://herdr.dev/core"
-  url "https://github.com/herdrdev/herdr-core/archive/refs/tags/v0.1.22.tar.gz"
-  sha256 "f85c123cddca40e8e4fae7ea1b416fe8a022323ea956862759a9750f76154b53"
+  url "https://github.com/herdrdev/herdr-core/archive/refs/tags/v0.1.23.tar.gz"
+  sha256 "1f37912409e40df1214345201cd7cbe74cc6e429ed093864125cbde6d10595cd"
   license all_of: ["Apache-2.0", "MIT"]
 
   bottle do
