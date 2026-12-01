@@ -2,8 +2,8 @@ class Agentty < Formula
   desc "Terminal AI pair programmer written in modern C++"
   homepage "https://github.com/agentty-org/agentty"
   url "https://github.com/agentty-org/agentty.git",
-      tag:      "v0.9.67",
-      revision: "3f54ef8d11315311dc315df010bc483890f2dc86"
+      tag:      "v0.9.68",
+      revision: "7ef10bbeb316e6c236e06a35b4edb737fb81ae07"
   license "MIT"
   head "https://github.com/agentty-org/agentty.git", branch: "master"
 
