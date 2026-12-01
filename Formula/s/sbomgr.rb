@@ -1,8 +1,8 @@
 class Sbomgr < Formula
   desc "Grep-like search tool for packages across SPDX and CycloneDX SBOMs"
   homepage "https://github.com/interlynk-io/sbomgr"
-  url "https://github.com/interlynk-io/sbomgr/archive/refs/tags/v1.0.2.tar.gz"
-  sha256 "a09c68ebcbb3700bc60df3128906c6919935a8ef68f8b082b67f5bfa7bdc3758"
+  url "https://github.com/interlynk-io/sbomgr/archive/refs/tags/v1.0.3.tar.gz"
+  sha256 "6dfc921948b7033675c46fa9248ac2537c73f1e26020ff1d36a5439d9a2e23f9"
   license "Apache-2.0"
   head "https://github.com/interlynk-io/sbomgr.git", branch: "main"
 
