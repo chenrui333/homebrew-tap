@@ -8,10 +8,11 @@ class Fresh < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "1fc72fc1c0004fa89773fdde625758c96bf9bfdf50d6e9b97940484b776d5d1c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "18f66dcef3ecef982a0550fb7f520fd67d4473bd42c7f33ef0a08de6ed429d3e"
-    sha256 cellar: :any,                 arm64_linux:   "2af87d96716aa6b2342426b83bdfd1c6f5b98cc2797329fc34022356427c8c3c"
-    sha256 cellar: :any,                 x86_64_linux:  "cfca0bf2685fd9addf1b0813468a6bdd06d7b435f7efc697656a700976e4cf98"
+    manifest_sha256 "3cfaf19bffa4cbebf71af40a6f0fcabb5b5b7647739e0e6e207daab80526e861"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f88138150e00aca3da2be9e20abc9459232254ee365e2447d9fc9a743e791cbf"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e311fbe0cfe2f83c93fabde72d6fdbb3c2f6301970044a8d051968fce2f2204c"
+    sha256 cellar: :any,                 arm64_linux:   "1ad8c049616be38b7f66bddcee3eda176270d507388c528789a5fbe61d4ee76b"
+    sha256 cellar: :any,                 x86_64_linux:  "86eb17a0cda1c83199d9c5f725a1b261bece6ec77e2f781a9fd01c1132dd332e"
   end
 
   depends_on "pkgconf" => :build
