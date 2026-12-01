@@ -1,18 +1,18 @@
 class Dotr < Formula
   desc "Dotfiles manager that is as dear as a daughter"
   homepage "https://github.com/uroybd/DotR"
-  url "https://github.com/uroybd/DotR/archive/refs/tags/v2.5.1.tar.gz"
-  sha256 "6e1ad348fd83fc35dc9041ad9e49c1165e8f819367171601365816b4c00396f9"
+  url "https://github.com/uroybd/DotR/archive/refs/tags/v2.6.0.tar.gz"
+  sha256 "7103a2735390d35d27c965551fae7bc608a9878dee99cbfcd51cf281d6ca4af3"
   license "MIT"
   head "https://github.com/uroybd/DotR.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "5b63bee142679977e4e2694eef7021da575b9ab0e745cfa9903194115d5459d2"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "15fda8418ef78af7967e41bdf841591b6e28840c7714c30abdeadd52b58fd001"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "f5b2e691b775a05198ef2b310b75fe80c203c6c4f5767211df4c355375c789ca"
-    sha256 cellar: :any,                 arm64_linux:   "c65b2d9acfdabd622a23f4c2fedd112a0b118fd7d919a467d1c33c1582cc1560"
-    sha256 cellar: :any,                 x86_64_linux:  "f46d9ec85aadfa4b471ce3a79ba76383a0c7d1bdb632fd1d32c0dcbc03002b20"
+    manifest_sha256 "501d60d3c4c9a8f00eae226f15aabd16bed9b14ddf79c42be0a2094b99f42bfa"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "40de9dddb76123e22ea9636d54e7989206b0ba545609f4040c4c9ffc4d3cef26"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "f306f43b5a2c585eb326704eeee2bcc2f324f7ef2516288dbcb70a9c7caac174"
+    sha256 cellar: :any,                 arm64_linux:   "9e94bf0c7c79812d7a5bab89fd3cfa0065b059a1d9866dc78313af97d1bdb29c"
+    sha256 cellar: :any,                 x86_64_linux:  "6cc1300d3228e9ff35b25e9a7cdb28d09b0bae39043f9a589494f9253c5f6ba1"
   end
 
   depends_on "rust" => :build
