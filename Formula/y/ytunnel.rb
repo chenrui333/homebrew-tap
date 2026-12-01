@@ -1,8 +1,8 @@
 class Ytunnel < Formula
   desc "TUI-first CLI for managing Cloudflare Tunnels with custom domains"
   homepage "https://github.com/yetidevworks/ytunnel"
-  url "https://github.com/yetidevworks/ytunnel/archive/refs/tags/v1.1.1.tar.gz"
-  sha256 "6cdfb9ca42866640afc7ddd6b4cc5beb0688cd664e6fc87969b95bda9245a9d4"
+  url "https://github.com/yetidevworks/ytunnel/archive/refs/tags/v1.1.2.tar.gz"
+  sha256 "299cd7d1d47c3a05398efc801bb0e52669b41391b5731190cf2676d3664b6986"
   license "MIT"
   head "https://github.com/yetidevworks/ytunnel.git", branch: "main"
 
