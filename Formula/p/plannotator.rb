@@ -1,8 +1,8 @@
 class Plannotator < Formula
   desc "Browser-based plan annotation and code review for coding agents"
   homepage "https://plannotator.ai"
-  url "https://github.com/backnotprop/plannotator/archive/refs/tags/v0.29.8.tar.gz"
-  sha256 "1ba62deb6f006f2498e3d26f0a3c33147e5d9f83f953d39c87a04c57bc449ab0"
+  url "https://github.com/backnotprop/plannotator/archive/refs/tags/v0.29.10.tar.gz"
+  sha256 "428636c25c29528dfb7bf62da5a198d5507fa8a2168caa2eb5125edae75f77ab"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/backnotprop/plannotator.git", branch: "main"
 
@@ -31,6 +31,8 @@ class Plannotator < Formula
 
   def install
     system "bun", "install", "--frozen-lockfile", "--ignore-scripts"
+    # The skipped root postinstall builds the workspace diagram renderer the UI bundles.
+    system "bun", "run", "--cwd", "packages/diagrams", "build"
     system "bun", "run", "build:viewer-pin"
     system "bun", "run", "build:review"
     system "bun", "run", "build:hook"
