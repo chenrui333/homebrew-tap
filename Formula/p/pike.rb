@@ -9,10 +9,11 @@ class Pike < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "80c0c745438ac3b52cd91b254d5535158bc22188212439b3254519aec84b5723"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "80c0c745438ac3b52cd91b254d5535158bc22188212439b3254519aec84b5723"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "0ba8a88b5a30143a53590825ca63033d8fd5283f62567fc00b0704605db9b84d"
-    sha256 cellar: :any,                 x86_64_linux:  "2bd12d9439f1da75bbd23cbfff8bef1a39ff14ab009dc1fb7fee8d944382c793"
+    manifest_sha256 "0d503ae95014e80ca98b242c31a3842bb86185dc88790c77a66effabca5bd425"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "182155768cc80af25bcec51ef70a434b8da1a12876679823acde3ae8b7d2f3f1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "182155768cc80af25bcec51ef70a434b8da1a12876679823acde3ae8b7d2f3f1"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "b7523573b0e9843e07a676d33ed925d46ef9256401228e72d8151930d0f187da"
+    sha256 cellar: :any,                 x86_64_linux:  "b520956db4b952f5a2d2d11090c4d60babe1d7fa7fcb25660b43361b73f9e46c"
   end
 
   depends_on "go" => :build
