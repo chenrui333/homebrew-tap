@@ -2,16 +2,17 @@ class Termide < Formula
   desc "Cross-platform terminal-based IDE, file manager, and virtual terminal"
   homepage "https://termide.github.io"
   url "https://github.com/termide/termide.git",
-      tag:      "0.50.0",
-      revision: "a4feced82e683fa74cdecec87b772fb9edb951c6"
+      tag:      "0.51.0",
+      revision: "3a176eadf408b7fbfd71fe61fc42918cb2cc1b0b"
   license "MIT"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "dc7a5a603201007e9f2915f98eb31a265e820487b415c89d60ae7503251bd3d8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "eb1406e50b0e5b84f5bfca37f03fa724992318b565f87339f714707c1d912400"
-    sha256 cellar: :any,                 arm64_linux:   "c611db1e17539be002e35b40fd5ebd56f74b3c30a328879edf2abed749665d2e"
-    sha256 cellar: :any,                 x86_64_linux:  "00624774d5ac4364e3ac3f9c98fa372d3402da7ec07a6b5c806ac5e2b04c23cc"
+    manifest_sha256 "fd35253f54ae00bcdb99d89f43adedc393e8b3fede8853fa2a121aeec22b3361"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b55630307dd08829505047bd98a09dbebb93b32a8c3916fb1101519305f246ac"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "5a260368b1e8876b880d7f8ef5f7fdb19f52cb90fd6c6d9d6379810f869b5dab"
+    sha256 cellar: :any,                 arm64_linux:   "1cbab8518074a9ea0f2817631e75adbfc773adc22030cb76182009980dce3623"
+    sha256 cellar: :any,                 x86_64_linux:  "84ec3b4fff2a0980a6a376e55021647ce90881a1911f9661aea1ca998c7aac30"
   end
 
   depends_on "pkgconf" => :build
