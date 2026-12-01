@@ -7,10 +7,11 @@ class Jiggy < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "35f895e5e59bcc5e2eaa479dc8e9d70533c538859ae86bbec497b86f14910336"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "0d8441bd0a96d7b0e52b386840cbfbd8f775891314bd5dac435c19143bdc0a98"
-    sha256 cellar: :any,                 arm64_linux:   "31b8b7444ad5aa90628e2cb5a64d6e969c5404b92300e82398d75bb004d811ea"
-    sha256 cellar: :any,                 x86_64_linux:  "6da9cf6d0d10bd2603e3f4743e3d88a661fa03773b664d76c7bea6b6b3c4b38d"
+    manifest_sha256 "b0219edfaaaa26443e867d7929b261081f041e6eda8a89e26a7e2e184571e201"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "6015bb267ac8c4e61669ea6b2f0324d0bc2dad5892d4b2fa2f070028ebfd969a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "973e332804d78c5070bebe3cc507aa517ca2ce94268b8cd909721783baf933a8"
+    sha256 cellar: :any,                 arm64_linux:   "5c3bb2493d49a3b5b08f9b2e6481fc8ddfbd0cd4c0fa842e5b579de1fe90d6eb"
+    sha256 cellar: :any,                 x86_64_linux:  "61dbb84887a2b6c4f07da4bb9fa32a98cbfe293b908d59299166dc51540415d2"
   end
 
   depends_on "rust" => :build
