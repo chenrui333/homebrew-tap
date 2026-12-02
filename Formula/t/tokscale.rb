@@ -1,8 +1,8 @@
 class Tokscale < Formula
   desc "CLI and TUI for AI token usage analytics"
   homepage "https://github.com/junhoyeo/tokscale"
-  url "https://github.com/junhoyeo/tokscale/archive/refs/tags/v4.23.1.tar.gz"
-  sha256 "4f316d8c1af5a391b6dff4620b87850cd317b39497399a0cac42c8ca508d80c5"
+  url "https://github.com/junhoyeo/tokscale/archive/refs/tags/v4.24.0.tar.gz"
+  sha256 "2b9aea554f5a15c314d6db633727d3901f3e8b0c43ac93e4ed453adf97ce79e1"
   license "MIT"
   head "https://github.com/junhoyeo/tokscale.git", branch: "main"
 
