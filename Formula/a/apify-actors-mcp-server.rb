@@ -1,17 +1,9 @@
 class ApifyActorsMcpServer < Formula
   desc "MCP server for Apify"
   homepage "https://docs.apify.com/platform/integrations/mcp"
-  url "https://registry.npmjs.org/@apify/actors-mcp-server/-/actors-mcp-server-0.21.4.tgz"
-  sha256 "1151cfcb34ead6ef40044d3c4d0cb49841da0cbf0afbda7d77cb214c651ce2e3"
+  url "https://registry.npmjs.org/@apify/actors-mcp-server/-/actors-mcp-server-0.23.1.tgz"
+  sha256 "e7e7454856479ed4dea11f1a6e9e21be53cc0fbec1239a65f3057108693af9ac"
   license "MIT"
-
-  livecheck do
-    url "https://registry.npmjs.org/@apify%2Factors-mcp-server"
-    strategy :json do |json|
-      # These releases pin MCP server 2.3.1, below the node package's required ^2.4.0.
-      json.fetch("versions").keys.grep(/\A\d+\.\d+\.\d+\z/).grep_v(/\A0\.(?:21\.(?:[5-9]|1[0-2])|22\.0|23\.0)\z/)
-    end
-  end
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
@@ -31,11 +23,13 @@ class ApifyActorsMcpServer < Formula
 
   def fetch
     prepare_package_json
-    system "npm", "install", *std_npm_args(prefix: false)
+    # Stage through a global prefix: a root-project install aborts on upstream's pinned MCP peer mismatch.
+    system "npm", "install", *std_npm_args(prefix: buildpath/"npm-fetch")
   end
 
   def install
     prepare_package_json
+    rm_r buildpath/"npm-fetch"
     system "npm", "install", "--offline", *std_npm_args
     bin.install_symlink libexec.glob("bin/*")
   end
