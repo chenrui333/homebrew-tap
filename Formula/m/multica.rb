@@ -8,11 +8,11 @@ class Multica < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "4f69444def0095522af8b5eaf710c4d4680545efb33c00b559175f0fa977e72f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "ea42479a1248616874266aac6c2a23e3063fc0c11852297340a77d505ddb1efa"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ea42479a1248616874266aac6c2a23e3063fc0c11852297340a77d505ddb1efa"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "b1dd499682d52fae922e44455a5d6e79c9855162e83a25ee2269569595d841a5"
-    sha256 cellar: :any,                 x86_64_linux:  "563a9bcab1ccb357e5a0d62191879951038f049122c03819eb250b13707c089e"
+    manifest_sha256 "71797e8833923ec085514f1ed25a52cbc07aa01006c32495ce5ebb5981010d2a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e643ea6483447c0dae039651aed118ff87e5daaf7140a812fdf603dfcb74670f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e643ea6483447c0dae039651aed118ff87e5daaf7140a812fdf603dfcb74670f"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "ddd472af29b65d532b4fb42e69d58176d776368d13fa89ccd4a84420c7460c50"
+    sha256 cellar: :any,                 x86_64_linux:  "be2ee218f6fedd3b5fd8ad4efa6e3e188e262ea1e717b8a9aa012c45b6c35abc"
   end
 
   depends_on "go" => :build
