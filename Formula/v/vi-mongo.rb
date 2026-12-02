@@ -1,8 +1,8 @@
 class ViMongo < Formula
   desc "MongoDB TUI designed to simplify data visualization and quick manipulation"
   homepage "https://github.com/kopecmaciej/vi-mongo"
-  url "https://github.com/kopecmaciej/vi-mongo/archive/refs/tags/v0.3.2.tar.gz"
-  sha256 "290b7db32efe4c93ada6b73c8034fdb0de1f78fce825cda9dc19f1997f3ceffe"
+  url "https://github.com/kopecmaciej/vi-mongo/archive/refs/tags/v0.3.3.tar.gz"
+  sha256 "8b62acb53a052cf341b034917c2bb98a1f14a2049fa909fa4ad9bdf929f65ce7"
   license "Apache-2.0"
   head "https://github.com/kopecmaciej/vi-mongo.git", branch: "master"
 
