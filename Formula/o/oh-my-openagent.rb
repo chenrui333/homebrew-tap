@@ -1,8 +1,8 @@
 class OhMyOpenagent < Formula
   desc "Multi-model agent orchestration plugin and toolkit for OpenCode and Codex"
   homepage "https://github.com/code-yeongyu/oh-my-openagent"
-  url "https://github.com/code-yeongyu/oh-my-openagent/archive/refs/tags/v5.1.90.tar.gz"
-  sha256 "09736a3601567a52bc27393fe23ec570b1dfe69117e482042582f4277f6ffec9"
+  url "https://github.com/code-yeongyu/oh-my-openagent/archive/refs/tags/v5.1.91.tar.gz"
+  sha256 "77138bd35b04e7a50fa1f6a348d3b6f7f96c26354da9bf8219fadce3e2117bb0"
   # Sustainable Use License 1.0 permits only free, non-commercial redistribution.
   license :cannot_represent
   head "https://github.com/code-yeongyu/oh-my-openagent.git", branch: "dev"
