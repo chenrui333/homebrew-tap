@@ -8,10 +8,11 @@ class Trdl < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "7d6f0d8b1a051498c3d834b62f3ec938ade7050ca86eef2df1c36ca7f68e8767"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "7d6f0d8b1a051498c3d834b62f3ec938ade7050ca86eef2df1c36ca7f68e8767"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "4ebceecaf1dd119d01e458892e3bd39c70f599c8e904eb6b3d6cc8e4cc309be2"
-    sha256 cellar: :any,                 x86_64_linux:  "82327787248871722179a8ae69eee830c272197af719eb837cf0e767f732fa7a"
+    manifest_sha256 "04f2ca11e40ff827dd92d9d2e2649a0f59b07b4d3e3f53f1fbb0baae3a8171a5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e32e21c4936700d802c9e7a825daa78a4ca28836d0a3a4e99b75adcaaa4b33d3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e32e21c4936700d802c9e7a825daa78a4ca28836d0a3a4e99b75adcaaa4b33d3"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "b4d780c8802a4817b1ddd563d63230acf4a37f59d34855357f232df7528a2cf5"
+    sha256 cellar: :any,                 x86_64_linux:  "126a09d273e05b9fb3ca551eb1da005060febc020b0181b2639156e5b2030649"
   end
 
   depends_on "go" => :build
