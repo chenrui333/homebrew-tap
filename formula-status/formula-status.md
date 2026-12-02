@@ -1,6 +1,6 @@
 # Formula Metadata
 
-Generated: 2026-11-30 22:15:10 UTC
+Generated: 2026-12-02 06:37:01 UTC
 Total formulas: 1185
 
 [Homebrew acceptance policy](https://docs.brew.sh/Package-Acceptance-Policy#notability): third-party GitHub submissions normally need 75 stars, 30 forks or 30 subscribers; self-submissions use higher thresholds. Counts may be cached; subscribers, upstream age, source/license suitability and CI require separate verification.
