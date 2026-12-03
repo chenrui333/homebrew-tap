@@ -1,0 +1,14 @@
+.github/workflows/autobump-cask.yml
+  h_9df9c32c3f321d 20-23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c4cff020be1d72f3cbb77f31d9ce05602f8feb22",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
