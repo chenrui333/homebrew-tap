@@ -1,8 +1,8 @@
 class Sonarqube < Formula
   desc "Manage code quality"
   homepage "https://www.sonarsource.com/products/sonarqube/"
-  url "https://binaries.sonarsource.com/Distribution/sonarqube/sonarqube-26.11.0.134175.zip"
-  sha256 "bc18bf0f9faed6d27c9668a89ab86c84b22edeccb1050fbebb9d323bd506e7dc"
+  url "https://binaries.sonarsource.com/Distribution/sonarqube/sonarqube-26.12.0.136340.zip"
+  sha256 "a434efb0be39926f8a50d0c06180e9746eb532f48a3e1077434ed0564b8a92ce"
   license "LGPL-3.0-or-later"
 
   livecheck do
