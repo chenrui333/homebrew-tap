@@ -1,8 +1,8 @@
 class Codebuff < Formula
   desc "Generate code from the terminal"
   homepage "https://www.codebuff.com/"
-  url "https://registry.npmjs.org/codebuff/-/codebuff-1.0.688.tgz"
-  sha256 "39b430fdb9c21de80d4c08d152a935abf5f83de14fb039880b9c2b669b228483"
+  url "https://registry.npmjs.org/codebuff/-/codebuff-1.0.689.tgz"
+  sha256 "c4f44e3997411f05f920f255b07b677ac6bf7d98fdc9209b9f525fcdb511c568"
   license "MIT"
 
   bottle do
