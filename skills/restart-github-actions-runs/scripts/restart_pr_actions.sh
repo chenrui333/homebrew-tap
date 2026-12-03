@@ -9,7 +9,7 @@ Usage:
 Behavior:
   - Prefer a safe empty-amend + force-with-lease on same-repo PR head branches.
   - Fall back to `gh run rerun` when the PR head branch is missing, cross-repo,
-    or not safe to push.
+    not safe to push, or already carries published bottle commits.
 
 Options:
   --repo <owner/repo>  GitHub repo. Defaults to the current git origin if possible.
@@ -19,6 +19,9 @@ Options:
 Safety:
   - Never force-pushes `main`.
   - Only force-updates open, same-repo PR head branches that still exist on origin.
+  - Never rewrites a published bottle head: amending it would drop the
+    published-bottle-head status and the BrewTestBot committer that publishing
+    and merging verify.
 USAGE
 }
 
@@ -139,20 +142,24 @@ then
   REPO=$(extract_repo_from_origin) || die "--repo is required outside a git checkout with a GitHub origin"
 fi
 
-scratch=$(mktemp -d /private/tmp/restart-pr-actions.XXXXXX)
+name=$(git config user.name || true)
+email=$(git config user.email || true)
+
+scratch=$(mktemp -d "${TMPDIR:-/tmp}/restart-pr-actions.XXXXXX")
 trap 'rm -rf "${scratch}"' EXIT
 
-git clone --filter=blob:none --no-checkout "git@github.com:${REPO}.git" "${scratch}" >/dev/null 2>&1
+# An HTTPS URL honors both the documented GIT_CONFIG_GLOBAL=/dev/null fallback
+# and a global insteadOf rewrite to SSH.
+git clone --filter=blob:none --no-checkout "https://github.com/${REPO}.git" "${scratch}" >/dev/null 2>&1 ||
+  die "failed to clone ${REPO}"
 cd "${scratch}"
 
-name=$(git -C /opt/homebrew/Library/Taps/chenrui333/homebrew-tap config user.name || true)
-email=$(git -C /opt/homebrew/Library/Taps/chenrui333/homebrew-tap config user.email || true)
 [[ -n "${name}" ]] && git config user.name "${name}"
 [[ -n "${email}" ]] && git config user.email "${email}"
 
 for pr in "${PRS[@]}"
 do
-  meta=$(gh pr view "${pr}" --repo "${REPO}" --json number,state,headRefName,headRefOid,isCrossRepository,title,url)
+  meta=$(gh pr view "${pr}" --repo "${REPO}" --json number,state,headRefName,headRefOid,isCrossRepository,title,url,labels,commits)
   state=$(jq -r '.state' <<<"${meta}")
   branch=$(jq -r '.headRefName' <<<"${meta}")
   sha=$(jq -r '.headRefOid' <<<"${meta}")
@@ -168,6 +175,15 @@ do
   if [[ "${branch}" == "main" ]]
   then
     echo "FALLBACK pr=${pr} mode=rerun reason=head-is-main"
+    rerun_runs "${pr}" "${REPO}" "${DRY_RUN}"
+    continue
+  fi
+
+  head_subject=$(jq -r '.commits[-1].messageHeadline // ""' <<<"${meta}")
+  if jq -e 'any(.labels[]; .name == "CI-published-bottle-commits")' <<<"${meta}" >/dev/null ||
+    [[ "${head_subject}" =~ ^[^[:space:]:]+:\ (add|update)\ [^[:space:]]+\ bottle\.$ ]]
+  then
+    echo "FALLBACK pr=${pr} mode=rerun reason=published-bottle-head branch=${branch} sha=${sha:0:12}"
     rerun_runs "${pr}" "${REPO}" "${DRY_RUN}"
     continue
   fi

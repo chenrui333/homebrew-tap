@@ -13,6 +13,7 @@ Use this skill when the goal is to refresh GitHub Actions runs for open PRs in t
 - Never force-push `main`.
 - Only force-update verified PR head branches that are open, same-repo, and not `main`.
 - If the PR head branch is missing, cross-repo, or otherwise not pushable, rerun the existing workflow runs with `gh run rerun` instead.
+- Never amend a published bottle head (`CI-published-bottle-commits` label or a BrewTestBot bottle commit at the tip): the new SHA loses the `homebrew-tap/published-bottle-head` status and the BrewTestBot committer that publishing and merging verify. The helper reruns the existing workflow runs for those PRs.
 - If global git config rewrites `https://github.com/` pushes to `git@github.com:` and SSH auth is unavailable, run the helper or any equivalent manual PR-branch push with `env GIT_CONFIG_GLOBAL=/dev/null` instead of changing `origin`.
 
 ## Preferred Command
@@ -35,8 +36,8 @@ skills/restart-github-actions-runs/scripts/restart_pr_actions.sh --dry-run --rep
 ## What The Script Does
 
 1. Read PR metadata with `gh pr view`.
-2. If the PR is open, same-repo, and its head branch still exists on `origin` and is not `main`, create an empty amend on that branch tip in a scratch clone and push it back with `--force-with-lease`.
-3. Otherwise, collect the latest workflow run IDs from `gh pr checks` and rerun those runs directly with `gh run rerun`.
+2. If the PR is open, same-repo, not a published bottle head, and its head branch still exists on `origin` and is not `main`, create an empty amend on that branch tip in a scratch clone and push it back with `--force-with-lease`.
+3. Otherwise, including for published bottle heads, collect the latest workflow run IDs from `gh pr checks` and rerun those runs directly with `gh run rerun`.
 4. Print a per-PR action summary so follow-up checks are easy.
 
 ## Verification
