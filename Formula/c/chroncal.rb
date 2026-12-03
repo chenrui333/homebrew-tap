@@ -1,8 +1,8 @@
 class Chroncal < Formula
   desc "Terminal-first calendar, todo, and journal manager"
   homepage "https://github.com/DouglasdeMoura/chroncal"
-  url "https://github.com/DouglasdeMoura/chroncal/archive/refs/tags/v0.17.5.tar.gz"
-  sha256 "1fd69a36fd79df9ed935180b07f1499785abfc64aabf3aef8171c0e1c7933e53"
+  url "https://github.com/DouglasdeMoura/chroncal/archive/refs/tags/v0.17.6.tar.gz"
+  sha256 "fd708a76710f20b8a604ae379e84caf9c0c6ce3da8bd30d72efd3a36c4e61469"
   license "MIT"
   head "https://github.com/DouglasdeMoura/chroncal.git", branch: "main"
 
