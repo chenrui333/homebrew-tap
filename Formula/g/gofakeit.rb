@@ -24,7 +24,11 @@ class Gofakeit < Formula
   end
 
   test do
-    system bin/"gofakeit", "street"
-    system bin/"gofakeit", "school"
+    # FIXME: Upstream does not expose a version command; replace this with a version assertion when available.
+    assert_equal "7\n7\n7", shell_output("#{bin}/gofakeit number 7 7 -loop=3")
+    refute_empty shell_output("#{bin}/gofakeit street")
+
+    output = shell_output("#{bin}/gofakeit brewtest", 1)
+    assert_match "could not find function to run", output
   end
 end
