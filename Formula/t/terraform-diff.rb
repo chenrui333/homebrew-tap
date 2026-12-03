@@ -25,6 +25,33 @@ class TerraformDiff < Formula
   end
 
   test do
-    system bin/"terraform-diff", "-h"
+    # FIXME: Upstream does not expose a version command; replace this with a version assertion when available.
+    (testpath/"modules/app/main.tf").write <<~HCL
+      output "name" {
+        value = "app"
+      }
+    HCL
+    (testpath/"envs/dev/main.tf").write <<~HCL
+      output "name" {
+        value = "dev"
+      }
+    HCL
+    (testpath/"envs/prod/main.tf").write <<~HCL
+      module "app" {
+        source = "../../modules/app"
+      }
+    HCL
+
+    system "git", "init"
+    system "git", "config", "user.name", "BrewTestBot"
+    system "git", "config", "user.email", "test@brew.sh"
+    system "git", "add", "envs", "modules"
+    system "git", "commit", "-m", "init"
+    (testpath/"modules/app/main.tf").append_lines "# changed"
+
+    assert_equal "envs/prod\n", shell_output("#{bin}/terraform-diff envs/dev envs/prod")
+
+    output = shell_output("#{bin}/terraform-diff -output yaml 2>&1", 1)
+    assert_match "-output parameter can only be text or json", output
   end
 end
