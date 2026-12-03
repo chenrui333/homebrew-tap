@@ -157,3 +157,12 @@ test("Terminal Trove admits a changed report with or without a cache update", ()
   assert.equal(unchecked.state.final.state, "open")
   assert.match(unchecked.stdout, /link-checker \/ check/)
 })
+
+test("the trigger path filter covers exactly the files generated PRs may change", () => {
+  const paths = mergeSource.split("    paths:\n")[1].split("\n\n")[0]
+    .split("\n").map((line) => line.replace(/^      - /, ""))
+  const expected = [...mergeSource.matchAll(/expected_files=\$?'([^']+)'/g)]
+    .flatMap(([, files]) => files.split("\\n"))
+  assert.ok(expected.length > 0)
+  assert.deepEqual([...paths].sort(), [...new Set(expected)].sort())
+})
