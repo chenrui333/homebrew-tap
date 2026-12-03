@@ -8,6 +8,9 @@ concurrency:
   group: "triage-${{ github.event.pull_request.number }}-${{ github.event_name }}"
   cancel-in-progress: true
 
+# Every job declares the token scopes it needs.
+permissions: {}
+
 jobs:
   triage:
     if: |

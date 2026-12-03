@@ -17,6 +17,9 @@ env:
   HOMEBREW_RELOCATABLE_INSTALL_NAMES: 1
   HOMEBREW_ARM64_TESTING: 1
 
+permissions:
+  contents: read
+
 jobs:
   preflight:
     strategy:
@@ -37,6 +40,8 @@ jobs:
         run: brew trust --tap chenrui333/tap
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
 
       - name: Install from source
         run: brew install --build-from-source chenrui333/tap/process-compose

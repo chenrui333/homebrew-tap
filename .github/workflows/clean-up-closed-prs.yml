@@ -20,6 +20,9 @@ env:
   HOMEBREW_DISABLE_LOAD_FORMULA: 1
   PR: ${{ github.event.number }}
 
+# Every job declares the token scopes it needs.
+permissions: {}
+
 jobs:
   cancel-tests:
     if: >
