@@ -175,7 +175,9 @@ EOF
 
 pr_url="$(gh pr create --repo "$repo" --base main --head "$branch" --title "$message" --body-file "$body_file")"
 
-if gh label list --repo "$repo" --json name --jq '.[].name' | grep -qx "$label"; then
+# The PR already exists here; a failed label lookup must not abort before its URL is printed.
+repo_labels="$(gh label list --repo "$repo" --limit 200 --json name --jq '.[].name' || true)"
+if grep -qx "$label" <<< "$repo_labels"; then
   gh pr edit "$pr_url" --repo "$repo" --add-label "$label"
 fi
 
