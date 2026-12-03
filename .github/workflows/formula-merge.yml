@@ -1,5 +1,8 @@
 name: brew formula-merge
 
+# pr-pull-sweep.js finds a PR's manual dispatches by this title; event runs keep the default.
+run-name: "${{ github.event_name == 'workflow_dispatch' && format('brew formula-merge #{0}', inputs.pr_number) || '' }}"
+
 on:
   pull_request_target:
     types:

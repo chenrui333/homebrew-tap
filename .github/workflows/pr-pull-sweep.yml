@@ -1,0 +1,51 @@
+name: Sweep stalled pr-pull PRs
+
+on:
+  schedule:
+    - cron: '13,43 * * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Report stalled PRs without re-dispatching publish or formula-merge
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-pull-sweep
+  cancel-in-progress: false
+
+jobs:
+  sweep:
+    # publish.yml and formula-merge.yml only act when dispatched from main.
+    if: github.repository == 'chenrui333/homebrew-tap' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-slim
+    timeout-minutes: 10
+    permissions:
+      actions: write # dispatch publish.yml and formula-merge.yml
+      contents: read
+      pull-requests: read
+      statuses: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/scripts
+
+      - name: Re-dispatch publication or merge for PRs whose trigger was dropped
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+        with:
+          script: |
+            const { sweep } = require('./.github/scripts/pr-pull-sweep.js')
+            const results = await sweep({ github, context, core }, { dryRun: process.env.DRY_RUN === 'true' })
+            const stalled = results.filter(({ action }) => action !== 'none')
+            if (stalled.length) {
+              await core.summary.addHeading('Stalled pr-pull PRs', 2).addTable([
+                [{ data: 'PR', header: true }, { data: 'Action', header: true }, { data: 'Reason', header: true }],
+                ...stalled.map(({ number, action, workflow, reason }) => [`#${number}`, workflow || action, reason]),
+              ]).write()
+            }

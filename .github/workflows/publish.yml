@@ -1,5 +1,8 @@
 name: brew pr-pull
 
+# pr-pull-sweep.js finds a PR's manual dispatches by this title; event runs keep the default.
+run-name: "${{ github.event_name == 'workflow_dispatch' && format('brew pr-pull #{0}', inputs.pr_number) || '' }}"
+
 on:
   pull_request_target:
     types:
@@ -10,6 +13,10 @@ on:
         description: Open formula PR number to publish or reconcile
         required: true
         type: number
+      repair:
+        description: Tolerate bottles an earlier failed attempt already uploaded (turn off for a head's first publication)
+        type: boolean
+        default: true
 
 concurrency:
   group: ${{ (github.event_name == 'workflow_dispatch' || github.event.label.name == 'pr-pull') && 'brew-pr-pull' || format('brew-pr-pull-skip-{0}', github.run_id) }}
@@ -572,7 +579,9 @@ jobs:
           EXPECTED_HEAD: ${{ steps.pr-details.outputs.expected_head }}
           # Manual re-dispatches repair a publish whose upload succeeded but whose bottle commit was
           # never pushed; the same CI artifacts are re-uploaded, so an existing tag is not an error.
-          REPAIR_UPLOAD: ${{ github.event_name == 'workflow_dispatch' && '--warn-on-upload-failure' || '' }}
+          # A first publication (repair off, as the sweep dispatches) must fail on any upload error
+          # instead of pushing a bottle commit for bottles that never reached GHCR.
+          REPAIR_UPLOAD: ${{ github.event_name == 'workflow_dispatch' && inputs.repair && '--warn-on-upload-failure' || '' }}
         run: |
           set -euo pipefail
           # shellcheck disable=SC2086 # REPAIR_UPLOAD is empty or a single flag
