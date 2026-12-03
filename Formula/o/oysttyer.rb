@@ -11,7 +11,7 @@ class Oysttyer < Formula
     sha256 cellar: :any_skip_relocation, all: "ec10ca81e04dbc02bd77f0b6f8132229123dadb21041fdda69a6be34a2472b68"
   end
 
-  deprecate! date: "2024-01-06", because: :repo_archived
+  disable! date: "2026-12-03", because: :repo_archived
 
   deny_network_access!
 
