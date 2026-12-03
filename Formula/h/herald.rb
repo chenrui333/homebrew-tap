@@ -14,11 +14,11 @@ class Herald < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "4e0c46d517673a04060a05855a698c139ee32b9ee2d4c41e13a1f4f2079cad4a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "23bc854fff87d07b0b7d0e3fe1997c44b5fe41b06f3c38249b17923dd6859114"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ddc4d983b83dc9080278af561aa425997a3d7473bfd37e958264d664d9e46a34"
-    sha256 cellar: :any,                 arm64_linux:   "b182ff748ef79909bfa77ebdac6334f38d2f854cc1ec2f0897af474f1ab63970"
-    sha256 cellar: :any,                 x86_64_linux:  "77b5dbcf22d615337ff1c7f6c198f30a5b2408f1a8a117a02b8ef6b10f740821"
+    manifest_sha256 "6f26b400e5042cab2847d57d958c344c79edb236ee7bb0d6b3154bd94153e3c8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "3f351c7b339b9010de0b9bee5e2e730e31d0b0412cf5e1924a9d6a367c100c04"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "d2118f4bd83be5f5e18c37ad9f7cdec4e2f5b5c25452e2c5c554c613776ce758"
+    sha256 cellar: :any,                 arm64_linux:   "f1c8a552f4e40e01a569e0dcd8368f4f703946d8d4d65238f3e7f9592ee755b4"
+    sha256 cellar: :any,                 x86_64_linux:  "ad0100ce0394e9e39eb10d4f2fef7d542f77f8c937cea370c331ce1105c00bce"
   end
 
   depends_on "go" => :build
