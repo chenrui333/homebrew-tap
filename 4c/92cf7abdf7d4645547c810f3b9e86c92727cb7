@@ -1,0 +1,15 @@
+Formula/a/apify-actors-mcp-server.rb
+  h_9df9c32c3f321d 18-19,23
+  h_9df9c32c3f321d 4-5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "4c92cf7abdf7d4645547c810f3b9e86c92727cb7",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
