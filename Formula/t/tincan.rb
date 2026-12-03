@@ -1,17 +1,18 @@
 class Tincan < Formula
   desc "Serverless peer-to-peer voice and text chat for your terminal"
   homepage "https://tincan.rs"
-  url "https://github.com/bilalyazicioglu/tincan-cli/archive/refs/tags/v0.4.1.tar.gz"
-  sha256 "65b04d123d474a157ee881ab24d54b22c874790a481366d2ba1229b9d20e90b3"
+  url "https://github.com/bilalyazicioglu/tincan-cli/archive/refs/tags/v0.4.2.tar.gz"
+  sha256 "d36aad0f4a4c5c2126dd3ac76caf14706e5381a2138757ec17f2d059979d31f3"
   license "MIT"
   head "https://github.com/bilalyazicioglu/tincan-cli.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b2dbbdf60e715db92a7cc7151c295a8a273033fc58b5c4ea356d73792af18242"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "c180e5afd55b1185a8dcb53cab4311bdf989e3247d5410198bc9a127914ac13d"
-    sha256 cellar: :any,                 arm64_linux:   "78e50b911602f394c2e08bd39202e11abc764f2d39281dcf8529262cfb2509c0"
-    sha256 cellar: :any,                 x86_64_linux:  "132bcae8a7efb5de3be9cd1c6fdbd61fd1ac8163c8969af55ede5634ea81c78c"
+    manifest_sha256 "e9549fb62c319c571e72ceddec4f731dafaf2dae3ac8e541f5ba0ac68cec77c7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "7e168bf08fde9d3acdf886c420ccc46e63dca7875750f0650675712e6cdb1e21"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a536664c58399842b4d29c067cc95f027e33b65fcdb278b87e52c7ed374dafa6"
+    sha256 cellar: :any,                 arm64_linux:   "f7df7fad887341b847b3d28b3db21c0f0d3d921d492dfc3af2702e985c565b1b"
+    sha256 cellar: :any,                 x86_64_linux:  "6ab60c3f3457a507034517cb85808e37ad879459e1c8d558672693cd67a91676"
   end
 
   depends_on "pkgconf" => :build
