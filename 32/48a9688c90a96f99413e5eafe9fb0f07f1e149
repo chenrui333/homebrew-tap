@@ -1,0 +1,14 @@
+Formula/t/terraform-diff.rb
+  h_9df9c32c3f321d 28-55
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "3248a9688c90a96f99413e5eafe9fb0f07f1e149",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
