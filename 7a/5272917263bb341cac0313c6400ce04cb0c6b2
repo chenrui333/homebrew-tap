@@ -1,0 +1,14 @@
+Formula/f/fnc.rb
+  h_9df9c32c3f321d 7,20-23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "7a5272917263bb341cac0313c6400ce04cb0c6b2",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
