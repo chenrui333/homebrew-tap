@@ -1,0 +1,14 @@
+.github/workflows/update-formula-cask-list.yml
+  h_9df9c32c3f321d 28-30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "9c26dffff4a4df0d2b21f67699493c5121564135",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
