@@ -1,8 +1,8 @@
 class Zaly < Formula
   desc "Hackable terminal coding agent"
   homepage "https://zaly.dev"
-  url "https://github.com/folke/zaly/archive/refs/tags/v0.4.0.tar.gz"
-  sha256 "530b71a1cd7fe3a763aa9c0543185f63f11dcee8385d588729200844cf7f1f9d"
+  url "https://github.com/folke/zaly/archive/refs/tags/v0.5.0.tar.gz"
+  sha256 "649cd3d8870bed90ad583a2ac6ea8ea15f6055227a0347571570e2170a0f4f03"
   license "MIT"
   head "https://github.com/folke/zaly.git", branch: "main"
 
@@ -63,6 +63,15 @@ class Zaly < Formula
     rm_r buildpath.glob("**/node_modules/@img/sharp-*", File::FNM_DOTMATCH)
     rm_r buildpath.glob("node_modules/.bun/@img+sharp-*")
     rm_r "packages/dev"
+    # The sandbox SDK runs only its host Linux seccomp helper; Darwin uses sandbox-exec.
+    sandbox_vendor = "node_modules/.bun/@anthropic-ai+sandbox-runtime@*/node_modules/" \
+                     "@anthropic-ai/sandbox-runtime/vendor"
+    unused_seccomp = if OS.linux?
+      Hardware::CPU.arm? ? "x64" : "arm64"
+    else
+      "{arm64,x64}"
+    end
+    rm_r buildpath.glob("#{sandbox_vendor}/{srt-win,seccomp/#{unused_seccomp}}")
 
     # Preserve workspace-relative exports, worker entrypoints, themes, skills, and plugins.
     libexec.install "packages", "plugins", "node_modules", "package.json"
