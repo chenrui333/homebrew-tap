@@ -9,11 +9,11 @@ class Collie < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "15d077dc5389628d65badfdfa521e01011bec231f078db42500cfe40847b7dce"
-    sha256 arm64_tahoe:   "6c8bcfd3918d26de7dc1a14844feb09aadb6eeae7945faca7e1f5f7f1c64a2a0"
-    sha256 arm64_sequoia: "0dc896d5047f273a0e51a6bda7d462c3994d60d7c44797a652adb6f001b4fce6"
-    sha256 arm64_linux:   "7ce712506728c132a9ebb37aa3651f247bc38bb9dd4c317f6042bae3ea898ce2"
-    sha256 x86_64_linux:  "b3afa2d283b143fe585ff308dd45c9a667d3acf6c34b44b1593122f007e0a0b5"
+    manifest_sha256 "53894c869ac1487c5fbe9ffc1d12791bbe972318ec62663592fe0d400555b0cf"
+    sha256 arm64_tahoe:   "88a9dcc2de353f5a47be42ce244230e162d4763b65e790c02238a95853c36b1f"
+    sha256 arm64_sequoia: "2618ef2b51eb6aafd6308f4a056fce7cec3b400030b1c031fd16228d6d04d547"
+    sha256 arm64_linux:   "30495b3dcbfb3dcbb951b60f20b5407dc77ab53eb31dbbb6954f850e2776a1e7"
+    sha256 x86_64_linux:  "369f189912576939cbe27478ecdd8c1a01e442c39a717d93aa77cdaf59624e28"
   end
 
   depends_on "typescript" => :build
