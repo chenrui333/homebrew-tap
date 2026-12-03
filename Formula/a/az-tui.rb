@@ -4,7 +4,7 @@ class AzTui < Formula
   url "https://github.com/IAL32/az-tui/archive/refs/tags/v0.4.0.tar.gz"
   sha256 "da6015c53c265fd618cf461a9c84b53ec3f7c5e5db38df15df5191888483e681"
   license "MIT"
-  revision 1
+  revision 2
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
@@ -17,7 +17,6 @@ class AzTui < Formula
   end
 
   depends_on "go" => :build
-  depends_on "azure-cli"
 
   deny_network_access!
 
@@ -33,6 +32,14 @@ class AzTui < Formula
       -X github.com/IAL32/az-tui/internal/build.Date=#{time.iso8601}
     ]
     system "go", "build", *std_go_args(ldflags:), "./cmd/az-tui"
+  end
+
+  def caveats
+    <<~EOS
+      az-tui shells out to the Azure CLI (`az`) at runtime. Install it with:
+        brew install --cask azure-cli
+        az extension add -n containerapp
+    EOS
   end
 
   test do
