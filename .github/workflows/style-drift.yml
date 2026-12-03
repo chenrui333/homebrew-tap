@@ -1,0 +1,59 @@
+name: Style drift
+
+# Pull requests only style the recipes they change, so a new Homebrew cop goes unnoticed until
+# an unrelated bump touches an offending file. Style the whole tap on a schedule instead.
+on:
+  schedule:
+    - cron: "23 5 * * 1"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/style-drift.yml
+      - .github/scripts/style-drift-summary.sh
+
+env:
+  HOMEBREW_DEVELOPER: 1
+  HOMEBREW_GITHUB_ACTIONS: 1
+  HOMEBREW_NO_AUTO_UPDATE: 1
+  HOMEBREW_NO_INSTALL_FROM_API: 1
+
+permissions:
+  contents: read
+
+concurrency:
+  group: "style-drift-${{ github.ref }}"
+  cancel-in-progress: true
+
+jobs:
+  style:
+    runs-on: ubuntu-24.04
+    container:
+      image: ghcr.io/homebrew/ubuntu24.04:main@sha256:b3991ac5a14c8888590fe98052f1d2ad6eed525b3d3773a1d5107d3bb74d0537
+    timeout-minutes: 30
+    # Keep this setup identical to the tap-syntax job in tests.yml, which styles changed recipes.
+    env:
+      HOMEBREW_SIMULATE_MACOS_ON_LINUX: 1
+    steps:
+      - name: Set up Homebrew
+        id: set-up-homebrew
+        uses: Homebrew/actions/setup-homebrew@1e34f2e2acaa766b7efacb8c26352e6abbb023f9 # 2026.09.13.1
+        with:
+          core: true
+          cask: false
+
+      # `brew style` installs shellcheck/shfmt/actionlint on demand; under the simulated macOS
+      # environment there are no usable bottles, so it would build ghc/pandoc from source and stall.
+      - name: Install style tools from Linux bottles
+        run: env -u HOMEBREW_SIMULATE_MACOS_ON_LINUX brew install --formula shellcheck shfmt actionlint
+        continue-on-error: true
+
+      - name: Style every formula and cask
+        shell: bash
+        working-directory: ${{ steps.set-up-homebrew.outputs.repository-path }}
+        run: |
+          set -uo pipefail
+          log="$RUNNER_TEMP/brew-style.log"
+          status=0
+          brew style Formula/ Casks/ 2>&1 | tee "$log" || status=$?
+          .github/scripts/style-drift-summary.sh "$log" "$status" | tee -a "$GITHUB_STEP_SUMMARY"
+          exit "$status"
