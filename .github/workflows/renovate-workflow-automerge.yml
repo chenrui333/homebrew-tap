@@ -15,7 +15,11 @@ concurrency:
       format('pr-{0}', github.event.pull_request.number) ||
       format('skip-{0}', github.run_id)
     }}
-  cancel-in-progress: true
+  # Renovate opens a PR with a burst of label events on one head. Cancelling a run
+  # that already started leaves cancelled check runs there, which Renovate reads as
+  # pending until its next rebase. Only a new head cancels; superseded label events
+  # are dropped while queued, before they create check runs.
+  cancel-in-progress: ${{ github.event.action == 'synchronize' }}
 
 jobs:
   classify:
