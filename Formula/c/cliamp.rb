@@ -1,17 +1,18 @@
 class Cliamp < Formula
   desc "Retro terminal music player inspired by Winamp"
   homepage "https://www.cliamp.stream"
-  url "https://github.com/bjarneo/cliamp/archive/refs/tags/v2.4.1.tar.gz"
-  sha256 "fb5e43513b71287cd1db39403a293436b38db2ffa73fcd820a34ba3a73d2523e"
+  url "https://github.com/bjarneo/cliamp/archive/refs/tags/v2.5.0.tar.gz"
+  sha256 "80cdbb837892a5f5351c4389264fed6933e68756b5e6e71a395eaa2abb6ad30e"
   license "MIT"
   head "https://github.com/bjarneo/cliamp.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f18a60ae282d2baffe76f400bc195436d8441706973521b643cdc57f23bab717"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "fc59695f4c38974d0d640afb56b0c72d5dbbaa696753b45f09b7dbc8308e34cd"
-    sha256 cellar: :any,                 arm64_linux:   "9e147978591445db84356d5d143ffc139ba5c994cb4d30e718aa50f8af1fb665"
-    sha256 cellar: :any,                 x86_64_linux:  "1e5680b542901482b6c188b30c572341ff7dc3ba9e7c45c4c6fa3f600cce77fd"
+    manifest_sha256 "3fefa5270bd59cdf26c91a7726c6b38affc2ca9b48ef9e116d3049db0f2c111d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "8780808ff422b1af1d4ab2f55ec783158ec00ab0ceb98bec3875df27f70296b2"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "f9d193399cd0fd2387f931c66409c574a9b237e9e93c25581e58162f19a374cb"
+    sha256 cellar: :any,                 arm64_linux:   "f3508f79c42c3bee01354eb062965fe6183005232ba34ac413866e753f0646dd"
+    sha256 cellar: :any,                 x86_64_linux:  "2cd980bfe108df317ef4a5bc38b2dc51ceb9a604a3b8815906c0ad1b2a077428"
   end
 
   depends_on "go" => :build
