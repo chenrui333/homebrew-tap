@@ -7,11 +7,11 @@ class HerdrCore < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "97f7651b66e25c9c2a638ff00f0097ad19c9142cd65cf5b5869f4c4545c8803f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "6577a4bf33619a2c7c464ca3fb9866de4569532423c746836074c83874bb23d7"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "88aa8ca395e7a71dd29637f77027d8de73dde7894695b389097e4e38cd33c101"
-    sha256 cellar: :any,                 arm64_linux:   "8c3e09792c8f281b1885b4f5e4501cd9d695d78b95bb7adb7e9a7e0a05d0a4e1"
-    sha256 cellar: :any,                 x86_64_linux:  "28778af4a83426d9d8412fd14741b145f82069e16dff303122f1b817a575f7e1"
+    manifest_sha256 "894240e38ec3802bcd8b3836b0f6591b8fb38a08271888d6a45a4bf37ba19522"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "0738124ede4d7589cc44b72d91b559e19b9cb455dc1eda0d2639d856572c25cc"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "b0674ccfc4091c9dfea23201e5abe4bf5d8d66a274ef2727ed4d2435ae5533cb"
+    sha256 cellar: :any,                 arm64_linux:   "5d0c4d580c17d764366f961d7315b60ffc287538c3500356f20c37f898b7a5fd"
+    sha256 cellar: :any,                 x86_64_linux:  "89dcaa67d446ef7e0e00c4ea851fe91576b1c2bf928e0af632113acb20f7e876"
   end
 
   depends_on "rust" => :build
