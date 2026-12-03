@@ -28,11 +28,19 @@ class Giq < Formula
   end
 
   test do
-    # would print git version, like `git version 2.48.1`
-    system bin/"giq", "--version"
+    # FIXME: Upstream does not expose a version command; replace this with a version assertion when available.
+    # `giq --version` is delegated to git and prints the git version instead.
+    assert_match "git version", shell_output("#{bin}/giq --version")
 
     system "git", "init"
+    system "git", "config", "user.name", "BrewTestBot"
+    system "git", "config", "user.email", "test@brew.sh"
     system "git", "commit", "--allow-empty", "-m", "test"
-    system bin/"giq", "status"
+    (testpath/"untracked.txt").write "brew"
+
+    output = shell_output("#{bin}/giq status")
+    assert_match "Git status:", output
+    assert_match "?? untracked.txt", output
+    assert_match "No staged changes to analyze for AI insights.", output
   end
 end
