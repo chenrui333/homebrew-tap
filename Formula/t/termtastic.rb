@@ -8,11 +8,11 @@ class Termtastic < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "2fb1ba07fbc6c8108bfd2d2dee725f841a5dba6daaced968919f746b89739b9d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "174f1838fc5f1d42aca935dad926395c981171b1eaa6ebcb1698e8e71b2f21e2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "d02099e696c877fc0f45996c23fb0c932bab341754de341faeaace07d994d34d"
-    sha256 cellar: :any,                 arm64_linux:   "6ceab8e2769aaa7514d7f2a03e524c9d63a5186d7e34cc5baa8ce8bb407d2c0a"
-    sha256 cellar: :any,                 x86_64_linux:  "523c754adaeb31a610b483fbfdee71eef76dbb185c4920a79de5a6cd5785b606"
+    manifest_sha256 "d52c716ab269417901e3c694d74819831fb2cf05708eece228e9ecf05ab518bc"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f2952960e9121043d91111c5864fd94a632108f43252ab83a9da78241c6f9ba7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2be948d4b11a6911009851f56c8840b48fa64acf0b6ffc79c194905169d0a4b3"
+    sha256 cellar: :any,                 arm64_linux:   "a8236cd2526dbbbb83f9f903fd9ce82841b446047a2ba7a65d3e9159e84b89d3"
+    sha256 cellar: :any,                 x86_64_linux:  "92dc770e8d70f2f3ffb80a43fc9c7ddcafb8733df2c0998d5a63175f8febf09b"
   end
 
   depends_on "pkgconf" => :build
