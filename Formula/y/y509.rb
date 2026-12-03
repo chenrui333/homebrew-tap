@@ -1,10 +1,10 @@
 class Y509 < Formula
   desc "Inspect and validate X.509 certificate chains"
-  homepage "https://github.com/kanywst/y509"
-  url "https://github.com/kanywst/y509/archive/refs/tags/v1.17.0.tar.gz"
-  sha256 "4c547ef99976db373f625248a58024c42b496d077bd8cae5ca07977a745f5657"
+  homepage "https://github.com/dyokto/y509"
+  url "https://github.com/dyokto/y509/archive/refs/tags/v1.18.0.tar.gz"
+  sha256 "67b34ecd76bde828429c83236504a4c5d3c47f36093a79c1b2b27d004d590ce8"
   license "Apache-2.0"
-  head "https://github.com/kanywst/y509.git", branch: "main"
+  head "https://github.com/dyokto/y509.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
@@ -23,7 +23,7 @@ class Y509 < Formula
   end
 
   def install
-    ldflags = "-X github.com/kanywst/y509/internal/version.Version=#{version}"
+    ldflags = "-X github.com/dyokto/y509/internal/version.Version=#{version}"
     system "go", "build", *std_go_args(ldflags:), "./cmd/y509"
     generate_completions_from_executable(bin/"y509", shell_parameter_format: :cobra)
   end
