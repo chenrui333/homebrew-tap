@@ -1,0 +1,14 @@
+Formula/s/sonarqube-lts.rb
+  h_9df9c32c3f321d 21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f8a2723d28ae4fe163a837e4c0c1743ec5edfb6c",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
