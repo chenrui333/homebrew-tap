@@ -1,0 +1,206 @@
+const assert = require("node:assert/strict")
+const test = require("node:test")
+const { MAX_RERUN_ATTEMPT, classifyRun, rerunStarvedJobs } = require("./rerun-starved-jobs")
+
+const repository = "example/homebrew-tap"
+const HEAD = "a".repeat(40)
+const STARVED = "The job was not acquired by Runner of type hosted even after multiple attempts"
+const QUEUE_NOTICE = "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+
+function workflowRun(overrides = {}) {
+  return {
+    id: 500, run_attempt: 1, status: "completed", conclusion: "failure", event: "pull_request",
+    path: ".github/workflows/tests.yml", workflow_id: 9, head_sha: HEAD, head_branch: "bump-demo-1.0.0",
+    repository: { full_name: repository }, head_repository: { full_name: repository },
+    ...overrides,
+  }
+}
+
+const ran = (id, name, conclusion = "success") => ({
+  id, name, status: "completed", conclusion, run_attempt: 1,
+  runner_id: 1000 + id, runner_name: `GitHub Actions ${1000 + id}`, steps: [{ name: "Set up job" }],
+})
+// Shape reported for a queued job that GitHub cancelled before any runner picked it up.
+const unacquired = (id, name) => ({
+  id, name, status: "completed", conclusion: "cancelled", run_attempt: 1,
+  runner_id: 0, runner_name: "", steps: [],
+})
+const skipped = (id, name) => ({
+  id, name, status: "completed", conclusion: "skipped", run_attempt: 1,
+  runner_id: null, runner_name: null, steps: [],
+})
+
+function starvedMatrix() {
+  return [
+    ran(1, "tap-syntax"), ran(2, "set-environment"),
+    ran(3, "build-formula (ubuntu-24.04, ghcr.io/homebrew/ubuntu24.04:main, ...)"),
+    unacquired(4, "build-formula (macos-26, true)"),
+    ran(5, "build-formula (macos-15, true)"),
+    ran(6, "formula-conclusion", "failure"), skipped(7, "label-pr"),
+  ]
+}
+
+const starvedAnnotations = () => new Map([[4, [
+  { annotation_level: "failure", message: STARVED },
+  { annotation_level: "notice", message: QUEUE_NOTICE },
+]]])
+
+test("reruns when the only unsuccessful build job never acquired a runner", () => {
+  assert.deepEqual(classifyRun(workflowRun(), starvedMatrix(), starvedAnnotations(), repository), {
+    rerun: true, starved: ["build-formula (macos-26, true)"],
+  })
+})
+
+test("a real build failure next to a starved job is left for a maintainer", () => {
+  const jobs = starvedMatrix()
+  jobs[4] = ran(5, "build-formula (macos-15, true)", "failure")
+  const decision = classifyRun(workflowRun(), jobs, starvedAnnotations(), repository)
+  assert.equal(decision.rerun, false)
+  assert.match(decision.reason, /macos-15/)
+})
+
+test("cancellations without the runner-acquisition annotation are not retried", () => {
+  for (const annotations of [
+    new Map(),
+    new Map([[4, [{ annotation_level: "notice", message: QUEUE_NOTICE }]]]),
+    new Map([[4, [{ annotation_level: "failure", message: "The operation was canceled." }]]]),
+  ]) {
+    assert.equal(classifyRun(workflowRun(), starvedMatrix(), annotations, repository).rerun, false)
+  }
+})
+
+test("a cancelled job that had a runner is not treated as starved", () => {
+  const jobs = starvedMatrix()
+  jobs[3] = { ...ran(4, "build-formula (macos-26, true)", "cancelled") }
+  assert.equal(classifyRun(workflowRun(), jobs, starvedAnnotations(), repository).rerun, false)
+})
+
+test("the automatic rerun budget is bounded by the run attempt", () => {
+  const jobs = attempt => starvedMatrix().map(job => ({ ...job, run_attempt: attempt }))
+  assert.equal(MAX_RERUN_ATTEMPT, 2)
+  assert.equal(classifyRun(workflowRun({ run_attempt: 2 }), jobs(2), starvedAnnotations(), repository).rerun, true)
+  assert.equal(classifyRun(workflowRun({ run_attempt: 3 }), jobs(3), starvedAnnotations(), repository).rerun, false)
+})
+
+test("only failed same-repository pull request formula runs qualify", () => {
+  for (const overrides of [
+    { event: "push" },
+    { event: "merge_group" },
+    { path: ".github/workflows/cask-tests.yml" },
+    { head_repository: { full_name: "fork/homebrew-tap" } },
+    { head_repository: null },
+    { conclusion: "cancelled" },
+    { conclusion: "success" },
+    { status: "in_progress", conclusion: null },
+  ]) {
+    assert.equal(
+      classifyRun(workflowRun(overrides), starvedMatrix(), starvedAnnotations(), repository).rerun, false,
+      JSON.stringify(overrides),
+    )
+  }
+})
+
+test("jobs from another attempt or still running block the decision", () => {
+  const stale = starvedMatrix()
+  stale[0] = { ...stale[0], run_attempt: 2 }
+  assert.equal(classifyRun(workflowRun(), stale, starvedAnnotations(), repository).rerun, false)
+
+  const running = starvedMatrix()
+  running[4] = { ...running[4], status: "in_progress", conclusion: null }
+  assert.equal(classifyRun(workflowRun(), running, starvedAnnotations(), repository).rerun, false)
+  assert.equal(classifyRun(workflowRun(), [], starvedAnnotations(), repository).rerun, false)
+})
+
+function fixture() {
+  const state = {
+    run: workflowRun(), jobs: starvedMatrix(), annotations: starvedAnnotations(),
+    pulls: [{ number: 7, head: { sha: HEAD, repo: { full_name: repository } } }],
+    runs: [{ id: 500 }], reruns: [], annotationReads: [], notices: [],
+  }
+  const listJobsForWorkflowRunAttempt = async () => {}
+  const listAnnotations = async () => {}
+  const list = async () => {}
+  const listWorkflowRuns = async () => {}
+  const github = {
+    paginate: async (route, params) => {
+      if (route === listJobsForWorkflowRunAttempt) {
+        assert.equal(params.attempt_number, state.run.run_attempt)
+        return structuredClone(state.jobs)
+      }
+      if (route === listAnnotations) {
+        state.annotationReads.push(params.check_run_id)
+        return structuredClone(state.annotations.get(params.check_run_id) ?? [])
+      }
+      if (route === list) {
+        assert.deepEqual(
+          { state: params.state, base: params.base, head: params.head },
+          { state: "open", base: "main", head: "example:bump-demo-1.0.0" },
+        )
+        return structuredClone(state.pulls)
+      }
+      if (route === listWorkflowRuns) {
+        assert.deepEqual({ workflow_id: params.workflow_id, head_sha: params.head_sha }, { workflow_id: 9, head_sha: HEAD })
+        return structuredClone(state.runs)
+      }
+      throw new Error("Unexpected pagination route")
+    },
+    rest: {
+      actions: {
+        getWorkflowRun: async ({ run_id }) => {
+          assert.equal(run_id, 500)
+          return { data: structuredClone(state.run) }
+        },
+        listJobsForWorkflowRunAttempt, listWorkflowRuns,
+        reRunWorkflowFailedJobs: async ({ run_id }) => { state.reruns.push(run_id) },
+      },
+      checks: { listAnnotations },
+      pulls: { list },
+    },
+  }
+  const context = {
+    repo: { owner: "example", repo: "homebrew-tap" },
+    payload: { workflow_run: { id: 500, run_attempt: 1 } },
+  }
+  const core = { info: () => {}, notice: message => state.notices.push(message) }
+  return { state, run: () => rerunStarvedJobs({ github, context, core }) }
+}
+
+test("reruns the failed jobs of the newest run on the current PR head once", async () => {
+  const { state, run } = fixture()
+  assert.equal((await run()).rerun, true)
+  assert.deepEqual(state.reruns, [500])
+  assert.deepEqual(state.annotationReads, [4])
+  assert.match(state.notices[0], /macos-26/)
+})
+
+test("does not rerun an attempt that was already superseded", async () => {
+  const { state, run } = fixture()
+  state.run.run_attempt = 2
+  state.run.status = "in_progress"
+  state.run.conclusion = null
+  assert.equal((await run()).rerun, false)
+  assert.deepEqual(state.reruns, [])
+})
+
+test("does not rerun after the PR head moved or the PR closed", async () => {
+  for (const pulls of [[], [{ number: 7, head: { sha: "b".repeat(40), repo: { full_name: repository } } }]]) {
+    const { state, run } = fixture()
+    state.pulls = pulls
+    assert.equal((await run()).rerun, false)
+    assert.deepEqual(state.reruns, [])
+  }
+})
+
+test("does not rerun an older run when a newer run exists for the head", async () => {
+  const { state, run } = fixture()
+  state.runs = [{ id: 500 }, { id: 501 }]
+  assert.equal((await run()).rerun, false)
+  assert.deepEqual(state.reruns, [])
+})
+
+test("does not rerun real failures", async () => {
+  const { state, run } = fixture()
+  state.jobs[2] = ran(3, "build-formula (ubuntu-24.04, ghcr.io/homebrew/ubuntu24.04:main, ...)", "failure")
+  assert.equal((await run()).rerun, false)
+  assert.deepEqual(state.reruns, [])
+})

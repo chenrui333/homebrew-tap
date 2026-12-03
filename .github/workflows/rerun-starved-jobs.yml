@@ -1,0 +1,47 @@
+name: Rerun runner-starved formula jobs
+
+on:
+  workflow_run: # zizmor: ignore[dangerous-triggers] trusted default-branch policy; no PR code or secrets
+    workflows:
+      - Build and Test Formulae
+    types:
+      - completed
+
+permissions: {}
+
+concurrency:
+  group: rerun-starved-jobs-${{ github.event.workflow_run.id }}
+  cancel-in-progress: false
+
+jobs:
+  rerun:
+    name: rerun-starved-jobs
+    # GitHub cancels macOS jobs it could not place on a hosted runner, which fails
+    # formula-conclusion without any formula result. The policy script re-checks every
+    # condition against live API data and reruns at most attempts 1 and 2.
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'failure' &&
+      github.event.workflow_run.run_attempt <= 2 &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    permissions:
+      actions: write # rerun failed jobs
+      checks: read # read the runner-acquisition annotation
+      contents: read # check out the policy script
+      pull-requests: read # confirm the run still matches an open PR head
+    steps:
+      # Never execute PR-head code with the rerun token.
+      - name: Check out trusted rerun policy
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+
+      - name: Rerun jobs that never acquired a runner
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
+        with:
+          script: |
+            const { rerunStarvedJobs } = require('./.github/scripts/rerun-starved-jobs')
+            await rerunStarvedJobs({ github, context, core })
