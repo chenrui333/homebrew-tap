@@ -1,8 +1,8 @@
 class CodexAuth < Formula
   desc "Switch and manage Codex accounts from the terminal"
   homepage "https://github.com/loongphy/codex-auth"
-  url "https://github.com/loongphy/codex-auth/archive/refs/tags/v0.4.0.tar.gz"
-  sha256 "5984a6a9cb41ce10091efdc3c146f7accec26439a7b43d209e44b1afa6c7016e"
+  url "https://github.com/loongphy/codex-auth/archive/refs/tags/v0.4.1.tar.gz"
+  sha256 "d3aee05557b442e72e7d1a6b276d34d7688f155e9e9ebe0c4c80e046cd2755f9"
   license "MIT"
   head "https://github.com/loongphy/codex-auth.git", branch: "main"
 
