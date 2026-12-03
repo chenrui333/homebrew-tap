@@ -102,6 +102,7 @@ if (command === "pr-upload") {
   state.uploaded = true
   writeFileSync(root + "/state.json", JSON.stringify(state))
   appendFileSync(root + "/effects", "upload\\n")
+  appendFileSync(root + "/upload-flags", process.argv.slice(3).filter(arg => !arg.startsWith("--root-url")).join(" ") + "\\n")
 } else if (command === "pr-pull") {
   appendFileSync(root + "/effects", "pull\\n")
   const data = JSON.parse(readFileSync(root + "/fixture.json"))
@@ -195,7 +196,7 @@ function publicationFixture(overrides, options, execute) {
     }
     writeFileSync(join(directory, "fixture.json"), JSON.stringify(data))
     writeFileSync(join(directory, "state.json"), JSON.stringify({calls: {}}))
-    for (const file of ["calls", "effects", "sleeps"]) writeFileSync(join(directory, file), "")
+    for (const file of ["calls", "effects", "sleeps", "upload-flags"]) writeFileSync(join(directory, file), "")
     for (const [file, source] of [["gh", fakeGh], ["git", fakeGit], ["brew", fakeBrew], ["sleep", fakeSleep]]) {
       writeFileSync(join(directory, file), source, {mode: 0o755})
     }
@@ -222,6 +223,10 @@ function publicationFixture(overrides, options, execute) {
         return {status: 0, stdout: "", stderr: ""}
       }
       const details = outputs["pr-details"] || {}
+      // Evaluate the workflow's own expression so the flag follows the event and the repair input.
+      const repairUpload = definition.match(/^          REPAIR_UPLOAD: \$\{\{ (.*) \}\}$/m)?.[1]
+        .replace(/github\.event_name/g, JSON.stringify(options.eventName || "pull_request_target"))
+        .replace(/inputs\.repair/g, String(options.eventName === "workflow_dispatch" ? options.repair ?? true : null))
       const result = spawnSync("bash", ["-e", "-c", stepScript(name) || "git push"], {
         encoding: "utf8",
         timeout: 5000,
@@ -245,7 +250,7 @@ function publicationFixture(overrides, options, execute) {
           VERIFIED_PUBLISHED_HEAD: details.published_head || "",
           LEGACY_MARKER_AUTHOR: details.legacy_marker_author || "",
           RECOVERED_BOTTLE_COMMIT: details.recovered_bottle_commit || "",
-          REPAIR_UPLOAD: options.eventName === "workflow_dispatch" ? "--warn-on-upload-failure" : "",
+          REPAIR_UPLOAD: repairUpload ? Function(`return (${repairUpload})`)() : "",
           GH_TOKEN: "fixture-token", BOT_TOKEN: "fixture-bot-token",
         },
       })
@@ -256,7 +261,8 @@ function publicationFixture(overrides, options, execute) {
     }
     const result = execute(run)
     const lines = file => readFileSync(join(directory, file), "utf8").trim().split("\n").filter(Boolean)
-    return {...result, outputs, subjects, effects: lines("effects"), calls: lines("calls"), sleeps: lines("sleeps").map(Number)}
+    return {...result, outputs, subjects, effects: lines("effects"), calls: lines("calls"), sleeps: lines("sleeps").map(Number),
+      uploadFlags: lines("upload-flags")}
   } finally {
     rmSync(directory, {recursive: true, force: true})
   }
@@ -486,6 +492,18 @@ test("a qualified current source head reaches upload, push, label and status pub
   assert.deepEqual(result.effects, ["pull", "attest", "upload", "push", "label", "status"])
   assert.deepEqual(result.subjects, [`${digest(bottleBytes)}  ${bottleName(bottleTag)}`])
 })
+
+for (const [name, options, flags] of [
+  ["a pr-pull label event", {}, "--debug"],
+  ["a manual dispatch", {eventName: "workflow_dispatch"}, "--debug --warn-on-upload-failure"],
+  ["a dispatch with repair off, as the sweep sends for a first publication", {eventName: "workflow_dispatch", repair: false}, "--debug"],
+]) {
+  test(`${name} uploads with "${flags}"`, () => {
+    const result = publish(bottlePr, options)
+    assert.equal(result.status, 0, result.stderr + result.stdout)
+    assert.deepEqual(result.uploadFlags, [flags])
+  })
+}
 
 test("provenance includes only metadata-backed retained bottles, including identical platform inputs for :all", () => {
   const tag = "sonoma"

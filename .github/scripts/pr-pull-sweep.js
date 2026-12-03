@@ -11,6 +11,9 @@ const GRACE_MS = 30 * 60 * 1000
 const MAX_DISPATCHES = 5
 
 const newest = runs => runs.toSorted((a, b) => a.created_at.localeCompare(b.created_at) || a.id - b.id).at(-1)
+const headRuns = (pull, runs) => runs.filter(run => run.head_sha === pull.head.sha)
+const headTests = (pull, runs) =>
+  newest(headRuns(pull, runs).filter(run => run.path === TESTS && run.event === "pull_request"))
 const active = run => run.status !== "completed"
 const none = reason => ({ action: "none", reason })
 const attention = reason => ({ action: "attention", reason })
@@ -25,8 +28,8 @@ function classify({ pull, repository, published, runs, dispatches, now }) {
     return none("not eligible for publication")
   }
 
-  const headRuns = runs.filter(run => run.head_sha === pull.head.sha)
-  const tests = newest(headRuns.filter(run => run.path === TESTS && run.event === "pull_request"))
+  const onHead = headRuns(pull, runs)
+  const tests = headTests(pull, runs)
   const bottled = labels.has(PUBLISHED_LABEL) && published
   if (!tests) {
     return bottled
@@ -44,8 +47,8 @@ function classify({ pull, repository, published, runs, dispatches, now }) {
     run.display_title === `${DISPATCH_TITLE[workflow]} #${pull.number}` && run.created_at >= tests.created_at)
   // formula-merge runs on every PR event and succeeds when it declines, so only a live one is evidence.
   const attempts = workflow === MERGE
-    ? [...headRuns.filter(run => run.path === MERGE && active(run)), ...retries]
-    : [...headRuns.filter(run => run.path === PUBLISH && run.conclusion !== "skipped"), ...retries]
+    ? [...onHead.filter(run => run.path === MERGE && active(run)), ...retries]
+    : [...onHead.filter(run => run.path === PUBLISH && run.conclusion !== "skipped"), ...retries]
   if (attempts.some(active)) return none(`${DISPATCH_TITLE[workflow]} is queued or running`)
   if (!attempts.length) {
     return {
@@ -72,22 +75,29 @@ async function sweep({ github, context, core }, { now = Date.now(), dryRun = fal
     .sort((a, b) => a.number - b.number)
   if (!pulls.length) return []
 
-  const dispatches = []
-  for (const workflow of [PUBLISH, MERGE]) {
-    const { data } = await github.rest.actions.listWorkflowRuns({
-      ...repo, workflow_id: workflow.split("/").at(-1), event: "workflow_dispatch", per_page: 100,
-    })
-    dispatches.push(...data.workflow_runs)
-  }
-
-  const results = []
-  let dispatched = 0
+  const candidates = []
   for (const pull of pulls) {
     const runs = await github.paginate(github.rest.actions.listWorkflowRunsForRepo, {
       ...repo, head_sha: pull.head.sha, per_page: 100,
     })
     const published = pull.labels.some(label => label.name === PUBLISHED_LABEL) &&
       await publishedHead(github, repo, pull.head.sha)
+    candidates.push({ pull, runs, published })
+  }
+
+  // Only a dispatch made after a candidate head's CI began can be an attempt for it. Read every one
+  // since the oldest such run: a single page would let the evidence scroll off and repeat a dispatch.
+  const since = candidates.map(({ pull, runs }) => headTests(pull, runs)?.created_at).filter(Boolean).sort()[0]
+  const dispatches = []
+  for (const workflow of since ? [PUBLISH, MERGE] : []) {
+    dispatches.push(...await github.paginate(github.rest.actions.listWorkflowRuns, {
+      ...repo, workflow_id: workflow.split("/").at(-1), event: "workflow_dispatch", created: `>=${since}`, per_page: 100,
+    }))
+  }
+
+  const results = []
+  let dispatched = 0
+  for (const { pull, runs, published } of candidates) {
     const result = classify({ pull, repository: `${repo.owner}/${repo.repo}`, published, runs, dispatches, now })
     results.push({ number: pull.number, ...result })
     const line = `#${pull.number}: ${result.reason}`
@@ -96,7 +106,9 @@ async function sweep({ github, context, core }, { now = Date.now(), dryRun = fal
     else if (dryRun || dispatched === MAX_DISPATCHES) core.notice(`${line}; ${result.workflow} not dispatched`)
     else {
       await github.rest.actions.createWorkflowDispatch({
-        ...repo, workflow_id: result.workflow, ref: "main", inputs: { pr_number: String(pull.number) },
+        ...repo, workflow_id: result.workflow, ref: "main",
+        // A swept head has never been published, so its upload must not run in repair mode.
+        inputs: { pr_number: String(pull.number), ...(result.workflow === "publish.yml" && { repair: "false" }) },
       })
       dispatched += 1
       core.notice(`${line}; dispatched ${result.workflow}`)

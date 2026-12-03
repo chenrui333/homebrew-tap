@@ -125,21 +125,26 @@ test("failed CI on a published head is reported", () => {
   assert.equal(decide({ labels: publishedLabels, published: true, runs }).action, "attention")
 })
 
-function fixture(pulls, { statuses = [] } = {}) {
-  const list = async () => {}, listWorkflowRunsForRepo = async () => {}
-  const dispatched = [], messages = []
+function fixture(pulls, { statuses = [], testsStarted = {}, dispatches = [] } = {}) {
+  const list = async () => {}, listWorkflowRunsForRepo = async () => {}, listWorkflowRuns = async () => {}
+  const dispatched = [], messages = [], dispatchQueries = []
   const github = {
     paginate: async (route, params) => {
       if (route === list) return pulls
-      if (route === listWorkflowRunsForRepo) return [run(TESTS, { head_sha: params.head_sha })]
+      if (route === listWorkflowRunsForRepo) {
+        return [run(TESTS, { head_sha: params.head_sha, created_at: testsStarted[params.head_sha] ?? "2026-12-02T14:01:25Z" })]
+      }
+      if (route === listWorkflowRuns) {
+        dispatchQueries.push(params)
+        return dispatches.filter(({ path }) => path.endsWith(`/${params.workflow_id}`))
+      }
       throw new Error("Unexpected pagination")
     },
     rest: {
       pulls: { list },
       repos: { listCommitStatusesForRef: async () => ({ data: statuses }) },
       actions: {
-        listWorkflowRunsForRepo,
-        listWorkflowRuns: async () => ({ data: { workflow_runs: [] } }),
+        listWorkflowRunsForRepo, listWorkflowRuns,
         createWorkflowDispatch: async request => { dispatched.push(request) },
       },
     },
@@ -147,7 +152,7 @@ function fixture(pulls, { statuses = [] } = {}) {
   const log = level => message => messages.push(`${level}: ${message}`)
   const core = { info: log("info"), notice: log("notice"), warning: log("warning") }
   const context = { repo: { owner: "chenrui333", repo: "homebrew-tap" } }
-  return { github, context, core, dispatched, messages }
+  return { github, context, core, dispatched, messages, dispatchQueries }
 }
 
 test("the sweep dispatches each stalled PR from main with its number, oldest first", async () => {
@@ -157,8 +162,37 @@ test("the sweep dispatches each stalled PR from main with its number, oldest fir
   await sweep(state, { now })
   assert.deepEqual(state.dispatched, [15260, 15262].map(number => ({
     owner: "chenrui333", repo: "homebrew-tap", workflow_id: "publish.yml", ref: "main",
-    inputs: { pr_number: String(number) },
+    // Repair mode would let a first publication push a bottle commit past a failed upload.
+    inputs: { pr_number: String(number), repair: "false" },
   })))
+})
+
+test("a formula-merge dispatch carries only the PR number", async () => {
+  const state = fixture([pull(["pr-pull", "CI-no-bottles"])])
+  await sweep(state, { now })
+  assert.deepEqual(state.dispatched.map(request => [request.workflow_id, request.inputs]),
+    [["formula-merge.yml", { pr_number: "15260" }]])
+})
+
+test("an earlier dispatch still counts after more than a page of newer ones", async () => {
+  const later = { [OLD]: "2026-12-02T14:05:00Z" }
+  const state = fixture([
+    pull(["pr-pull"], { number: 15262, head: { sha: OLD, repo: { full_name: repository } } }), pull(),
+  ], {
+    testsStarted: later,
+    dispatches: [
+      dispatch(PUBLISH, { conclusion: "failure" }),
+      ...Array.from({ length: 150 }, (_, index) => dispatch(PUBLISH, { display_title: `brew pr-pull #${index + 1}` })),
+    ],
+  })
+  const results = await sweep(state, { now })
+  assert.deepEqual(results.map(({ number, action }) => [number, action]), [[15260, "attention"], [15262, "dispatch"]])
+  assert.deepEqual(state.dispatched.map(request => request.inputs.pr_number), ["15262"])
+  // Every dispatch since the oldest candidate head's CI began is read, through pagination.
+  assert.deepEqual(state.dispatchQueries.map(({ workflow_id, event, created }) => [workflow_id, event, created]), [
+    ["publish.yml", "workflow_dispatch", ">=2026-12-02T14:01:25Z"],
+    ["formula-merge.yml", "workflow_dispatch", ">=2026-12-02T14:01:25Z"],
+  ])
 })
 
 test("only the newest bot-authored published-head status selects formula-merge", async () => {
