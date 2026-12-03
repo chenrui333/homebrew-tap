@@ -1,0 +1,14 @@
+formula-status/README.md
+  h_9df9c32c3f321d 94,233,243,257,294
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "1cf5a41b38ac4a36e82594480e1fb50b70f3301e",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
