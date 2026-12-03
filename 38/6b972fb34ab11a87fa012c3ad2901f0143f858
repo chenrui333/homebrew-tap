@@ -1,0 +1,14 @@
+.github/workflows/tests.yml
+  h_9df9c32c3f321d 30-34,139-140,147-150,157-159
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "386b972fb34ab11a87fa012c3ad2901f0143f858",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
