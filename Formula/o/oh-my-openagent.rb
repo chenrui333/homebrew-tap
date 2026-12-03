@@ -1,8 +1,8 @@
 class OhMyOpenagent < Formula
   desc "Multi-model agent orchestration plugin and toolkit for OpenCode and Codex"
   homepage "https://github.com/code-yeongyu/oh-my-openagent"
-  url "https://github.com/code-yeongyu/oh-my-openagent/archive/refs/tags/v5.1.92.tar.gz"
-  sha256 "9fc15575ce404c0c60022b3117324b130ade30cdeb1c92e4157787832409fce2"
+  url "https://github.com/code-yeongyu/oh-my-openagent/archive/refs/tags/v5.1.93.tar.gz"
+  sha256 "26ddbb3692021c8bc31fc9809278b94b2a3ad826db7bba9699cb55be3e384973"
   # Sustainable Use License 1.0 permits only free, non-commercial redistribution.
   license :cannot_represent
   head "https://github.com/code-yeongyu/oh-my-openagent.git", branch: "dev"
@@ -225,22 +225,24 @@ class OhMyOpenagent < Formula
         end
       end
 
-      # Senpi's host addon has the same Mach-O ID constraint, but a different package layout.
-      pattern = "**/node_modules/@code-yeongyu/senpi-pty"
-      buildpath.glob(pattern, File::FNM_DOTMATCH).map(&:realpath).uniq.each do |pkg|
-        native_file = pkg/"native/prebuilds/darwin-#{arch}/senpi_pty.darwin-#{arch}.node"
-        relative_file = native_file.relative_path_from(buildpath.realpath)
-        odie "Native PTY resolved outside the isolated build tree" if relative_file.to_s.start_with?("../")
-        binding_version = JSON.parse((pkg/"package.json").read).fetch("version")
-        destination = libexec/"native/senpi-pty-#{binding_version}/senpi_pty.node"
-        unless destination.exist?
-          destination.dirname.mkpath
-          cp native_file, destination
-          ln_s "senpi_pty.node", destination.dirname/"libsenpi_pty.dylib"
+      # Senpi's host addons have the same Mach-O ID constraint, but a different package layout.
+      [%w[senpi-pty senpi_pty], %w[senpi senpi_grep]].each do |package, addon|
+        pattern = "**/node_modules/@code-yeongyu/#{package}"
+        buildpath.glob(pattern, File::FNM_DOTMATCH).map(&:realpath).uniq.each do |pkg|
+          native_file = pkg/"native/prebuilds/darwin-#{arch}/#{addon}.darwin-#{arch}.node"
+          relative_file = native_file.relative_path_from(buildpath.realpath)
+          odie "Native #{addon} resolved outside the isolated build tree" if relative_file.to_s.start_with?("../")
+          binding_version = JSON.parse((pkg/"package.json").read).fetch("version")
+          destination = libexec/"native/#{package}-#{binding_version}/#{addon}.node"
+          unless destination.exist?
+            destination.dirname.mkpath
+            cp native_file, destination
+            ln_s "#{addon}.node", destination.dirname/"lib#{addon}.dylib"
+          end
+          rm native_file
+          installed_file = libexec/relative_file
+          ln_s destination.relative_path_from(installed_file.dirname), native_file
         end
-        rm native_file
-        installed_file = libexec/relative_file
-        ln_s destination.relative_path_from(installed_file.dirname), native_file
       end
     end
 
