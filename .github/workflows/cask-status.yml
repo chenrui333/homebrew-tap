@@ -9,6 +9,9 @@ concurrency:
   group: cask-status
   cancel-in-progress: true
 
+# Every job declares the token scopes it needs.
+permissions: {}
+
 jobs:
   generate-metadata:
     if: github.ref == 'refs/heads/main'
