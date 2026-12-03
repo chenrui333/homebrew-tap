@@ -1,0 +1,14 @@
+Formula/b/bearer.rb
+  h_9df9c32c3f321d 18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "74d950a419f82b1f25dd2ee4475eb7720b35a0d7",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
