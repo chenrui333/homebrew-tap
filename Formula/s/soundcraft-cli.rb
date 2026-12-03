@@ -6,6 +6,11 @@ class SoundcraftCli < Formula
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/storytold/soundcraft.git", branch: "main"
 
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
+
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
     manifest_sha256 "8bd3c0ea0ffa3ba279c7163888945f239f6d9b921c561570b1a8ac71dbbf7b9f"
