@@ -29,6 +29,11 @@ class Blush < Formula
   end
 
   test do
-    pipe_output("#{bin}/blush -r test", "brew test\n", 0)
+    # FIXME: Upstream does not expose a version command; replace this with a version assertion when available.
+    output = pipe_output("#{bin}/blush -d -r test", "brew test\nno match\n", 0)
+    assert_equal "brew \e[38;5;196mtest\e[0m\n", output
+
+    output = shell_output("#{bin}/blush 2>&1", 1)
+    assert_match "no input provided", output
   end
 end
