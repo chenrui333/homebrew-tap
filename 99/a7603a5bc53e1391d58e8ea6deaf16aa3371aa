@@ -1,0 +1,19 @@
+.github/workflows/tests.yml
+  h_9df9c32c3f321d 259,281,300-302
+cmd/brew-migrate-python
+  h_9df9c32c3f321d 179-180
+  h_9df9c32c3f321d 178
+.github/workflows/cask-tests.yml
+  h_9df9c32c3f321d 339
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "99a7603a5bc53e1391d58e8ea6deaf16aa3371aa",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
