@@ -8,7 +8,8 @@ class InstagramCli < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, all: "65852aad7e1d1021e830696c427b168ff60764ce2d84ea22537552ae2130e69b"
+    manifest_sha256 "9359314cd70516e3663ca746fa162cbb66d8583a4bc78f676c1719a2165f8026"
+    sha256 cellar: :any_skip_relocation, all: "bc7feae672f310cf633c654bda4f5f6330b19e969c7132123386585bbc2a468b"
   end
 
   depends_on "node"
