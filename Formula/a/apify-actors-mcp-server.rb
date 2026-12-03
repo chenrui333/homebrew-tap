@@ -7,7 +7,8 @@ class ApifyActorsMcpServer < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, all: "9ce91da9d3d44085107237c5cce97bb86e287ea1b656e524eec8674f636c6206"
+    manifest_sha256 "66318032e8afe90cefb8d30b839697d42adaf98262f7cc232e3edae48f3f9739"
+    sha256 cellar: :any_skip_relocation, all: "a280010a2f84c193b1e2786ade9aeceb8e9e748ea75d73efc74f305a704b4262"
   end
 
   depends_on "node"
