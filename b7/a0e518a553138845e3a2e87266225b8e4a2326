@@ -1,0 +1,24 @@
+.github/scripts/pr-pull-sweep.js
+  h_9df9c32c3f321d 1-108
+.github/scripts/pr-pull-sweep.test.js
+  h_9df9c32c3f321d 1-199
+.github/workflows/formula-merge.yml
+  h_9df9c32c3f321d 3-5
+.github/workflows/pr-pull-sweep.yml
+  h_9df9c32c3f321d 1-51
+.github/workflows/publish.yml
+  h_9df9c32c3f321d 3-5
+AGENTS.md
+  h_9df9c32c3f321d 306-307
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b7a0e518a553138845e3a2e87266225b8e4a2326",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
