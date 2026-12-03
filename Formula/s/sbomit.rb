@@ -8,10 +8,11 @@ class Sbomit < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "bc4c37e8193791532bd70ab33e9b4c44689c57d1c8b0644ba31676db665c0a8e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "bc4c37e8193791532bd70ab33e9b4c44689c57d1c8b0644ba31676db665c0a8e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "34f5527dd530166ec8b1751fd28c5751916aa3e2c93b94e9341f55788b54feb0"
-    sha256 cellar: :any,                 x86_64_linux:  "a39f115fc2aca1f87865a1975362984774972b8d77f208e875d9820296097aba"
+    manifest_sha256 "db16c339e321355e679969a50f5b0343f30448b5c74ffac2be9d2b468d4d72a9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "1778393d59f098d651da42ceab5d530c9af685b149a1b1d055b259f5f78f42a9"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "1778393d59f098d651da42ceab5d530c9af685b149a1b1d055b259f5f78f42a9"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "b9b6b57719212f9b950ad27aa3e156b00f3534a39a76c7ea3205bdbcdf2bc8de"
+    sha256 cellar: :any,                 x86_64_linux:  "0abaa397ba7181adb666562fde6419c272c43349412127c4c4e53f56ee6eabdb"
   end
 
   depends_on "go" => :build
