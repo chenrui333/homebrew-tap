@@ -1,8 +1,8 @@
 class Openresearch < Formula
   desc "Local-first workspace for research agents"
   homepage "https://openresearch.sh/"
-  url "https://github.com/alphaXiv/OpenResearch/archive/refs/tags/v0.2.30.tar.gz"
-  sha256 "23721fcf94c44a0be44a10916896942748bfbc0068a0c4f68985b455d5384c35"
+  url "https://github.com/alphaXiv/OpenResearch/archive/refs/tags/v0.2.31.tar.gz"
+  sha256 "f722d10bb4e8190cefa048c34220a88228990b8ff5544939fcc9d56ab563a7be"
   license "MIT"
   head "https://github.com/alphaXiv/OpenResearch.git", branch: "main"
 
