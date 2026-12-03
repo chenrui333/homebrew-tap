@@ -32,6 +32,7 @@ class Kyanos < Formula
   end
 
   def install
+    # cgo is required on every supported arch: agent/time.go calls clock_gettime via cgo.
     ENV["CGO_ENABLED"] = "1"
     ENV.prepend_path "PATH", formula_opt_bin("llvm")
 
