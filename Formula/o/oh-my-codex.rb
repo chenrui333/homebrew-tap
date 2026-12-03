@@ -8,11 +8,11 @@ class OhMyCodex < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "7206f05af42fbf9c6a724c4cc65956b1e6d2d925136e5ab70f6aa2a272fe46de"
-    sha256 cellar: :any, arm64_tahoe:   "e2ce0acabf13561a31234343ff4cfdac85a39f32e7f33a1fae88b790914858ce"
-    sha256 cellar: :any, arm64_sequoia: "91c65dbf50ca0f986e4dc87a9693572ae6393af58444c745f28aa3c22e681551"
-    sha256 cellar: :any, arm64_linux:   "bfae565364237fe3b695e1c2621b9444e78206f817dad9b37bb8624ae3c09d00"
-    sha256 cellar: :any, x86_64_linux:  "efd26965693023b833c077af82b51f8e8c23898dc07fa6366183d45455399794"
+    manifest_sha256 "6ed22b9ac8518bbeccc154a4a0a05759eedaf3e5661517e3425563cfbeb582ae"
+    sha256 cellar: :any, arm64_tahoe:   "1c191a35e3e1546b79df7796f8e71fe0626073dceb551cba50d8c1a8ec0b82e1"
+    sha256 cellar: :any, arm64_sequoia: "713a4fe79a91788078703d6b061441d1756d7996dd5fab4e3b295eb5bad9de7b"
+    sha256 cellar: :any, arm64_linux:   "03fb6f531f95138f77d5af76060f8e4d3c0a3f9945cd340e97eeb2cad8df0b28"
+    sha256 cellar: :any, x86_64_linux:  "0f5b1fd4e643b91e2979684ec4c22a900df75057b9fdaf8cb21939389892e10b"
   end
 
   depends_on "rust" => :build
