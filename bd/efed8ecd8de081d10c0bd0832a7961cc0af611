@@ -1,0 +1,14 @@
+Formula/j/junit2html.rb
+  h_9df9c32c3f321d 17,30-47
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "bdefed8ecd8de081d10c0bd0832a7961cc0af611",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
