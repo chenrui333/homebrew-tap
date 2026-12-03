@@ -1,0 +1,14 @@
+.github/workflows/publish.yml
+  h_9df9c32c3f321d 36-38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "3ecaa322e69b497f84881693017b7225f991e766",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
