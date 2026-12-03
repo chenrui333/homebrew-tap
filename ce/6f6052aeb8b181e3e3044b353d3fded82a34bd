@@ -1,0 +1,18 @@
+.github/scripts/style-drift-summary.sh
+  h_9df9c32c3f321d 1-52
+.github/scripts/style-drift-summary.test.js
+  h_9df9c32c3f321d 1-66
+.github/workflows/style-drift.yml
+  h_9df9c32c3f321d 1-59
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ce6f6052aeb8b181e3e3044b353d3fded82a34bd",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
