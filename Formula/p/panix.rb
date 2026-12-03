@@ -1,8 +1,8 @@
 class Panix < Formula
   desc "Deploy Nix configurations across machines"
   homepage "https://github.com/mihakrumpestar/panix"
-  url "https://github.com/mihakrumpestar/panix/archive/refs/tags/v0.12.0.tar.gz"
-  sha256 "9735070d8a5bea92067df8ed20ab727ad8033b31210b7559a6c13139fedbb7c3"
+  url "https://github.com/mihakrumpestar/panix/archive/refs/tags/v0.13.0.tar.gz"
+  sha256 "cd5210e5fe670124495905c94d1361ab555ed4301c51896f3d54e1eb7ea00c41"
   license "AGPL-3.0-only"
   head "https://github.com/mihakrumpestar/panix.git", branch: "main"
 
