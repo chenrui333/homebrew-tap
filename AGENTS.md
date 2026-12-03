@@ -1,11 +1,11 @@
-# Agent Instructions for homebrew-core
+# Agent Instructions for chenrui333/homebrew-tap
 
-This document helps coding agents produce high-quality PRs for homebrew-core formula contributions.
+This document helps coding agents produce high-quality PRs for formula and cask contributions to this tap. It follows homebrew-core conventions unless stated otherwise.
 
 ## Before Any PR
 
-1. **Check for existing PRs** for the same formula: [open PRs](https://github.com/Homebrew/homebrew-core/pulls)
-2. Run `brew tap homebrew/core` if not already tapped
+1. **Check for existing PRs** for the same formula: [open PRs](https://github.com/chenrui333/homebrew-tap/pulls)
+2. Run `brew tap homebrew/core` if not already tapped; the overlap checks below need it
 
 ## Tap/Core Overlap Checks
 
@@ -389,9 +389,9 @@ For formula patch PR triage, follow this exact sequence:
 
 You MUST verify all items before submitting:
 
-- [ ] Followed [CONTRIBUTING.md](CONTRIBUTING.md)
+- [ ] Followed this document
 - [ ] Commits follow [commit style guide](https://docs.brew.sh/Formula-Cookbook#commit)
-- [ ] No existing [open PRs](https://github.com/Homebrew/homebrew-core/pulls) for same change
+- [ ] No existing [open PRs](https://github.com/chenrui333/homebrew-tap/pulls) for same change
 - [ ] Built locally with `HOMEBREW_NO_INSTALL_FROM_API=1 brew install --build-from-source`
 - [ ] Tests pass with `brew test`
 - [ ] New formula tests assert its version when available and exercise concrete behavior, not help or completion output
@@ -492,7 +492,7 @@ If a helper does not match the job cleanly, fall back to the explicit `brew`/`gh
 - Reproduce failures locally before debugging
 - Read error messages and annotations in "Files changed" tab
 - Check complete build log in "Checks" tab if needed
-- For Linux failures, use the [Homebrew Docker container](CONTRIBUTING.md#homebrew-docker-container)
+- For Linux failures, use the [Homebrew Docker container](https://github.com/Homebrew/homebrew-core/blob/HEAD/CONTRIBUTING.md#homebrew-docker-container)
 - Use qualified `<tap>/<cask>` names for `brew fetch`, `brew install`, `brew uninstall`, and `brew cask-ci` operations; cask file paths and unqualified tokens may not resolve. Before testing a checked-out cask, compare its source SHA-256 with the qualified cask's `ruby_source_checksum` metadata so a registered tap cannot silently select a stale recipe.
 - If stuck, comment describing what you've tried
 
@@ -524,5 +524,5 @@ If AI assisted with the PR, check the AI checkbox in the PR template and briefly
 ## References
 
 - [Formula Cookbook](https://docs.brew.sh/Formula-Cookbook)
-- [CONTRIBUTING.md](CONTRIBUTING.md)
+- [homebrew-core CONTRIBUTING.md](https://github.com/Homebrew/homebrew-core/blob/HEAD/CONTRIBUTING.md)
 - [How to Open a PR](https://docs.brew.sh/How-To-Open-a-Homebrew-Pull-Request)
