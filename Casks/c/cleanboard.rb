@@ -1,6 +1,6 @@
 cask "cleanboard" do
-  version "2.5.6"
-  sha256 "2330b9889b43aea9cf45cac6a9f483cef88094dc4cab1b7f127f0ec67234a158"
+  version "2.5.7"
+  sha256 "8078b4412548e18f4fe4fe3a7429d02e533caaaa49972667299a47c6827fb8af"
 
   url "https://github.com/tompodab/cleanboard/releases/download/#{version}/CleanBoard-#{version}.dmg"
   name "CleanBoard"
