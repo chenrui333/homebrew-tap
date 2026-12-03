@@ -17,6 +17,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: autobump-cask
+  cancel-in-progress: false
+
 jobs:
   autobump:
     runs-on: macos-latest
