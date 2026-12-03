@@ -1,21 +1,21 @@
 cask "focus-editor" do
-  os macos: "macOS.dmg", linux: "linux"
+  arch arm: "Apple", intel: "Intel"
 
-  version "0.3.8"
-  sha256 arm:          "56883831e607892c050325e17b8b354fda69a538111bc2b84f7ad3b8bccb3db0",
-         intel:        "56883831e607892c050325e17b8b354fda69a538111bc2b84f7ad3b8bccb3db0",
-         x86_64_linux: "cbb30eb2cd73e8bd7ace56e0f3ff4cb1ae93fa24aab9378610f221416112e0ec"
+  version "0.3.9"
+  sha256 arm:          "6ea6c86bd81b27d3e85dd1de96b63086d8b4365d16ddfbf350c7869d86869f16",
+         intel:        "1c902ffeecbd45bd5324f764a783715e77537aa302c9af00c8af4baee305e51f",
+         x86_64_linux: "138d8ef460f56842b9f3dddf3d16d481295c8db8b598409a096d82d45569a5ba"
 
   on_macos do
+    url "https://github.com/focus-editor/focus/releases/download/#{version}/Focus-#{version}-#{arch}.dmg"
+
     app "Focus.app"
 
     zap trash: "~/Library/Application Support/dev.focus-editor"
-
-    caveats do
-      requires_rosetta
-    end
   end
   on_linux do
+    url "https://github.com/focus-editor/focus/releases/download/#{version}/focus-linux"
+
     depends_on arch: :x86_64
 
     # Upstream's generated desktop entry hardcodes `Exec=focus-linux`, so keep that name on the PATH.
@@ -28,7 +28,6 @@ cask "focus-editor" do
     ]
   end
 
-  url "https://github.com/focus-editor/focus/releases/download/#{version}/focus-#{os}"
   name "Focus"
   desc "Simple and fast text editor"
   homepage "https://focus-editor.dev/"
