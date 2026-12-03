@@ -1,18 +1,18 @@
 class Autolith < Formula
   desc "Live, self-modifying Common Lisp coding agent"
   homepage "https://github.com/lambda-symbolics/autolith"
-  url "https://github.com/lambda-symbolics/autolith/archive/refs/tags/v0.67.67.tar.gz"
-  sha256 "64e5dd81a8a19eba678b905b7ac7a62fad84c5be5968f4454fb46836e7336264"
+  url "https://github.com/lambda-symbolics/autolith/archive/refs/tags/v0.72.1.tar.gz"
+  sha256 "b6fe262c311d689341762a1450811543d54c0a707ea0493dab199ad700f83df0"
   license "ISC"
   head "https://github.com/lambda-symbolics/autolith.git", branch: "master"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "82c1ce1b1f89f2bce43e8f71c71292f0d618d1a58ca58726ced751805080eb1f"
-    sha256 cellar: :any, arm64_tahoe:   "2dd0534f9ec0bef4ef59886bee2430e1170f0e72fbd3fed085d33d3e25771b47"
-    sha256 cellar: :any, arm64_sequoia: "6c242782936de7a603567a32093b67a74efd582f62345d4481b44e8028e1a83f"
-    sha256 cellar: :any, arm64_linux:   "f5e2ba5b3a717f498a4f0c7997fa9aa3d593ae9fb54d3202335ef2670a643a07"
-    sha256 cellar: :any, x86_64_linux:  "3f8e6709f320872a1599f13f7ef70d4b176cf1463a014f289f0fb0a63da1313b"
+    manifest_sha256 "f28aabe05064fface698401d86b9b0a69c7e812aaeca530d221d3a7506798a19"
+    sha256 cellar: :any, arm64_tahoe:   "4748982c7a9fffe2c50f4378c58b22876a91014f443c870f66cb9c453201e22d"
+    sha256 cellar: :any, arm64_sequoia: "9f4a9b133d764b466ca4add33839f60789e1e8fae7cf91ff15b77e7217d50619"
+    sha256 cellar: :any, arm64_linux:   "5fc43b99ceb56a1f74300d86372c7292ad516adfafbbf288326aa44be66e7905"
+    sha256 cellar: :any, x86_64_linux:  "ebb58c927a53dc77fde64e1373a69703213ba5d43ba8a60cb024a14eb266ff1e"
   end
 
   depends_on "cmake" => :build
@@ -32,8 +32,8 @@ class Autolith < Formula
   end
 
   resource "sbcl-source" do
-    url "https://downloads.sourceforge.net/project/sbcl/sbcl/2.6.6/sbcl-2.6.6-source.tar.bz2"
-    sha256 "a65a7a30812aaf54925d1192b9b9e810f527c79911c6000b7548105aef7da34b"
+    url "https://downloads.sourceforge.net/project/sbcl/sbcl/2.6.10/sbcl-2.6.10-source.tar.bz2"
+    sha256 "c23eac1d0aa9ae0add7eb741f3c91b816f5ce216147f37b99da1578e5261b17c"
   end
 
   resource "qlot" do
@@ -62,13 +62,13 @@ class Autolith < Formula
   end
 
   resource "cl-skills" do
-    url "https://github.com/lambda-symbolics/cl-skills/archive/cd66f1016fb6515d6170ab2e8ca9198a15855d8d.tar.gz"
-    sha256 "8126a36820f417cc107fefd067ee749d3943e94c66d2be4e03dfeedbee6df2e2"
+    url "https://github.com/lambda-symbolics/cl-skills/archive/271001e103dc8134092fb890cb490ac98fc5889c.tar.gz"
+    sha256 "a302b8c754af04c58cfcc25cb0fae5d5f2e40a495876813cd48b9ff42576e86e"
   end
 
   resource "image-daemon" do
-    url "https://github.com/lambda-symbolics/image-daemon/archive/52e48c219eb22ca7a3740cb9565ef5cf68c21b6c.tar.gz"
-    sha256 "f65167545096a10fdcaf8c1fb082edab512be26e02aeb21ee31c4e494fb1da87"
+    url "https://github.com/lambda-symbolics/image-daemon/archive/dc59d530dceb7e117828005db0d35ecd339c3217.tar.gz"
+    sha256 "1779d00ce4d9bb74f6fb92995621b84f809eec21632aec58d38201566da7fc22"
 
     # Keep the runtime and message API's package exports idempotent.
     patch do
