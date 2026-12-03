@@ -2,17 +2,18 @@ class Cf2pulumi < Formula
   desc "Convert CloudFormation Templates to Pulumi programs"
   homepage "https://github.com/pulumi/pulumi-aws-native"
   url "https://github.com/pulumi/pulumi-aws-native.git",
-      tag:      "v1.86.0",
-      revision: "19e2d2ab52156cacdc983d9ab8f3cee392ba3561"
+      tag:      "v1.87.0",
+      revision: "36fd19eada57510c23a5ebb92ed9f2d755505cc5"
   license "Apache-2.0"
   head "https://github.com/pulumi/pulumi-aws-native.git", branch: "master"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "409723f60f0ac65a9935741e287d5d8a525f6518467fa97944239e82f0b08974"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "1fa2b0393571d2bd75e0c2f3443a6acf6ad74c01c8b86c0543070f8643632a9f"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "d4c5897f5a53c10374314f4f3854041e814ee7c9144cbdfdcde83d1b1e735df2"
-    sha256 cellar: :any,                 x86_64_linux:  "f870f26a7b3be09a8e7145deadc107a0117fa8faf0b9dde8c57681e934c45733"
+    manifest_sha256 "527d51deb621bec3eba6348a4f95cbb7eae937727e5f5b1b5fdc0431ddc4a9da"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "524950ea1c7cf2ee92e4d090d537e3a1a968e1172fa9d2bb9ff5bf136124ae13"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e810092be482737285f5999f488b477e29a1b8382f1c4f58d4f66cea899dfaa5"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "6ddbfa4e81dda2e16705ef57982f008ef55c5ae502c097ad39240930e3e9adb9"
+    sha256 cellar: :any,                 x86_64_linux:  "6eece248b3ba879f485214ae3406db6e02045576be933a7692c22187ef21f345"
   end
 
   depends_on "go" => :build
