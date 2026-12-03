@@ -1,0 +1,22 @@
+.github/scripts/pr-pull-sweep.js
+  h_9df9c32c3f321d 14-16,31-32,50-51,78,85-100,109-111
+.github/scripts/pr-pull-sweep.test.js
+  h_9df9c32c3f321d 128-130,134-140,147,155,165-166,170-197
+.github/scripts/publish-validation.test.js
+  h_9df9c32c3f321d 105,199,226-229,253,264-265,496-507
+.github/workflows/publish.yml
+  h_9df9c32c3f321d 16-19,572-574
+AGENTS.md
+  h_9df9c32c3f321d 306
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "244839fe91e8e5fde7e8a43f94a780087d7a10d4",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
