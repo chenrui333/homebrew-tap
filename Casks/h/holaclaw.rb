@@ -7,8 +7,8 @@ cask "holaclaw" do
   desc "Personal local-first AI assistants"
   homepage "https://holaclaw.ai/"
 
-  depends_on macos: :ventura
   depends_on arch: :arm64
+  depends_on macos: :ventura
 
   app "holaclaw.app"
 
