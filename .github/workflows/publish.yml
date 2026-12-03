@@ -33,6 +33,9 @@ jobs:
         github.event.pull_request.state == 'open' &&
         !github.event.pull_request.draft))
     runs-on: ubuntu-latest
+    # Publications finish within about 15 minutes. Cap a hung run so it cannot hold the
+    # repository-wide brew-pr-pull queue for the six-hour default.
+    timeout-minutes: 60
     env:
       PR: ${{ inputs.pr_number || github.event.pull_request.number }}
       PUBLISHED_HEAD_CONTEXT: homebrew-tap/published-bottle-head
