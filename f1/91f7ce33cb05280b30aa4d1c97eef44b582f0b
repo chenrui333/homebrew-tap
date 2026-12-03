@@ -1,0 +1,16 @@
+.github/scripts/formula-metadata-recovery.test.js
+  h_9df9c32c3f321d 160-168
+.github/workflows/generated-maintenance-merge.yml
+  h_9df9c32c3f321d 14-22,35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f191f7ce33cb05280b30aa4d1c97eef44b582f0b",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
