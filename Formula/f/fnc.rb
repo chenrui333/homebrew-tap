@@ -4,6 +4,7 @@ class Fnc < Formula
   url "https://fnc.sh/uv/dl/fnc-0.18.tar.gz"
   sha256 "49f94c67e00213440d84f3b09bcf75850f9b6e8d8721856d68f4596c49cec780"
   license "ISC"
+  revision 1
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
@@ -16,7 +17,10 @@ class Fnc < Formula
   end
 
   uses_from_macos "ncurses"
-  uses_from_macos "zlib"
+
+  on_linux do
+    depends_on "zlib-ng-compat"
+  end
 
   deny_network_access!
 
