@@ -15,6 +15,7 @@ class Bearer < Formula
 
   depends_on "go" => :build
 
+  # The scan test spawns worker processes that the CLI reaches over loopback HTTP.
   allow_network_access! :test
 
   def fetch
