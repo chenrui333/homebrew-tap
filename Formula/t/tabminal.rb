@@ -1,16 +1,17 @@
 class Tabminal < Formula
   desc "Cloud-Native, Proactive AI Integrated Terminal works in modern browsers"
   homepage "https://github.com/Leask/Tabminal"
-  url "https://registry.npmjs.org/tabminal/-/tabminal-3.0.42.tgz"
-  sha256 "818d32e685945e9ebfdd62c524339987ae96b801d97b08b2c784f40edf309107"
+  url "https://registry.npmjs.org/tabminal/-/tabminal-3.0.43.tgz"
+  sha256 "00757fdcd41c157de6397064fbab0320b88b8d62e5e8f234dbd1d2d67e386b67"
   license "MIT"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "56bb91c0b2dd9d739c49971ab8da275b5cfb3433e6d76e2a6b1ae5a484d7227c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "56bb91c0b2dd9d739c49971ab8da275b5cfb3433e6d76e2a6b1ae5a484d7227c"
-    sha256 cellar: :any,                 arm64_linux:   "08e54df0a66a9194bc2f3b0aa387dc2f4dda4825ce93eda1f216d49cda9b975b"
-    sha256 cellar: :any,                 x86_64_linux:  "a69da99c78773dbd56f8ef794307e9e00f1b7a82370a27847abfef2f9d22f260"
+    manifest_sha256 "da0d779e9d208ad30731229e6bc164404b3b57ee3ca0022b544dabea71a54bed"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f903b4d26df3a16d502a62e564cc2dcd91a2f40879a99f1b9afcc79f3c2f7062"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "f903b4d26df3a16d502a62e564cc2dcd91a2f40879a99f1b9afcc79f3c2f7062"
+    sha256 cellar: :any,                 arm64_linux:   "42550b246ec8444df23444f535db1ade24523fb25eee4bec4ecc787a298a278d"
+    sha256 cellar: :any,                 x86_64_linux:  "1bd8fc4861c629997ae86e7779f12c45d4be6ca5c4f06dcf114156ede8cbbd9c"
   end
 
   depends_on "node"
