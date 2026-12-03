@@ -6,6 +6,11 @@ class DeckcraftCli < Formula
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/storytold/deckcraft.git", branch: "main"
 
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
+
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
     manifest_sha256 "8248b1a89c61c68a80a548704fc01db435b4e84fa054d75b155129e683394d96"
