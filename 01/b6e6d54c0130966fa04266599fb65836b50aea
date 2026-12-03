@@ -1,0 +1,14 @@
+Formula/f/fdir.rb
+  h_9df9c32c3f321d 11-16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "01b6e6d54c0130966fa04266599fb65836b50aea",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
