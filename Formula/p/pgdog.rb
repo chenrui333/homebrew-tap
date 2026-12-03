@@ -1,18 +1,18 @@
 class Pgdog < Formula
   desc "Automatic sharding for PostgreSQL"
   homepage "https://pgdog.dev/"
-  url "https://github.com/pgdogdev/pgdog/archive/refs/tags/v0.1.66.tar.gz"
-  sha256 "c91a93af3ac49233bca54d62cc0b4b9cf6a8dad46fd314126a56eb38cf3fb600"
+  url "https://github.com/pgdogdev/pgdog/archive/refs/tags/v0.1.67.tar.gz"
+  sha256 "28f925d9def38c34360818dbde0990cb65bf9e81accb07d359735a57f3ec237d"
   license "AGPL-3.0-only"
   head "https://github.com/pgdogdev/pgdog.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "0131c62557a83319ba3aa88414386bccf30a9a5eaef471c3e1ff2befa3763cf1"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f70beae074b911ed73b3c0d8d032668ebd7e43eed99e64ba493bd64068c51ecf"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "49dec517315fd482d5d76310ba643388f3033393825825a9bed7e2c9591a53d0"
-    sha256 cellar: :any,                 arm64_linux:   "00eb74f938bf98479a16acf9a6b342f8b991c8246d8ad7a6719e3acf5b1376bc"
-    sha256 cellar: :any,                 x86_64_linux:  "ec5e290b8e3d0e813ab64d6dc03ade5f26c3fdf00effdbc608646a9c49dbcf7d"
+    manifest_sha256 "64d52f790d07aa9c651b40110f3f63d05688798d46c1cde06816259ea43076fa"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "89a107b23ff06bbdb2c1674c92890c4e72b020969e8d63d4a592f1fe4c8992fc"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "67bb86d5d5da6fedafbb746edb14a581c49e19b1057380726cdda2e5cdafd4a8"
+    sha256 cellar: :any,                 arm64_linux:   "81564c82f246e459ce5d61d438b2817765aca150b3c79e0c2b39993d01d8a9e6"
+    sha256 cellar: :any,                 x86_64_linux:  "84b3a5f81d4a53e08a990086e403a8b0b1422884b7c01d21af0c64fe9facc479"
   end
 
   depends_on "cmake" => :build
