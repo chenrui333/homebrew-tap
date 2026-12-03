@@ -4,6 +4,7 @@ class Gommit < Formula
   url "https://github.com/antham/gommit/archive/refs/tags/v2.13.0.tar.gz"
   sha256 "8050eaef69f5729bd9000855859a60b7d6403db30d1e9ca7776034428ab1e873"
   license "Apache-2.0"
+  revision 1
   head "https://github.com/antham/gommit.git", branch: "master"
 
   bottle do
@@ -24,7 +25,7 @@ class Gommit < Formula
   end
 
   def install
-    system "go", "build", *std_go_args(ldflags: "-X gommit.appVersion=#{version}")
+    system "go", "build", *std_go_args(ldflags: "-s -w -X github.com/antham/gommit/gommit.appVersion=#{version}")
 
     generate_completions_from_executable(bin/"gommit", shell_parameter_format: :cobra)
   end
@@ -35,10 +36,18 @@ class Gommit < Formula
       exclude-merge-commits=true
       check-summary-length=true
       summary-length=72
+
+      [matchers]
+      simple=".+? : [a-z0-9].+"
+
+      [examples]
+      a_simple_commit="module : a commit message"
     TOML
 
-    system bin/"gommit", "check"
+    assert_match version.to_s, shell_output("#{bin}/gommit version")
+    assert_match "Everything is ok", shell_output("#{bin}/gommit check message 'brew : test commit'")
 
-    system bin/"gommit", "version"
+    output = shell_output("#{bin}/gommit check message invalid", 1)
+    assert_match "no template match commit message", output
   end
 end
