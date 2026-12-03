@@ -1,17 +1,17 @@
 class Ktx < Formula
   desc "Executable context layer for data and analytics agents"
   homepage "https://github.com/Kaelio/ktx"
-  url "https://registry.npmjs.org/@kaelio/ktx/-/ktx-0.16.0.tgz"
-  sha256 "18bdbb165b90ee8c9e9d4d843e26d22451168db10353481b079fd8c01886dea3"
+  url "https://registry.npmjs.org/@kaelio/ktx/-/ktx-0.17.0.tgz"
+  sha256 "508e6f2aa9312767f1e5c029b776cb18031c1a742aa656a611a0b8696d5982b0"
   license "Apache-2.0"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256               arm64_tahoe:   "3a650c626e234ca20d3181379ce4d6f748c7f2cbdd385f3d8b165ddba64188a7"
-    sha256               arm64_sequoia: "3a650c626e234ca20d3181379ce4d6f748c7f2cbdd385f3d8b165ddba64188a7"
-    sha256 cellar: :any, arm64_linux:   "0f2e7feabba225fef198b5801a82ae251a9c9fb64fa4f69ee874943efc2e36d7"
-    sha256 cellar: :any, x86_64_linux:  "4a0294aedfd2dadfe5140e98e16ffa7594f3986844224d25216ce55151f9bdce"
+    manifest_sha256 "87573f57cdca898b231347fe4a08254fd10538d3a028d7d1c9302eb3b94f19ed"
+    sha256               arm64_tahoe:   "fe3a38dae206d039296ec348e68e81ac00e2aaaf1f51614b8d4c2b14974ecda8"
+    sha256               arm64_sequoia: "3b3202d95f24433601ce5408736854f394e244ee5468e0c2d28b855c95b3b3af"
+    sha256 cellar: :any, arm64_linux:   "7541237e344425717bbce312259d25c1fd35e27466b6bb97aad0269193676cd3"
+    sha256 cellar: :any, x86_64_linux:  "4b06a50129998ba2299b132f76a03dc0daeed0b7f8beec79e57cf488dc7d3365"
   end
 
   depends_on "node"
