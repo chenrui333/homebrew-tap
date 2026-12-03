@@ -2,8 +2,8 @@ class Cf2pulumi < Formula
   desc "Convert CloudFormation Templates to Pulumi programs"
   homepage "https://github.com/pulumi/pulumi-aws-native"
   url "https://github.com/pulumi/pulumi-aws-native.git",
-      tag:      "v1.87.0",
-      revision: "36fd19eada57510c23a5ebb92ed9f2d755505cc5"
+      tag:      "v1.88.0",
+      revision: "b2a105755d63cf0bae947743ec45539c35520844"
   license "Apache-2.0"
   head "https://github.com/pulumi/pulumi-aws-native.git", branch: "master"
 
