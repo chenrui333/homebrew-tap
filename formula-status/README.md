@@ -91,7 +91,7 @@ The `justfile` provides convenient shortcuts for common operations:
 - `just status` - Generate metadata report
 - `just status-verbose` - Generate with verbose logging
 - `just status-refresh` - Refresh git stats cache
-- `just status-workers N` - Use N parallel workers (default: 20)
+- `just status-workers N` - Use N parallel workers (default: 10)
 
 ### Background Execution
 - `just status-background` - Run in background with logging
@@ -230,7 +230,7 @@ All requirements are pre-installed in the GitHub Actions environment.
 - Check process with `just status-check`
 
 **Permission errors**:
-- Ensure script is executable: `chmod +x scripts/generate_formula_status.py`
+- Ensure script is executable: `chmod +x formula-status/generate_formula_status.py`
 - Ensure `gh` CLI is authenticated
 
 ### Verbose Mode
@@ -240,7 +240,7 @@ Enable verbose output to see detailed progress:
 ```bash
 just status-verbose
 # or
-python3 scripts/generate_formula_status.py --verbose
+python3 formula-status/generate_formula_status.py --verbose
 ```
 
 ## Integration with Other Tools
@@ -254,7 +254,7 @@ Add to `.pre-commit-config.yaml`:
   hooks:
     - id: formula-status
       name: Update formula status
-      entry: python3 scripts/generate_formula_status.py
+      entry: python3 formula-status/generate_formula_status.py
       language: system
       pass_filenames: false
       always_run: false  # Only run manually
@@ -291,7 +291,7 @@ To improve the metadata system:
 3. **Improve caching**: Extend cache schema
 4. **Add metadata**: Track additional formula fields
 
-See `scripts/generate_formula_status.py` for implementation details.
+See `formula-status/generate_formula_status.py` for implementation details.
 
 ## Future Enhancements
 
