@@ -42,7 +42,9 @@ function reply(key, fallback) {
   if (value && value._raw !== undefined) { process.stdout.write(value._raw); return }
   console.log(JSON.stringify(value))
 }
-if (args[0] === "pr" && args[1] === "edit") {
+if (args[0] === "pr" && args[1] === "checkout") {
+  appendFileSync(root + "/effects", "checkout\\n")
+} else if (args[0] === "pr" && args[1] === "edit") {
   if (args[args.indexOf("--add-label") + 1] === "in progress") {
     if (data.reviewHoldError) { console.error("fixture hold unavailable"); process.exit(1) }
     appendFileSync(root + "/effects", "review-hold\\n")
@@ -84,7 +86,9 @@ const root = process.env.PUBLISH_TEST_DIR
 const data = JSON.parse(readFileSync(root + "/fixture.json"))
 const state = JSON.parse(readFileSync(root + "/state.json"))
 const args = process.argv.slice(2)
-if (args.includes("ls-remote")) console.log((data.branchHead || (state.pushed ? data.pushedSha : data.pr.head.sha)) + "\\trefs/heads/network-sandbox/example")
+if (args.includes("ls-remote") && args.at(-1).startsWith("refs/pull/") && data.pullRefHead !== undefined) {
+  if (data.pullRefHead) console.log(data.pullRefHead + "\\t" + args.at(-1))
+} else if (args.includes("ls-remote")) console.log((data.branchHead || (state.pushed ? data.pushedSha : data.pr.head.sha)) + "\\trefs/heads/network-sandbox/example")
 else if (args.includes("rev-parse")) console.log(state.uploaded ? data.pushedSha : data.pr.head.sha)
 else if (args.includes("--show-current")) console.log(data.pr.head.ref)
 else if (args.includes("push")) {
@@ -855,6 +859,30 @@ test("a branch ref that disagrees with the source head prevents upload", () => {
   assert.notEqual(result.status, 0, result.stderr + result.stdout)
   assert.deepEqual(result.effects, ["pull"])
 })
+
+const checkout = options => publicationFixture(bottlePr, options, run => {
+  const admitted = run("Validate PR")
+  return admitted.status === 0 ? run("Checkout PR branch") : admitted
+})
+
+test("checkout accepts a lost refs/pull head while the same-repository branch matches the source head", () => {
+  const result = checkout({pullRefHead: ""})
+  assert.equal(result.status, 0, result.stderr + result.stdout)
+  assert.deepEqual(result.effects, ["checkout"])
+  assert.match(result.stdout, /::warning::refs\/pull\/11999\/head is missing/)
+})
+
+for (const [name, options] of [
+  ["a refs/pull head that moved off the source head", {pullRefHead: sourceSha}],
+  ["a lost refs/pull head whose branch moved off the source head", {pullRefHead: "", branchHead: sourceSha}],
+  ["a branch that moved while refs/pull still lags on the source head", {pullRefHead: headSha, branchHead: sourceSha}],
+]) {
+  test(`checkout rejects ${name}`, () => {
+    const result = checkout(options)
+    assert.equal(result.status, 1, result.stderr + result.stdout)
+    assert.match(result.stdout, /Unexpected change in target branch/)
+  })
+}
 
 test("a hold added to an already-published head prevents reconciliation mutations", () => {
   const result = publish(bottlePr, {statuses: {[headSha]: [publishedStatus()]}, responses: {

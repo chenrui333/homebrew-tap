@@ -393,16 +393,26 @@ jobs:
           gh pr checkout "$PR" --repo "$GITHUB_REPOSITORY"
 
           local_git_head="$(git rev-parse HEAD)"
-          remote_git_head="$(git ls-remote origin "pull/$PR/head" | cut -f1)"
+          remote_git_head="$(git ls-remote origin "refs/heads/$HEAD_BRANCH" | cut -f1)"
+          remote_pr_head="$(git ls-remote origin "refs/pull/$PR/head" | cut -f1)"
           local_branch="$(git branch --show-current)"
+
+          # GitHub can lose refs/pull/<N>/head while the PR API and its same-repository branch still
+          # agree. Only a ref that exists and disagrees means the PR head moved.
+          if [[ -z "$remote_pr_head" ]]; then
+            echo "::warning::refs/pull/$PR/head is missing; relying on refs/heads/$HEAD_BRANCH."
+            remote_pr_head="$remote_git_head"
+          fi
 
           if [[ "$local_git_head" != "$EXPECTED_HEAD" ||
                 "$remote_git_head" != "$EXPECTED_HEAD" ||
+                "$remote_pr_head" != "$EXPECTED_HEAD" ||
                 "$local_branch" != "$HEAD_BRANCH" ]]; then
             echo "::error::Unexpected change in target branch."
             echo "::error::Expected SHA1    $EXPECTED_HEAD"
             echo "::error::Checked out SHA1 $local_git_head"
-            echo "::error::PR branch SHA1   $remote_git_head"
+            echo "::error::Branch SHA1      $remote_git_head"
+            echo "::error::PR ref SHA1      $remote_pr_head"
             echo "::error::Checked out branch $local_branch"
             exit 1
           fi
