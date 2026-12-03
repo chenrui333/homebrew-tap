@@ -6,6 +6,11 @@ class FigcraftCli < Formula
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/storytold/figcraft.git", branch: "main"
 
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
+
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
     manifest_sha256 "7a6e2170ccd992bbd0e1d62830d861859666a2517935c02eb06c6daa55117fdd"
