@@ -1,8 +1,8 @@
 class Sonarqube < Formula
   desc "Manage code quality"
   homepage "https://www.sonarsource.com/products/sonarqube/"
-  url "https://binaries.sonarsource.com/Distribution/sonarqube/sonarqube-26.11.0.134175.zip"
-  sha256 "bc18bf0f9faed6d27c9668a89ab86c84b22edeccb1050fbebb9d323bd506e7dc"
+  url "https://binaries.sonarsource.com/Distribution/sonarqube/sonarqube-26.12.0.136340.zip"
+  sha256 "a434efb0be39926f8a50d0c06180e9746eb532f48a3e1077434ed0564b8a92ce"
   license "LGPL-3.0-or-later"
 
   livecheck do
@@ -12,11 +12,11 @@ class Sonarqube < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "c1b935e8600bcc93bc06b8d1bfb85c9dc77e7c70d20d999314a741bbfa61057b"
-    sha256 cellar: :any,                 arm64_tahoe:   "7ff207c3f0d9804a5ac23b492c787e9ded737435e438b634c34df815949ca909"
-    sha256 cellar: :any,                 arm64_sequoia: "7ff207c3f0d9804a5ac23b492c787e9ded737435e438b634c34df815949ca909"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "d4b75549fbfdc454dc1ae27584b542c38b24ef9d5c30ed8774ed56ee18587f7b"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "b4e038e793b966e7153cb1978992eedb703065372922ca45384d5a2e9bfa60bd"
+    manifest_sha256 "3b064586341fcefbd2cc6401986de84a6af6ba4be371c44748c56ab19e5eb114"
+    sha256 cellar: :any,                 arm64_tahoe:   "b32cda95a9b5c460c884dd931668ab4f5e028cc1e73519d912f01776cd61ed05"
+    sha256 cellar: :any,                 arm64_sequoia: "b32cda95a9b5c460c884dd931668ab4f5e028cc1e73519d912f01776cd61ed05"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "8524559c629bb926b818bca95facb5d7df98a3be58fb1531e6686cb82db8d891"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "92eb91cb32ff899ac2c20901159ff96aa67e447e0ab577eeb33ac5d06c844e4a"
   end
 
   depends_on "openjdk@21"
