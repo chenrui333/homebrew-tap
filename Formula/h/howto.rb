@@ -28,7 +28,11 @@ class Howto < Formula
 
     assert_match "no command to run", shell_output("#{bin}/howto -run 2>&1", 1)
 
-    config_dir = OS.mac? ? testpath/"Library/Application Support" : testpath/".config"
+    config_dir = if OS.mac?
+      testpath/"Library/Application Support"
+    else
+      testpath/".config"
+    end
     history_path = config_dir/"howto/howto-history.json"
     history_path.atomic_write(["Calculate six times seven", "printf '%s' $((6 * 7))"].to_json)
     assert_match "\n42\n", shell_output("#{bin}/howto -run")

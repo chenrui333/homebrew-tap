@@ -33,12 +33,6 @@ class Zookeeper < Formula
   # Maven resolves plugins and artifacts for the full-build profile during packaging; go-offline does not cover them.
   allow_network_access! :build
 
-  def default_zk_env
-    <<~EOS
-      [ -z "$ZOOCFGDIR" ] && export ZOOCFGDIR="#{pkgetc}"
-    EOS
-  end
-
   def install
     system "mvn", "install", "-Pfull-build", "-DskipTests"
 
@@ -68,7 +62,9 @@ class Zookeeper < Formula
       EOS
     end
 
-    (buildpath/"defaults").write(default_zk_env)
+    (buildpath/"defaults").write <<~EOS
+      [ -z "$ZOOCFGDIR" ] && export ZOOCFGDIR="#{pkgetc}"
+    EOS
     cp "conf/logback.xml", "logback.xml"
     cp "conf/zoo_sample.cfg", "conf/zoo.cfg"
     inreplace "conf/zoo.cfg",

@@ -108,8 +108,7 @@ class MinimaxCode < Formula
     end
     libexec.install "dist", "node_modules", "packages", "third_party", "package.json",
                     "LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md"
-    %w[mcode mcode-tools].each do |command|
-      entrypoint = (command == "mcode") ? "cli.js" : "mcode-tools.js"
+    { "mcode" => "cli.js", "mcode-tools" => "mcode-tools.js" }.each do |command, entrypoint|
       (bin/command).write <<~SH
         #!/bin/bash
         exec "#{formula_opt_bin("node")}/node" "#{libexec}/dist/#{entrypoint}" "$@"

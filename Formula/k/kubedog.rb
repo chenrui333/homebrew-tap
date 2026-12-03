@@ -1,5 +1,6 @@
 # NOTE: Kubedog also includes a CLI, however it provides a minimal interface to access library functions.
-# CLI was created to check library features and for debug purposes. Currently, we have no plans on further improvement of CLI.
+# CLI was created to check library features and for debug purposes.
+# Currently, we have no plans on further improvement of CLI.
 
 class Kubedog < Formula
   desc "Watch and follow Kubernetes resources in CI/CD deploy pipelines"

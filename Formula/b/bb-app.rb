@@ -41,7 +41,12 @@ class BbApp < Formula
       system formula_opt_bin("pnpm")/"pnpm", "install", "--frozen-lockfile", "--ignore-scripts"
       system formula_opt_bin("pnpm")/"pnpm", "run", "bb-app:prepare"
     end
-    cd(build.head? ? buildpath/"packages/bb-app" : buildpath) do
+    package_dir = if build.head?
+      buildpath/"packages/bb-app"
+    else
+      buildpath
+    end
+    cd package_dir do
       package = JSON.parse(Pathname("package.json").read)
       package.delete("devDependencies")
       Pathname("package.json").atomic_write(JSON.generate(package))

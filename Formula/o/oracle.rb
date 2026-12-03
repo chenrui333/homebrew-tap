@@ -60,7 +60,7 @@ class Oracle < Formula
                          "terminal-notifier.app/Contents/MacOS/terminal-notifier' )"
       inreplace "#{toasted_notifier}/notifiers/notificationcenter.js",
                 bundled_notifier,
-                "'#{formula_opt_bin("terminal-notifier")/"terminal-notifier"}'"
+                "'#{formula_opt_bin("terminal-notifier")}/terminal-notifier'"
     end
     rm_r "#{toasted_notifier}/vendor"
 

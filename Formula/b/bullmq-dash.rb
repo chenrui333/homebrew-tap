@@ -53,7 +53,7 @@ class BullmqDash < Formula
           addNativeAudioDependencies(b, lib, target, macos_sdk_path);
         ZIG
         system "zig", "build", "-Doptimize=ReleaseFast"
-        library = "libopentui.#{OS.mac? ? "dylib" : "so"}"
+        library = shared_library("libopentui")
         rm native_package/library
         native_package.install Dir["lib/*/#{library}"]
       end

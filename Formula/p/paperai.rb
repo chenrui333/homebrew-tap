@@ -901,13 +901,17 @@ class Paperai < Formula
     # Keep the upstream SWIG distribution and its genuine native SDK. Route its
     # unchanged ExternalProjects to checksum-verified source archives for offline builds.
     resource("swig").stage do
+      swig_pcre2_archive = resource("swig-pcre2").cached_download
+      swig_source = resource("swig-source")
+      swig_source_archive = swig_source.cached_download
+      swig_source_checksum = swig_source.checksum
       inreplace "CMakeLists.txt",
                 'URL "https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.45/pcre2-10.45.zip"',
-                "URL \"#{resource("swig-pcre2").cached_download}\""
+                "URL \"#{swig_pcre2_archive}\""
       inreplace "CMakeLists.txt",
                 'URL "https://github.com/swig/swig/archive/refs/tags/v${SWIG_VERSION}.tar.gz"',
-                "URL \"#{resource("swig-source").cached_download}\"\n      " \
-                "URL_HASH \"SHA256=#{resource("swig-source").checksum}\""
+                "URL \"#{swig_source_archive}\"\n      " \
+                "URL_HASH \"SHA256=#{swig_source_checksum}\""
       venv.pip_install Pathname.pwd, build_isolation: false
     end
     system libexec/"bin/swig", "-version"
@@ -986,12 +990,12 @@ class Paperai < Formula
       inreplace "src/args.cc", "#include <stdexcept>", "#include <stdexcept>\n#include <cstdint>"
       venv.pip_install Pathname.pwd, build_isolation: false
     end
-    %w[ggml-py llama-cpp-python].each do |name|
-      package = (name == "ggml-py") ? "ggml" : "llama_cpp"
+    { "ggml-py" => "ggml", "llama-cpp-python" => "llama_cpp" }.each do |name, package|
       rpath = OS.mac? ? "@loader_path" : "$ORIGIN"
+      metal = OS.mac? ? "ON" : "OFF"
       # Keep the two different GGML builds isolated and relocate every shared target, including llama-common.
       with_env(CMAKE_ARGS: "-DGGML_NATIVE=OFF -DGGML_CCACHE=OFF -DGGML_BLAS=ON " \
-                           "-DGGML_BLAS_VENDOR=OpenBLAS -DGGML_METAL=#{OS.mac? ? "ON" : "OFF"} " \
+                           "-DGGML_BLAS_VENDOR=OpenBLAS -DGGML_METAL=#{metal} " \
                            "-DCMAKE_INSTALL_LIBDIR=#{package}/lib -DCMAKE_INSTALL_RPATH=#{rpath}") do
         venv.pip_install resource(name), build_isolation: false
       end
@@ -1016,7 +1020,9 @@ class Paperai < Formula
     resource("sqlite-vec").stage do
       extension_root = Pathname.pwd
       resource("sqlite-vec-amalgamation").stage { extension_root.install "sqlite-vec.h" }
-      platform = "#{OS.mac? ? "macos" : "linux"}-#{Hardware::CPU.arm64? ? "aarch64" : "x86_64"}"
+      platform_os = OS.mac? ? "macos" : "linux"
+      platform_arch = Hardware::CPU.arm64? ? "aarch64" : "x86_64"
+      platform = "#{platform_os}-#{platform_arch}"
       prefix = "dist/#{platform}"
       cflags = "#{ENV.cflags} -I#{formula_opt_include("sqlite")}"
       cflags += if OS.mac?

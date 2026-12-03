@@ -38,7 +38,8 @@ class Agentmako < Formula
     bin.install_symlink libexec.glob("bin/*")
 
     # Remove prebuilds for non-native platforms/architectures
-    native_prebuild = "#{OS.kernel_name.downcase}-#{Hardware::CPU.intel? ? "x64" : "arm64"}"
+    native_arch = Hardware::CPU.intel? ? "x64" : "arm64"
+    native_prebuild = "#{OS.kernel_name.downcase}-#{native_arch}"
     libexec.glob("lib/node_modules/agentmako/**/prebuilds/*").each do |dir|
       rm_r(dir) if dir.basename.to_s != native_prebuild
     end

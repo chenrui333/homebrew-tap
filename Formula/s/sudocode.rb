@@ -28,7 +28,7 @@ class Sudocode < Formula
   end
 
   def install
-    node_path = "#{formula_opt_bin("node@24")}:#{formula_opt_libexec("node@24")/"bin"}:" \
+    node_path = "#{formula_opt_bin("node@24")}:#{formula_opt_libexec("node@24")}/bin:" \
                 "#{formula_opt_bin("ripgrep")}:$PATH"
 
     ENV.prepend_path "PATH", formula_opt_bin("node@24")

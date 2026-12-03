@@ -27,7 +27,7 @@ class Beelzebub < Formula
   end
 
   test do
-    output = shell_output("#{bin/"beelzebub"} validate 2>&1")
+    output = shell_output("#{bin}/beelzebub validate 2>&1")
     assert_match "0 errors, 0 warnings", output
   end
 end

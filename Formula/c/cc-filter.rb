@@ -28,7 +28,7 @@ class CcFilter < Formula
   end
 
   test do
-    assert_match version.to_s, shell_output("#{bin/"cc-filter"} --version")
+    assert_match version.to_s, shell_output("#{bin}/cc-filter --version")
 
     output = pipe_output(bin/"cc-filter", "API_KEY=secret123\n", 0)
     assert_match "API_KEY=***FILTERED***", output

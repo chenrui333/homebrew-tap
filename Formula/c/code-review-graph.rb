@@ -442,7 +442,8 @@ class CodeReviewGraph < Formula
 
     venv = virtualenv_create(libexec, "python3.14")
     watchfiles_site_packages = Language::Python.site_packages(formula_opt_libexec("watchfiles")/"bin/python3")
-    pth_contents = "import site; site.addsitedir('#{formula_opt_libexec("watchfiles")/watchfiles_site_packages}')\n"
+    watchfiles_site_dir = formula_opt_libexec("watchfiles")/watchfiles_site_packages
+    pth_contents = "import site; site.addsitedir('#{watchfiles_site_dir}')\n"
     (venv.site_packages/"homebrew-watchfiles.pth").write pth_contents
 
     build_resources.each { |name| venv.pip_install resource(name), build_isolation: false }

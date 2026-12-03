@@ -46,7 +46,7 @@ class Hazelnut < Formula
 
       [rule.action]
       type = "move"
-      destination = "#{testpath/"PDFs"}"
+      destination = "#{testpath}/PDFs"
     TOML
 
     output = shell_output("#{bin}/hazelnut check --config #{config}")

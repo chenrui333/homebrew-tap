@@ -400,7 +400,7 @@ class MlxVlm < Formula
     venv.pip_install_and_link buildpath, build_isolation: false
 
     mlx_lm_site_packages = Language::Python.site_packages(venv.root/"bin/python3")
-    pth_contents = "import site; site.addsitedir('#{formula_opt_libexec("mlx-lm")/mlx_lm_site_packages}')\n"
+    pth_contents = "import site; site.addsitedir('#{formula_opt_libexec("mlx-lm")}/#{mlx_lm_site_packages}')\n"
     (venv.site_packages/"homebrew-mlx-lm.pth").write pth_contents
 
     unsupported_bins = [bin/"mlx_vlm.chat_ui", libexec/"bin/mlx_vlm.chat_ui"].select(&:exist?)

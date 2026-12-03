@@ -571,6 +571,7 @@ class Deepteam < Formula
     build_only = %w[build-setuptools-charset build-hatchling-openai build-cython-grpc uv-build]
                  .map { |name| resource(name) }
     expected_versions = (resources - build_only).to_h { |r| [r.name, r.version.to_s] }
+    pydantic_core_version = resource("pydantic-core").version.to_s
     (testpath/"consumer.py").write <<~PYTHON
       import importlib.machinery
       import importlib.metadata
@@ -589,7 +590,7 @@ class Deepteam < Formula
       for name, version in expected.items():
           assert Version(importlib.metadata.version(name)) == Version(version), name
       assert isinstance(pydantic_core._pydantic_core.__loader__, importlib.machinery.ExtensionFileLoader)
-      assert pydantic_core.__version__ == #{resource("pydantic-core").version.to_s.inspect}
+      assert pydantic_core.__version__ == #{pydantic_core_version.inspect}
       validator = SchemaValidator(core_schema.int_schema(gt=0))
       assert validator.validate_json(b"7") == 7
       try:

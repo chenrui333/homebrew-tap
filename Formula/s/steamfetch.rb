@@ -32,7 +32,7 @@ class Steamfetch < Formula
     system "cargo", "install", *std_cargo_args
 
     # Cargo 1.100 changed the package/hash layout of intermediate build directories.
-    steam_api = buildpath.glob("target/**/libsteam_api.#{OS.mac? ? "dylib" : "so"}").first
+    steam_api = buildpath.glob("target/**/#{shared_library("libsteam_api")}").first
     raise "libsteam_api artifact not found" if steam_api.nil?
 
     (lib/"steamfetch").install steam_api
@@ -52,10 +52,10 @@ class Steamfetch < Formula
   end
 
   test do
-    assert_match version.to_s, shell_output("#{bin/"steamfetch"} --version")
+    assert_match version.to_s, shell_output("#{bin}/steamfetch --version")
 
     ENV["NO_COLOR"] = "1"
-    output = shell_output("#{bin/"steamfetch"} --demo")
+    output = shell_output("#{bin}/steamfetch --demo")
     assert_match "unhappychoice", output
   end
 end

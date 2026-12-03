@@ -21,7 +21,7 @@ class GhUnpushed < Formula
   end
 
   test do
-    assert_match version.to_s, shell_output("#{bin/"gh-unpushed"} --version")
+    assert_match version.to_s, shell_output("#{bin}/gh-unpushed --version")
 
     system "git", "init", "-b", "main"
     system "git", "config", "user.name", "Homebrew"

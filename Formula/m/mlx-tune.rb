@@ -443,7 +443,7 @@ class MlxTune < Formula
 
     # Process the provider's own .pth files, while keeping our resources first on sys.path.
     mlx_lm_site_packages = Language::Python.site_packages("python3.15")
-    pth_contents = "import site; site.addsitedir('#{formula_opt_libexec("mlx-lm")/mlx_lm_site_packages}')\n"
+    pth_contents = "import site; site.addsitedir('#{formula_opt_libexec("mlx-lm")}/#{mlx_lm_site_packages}')\n"
     (venv.site_packages/"homebrew-mlx-lm.pth").write pth_contents
 
     build_resources.each do |name|

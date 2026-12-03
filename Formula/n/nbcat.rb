@@ -244,7 +244,7 @@ class Nbcat < Formula
 
     assert_match version.to_s, shell_output("#{bin}/nbcat --version")
 
-    output = shell_output("#{bin}/nbcat #{testpath/"sample.ipynb"}")
+    output = shell_output("#{bin}/nbcat #{testpath}/sample.ipynb")
     assert_match "Sample Notebook", output
     assert_match "Notebook preview works.", output
     assert_match "hello from nbcat", output

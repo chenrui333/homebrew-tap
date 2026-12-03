@@ -32,7 +32,7 @@ class Markpdf < Formula
     assert_match version.to_s, shell_output("#{bin}/markpdf --version")
 
     output = shell_output("#{bin}/markpdf #{test_fixtures("test.pdf")} " \
-                          "WATERMARK #{testpath/"output.pdf"} --verbose")
+                          "WATERMARK #{testpath}/output.pdf --verbose")
     assert_match "Pdf version 1.6", output
     assert_path_exists testpath/"output.pdf"
   end

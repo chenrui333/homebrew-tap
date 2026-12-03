@@ -76,7 +76,7 @@ class GhRepoMan < Formula
     config = config_dir/"config.yml"
     config.write <<~YAML
       repos:
-        projects_dir: #{home/"projects"}
+        projects_dir: #{home}/projects
         per_user_dir: false
       integrations:
         post_clone:

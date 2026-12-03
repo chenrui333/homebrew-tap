@@ -94,7 +94,7 @@ class Deface < Formula
     venv.pip_install_and_link buildpath, build_isolation: false
 
     site_packages = Language::Python.site_packages(venv.root/"bin/python3")
-    pth_contents = "import site; site.addsitedir('#{formula_opt_libexec("scikit-image")/site_packages}')\n"
+    pth_contents = "import site; site.addsitedir('#{formula_opt_libexec("scikit-image")}/#{site_packages}')\n"
     (venv.site_packages/"homebrew-scikit-image.pth").write pth_contents
   end
 
