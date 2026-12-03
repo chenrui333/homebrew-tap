@@ -1,0 +1,14 @@
+Formula/a/az-tui.rb
+  h_9df9c32c3f321d 7,37-44
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "84658e344dbb4cd61bc9e986e916d9cb4409b2e2",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
