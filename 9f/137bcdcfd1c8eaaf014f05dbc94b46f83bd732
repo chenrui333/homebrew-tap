@@ -1,0 +1,14 @@
+.github/workflows/autobump-formula.yml
+  h_9df9c32c3f321d 122-125
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "9f137bcdcfd1c8eaaf014f05dbc94b46f83bd732",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
