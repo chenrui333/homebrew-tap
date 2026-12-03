@@ -4,6 +4,7 @@ class Tftargets < Formula
   url "https://github.com/takaishi/tftargets/archive/refs/tags/v0.0.11.tar.gz"
   sha256 "c7238483fd72bbfb760ffa72ca496500717abd323cc8c74af59cb429bf29f4d4"
   license "MIT"
+  revision 1
   head "https://github.com/takaishi/tftargets.git", branch: "main"
 
   bottle do
@@ -25,13 +26,30 @@ class Tftargets < Formula
   def install
     ldflags = %W[
       -s -w
-      -X github.com/takaishi/tftargets/cmd/tftargets.Version=#{version}
-      -X github.com/takaishi/tftargets/cmd/tftargets.Revision=#{tap.user}
+      -X github.com/takaishi/tftargets.Version=#{version}
+      -X github.com/takaishi/tftargets.Revision=#{tap.user}
     ]
     system "go", "build", *std_go_args(ldflags:), "./cmd/tftargets"
   end
 
   test do
-    system bin/"tftargets", "--version"
+    assert_match version.to_s, shell_output("#{bin}/tftargets --version")
+
+    terraform_block = <<~HCL
+      terraform {
+        required_version = ">= 1.0"
+      }
+    HCL
+    (testpath/"envs/dev/main.tf").write terraform_block
+    (testpath/"envs/prod/main.tf").write terraform_block
+
+    system "git", "init"
+    system "git", "config", "user.name", "BrewTestBot"
+    system "git", "config", "user.email", "test@brew.sh"
+    system "git", "add", "envs"
+    system "git", "commit", "-m", "init"
+    (testpath/"envs/dev/main.tf").append_lines "# changed"
+
+    assert_equal '["envs/dev"]', shell_output("#{bin}/tftargets --base-commit-sha HEAD")
   end
 end
