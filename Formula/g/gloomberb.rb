@@ -12,11 +12,11 @@ class Gloomberb < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "bafe2f09da232c63043403e9217ef81b4e2c49640843bc9689886d03cc1aff11"
-    sha256 arm64_tahoe:   "d0efbd5e536ee0fceaa4fdcfdd18b8e9e80d03b6552f4317f780393d9467ced2"
-    sha256 arm64_sequoia: "5f99b76a73cfad1dc4c22309868f8d70b977607c972d89a2853922280139f6a4"
-    sha256 arm64_linux:   "27c6a1eb80a4152bd697ae4a22f394e014fe427c7cdd41deff4f72e7693f175d"
-    sha256 x86_64_linux:  "81270098c9594bd10346ab5b4ce58b41d88b7043a977df788eff98a9052fd7a5"
+    manifest_sha256 "df292eff779165f4af31319b2c59e79d264001301bb7c268ff78c2746a3aa73f"
+    sha256 arm64_tahoe:   "4a78f55cf5b59bc4cc0f4bcdaeaec327a9ad5c8e5c91c1fef53a641c6b7c5b04"
+    sha256 arm64_sequoia: "8c34374b4c7616c632a36f392faef41bd7a3e31d9057b6ba2f2977dd6dd8c514"
+    sha256 arm64_linux:   "261c1dd1fd3c84551176907defe020381e7eb8ceb76f0bc7dd17c3b0c88589ce"
+    sha256 x86_64_linux:  "8131e23c7cd968775833daf96d20b3fd714c291a61f21147b526bcbb7c7766cb"
   end
 
   depends_on "bun" => :build
