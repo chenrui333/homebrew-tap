@@ -8,7 +8,7 @@ cask "guildly" do
   homepage "https://www.tryguildly.com/"
 
   depends_on arch: :arm64
-  depends_on macos: :big_sur
+  depends_on :macos
 
   app "Guildly.app"
 
