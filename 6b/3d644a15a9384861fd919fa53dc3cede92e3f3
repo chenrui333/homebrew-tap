@@ -1,0 +1,14 @@
+Formula/p/plannotator.rb
+  h_9df9c32c3f321d 34-35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "6b3d644a15a9384861fd919fa53dc3cede92e3f3",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
