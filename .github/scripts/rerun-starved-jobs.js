@@ -1,0 +1,91 @@
+const WORKFLOW_PATH = ".github/workflows/tests.yml"
+// GitHub cancels a queued job with this annotation when no hosted runner ever picked it up.
+const STARVED_ANNOTATION = /^The job was not acquired by Runner of type hosted even after multiple attempts/
+// Jobs that fail only because a job they need was cancelled.
+const DEPENDENT_JOBS = new Set(["formula-conclusion"])
+// Attempts 1 and 2 may be rerun, so a head gets at most two automatic reruns.
+const MAX_RERUN_ATTEMPT = 2
+
+function neverStarted(job) {
+  return job.conclusion === "cancelled" && !job.runner_id && !job.runner_name && (job.steps ?? []).length === 0
+}
+
+function runnerStarved(job, annotations) {
+  return neverStarted(job) && annotations.some(annotation =>
+    annotation.annotation_level === "failure" && STARVED_ANNOTATION.test(annotation.message ?? ""))
+}
+
+function classifyRun(run, jobs, annotationsByJob, repository) {
+  if (run.event !== "pull_request" || run.path !== WORKFLOW_PATH) {
+    return { rerun: false, reason: "not a pull request formula test run" }
+  }
+  if (run.repository?.full_name !== repository || run.head_repository?.full_name !== repository) {
+    return { rerun: false, reason: "head is not in this repository" }
+  }
+  if (run.status !== "completed" || run.conclusion !== "failure") {
+    return { rerun: false, reason: `run is ${run.status}/${run.conclusion}` }
+  }
+  if (!Number.isInteger(run.run_attempt) || run.run_attempt < 1 || run.run_attempt > MAX_RERUN_ATTEMPT) {
+    return { rerun: false, reason: `attempt ${run.run_attempt} is outside the automatic rerun budget` }
+  }
+  if (jobs.length === 0 || jobs.some(job => job.run_attempt !== run.run_attempt || job.status !== "completed")) {
+    return { rerun: false, reason: "job list is incomplete for this attempt" }
+  }
+
+  const unsuccessful = jobs.filter(job => !["success", "skipped"].includes(job.conclusion))
+  const starved = unsuccessful.filter(job => runnerStarved(job, annotationsByJob.get(job.id) ?? []))
+  if (starved.length === 0) return { rerun: false, reason: "no job was left without a runner" }
+
+  const other = unsuccessful.filter(job => !starved.includes(job) &&
+    !(job.conclusion === "failure" && DEPENDENT_JOBS.has(job.name)))
+  if (other.length > 0) {
+    return { rerun: false, reason: `other jobs did not succeed: ${other.map(job => job.name).join(", ")}` }
+  }
+
+  return { rerun: true, starved: starved.map(job => job.name) }
+}
+
+async function rerunStarvedJobs({ github, context, core }) {
+  const { owner, repo } = context.repo
+  const repository = `${owner}/${repo}`
+  const event = context.payload.workflow_run
+  const skip = reason => {
+    core.info(`Not rerunning run ${event.id}: ${reason}`)
+    return { rerun: false, reason }
+  }
+
+  // The event can be stale by the time this job starts; only the live attempt counts.
+  const { data: run } = await github.rest.actions.getWorkflowRun({ owner, repo, run_id: event.id })
+  if (run.run_attempt !== event.run_attempt) return skip("a newer attempt already exists")
+
+  const jobs = await github.paginate(github.rest.actions.listJobsForWorkflowRunAttempt, {
+    owner, repo, run_id: run.id, attempt_number: run.run_attempt, per_page: 100,
+  })
+  const annotationsByJob = new Map()
+  for (const job of jobs.filter(neverStarted)) {
+    annotationsByJob.set(job.id, await github.paginate(github.rest.checks.listAnnotations, {
+      owner, repo, check_run_id: job.id, per_page: 100,
+    }))
+  }
+  const decision = classifyRun(run, jobs, annotationsByJob, repository)
+  if (!decision.rerun) return skip(decision.reason)
+
+  const pulls = await github.paginate(github.rest.pulls.list, {
+    owner, repo, state: "open", base: "main", head: `${owner}:${run.head_branch}`, per_page: 100,
+  })
+  if (!pulls.some(pr => pr.head.sha === run.head_sha && pr.head.repo?.full_name === repository)) {
+    return skip("no open pull request still has this head")
+  }
+
+  // Rerunning an older run would cancel a newer run of the same head through its concurrency group.
+  const runs = await github.paginate(github.rest.actions.listWorkflowRuns, {
+    owner, repo, workflow_id: run.workflow_id, head_sha: run.head_sha, per_page: 100,
+  })
+  if (runs.some(other => other.id > run.id)) return skip("a newer run exists for this head")
+
+  await github.rest.actions.reRunWorkflowFailedJobs({ owner, repo, run_id: run.id })
+  core.notice(`Reran attempt ${run.run_attempt} of run ${run.id}; no runner was acquired for: ${decision.starved.join(", ")}`)
+  return decision
+}
+
+module.exports = { MAX_RERUN_ATTEMPT, classifyRun, rerunStarvedJobs }
