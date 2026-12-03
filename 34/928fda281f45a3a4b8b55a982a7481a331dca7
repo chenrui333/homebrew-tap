@@ -1,0 +1,132 @@
+Formula/a/agentmako.rb
+  h_9df9c32c3f321d 41-42
+Formula/a/amux.rb
+  h_9df9c32c3f321d 39,41
+Formula/b/bb-app.rb
+  h_9df9c32c3f321d 44-49
+Formula/b/beelzebub.rb
+  h_9df9c32c3f321d 30
+Formula/b/bullmq-dash.rb
+  h_9df9c32c3f321d 56
+Formula/c/cc-filter.rb
+  h_9df9c32c3f321d 31
+Formula/c/cccc.rb
+  h_9df9c32c3f321d 407-413
+Formula/c/cliamp.rb
+  h_9df9c32c3f321d 43-44
+Formula/c/cockroach.rb
+  h_9df9c32c3f321d 37
+Formula/c/code-review-graph.rb
+  h_9df9c32c3f321d 445-446
+Formula/c/cross-seed.rb
+  h_9df9c32c3f321d 28
+Formula/d/deepteam.rb
+  h_9df9c32c3f321d 574,593
+Formula/d/deface.rb
+  h_9df9c32c3f321d 97
+Formula/e/editly.rb
+  h_9df9c32c3f321d 48
+Formula/f/floci.rb
+  h_9df9c32c3f321d 36,40
+Formula/g/gh-repo-man.rb
+  h_9df9c32c3f321d 79
+Formula/g/gh-unpushed.rb
+  h_9df9c32c3f321d 24
+Formula/g/ghgrab.rb
+  h_9df9c32c3f321d 36-37
+Formula/g/gittop.rb
+  h_9df9c32c3f321d 37,39
+Formula/h/hapi.rb
+  h_9df9c32c3f321d 58,60
+Formula/h/har-viewer.rb
+  h_9df9c32c3f321d 47-48
+Formula/h/hazelnut.rb
+  h_9df9c32c3f321d 49
+Formula/h/howto.rb
+  h_9df9c32c3f321d 31-35
+Formula/k/k10s.rb
+  h_9df9c32c3f321d 49
+Formula/k/kafka.rb
+  h_9df9c32c3f321d 52-54
+Formula/k/kubedog.rb
+  h_9df9c32c3f321d 2-3
+Formula/k/kyanos.rb
+  h_9df9c32c3f321d 46
+Formula/l/lightpanda.rb
+  h_9df9c32c3f321d 184,214-259
+Formula/l/litespeed.rb
+  h_9df9c32c3f321d 74
+Formula/m/markpdf.rb
+  h_9df9c32c3f321d 35
+Formula/m/mcporter.rb
+  h_9df9c32c3f321d 40-41
+Formula/m/minimax-code.rb
+  h_9df9c32c3f321d 111
+Formula/m/mlx-audio.rb
+  h_9df9c32c3f321d 342
+Formula/m/mlx-tune.rb
+  h_9df9c32c3f321d 446
+Formula/m/mlx-vlm.rb
+  h_9df9c32c3f321d 403
+Formula/n/nanocoder.rb
+  h_9df9c32c3f321d 58-59
+Formula/n/nbcat.rb
+  h_9df9c32c3f321d 247
+Formula/o/openspecui.rb
+  h_9df9c32c3f321d 63-65
+Formula/o/oracle.rb
+  h_9df9c32c3f321d 63
+Formula/p/paperai.rb
+  h_9df9c32c3f321d 904-907,910,913-914,993,995,998,1023-1025
+Formula/p/pdfvision.rb
+  h_9df9c32c3f321d 40-41
+Formula/p/process-compose.rb
+  h_9df9c32c3f321d 42
+Formula/q/qmd.rb
+  h_9df9c32c3f321d 61
+Formula/r/ralph-tui.rb
+  h_9df9c32c3f321d 28
+Formula/r/repos.rb
+  h_9df9c32c3f321d 17
+Formula/s/smassh.rb
+  h_9df9c32c3f321d 193-197
+Formula/s/steamfetch.rb
+  h_9df9c32c3f321d 35,55,58
+Formula/s/strace-tui.rb
+  h_9df9c32c3f321d 39
+Formula/s/sudocode.rb
+  h_9df9c32c3f321d 31
+Formula/t/t3code.rb
+  h_9df9c32c3f321d 57-59,97,110
+Formula/t/tars.rb
+  h_9df9c32c3f321d 34-38
+Formula/t/taws.rb
+  h_9df9c32c3f321d 31,33
+Formula/t/tiki.rb
+  h_9df9c32c3f321d 38,43
+Formula/t/togo.rb
+  h_9df9c32c3f321d 35,38,41
+Formula/t/treekanga.rb
+  h_9df9c32c3f321d 48
+Formula/v/vi-mongo.rb
+  h_9df9c32c3f321d 31,33
+Formula/x/xytz.rb
+  h_9df9c32c3f321d 34-35
+Formula/y/yamcp.rb
+  h_9df9c32c3f321d 27
+Formula/z/zig@0.13.rb
+  h_9df9c32c3f321d 88-92
+Formula/z/zookeeper.rb
+  h_9df9c32c3f321d 65-67
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "34928fda281f45a3a4b8b55a982a7481a331dca7",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
