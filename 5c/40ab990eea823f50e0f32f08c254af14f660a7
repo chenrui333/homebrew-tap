@@ -1,0 +1,16 @@
+skills/restart-github-actions-runs/SKILL.md
+  h_9df9c32c3f321d 16,39-40
+skills/restart-github-actions-runs/scripts/restart_pr_actions.sh
+  h_9df9c32c3f321d 12,22-24,145-148,151-154,162,182-190
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "5c40ab990eea823f50e0f32f08c254af14f660a7",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
