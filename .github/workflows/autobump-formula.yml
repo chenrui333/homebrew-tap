@@ -119,15 +119,10 @@ jobs:
               if brew bump --full-name --no-fork --open-pr --formula "$qualified_formula" >"$bump_log" 2>&1; then
                 cat "$bump_log"
                 successful_formulae+=("$qualified_formula")
-                # shellcheck disable=SC2016
-                if ! open_prs="$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --limit 1000 \
-                  --json number,title,headRefName)"; then
-                  echo "::warning::Could not find the open PR for $qualified_formula to set CI-no-fail-fast."
-                  pr_number=""
-                else
-                  pr_number="$(jq -r --arg formula "$formula_name" \
-                    -f "$RUNNER_TEMP/autobump-pr-number.jq" <<< "$open_prs")"
-                fi
+                # brew bump prints the pull request URL on its own line only when it opened
+                # one; up-to-date and duplicate-PR candidates need no API lookup.
+                pr_url="$(grep -Ex "https://github\.com/$GITHUB_REPOSITORY/pull/[0-9]+" "$bump_log" | tail -n 1 || true)"
+                pr_number="${pr_url##*/}"
                 if [[ -n "$pr_number" ]]; then
                   if ! gh pr edit "$pr_number" --repo "$GITHUB_REPOSITORY" --add-label CI-no-fail-fast; then
                     echo "::warning::Could not set CI-no-fail-fast on PR #$pr_number; formula CI will still use no-fail-fast for autobumps."
