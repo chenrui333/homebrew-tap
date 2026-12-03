@@ -6,6 +6,11 @@ class EffectcraftCli < Formula
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/storytold/effectcraft.git", branch: "main"
 
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
+
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
     manifest_sha256 "56605500e3ba8cca69bcb5d02e2489f2e74f990e29bfa03effb157d330a3fab3"
