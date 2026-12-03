@@ -1,18 +1,18 @@
 class Openclacky < Formula
   desc "Token-efficient open-source AI Agent with skill system and IM integrations"
   homepage "https://github.com/clacky-ai/openclacky"
-  url "https://github.com/clacky-ai/openclacky/archive/refs/tags/v1.5.26.tar.gz"
-  sha256 "4223e501c847b809a072828325d4ae9a9127134f1ecd5e63b8995617d92b94de"
+  url "https://github.com/clacky-ai/openclacky/archive/refs/tags/v1.5.27.tar.gz"
+  sha256 "2bad8e3d3dcf07c8c198bc2a97f2d50a519034e55a05723f8deacf8ecc2eae9c"
   license "MIT"
   head "https://github.com/clacky-ai/openclacky.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "6cbe0e17ba03ec2e6e52fd2207166d54502a2859d0d6b6e0a11e7ac58616b363"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "36b9f267f6c8e7dada0c72e159cfdc8998200467b6307a23a6678c3de1d7de0a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "36b9f267f6c8e7dada0c72e159cfdc8998200467b6307a23a6678c3de1d7de0a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "f57425ab298a3630f7be57851bf376386c699b4c72ee03bc4672181af77da14e"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "f57425ab298a3630f7be57851bf376386c699b4c72ee03bc4672181af77da14e"
+    manifest_sha256 "359ca26f67ae8d32cb8675f571973939c2f6f19017cda0c867118ad298115a2c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "40a38b0e223009de19be33a36f5e264b4f9509b4ec7785270f3cc345b7a4c400"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "40a38b0e223009de19be33a36f5e264b4f9509b4ec7785270f3cc345b7a4c400"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "48a86c42a5bcfc4b0d90259663acd07219592d768194be6eb63b403db9f8d875"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "48a86c42a5bcfc4b0d90259663acd07219592d768194be6eb63b403db9f8d875"
   end
 
   depends_on "ruby"
