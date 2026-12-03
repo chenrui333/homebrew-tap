@@ -8,11 +8,11 @@ class Rustel < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "020669eae23d3704939242d6c78d3b6ecc9f5a1738069fa4258578997588b7ba"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "a54220cd54b5226ec87811c96f754f058a61d0f7e168b82c617d8971f5becd4f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "f64d7ea219bd98c9f18caa621e7dbda7f006e955d3618fd354c0448b511d53d7"
-    sha256 cellar: :any,                 arm64_linux:   "3b7e615a9558a64f7dd7d5df8da58019a20c4dfc741422a61a876c92ac693fb2"
-    sha256 cellar: :any,                 x86_64_linux:  "b5fca8550e6df092b751099eba7ac89c7770f53869d07820a23fc315d2dd53d3"
+    manifest_sha256 "6ed12bcff60f68225c8563451f517f4edbae48451badd5f1f0a88907eb9620be"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "20c64e50cbfd26ca23a859769fb1cb57446039f4178be5f344fc1a2a791ac7bb"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "afcc16ae91e0453bf138bbe6f096eefca62b0f78a5aa659e884943797bda0ec8"
+    sha256 cellar: :any,                 arm64_linux:   "c4d1e46a0a7defddc1fa546c57fa998b0b35004eb7202332c85fd4bebab252d9"
+    sha256 cellar: :any,                 x86_64_linux:  "bb23b7f5ffc2a88cdbc98f64435c1374604ae1b8eb066f985443cef57018ac85"
   end
 
   depends_on "pkgconf" => :build
