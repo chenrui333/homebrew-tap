@@ -13,7 +13,7 @@ class RdsCommandLineTools < Formula
 
   # Deprecated and replaced by AWS CLI for RDS
   # Ref: https://web.archive.org/web/20161119170150/http://docs.aws.amazon.com/AmazonRDS/latest/CommandLineReference/StartCLI.html
-  deprecate! date: "2024-08-02", because: :deprecated_upstream
+  disable! date: "2026-12-03", because: :deprecated_upstream
 
   depends_on "openjdk"
 
