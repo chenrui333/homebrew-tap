@@ -28,17 +28,12 @@ class Zero < Formula
   end
 
   test do
-    # ==> /opt/homebrew/Cellar/zero/1.0.1/bin/zero -d example.com -e user@example.com
-    # 2025/01/30 21:47:26 Starting service. Daily task scheduled at 02:00
-    # 2025/01/30 21:47:26 Load existing certificate: read certificate file: ...
-    # open certs/example.com.crt: no such file or directory
-    # 2025/01/30 21:47:26 Obtaining certificate for example.com
-    # 2025/01/30 21:47:26 Starting HTTP server on :80
-    # 2025/01/30 21:47:31 Starting HTTP-01 challenge verification...
-    # 2025/01/30 21:47:31 Challenge accepted, waiting for verification (timeout: 10 minutes)...
-    # 2025/01/30 21:47:31 Waiting for order verification (timeout: 10 minutes)...
-    # system bin/"zero", "-d", "example.com", "-e", "user@example.com"
+    # FIXME: Upstream does not expose a version command; replace this with a version assertion when available.
+    # A successful run needs the ZeroSSL ACME API and port 80, so exercise flag validation instead.
+    output = shell_output("#{bin}/zero 2>&1", 1)
+    assert_match "Error parsing flags: at least one domain and email are required", output
 
-    shell_output("#{bin}/zero -h", 2)
+    output = shell_output("#{bin}/zero -d example.com -e user@example.com -t 25:00 2>&1", 1)
+    assert_match "Error parsing flags: invalid time format: unable to parse time: 25:00", output
   end
 end
