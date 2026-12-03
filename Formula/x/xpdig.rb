@@ -27,7 +27,7 @@ class Xpdig < Formula
   def install
     # TODO: Remove when kube-openapi supports Go 1.27 jsonv2: https://github.com/brunoluiz/xpdig/issues/70
     ENV["GOEXPERIMENT"] = "nojsonv2"
-    ENV["CGO_ENABLED"] = "1"
+    ENV["CGO_ENABLED"] = "1" if OS.linux? && Hardware::CPU.arm?
 
     # Workaround to avoid patchelf corruption when cgo is required
     if OS.linux? && Hardware::CPU.arch == :arm64
