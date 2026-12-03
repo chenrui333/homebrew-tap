@@ -14,8 +14,7 @@ class Junit2html < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:  "54596acda8a2efb1c7d9b5c1005237d530fdfb8dc9453079140e3732418f0d11"
   end
 
-  depends_on "go" => [:build, :test]
-  depends_on "go-junit-report" => :test # this is from the same tap
+  depends_on "go" => :build
 
   deny_network_access!
 
@@ -28,42 +27,23 @@ class Junit2html < Formula
   end
 
   test do
-    (testpath/"go.mod").write <<~GOMOD
-      module github.com/Homebrew/brew-test
+    # FIXME: Upstream does not expose a version command; replace this with a version assertion when available.
+    junit_xml = <<~XML
+      <?xml version="1.0" encoding="UTF-8"?>
+      <testsuites>
+        <testsuite tests="2" failures="1" time="0.010" name="brew">
+          <testcase classname="demo" name="TestPass" time="0.000"></testcase>
+          <testcase classname="demo" name="TestFail" time="0.000">
+            <failure message="Failed" type="">boom</failure>
+          </testcase>
+        </testsuite>
+      </testsuites>
+    XML
 
-      go 1.18
-    GOMOD
-
-    (testpath/"main.go").write <<~GO
-      package main
-
-      import "fmt"
-
-      func Hello() string {
-        return "Hello, gotestsum."
-      }
-
-      func main() {
-        fmt.Println(Hello())
-      }
-    GO
-
-    (testpath/"main_test.go").write <<~GO
-      package main
-
-      import "testing"
-
-      func TestHello(t *testing.T) {
-        got := Hello()
-        want := "Hello, gotestsum."
-        if got != want {
-          t.Errorf("got %q, want %q", got, want)
-        }
-      }
-    GO
-
-    shell_output("go test -v -cover ./... 2>&1 > test.out")
-    shell_output("go-junit-report < test.out > junit.xml")
-    shell_output("#{bin}/junit2html < junit.xml > test-report.html")
+    output = pipe_output(bin/"junit2html", junit_xml, 0)
+    assert_match "<p>1 of 2 tests failed</p>", output
+    assert_match "<div class='failed' id='brew.demo.TestFail'>", output
+    assert_match "<div class='content'>boom</div>", output
+    assert_match "<div class='passed' id='brew.demo.TestPass'>", output
   end
 end
