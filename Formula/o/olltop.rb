@@ -29,6 +29,7 @@ class Olltop < Formula
 
   def install
     ldflags = "-X main.version=#{version}"
+    # cgo is required: the macOS GPU and SMC collectors (internal/metrics/*_darwin.go) use cgo.
     ENV["CGO_ENABLED"] = "1"
     system "go", "build", *std_go_args(ldflags:), "./cmd/olltop"
   end
