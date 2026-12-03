@@ -17,6 +17,7 @@ class Floci < Formula
   depends_on "maven" => :build
   depends_on "openjdk@25"
 
+  # The test starts the emulator on a loopback port and queries its health endpoint.
   allow_network_access! :test
 
   def fetch
