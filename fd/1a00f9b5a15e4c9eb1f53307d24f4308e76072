@@ -1,0 +1,26 @@
+.github/workflows/cask-status.yml
+  h_9df9c32c3f321d 12-14
+.github/workflows/clean-up-closed-prs.yml
+  h_9df9c32c3f321d 23-25
+.github/workflows/close-superseded-formula-prs.yml
+  h_9df9c32c3f321d 37-38
+.github/workflows/formula-status.yml
+  h_9df9c32c3f321d 16-18
+.github/workflows/link-checker.yml
+  h_9df9c32c3f321d 42-43
+.github/workflows/process-compose-preflight.yml
+  h_9df9c32c3f321d 20-22,43-44
+.github/workflows/triage.yml
+  h_9df9c32c3f321d 11-13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "fd1a00f9b5a15e4c9eb1f53307d24f4308e76072",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
