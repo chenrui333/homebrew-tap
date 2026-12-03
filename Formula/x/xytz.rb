@@ -1,8 +1,8 @@
 class Xytz < Formula
   desc "Beautiful TUI YouTube downloader"
   homepage "https://github.com/xdagiz/xytz"
-  url "https://github.com/xdagiz/xytz/archive/refs/tags/v0.9.3.tar.gz"
-  sha256 "2c48bd2925189660d884e290a60ec9db823ef39ee31a3fd0aecc4c3036f69ed9"
+  url "https://github.com/xdagiz/xytz/archive/refs/tags/v0.9.4.tar.gz"
+  sha256 "276da6caa71cdb6ba1229a459968b96fd2730eacacc8f618e865521a30e1110d"
   license "MIT"
   head "https://github.com/xdagiz/xytz.git", branch: "main"
 
