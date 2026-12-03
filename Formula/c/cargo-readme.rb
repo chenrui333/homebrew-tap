@@ -7,10 +7,11 @@ class CargoReadme < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "6b558c1ef3da2e6a72fb8363e606ef6fa40010b8dcdaa6c965240e2af1461738"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2c9af7dbe40a4ef8396d635f46ab25979adea5ba42ef0061c2e9da10efa8fe29"
-    sha256 cellar: :any,                 arm64_linux:   "6ee3d2427bd6fc885d687ae114bad91ea412fdd5f1c81c349802390354d297fc"
-    sha256 cellar: :any,                 x86_64_linux:  "537bf435e5e58aaa726d898a952151bcf20b8f6475705a7b2e4f3ae014aba760"
+    manifest_sha256 "fe5b9fce574c2b6461201935872c491f2fbb8431c129a1f49b61fbd9d75ade42"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "687444aafda1adad8de384d23af52c18a5efc02b9ebb558b19226ef437368eb9"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "5f0842a010a7c732dfdc43a786ce4f7bbc6472a621059ed7110c52dcf7d78737"
+    sha256 cellar: :any,                 arm64_linux:   "61f740043e127613f88db504a6a2c3ec8ea6d47a4a6036688f8a9148ab36e977"
+    sha256 cellar: :any,                 x86_64_linux:  "d7b298fe587dacb603bd4468fed77df053e50fb59064badc3a68999fa403b22c"
   end
 
   depends_on "rust" => :build
