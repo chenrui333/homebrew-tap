@@ -1,8 +1,8 @@
 class Sbomit < Formula
   desc "Generates SBOMs from in-toto Witness attestations"
   homepage "https://github.com/SBOMit/sbomit"
-  url "https://github.com/SBOMit/sbomit/archive/refs/tags/v0.3.0.tar.gz"
-  sha256 "3adb3159110a5b5506ec4e4d39443227aa9276bd37c950805f0f806429d9cb31"
+  url "https://github.com/SBOMit/sbomit/archive/refs/tags/v0.3.1.tar.gz"
+  sha256 "df8fc91bf0144bd675a2791b5be0b9da4dbac57e9a860ae63c93ca2a6c11a680"
   license "Apache-2.0"
   head "https://github.com/SBOMit/sbomit.git", branch: "master"
 
