@@ -1,0 +1,14 @@
+Formula/g/gommit.rb
+  h_9df9c32c3f321d 7,28,39-44,47-48,50-51
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "38a05416ff17de39c5f3a7f3c47a51b08fc7e029",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
