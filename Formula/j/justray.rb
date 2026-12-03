@@ -8,11 +8,11 @@ class Justray < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "f0089ce42989886366a63920c7929c42a98f6bc730a9350c575616c5f7259247"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d4323fb3cab2e6612a527d72a2bfa3f256cf59a00cd7192fddbe80d21a9d238e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2b5fe5ec4a779ab72a323eb2702c9a54cf43fb66af63dc9889514b7c0ed0df8c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "1cf42b0073be2c240939e8c4966b0d91daa524c15a8f7ed5776739c727b59be2"
-    sha256 cellar: :any,                 x86_64_linux:  "8130bffa8528f5cb6a6fb51b351c36a25fa76d07fcd52a672b932cdbaeb22a26"
+    manifest_sha256 "6db0849372e2f8382499688262658885f28bd63fcacf44fbdabbacd4b48440e9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d1a28260feae95d1479fb6f04ad91baaf82cb8f9fbc045b9bece0757f0e54dec"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "28b00db55d82538b3a07fde1f49fc1bceac836fc98fbb67e851da1084b487340"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "e92e4f1d5dbf63a9c484b2943bc99cb3e5ab84782035ab279c13423fc88d7988"
+    sha256 cellar: :any,                 x86_64_linux:  "7175c4db7850dd2fee98195dfbab548e10b4d9e095894f570364b2212d54e306"
   end
 
   # Match upstream release CI; sing-box relies on private HTTP/2 symbols.
