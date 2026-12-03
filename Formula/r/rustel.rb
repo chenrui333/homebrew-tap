@@ -1,18 +1,18 @@
 class Rustel < Formula
   desc "Terminal live coding studio for the Strudel music pattern language"
   homepage "https://github.com/tzfm/rustel"
-  url "https://github.com/tzfm/rustel/archive/refs/tags/v0.1.11.tar.gz"
-  sha256 "1f99f3b64757582fc01e2aa0ae8e44adeb2199de0a51c7f5ae6d72fbecab636e"
+  url "https://github.com/tzfm/rustel/archive/refs/tags/v0.1.12.tar.gz"
+  sha256 "73428b1e3bb464eadff262dcf903847e3ee3a6d934d27ac1c17358080822d42c"
   license "AGPL-3.0-or-later"
   head "https://github.com/tzfm/rustel.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "05022424c40a91aad49f1c5eaa30be05e979e2da05eb2369cf931047fc518da1"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b68ba9dd70df95499e12487910374ded2a3dc0ec011f006494864d2947c03c10"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ed2761eb0b07070725eebddff58dfeec1ba2d3b32f2e2149c55e94da752b944a"
-    sha256 cellar: :any,                 arm64_linux:   "bcc161dd08188a622bda9911431948f5627d4bd57afc5d1cb67e0a58f933c79d"
-    sha256 cellar: :any,                 x86_64_linux:  "5fe8759eeb3d2c52ba5ef6b3b6a13727a74a7656e8840d8e5a8168193e49016e"
+    manifest_sha256 "020669eae23d3704939242d6c78d3b6ecc9f5a1738069fa4258578997588b7ba"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "a54220cd54b5226ec87811c96f754f058a61d0f7e168b82c617d8971f5becd4f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "f64d7ea219bd98c9f18caa621e7dbda7f006e955d3618fd354c0448b511d53d7"
+    sha256 cellar: :any,                 arm64_linux:   "3b7e615a9558a64f7dd7d5df8da58019a20c4dfc741422a61a876c92ac693fb2"
+    sha256 cellar: :any,                 x86_64_linux:  "b5fca8550e6df092b751099eba7ac89c7770f53869d07820a23fc315d2dd53d3"
   end
 
   depends_on "pkgconf" => :build
