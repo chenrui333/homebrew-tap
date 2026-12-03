@@ -8,10 +8,11 @@ class ViMongo < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "dad29eb44dd9f8827144c8a1b87fe1ad2554005c3ab56b96a5508c6ea0366539"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "dad29eb44dd9f8827144c8a1b87fe1ad2554005c3ab56b96a5508c6ea0366539"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "41a62c07868228cee9e8a2d3ef21eeb9f2b5f8a335c0c20eb8ee9a88ff001833"
-    sha256 cellar: :any,                 x86_64_linux:  "05e23cc8e33cd4a8861f5c586afd63089e46ce6a913a4ef7ff50827638ac62d0"
+    manifest_sha256 "9f015c382ae9d32d9b8d69bad90831573a25eba2200d3b5a05ff11fe2660deef"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "68130f38262a0de9ba5420cc6c858d534e6381d915452613e64460ef2d16de00"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "68130f38262a0de9ba5420cc6c858d534e6381d915452613e64460ef2d16de00"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "430952e3f78f7eac55a0d1296bdc93ce4c7f4bc1d02afe20aede02a9faa651ca"
+    sha256 cellar: :any,                 x86_64_linux:  "8ee79561b0978f38301cd7da3a3c93c5374897b97fa0dd7ee34b222596ff95de"
   end
 
   depends_on "go" => :build
