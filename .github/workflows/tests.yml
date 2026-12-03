@@ -27,6 +27,11 @@ env:
   HOMEBREW_NO_INSTALL_FROM_API: 1
   HOMEBREW_RELOCATABLE_INSTALL_NAMES: 1
 
+# The repository default grants a read-write token. Jobs that build PR-supplied
+# formulae only need to read the repository; jobs that need more declare it.
+permissions:
+  contents: read
+
 concurrency:
   group: "build-${{ github.ref }}"
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -131,21 +136,27 @@ jobs:
       test-bot-formulae-args: ${{ steps.check-labels.outputs.test-bot-formulae-args }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
 
       - name: Check for CI labels
         id: check-labels
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
         env:
           SCRIPTS_PATH: .github/scripts
+          # Formula names come from PR file names; never splice them into the script source.
+          TESTING_FORMULAE: ${{ needs.tap-syntax.outputs.testing_formulae }}
+          ADDED_FORMULAE: ${{ needs.tap-syntax.outputs.added_formulae }}
+          DELETED_FORMULAE: ${{ needs.tap-syntax.outputs.deleted_formulae }}
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |
             const path = require('path')
             const script = require(path.resolve(`${process.env.SCRIPTS_PATH}/environment.js`))
             const formula_detect = {
-              testing_formulae: '${{needs.tap-syntax.outputs.testing_formulae}}',
-              added_formulae: '${{needs.tap-syntax.outputs.added_formulae}}',
-              deleted_formulae: '${{needs.tap-syntax.outputs.deleted_formulae}}'
+              testing_formulae: process.env.TESTING_FORMULAE,
+              added_formulae: process.env.ADDED_FORMULAE,
+              deleted_formulae: process.env.DELETED_FORMULAE
             }
             try {
               await script({github, context, core}, formula_detect)
