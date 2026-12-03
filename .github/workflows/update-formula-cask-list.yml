@@ -25,7 +25,9 @@ concurrency:
 
 jobs:
   update-list:
-    runs-on: macos-latest
+    # The list is built with git, awk, and sed only; keep it off scarce macOS runners.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
