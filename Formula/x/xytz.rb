@@ -8,11 +8,11 @@ class Xytz < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "a08c926e6b7ac10b579d4125a3d6b32d2f91af0d4ae8dd53629a18e187034d6b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a08c926e6b7ac10b579d4125a3d6b32d2f91af0d4ae8dd53629a18e187034d6b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "44ca18f3105714b01a3f907f63c31d50e5416d6c26681cbc8b088a552ceccef6"
-    sha256 cellar: :any,                 x86_64_linux:  "4601de953cb5bd28193a943d11dc4e7549c3421aa07f390dcdf6d701c1c06f9a"
+    manifest_sha256 "190721e6adc61a4d1372e71ac52d061aeb91cee1299ab92160d4c34d1e57f94f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "4156c3dded8a7431484712cc0b410d0d2e691ffa7e538484e32e845d2a7131dc"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "4156c3dded8a7431484712cc0b410d0d2e691ffa7e538484e32e845d2a7131dc"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "1303112bd3a14c88cea926820a1e4416b67f215f3aa42ed3cc618cb8683ba0ad"
+    sha256 cellar: :any,                 x86_64_linux:  "4318b3251efc13eda7527707740ed3db1441e0d368b021dd347be0b053dc8579"
   end
 
   depends_on "go" => :build
