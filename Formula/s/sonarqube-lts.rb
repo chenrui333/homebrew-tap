@@ -18,7 +18,7 @@ class SonarqubeLts < Formula
 
   # Upstream no longer provides a Community Build for LTA releases.
   # See: https://www.sonarsource.com/blog/better-free-sonarqube-experience/
-  deprecate! date: "2025-03-19", because: :deprecated_upstream
+  disable! date: "2026-12-03", because: :deprecated_upstream
 
   depends_on "openjdk@17"
 
