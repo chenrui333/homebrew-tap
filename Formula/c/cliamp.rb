@@ -40,7 +40,7 @@ class Cliamp < Formula
   end
 
   test do
-    assert_match version.to_s, shell_output("#{bin/"cliamp"} --version")
-    assert_match "No plugins installed.", shell_output("#{bin/"cliamp"} plugins list")
+    assert_match version.to_s, shell_output("#{bin}/cliamp --version")
+    assert_match "No plugins installed.", shell_output("#{bin}/cliamp plugins list")
   end
 end

@@ -43,7 +43,7 @@ class Kyanos < Formula
 
     # Upstream expects generated eBPF objects to exist before `go build`.
     resource("libbpf").stage buildpath/"libbpf"
-    system "make", "build-bpf", "CLANG=#{formula_opt_bin("llvm")/"clang"}"
+    system "make", "build-bpf", "CLANG=#{formula_opt_bin("llvm")}/clang"
 
     ldflags = %W[
       -s -w

@@ -31,7 +31,11 @@ class Tars < Formula
     if OS.linux?
       nm.glob("**/prebuilds").each { |dir| rm_r(dir) }
     else
-      native = "darwin-#{(Hardware::CPU.arch == :arm64) ? "arm64" : "x64"}"
+      native = if Hardware::CPU.arch == :arm64
+        "darwin-arm64"
+      else
+        "darwin-x64"
+      end
       nm.glob("**/prebuilds/*").each do |dir|
         rm_r(dir) if dir.basename.to_s != native
       end

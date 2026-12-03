@@ -71,7 +71,7 @@ class Litespeed < Formula
           inreplace "build.zig", old, new
         end
         system "zig", "build", "-Doptimize=ReleaseFast"
-        library = "libopentui.#{OS.mac? ? "dylib" : "so"}"
+        library = shared_library("libopentui")
         rm native_package/library
         native_package.install Dir["lib/*/#{library}"]
       end

@@ -190,7 +190,11 @@ class Smassh < Formula
     # `smassh add` always downloads language packs from monkeytype, so seed a pack
     # and exercise the offline word generator instead.
     ENV["XDG_DATA_HOME"] = testpath/".local/share"
-    data_dir = OS.mac? ? testpath/"Library/Application Support/smassh" : testpath/".local/share/smassh"
+    data_dir = if OS.mac?
+      testpath/"Library/Application Support/smassh"
+    else
+      testpath/".local/share/smassh"
+    end
     (data_dir/"languages").mkpath
     (data_dir/"languages/english.json").write({ name: "english", words: %w[brew tap bottle] }.to_json)
 

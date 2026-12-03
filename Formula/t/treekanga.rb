@@ -45,7 +45,7 @@ class Treekanga < Formula
     (testpath/"workspace").mkpath
     with_env(HOME: testpath.to_s) do
       cd testpath/"workspace" do
-        output = shell_output("#{bin/"treekanga"} clone #{testpath/"source"}")
+        output = shell_output("#{bin}/treekanga clone #{testpath}/source")
         assert_match "Successfully cloned source_bare", output
         assert_path_exists testpath/"workspace"/"source_bare"/"HEAD"
         assert_path_exists testpath/"workspace"/"source_bare"/"config"

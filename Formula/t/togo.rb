@@ -32,13 +32,13 @@ class Togo < Formula
   test do
     require "json"
 
-    init_output = shell_output("#{bin/"togo"} init")
+    init_output = shell_output("#{bin}/togo init")
     assert_match "Initialized .togo in:", init_output
 
-    add_output = shell_output("#{bin/"togo"} --source project add \"write docs\"")
+    add_output = shell_output("#{bin}/togo --source project add \"write docs\"")
     assert_match "Todo added successfully", add_output
 
-    add_output = shell_output("#{bin/"togo"} --source project add \"ship formula\"")
+    add_output = shell_output("#{bin}/togo --source project add \"ship formula\"")
     assert_match "Todo added successfully", add_output
 
     todo_path = testpath/"todos.json"

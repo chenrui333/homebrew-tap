@@ -24,7 +24,7 @@ class Yamcp < Formula
   end
 
   def install
-    node_path = "#{formula_opt_bin("node@24")}:#{formula_opt_libexec("node@24")/"bin"}:$PATH"
+    node_path = "#{formula_opt_bin("node@24")}:#{formula_opt_libexec("node@24")}/bin:$PATH"
 
     setup_node_env
     # npx and pnpm resolve from the caches filled by `fetch`.

@@ -35,11 +35,11 @@ class Tiki < Formula
   end
 
   test do
-    output = shell_output("#{bin/"tiki"} sysinfo")
+    output = shell_output("#{bin}/tiki sysinfo")
     assert_match "System Information", output
     assert_match "OS:", output
     assert_match "Project Root:", output
 
-    assert_match version.to_s, shell_output("#{bin/"tiki"} --version")
+    assert_match version.to_s, shell_output("#{bin}/tiki --version")
   end
 end

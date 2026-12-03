@@ -383,16 +383,6 @@ class Cccc < Formula
     end
   end
 
-  def patch_cryptography
-    %w[
-      cryptography-dns-constraints-patch cryptography-signature-budget-patch
-      cryptography-test-doubles-patch cryptography-test-marks-patch cryptography-pkcs7-patch
-    ].each do |name|
-      # Keep all SDK production and regression-test hunks, excluding only release docs and CI wrappers.
-      system "git", "apply", "--include=src/**", "--include=tests/**", resource(name).cached_download
-    end
-  end
-
   def install
     build_resources = %w[
       setuptools flit-core packaging wheel cython poetry-core tomlkit pathspec calver trove-classifiers
@@ -414,7 +404,13 @@ class Cccc < Formula
     build_resources.each { |name| venv.pip_install resource(name), build_isolation: false }
 
     resource("cryptography").stage do
-      patch_cryptography
+      %w[
+        cryptography-dns-constraints-patch cryptography-signature-budget-patch
+        cryptography-test-doubles-patch cryptography-test-marks-patch cryptography-pkcs7-patch
+      ].each do |name|
+        # Keep all SDK production and regression-test hunks, excluding only release docs and CI wrappers.
+        system "git", "apply", "--include=src/**", "--include=tests/**", resource(name).cached_download
+      end
       venv.pip_install Pathname.pwd, build_isolation: false
     end
 

@@ -153,33 +153,7 @@ class Lightpanda < Formula
   def install
     deps_dir = buildpath/"deps"
     deps_dir.mkpath
-    stage_lightpanda_v8(deps_dir)
-    stage_zig_dependencies(deps_dir)
-    vendor_cargo_dependencies
-    rewrite_build_zon
 
-    ENV["CARGO_HOME"] = buildpath/"cargo-home"
-    ENV["CARGO_NET_OFFLINE"] = "true"
-    ENV["LIGHTPANDA_DISABLE_TELEMETRY"] = "true"
-    ENV["ZIG_GLOBAL_CACHE_DIR"] = buildpath/"zig-global-cache"
-    ENV["ZIG_LOCAL_CACHE_DIR"] = buildpath/"zig-local-cache"
-
-    zig = formula_opt_bin("zig@0.15")/"zig"
-    prebuilt_v8 = deps_dir/"v8/libc_v8.a"
-    snapshot_path = buildpath/"src/snapshot.bin"
-
-    system zig, "build", "-Doptimize=ReleaseFast",
-                "-Dprebuilt_v8_path=#{prebuilt_v8}",
-                "snapshot_creator", "--", snapshot_path
-    system zig, "build", "-Doptimize=ReleaseFast",
-                "-Dsnapshot_path=#{snapshot_path}",
-                "-Dprebuilt_v8_path=#{prebuilt_v8}",
-                "-Dgit_commit=v#{version}"
-
-    bin.install "zig-out/bin/lightpanda"
-  end
-
-  def stage_lightpanda_v8(deps_dir)
     resource("lightpanda-v8-source").stage do
       target = deps_dir/"v8"
       target.mkpath
@@ -198,9 +172,7 @@ class Lightpanda < Formula
     end
 
     cp resource("libc_v8").cached_download, deps_dir/"v8/libc_v8.a"
-  end
 
-  def stage_zig_dependencies(deps_dir)
     ZIG_DEPS.each_key do |name|
       resource(name).stage do
         target = deps_dir/name
@@ -208,35 +180,9 @@ class Lightpanda < Formula
         cp_r Dir["*"] + Dir[".*"] - %w[. ..], target
       end
     end
-  end
 
-  def vendor_cargo_dependencies
-    vendor_dir = buildpath/"cargo-vendor"
-    vendor_dir.mkpath
+    vendor_cargo_dependencies
 
-    CARGO_CRATES.each do |name, crate_version, checksum|
-      resource("#{name}-#{crate_version}").stage do
-        target = vendor_dir/"#{name}-#{crate_version}"
-        target.mkpath
-        cp_r Dir["*"] + Dir[".*"] - %w[. ..], target
-        (target/".cargo-checksum.json").write <<~JSON
-          {"package":"#{checksum}","files":{}}
-        JSON
-      end
-    end
-
-    cargo_config_dir = buildpath/".cargo"
-    cargo_config_dir.mkpath
-    (cargo_config_dir/"config.toml").write <<~TOML
-      [source.crates-io]
-      replace-with = "vendored-sources"
-
-      [source.vendored-sources]
-      directory = "#{vendor_dir}"
-    TOML
-  end
-
-  def rewrite_build_zon
     (buildpath/"build.zig.zon").atomic_write <<~ZIG
       .{
           .name = .browser,
@@ -265,6 +211,52 @@ class Lightpanda < Formula
       odie "Failed to rewrite boringssl-zig dependency"
     end
     boringssl_zon.atomic_write boringssl_zon_content
+
+    ENV["CARGO_HOME"] = buildpath/"cargo-home"
+    ENV["CARGO_NET_OFFLINE"] = "true"
+    ENV["LIGHTPANDA_DISABLE_TELEMETRY"] = "true"
+    ENV["ZIG_GLOBAL_CACHE_DIR"] = buildpath/"zig-global-cache"
+    ENV["ZIG_LOCAL_CACHE_DIR"] = buildpath/"zig-local-cache"
+
+    zig = formula_opt_bin("zig@0.15")/"zig"
+    prebuilt_v8 = deps_dir/"v8/libc_v8.a"
+    snapshot_path = buildpath/"src/snapshot.bin"
+
+    system zig, "build", "-Doptimize=ReleaseFast",
+                "-Dprebuilt_v8_path=#{prebuilt_v8}",
+                "snapshot_creator", "--", snapshot_path
+    system zig, "build", "-Doptimize=ReleaseFast",
+                "-Dsnapshot_path=#{snapshot_path}",
+                "-Dprebuilt_v8_path=#{prebuilt_v8}",
+                "-Dgit_commit=v#{version}"
+
+    bin.install "zig-out/bin/lightpanda"
+  end
+
+  def vendor_cargo_dependencies
+    vendor_dir = buildpath/"cargo-vendor"
+    vendor_dir.mkpath
+
+    CARGO_CRATES.each do |name, crate_version, checksum|
+      resource("#{name}-#{crate_version}").stage do
+        target = vendor_dir/"#{name}-#{crate_version}"
+        target.mkpath
+        cp_r Dir["*"] + Dir[".*"] - %w[. ..], target
+        (target/".cargo-checksum.json").write <<~JSON
+          {"package":"#{checksum}","files":{}}
+        JSON
+      end
+    end
+
+    cargo_config_dir = buildpath/".cargo"
+    cargo_config_dir.mkpath
+    (cargo_config_dir/"config.toml").write <<~TOML
+      [source.crates-io]
+      replace-with = "vendored-sources"
+
+      [source.vendored-sources]
+      directory = "#{vendor_dir}"
+    TOML
   end
 
   test do

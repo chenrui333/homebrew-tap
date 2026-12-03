@@ -13,8 +13,8 @@ class Repos < Formula
     sha256 cellar: :any_skip_relocation, all: "6e5d6dffb484b7659027927a2a9a67bce0540e34af922008a7933fadc38eca55"
   end
 
-  depends_on "gh"
   depends_on "bun"
+  depends_on "gh"
 
   deny_network_access!
 

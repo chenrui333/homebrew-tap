@@ -49,8 +49,9 @@ class Kafka < Formula
 
     libexec.install "libs"
 
-    resource("aws-msk-iam-auth").stage do
-      (libexec/"libs").install "aws-msk-iam-auth-#{resource("aws-msk-iam-auth").version}-all.jar"
+    msk_iam_auth = resource("aws-msk-iam-auth")
+    msk_iam_auth.stage do
+      (libexec/"libs").install "aws-msk-iam-auth-#{msk_iam_auth.version}-all.jar"
     end
 
     prefix.install "bin"

@@ -28,9 +28,9 @@ class Taws < Formula
   end
 
   test do
-    assert_match version.to_s, shell_output("#{bin/"taws"} --version")
+    assert_match version.to_s, shell_output("#{bin}/taws --version")
 
-    output = shell_output("#{bin/"taws"} not-a-real-command 2>&1", 2)
+    output = shell_output("#{bin}/taws not-a-real-command 2>&1", 2)
     assert_match "unrecognized subcommand 'not-a-real-command'", output
   end
 end

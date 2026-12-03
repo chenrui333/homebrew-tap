@@ -39,7 +39,7 @@ class ProcessCompose < Formula
 
     assert_match version.to_s, shell_output("#{bin}/process-compose version --short")
 
-    output = shell_output("#{bin}/process-compose -f #{testpath/"process-compose.yaml"} --dry-run 2>&1")
+    output = shell_output("#{bin}/process-compose -f #{testpath}/process-compose.yaml --dry-run 2>&1")
     assert_match "Validated 1 configured processes", output
   end
 end

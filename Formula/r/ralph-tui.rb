@@ -25,7 +25,7 @@ class RalphTui < Formula
     bun = formula_opt_bin("bun")/"bun"
     platform = OS.mac? ? "darwin" : "linux"
     arch = Hardware::CPU.arm? ? "arm64" : "x64"
-    libopentui = "libopentui.#{OS.mac? ? "dylib" : "so"}"
+    libopentui = shared_library("libopentui")
     opentui_dir = buildpath/"node_modules/@opentui/core-#{platform}-#{arch}"
     webgpu_dir = buildpath/"node_modules/bun-webgpu-#{platform}-#{arch}"
     notifier_dir = buildpath/"node_modules/node-notifier/vendor/mac.noindex"

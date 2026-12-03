@@ -58,7 +58,7 @@ class Qmd < Formula
     # Resolve the locally compiled extension, not npm's native platform packages.
     Dir["node_modules/sqlite-vec/index.{cjs,mjs}"].each do |file|
       inreplace file, /  const loadablePath = .*;/,
-                     "  const loadablePath = '#{libexec}/native/vec0.#{OS.mac? ? "dylib" : "so"}';"
+                     "  const loadablePath = '#{libexec}/native/#{shared_library("vec0")}';"
     end
     rm_r Dir["node_modules/sqlite-vec-*", "node_modules/@node-llama-cpp"]
     rm_r buildpath.glob("node_modules/.bun/{sqlite-vec-*,@node-llama-cpp+*}")

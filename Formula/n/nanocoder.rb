@@ -55,7 +55,8 @@ class Nanocoder < Formula
 
     os = OS.kernel_name.downcase
     arch = Hardware::CPU.intel? ? "x64" : Hardware::CPU.arch.to_s
-    native = "#{os}-#{arch}#{"-gnu" if OS.linux?}"
+    native = "#{os}-#{arch}"
+    native += "-gnu" if OS.linux?
     node_modules.glob("**/@napi-rs/canvas-*").each do |dir|
       rm_r(dir) if dir.basename.to_s != "canvas-#{native}"
     end

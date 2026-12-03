@@ -54,7 +54,9 @@ class T3code < Formula
     package = JSON.parse((buildpath/"apps/server/package.json").read)
     package["version"] = version.to_s
     (buildpath/"apps/server/package.json").atomic_write(JSON.generate(package))
-    platform = "#{OS.mac? ? "darwin" : "linux"}-#{Hardware::CPU.arm? ? "arm64" : "x64"}"
+    platform_os = OS.mac? ? "darwin" : "linux"
+    platform_arch = Hardware::CPU.arm? ? "arm64" : "x64"
+    platform = "#{platform_os}-#{platform_arch}"
     native_platform = OS.mac? ? platform : "#{platform}-gnu"
     cd (buildpath/"apps/server/node_modules/node-pty").realpath do
       system "node", formula_opt_libexec("node")/"lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js",
@@ -92,6 +94,7 @@ class T3code < Formula
     # Match upstream's standalone archive boundary instead of shipping development/native compiler trees.
     (libexec/"apps/server").install "apps/server/dist"
     (libexec/"apps/web").install "apps/web/dist"
+    server_dir = (buildpath/"apps/server").to_s
     system "node", "--input-type=module", "--eval", <<~JS
       import { cpSync, existsSync, mkdirSync, readFileSync, realpathSync, rmSync } from 'node:fs';
       import { createRequire } from 'node:module';
@@ -104,7 +107,7 @@ class T3code < Formula
           if (existsSync(join(candidate, 'package.json'))) return realpathSync(candidate);
         }
       };
-      const server = #{(buildpath/"apps/server").to_s.to_json};
+      const server = #{server_dir.to_json};
       const runtime = #{libexec.to_s.to_json};
       const queue = [[server, runtime]];
       const visited = new Set();

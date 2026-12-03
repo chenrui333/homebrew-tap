@@ -45,7 +45,7 @@ class Editly < Formula
 
   def install
     node = Formula["node@22"]
-    node_path = "#{node.opt_bin}:#{node.opt_libexec/"bin"}:$PATH"
+    node_path = "#{node.opt_bin}:#{node.opt_libexec}/bin:$PATH"
 
     ENV.prepend_path "PATH", node.opt_bin
     ENV.prepend_path "PATH", node.opt_libexec/"bin"

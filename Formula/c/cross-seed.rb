@@ -25,7 +25,7 @@ class CrossSeed < Formula
     ENV.prepend_path "PATH", formula_opt_bin("node@24")
     ENV.prepend_path "PATH", formula_opt_libexec("node@24")/"bin"
     ENV["npm_config_nodedir"] = formula_opt_prefix("node@24")
-    node_path = "#{formula_opt_bin("node@24")}:#{formula_opt_libexec("node@24")/"bin"}:$PATH"
+    node_path = "#{formula_opt_bin("node@24")}:#{formula_opt_libexec("node@24")}/bin:$PATH"
 
     system "npm", "install", "--offline", *std_npm_args(ignore_scripts: false)
     (bin/"cross-seed").write_env_script libexec/"bin/cross-seed", PATH: node_path

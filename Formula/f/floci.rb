@@ -33,10 +33,11 @@ class Floci < Formula
     system formula_opt_bin("maven")/"mvn", "--batch-mode", "--offline", "-DskipTests", "package"
 
     libexec.install Dir["target/quarkus-app/*"]
+    java_home = Language::Java.overridable_java_home_env("25")[:JAVA_HOME]
     (bin/"floci").write <<~SH
       #!/bin/bash
       export FLOCI_VERSION="#{version}"
-      export JAVA_HOME="#{Language::Java.overridable_java_home_env("25")[:JAVA_HOME]}"
+      export JAVA_HOME="#{java_home}"
       exec "${JAVA_HOME}/bin/java" ${JAVA_OPTS:-} -jar "#{libexec}/quarkus-run.jar" "$@"
     SH
   end

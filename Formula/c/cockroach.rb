@@ -34,7 +34,7 @@ class Cockroach < Formula
     # that causes it to loop infinitely when trying to build cockroach. Use
     # the more up-to-date make that Homebrew provides.
     ENV.prepend_path "PATH", formula_opt_libexec("make")/"gnubin"
-    ENV["YACC"] = "#{formula_opt_bin("bison")/"bison"} -y"
+    ENV["YACC"] = "#{formula_opt_bin("bison")}/bison -y"
     ENV.append_to_cflags "-fcommon" if OS.linux?
 
     # Current compilers emit warnings that old RocksDB promoted to hard errors.

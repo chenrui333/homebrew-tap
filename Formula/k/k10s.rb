@@ -46,7 +46,7 @@ class K10s < Formula
   end
 
   test do
-    assert_equal "k10s #{version}\n", shell_output("#{bin/"k10s"} --version")
+    assert_equal "k10s #{version}\n", shell_output("#{bin}/k10s --version")
     assert_equal "k10s tui\n", shell_output(bin/"k10s")
   end
 end

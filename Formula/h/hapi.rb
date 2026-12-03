@@ -55,10 +55,9 @@ class Hapi < Formula
     end
 
     # Use brewed helpers instead of embedding upstream's prebuilt archives.
-    %w[ripgrep difftastic].each do |tool|
-      executable = (tool == "ripgrep") ? "rg" : "difft"
+    { "ripgrep" => "rg", "difftastic" => "difft" }.each do |tool, executable|
       inreplace "cli/src/modules/#{tool}/index.ts", /function getBinaryPath\(\): string \{.*?^\}/m,
-                "function getBinaryPath(): string { return '#{formula_opt_bin(tool)/executable}'; }"
+                "function getBinaryPath(): string { return '#{formula_opt_bin(tool)}/#{executable}'; }"
     end
     %w[cli/src/runtime/assets.ts hub/src/tunnel/tunnelManager.ts].each do |path|
       inreplace path, /function getTunwgPath\(\): string \{.*?^\}/m,

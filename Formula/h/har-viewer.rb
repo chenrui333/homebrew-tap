@@ -44,7 +44,8 @@ class HarViewer < Formula
               %Q("macosArm64" -> macosArm64()\n        "macosX64" -> macosX64())
 
     if OS.linux?
-      gcc = formula_opt_bin("gcc")/"gcc-#{Formula["gcc"].version.major}"
+      gcc_major = Formula["gcc"].version.major
+      gcc = formula_opt_bin("gcc")/"gcc-#{gcc_major}"
       libstdcxx = Pathname.new(Utils.safe_popen_read(gcc.to_s, "-print-file-name=libstdc++.so").chomp).realpath
       linker_opts = [
         "--allow-shlib-undefined",

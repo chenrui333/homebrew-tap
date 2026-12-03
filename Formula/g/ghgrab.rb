@@ -33,8 +33,8 @@ class Ghgrab < Formula
     (testpath/"downloads").mkpath
 
     assert_match version.to_s, shell_output("#{bin}/ghgrab --version")
-    assert_match "saved successfully", shell_output("#{bin}/ghgrab config set path #{testpath/"downloads"}")
-    assert_match "Download Path: #{testpath/"downloads"}", shell_output("#{bin}/ghgrab config list")
+    assert_match "saved successfully", shell_output("#{bin}/ghgrab config set path #{testpath}/downloads")
+    assert_match "Download Path: #{testpath}/downloads", shell_output("#{bin}/ghgrab config list")
 
     payload = JSON.parse(shell_output("#{bin}/ghgrab agent tree not-a-url"))
     assert_equal false, payload["ok"]

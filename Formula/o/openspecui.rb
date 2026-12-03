@@ -60,7 +60,9 @@ class Openspecui < Formula
                "rebuild", "--verbose"
       end
     end
-    platform = "#{OS.mac? ? "darwin" : "linux"}-#{Hardware::CPU.arm? ? "arm64" : "x64"}"
+    platform_os = OS.mac? ? "darwin" : "linux"
+    platform_arch = Hardware::CPU.arm? ? "arm64" : "x64"
+    platform = "#{platform_os}-#{platform_arch}"
     pty_root = libexec.glob("node_modules/.pnpm/@lydell+node-pty-#{platform}@1.1.0*").fetch(0)
     pty_package = pty_root/"node_modules/@lydell/node-pty-#{platform}"
     resource("node-pty").stage do
