@@ -1,0 +1,14 @@
+Formula/a/autolith.rb
+  h_9df9c32c3f321d 7,46-47,51-52,120-133
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "031f982c83e6a5764e1574f4f0271676764c1291",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
