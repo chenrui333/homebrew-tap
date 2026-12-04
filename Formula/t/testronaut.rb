@@ -1,17 +1,17 @@
 class Testronaut < Formula
   desc "Autonomous testing with OpenAI functions and browser automation"
   homepage "https://testronaut.app/"
-  url "https://registry.npmjs.org/testronaut/-/testronaut-2.2.2.tgz"
-  sha256 "3224acbb22acf3d2e1dd3e7c9f3b672427ac8b03d5481f8e18de9a7ea9f66df1"
+  url "https://registry.npmjs.org/testronaut/-/testronaut-2.4.3.tgz"
+  sha256 "a3d48d627333df3b96472bff262039f572ba623be63fd3fadc37c07a2f7c24bf"
   license "MIT"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "1a66e5ad8feb1729144caa45e53c3b5e64c4bbbc6df813ab94f57194aed67eb9"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "89a1c474879c4cf1f46293c87a385d0d0d840212828bbd8e99c38e645cb96cf9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e8a45842f85831cf87c367179a8e5a909aa427ed0e7024b9a03f679598a2783a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "103319c6ed938ae6b35a01c6f432f0a6bf26b5360bdc01e3184ef591b98d9d35"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "103319c6ed938ae6b35a01c6f432f0a6bf26b5360bdc01e3184ef591b98d9d35"
+    manifest_sha256 "81dee2bdabd463f523dba59a9dd32fe18c9253d1cc43eb72c0672bf39909537c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "80721458fb1e980fcbf6e7d342e771fdcd3f51e98ef97aa40f7c9ffbd4c48276"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "80721458fb1e980fcbf6e7d342e771fdcd3f51e98ef97aa40f7c9ffbd4c48276"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "415fc6d2044c38243983af6be803a6fec7f0e3486cca3974939d8a647c0a9d65"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "415fc6d2044c38243983af6be803a6fec7f0e3486cca3974939d8a647c0a9d65"
   end
 
   depends_on "node"
