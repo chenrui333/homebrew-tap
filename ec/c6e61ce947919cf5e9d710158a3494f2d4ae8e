@@ -1,0 +1,18 @@
+.github/scripts/environment.js
+  h_9df9c32c3f321d 201-205
+.github/scripts/environment.test.js
+  h_9df9c32c3f321d 34,94,205-210,212-216
+.github/workflows/tests.yml
+  h_9df9c32c3f321d 3-4,16-25,205-206,216,220-221
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ecc6e61ce947919cf5e9d710158a3494f2d4ae8e",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
