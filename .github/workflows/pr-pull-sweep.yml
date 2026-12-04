@@ -3,10 +3,21 @@ name: Sweep stalled pr-pull PRs
 on:
   schedule:
     - cron: '13,43 * * * *'
+  # Scheduled events reach this repository about once a day per workflow, so a finished formula CI
+  # run on a PR branch also starts a sweep. Each sweep rescans every open PR: one that replaces a
+  # pending run in the concurrency group loses nothing, which a run that skipped its sweep would.
+  workflow_run: # zizmor: ignore[dangerous-triggers] trusted default-branch policy; no PR code or secrets
+    workflows:
+      - Build and Test Formulae
+    types:
+      - completed
+    # Formula CI for pushes to main finishes all day and leaves no PR to recover.
+    branches-ignore:
+      - main
   workflow_dispatch:
     inputs:
       dry_run:
-        description: Report stalled PRs without re-dispatching publish or formula-merge
+        description: Report stalled PRs without dispatching or rerunning anything
         type: boolean
         default: false
 
@@ -14,7 +25,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: pr-pull-sweep
+  # A dry run changes nothing: it need not queue, and must not be replaced while it waits.
+  group: ${{ inputs.dry_run && format('pr-pull-sweep-dry-run-{0}', github.run_id) || 'pr-pull-sweep' }}
   cancel-in-progress: false
 
 jobs:
@@ -22,19 +34,27 @@ jobs:
     # publish.yml and formula-merge.yml only act when dispatched from main.
     if: github.repository == 'chenrui333/homebrew-tap' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     permissions:
-      actions: write # dispatch publish.yml and formula-merge.yml
+      actions: write # dispatch publish.yml and formula-merge.yml; rerun runner-starved CI jobs
+      checks: read # read the runner-acquisition annotation
       contents: read
       pull-requests: read
       statuses: read
     steps:
+      # Formula CI runs finish in bursts and every sweep spends the repository's hourly API budget.
+      # Only one run can wait behind this one, so the pause holds event-driven sweeps to about six an hour.
+      - name: Let a burst of finished CI runs collapse into one sweep
+        if: github.event_name == 'workflow_run'
+        run: sleep 600
+
+      # Default-branch policy only: on workflow_run this is never the PR head.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
           sparse-checkout: .github/scripts
 
-      - name: Re-dispatch publication or merge for PRs whose trigger was dropped
+      - name: Re-dispatch or rerun what a dropped event left stalled
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
         env:
           DRY_RUN: ${{ inputs.dry_run }}
