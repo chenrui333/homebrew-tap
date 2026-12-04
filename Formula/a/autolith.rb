@@ -1,10 +1,9 @@
 class Autolith < Formula
   desc "Live, self-modifying Common Lisp coding agent"
   homepage "https://github.com/lambda-symbolics/autolith"
-  url "https://github.com/lambda-symbolics/autolith/archive/refs/tags/v0.73.2.tar.gz"
-  sha256 "69ec624002027c8d83dd6eb1f5f4b5ee0ea3fd2d0f9a22551697dcf21814d775"
+  url "https://github.com/lambda-symbolics/autolith/archive/refs/tags/v0.73.3.tar.gz"
+  sha256 "586888487eca83764d6ae6db667198d9288bfa596ba6f7430bab26b9d725e358"
   license "ISC"
-  revision 1
   head "https://github.com/lambda-symbolics/autolith.git", branch: "master"
 
   bottle do
