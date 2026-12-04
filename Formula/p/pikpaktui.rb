@@ -8,11 +8,11 @@ class Pikpaktui < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "671f28234847ea6680f426938c8398e3f58bc3c32ca2795f29a5742c8a38f776"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "5cfc5f0b9ab28158419d10fa2034718408bed997299074bd13f90d3546b0aeca"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "26b7ef435a9039cad49de4de942d29dfb0ec40358396b65f08ed2c2d75226164"
-    sha256 cellar: :any,                 arm64_linux:   "b3b1fabd6fe1f84c2a9d522f5a9fa1f81613b721aeaf87e1d9f4dce924e7e9d0"
-    sha256 cellar: :any,                 x86_64_linux:  "96a240dd5ee7656fae5e5c89d248a8480aee1c96b77be8a7a2a05dce61a0ab0b"
+    manifest_sha256 "27b67dd2a092be202d9b2dc73ac3041e2cd7d648849b41525a7701a78b3da2dd"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "90d8774b84f538f88528fbaa41a59f330617bd3f5fdeceda1615ca7fd596325c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "b1b19f30c06e6c51489a4e90b8dd88b50d5c8271427e33c2dae8d30a7c37999d"
+    sha256 cellar: :any,                 arm64_linux:   "b1f407424defdf54cac344dc3e51c2c04c95deb97ca6db92fce8937292a474f6"
+    sha256 cellar: :any,                 x86_64_linux:  "c70ba457a29bb4b3ad62672264151dce5acca54997ceac26f8a99aa50f4a2fe5"
   end
 
   depends_on "rust" => :build
