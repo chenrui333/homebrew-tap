@@ -1,8 +1,8 @@
 class Y509 < Formula
   desc "Inspect and validate X.509 certificate chains"
   homepage "https://github.com/dyokto/y509"
-  url "https://github.com/dyokto/y509/archive/refs/tags/v1.18.0.tar.gz"
-  sha256 "67b34ecd76bde828429c83236504a4c5d3c47f36093a79c1b2b27d004d590ce8"
+  url "https://github.com/dyokto/y509/archive/refs/tags/v1.19.0.tar.gz"
+  sha256 "2882babe33d0023bbbd5d7a00ca52b6490ce5d2b7ec4b6ad388a89f553ba1ee3"
   license "Apache-2.0"
   head "https://github.com/dyokto/y509.git", branch: "main"
 
