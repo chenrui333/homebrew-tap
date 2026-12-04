@@ -1,18 +1,18 @@
 class Omnictl < Formula
   desc "CLI for the Sidero Omni Kubernetes management platform"
   homepage "https://omni.siderolabs.com/"
-  url "https://github.com/siderolabs/omni/archive/refs/tags/v1.14.1.tar.gz"
-  sha256 "a2d436ffa0f3f2bafcfdc8a62d971aa868014030e57ab5e0f12b6e34eb83b773"
+  url "https://github.com/siderolabs/omni/archive/refs/tags/v1.14.2.tar.gz"
+  sha256 "36f41bed1847f23aaa40131834493f14294414f8bd19f044402c9dca19adceff"
   license "BUSL-1.1"
   head "https://github.com/siderolabs/omni.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "fe45b0c6c66befa55921b158dd4c4fd3a628579c3f129af2d77fedaa80011b16"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "fbc38da38c148f8dc6da51c40b83b913b8e379f6eb35aeaa586aa5ce95dceaf9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "b8ce7f117eed83036a95b7402e9e5aaad30d047f1b0e001222b11263768e017a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "ff40fd59dab52a1f12006a66eb6a28c9fd2d3e682e1f1006370c6b30efb190a2"
-    sha256 cellar: :any,                 x86_64_linux:  "a9033b954306cce5ac5068ca05b6e77709373b9c71657129635da232fb5e30dc"
+    manifest_sha256 "f04745a7fea33c5c90e052b0a8a669a6808f95c7004b69e32949b470d4f268b5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b9d5b293f202db6e59d690c7a3dd8e0dbc7be956f80265e0ceaebb001d81ae5b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "88c428708fa5afb6396e6900629ae299bc050870962f419699cd219a53cf87f4"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "2aae1c9729a8a7ae3b53cae4265367bbb28aff4bcdce9c2985455e471288690e"
+    sha256 cellar: :any,                 x86_64_linux:  "b9cf8d98596b28a40c8b332b231d5c2adc059c04fd0f82423e14db7ff09cd2db"
   end
 
   depends_on "go" => :build
