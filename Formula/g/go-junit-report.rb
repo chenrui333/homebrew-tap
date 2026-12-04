@@ -72,5 +72,9 @@ class GoJunitReport < Formula
 
     shell_output("go test -v -cover ./... 2>&1 > test.out")
     shell_output("#{bin}/go-junit-report < test.out > junit.xml")
+
+    report = (testpath/"junit.xml").read
+    assert_match '<testsuite name="github.com/Homebrew/brew-test" tests="1" failures="0" errors="0"', report
+    assert_match '<testcase name="TestHello" classname="github.com/Homebrew/brew-test"', report
   end
 end
