@@ -966,5 +966,11 @@
   "https://terminaltrove.com/rustic/": "http://github.com/rustic-rs/rustic",
   "https://terminaltrove.com/slackdump/": "https://github.com/rusq/slackdump",
   "https://terminaltrove.com/sipnab/": "https://github.com/NormB/sipnab",
-  "https://terminaltrove.com/rmpc/": "https://github.com/mierak/rmpc"
+  "https://terminaltrove.com/rmpc/": "https://github.com/mierak/rmpc",
+  "https://terminaltrove.com/chronytop/": "https://github.com/geerlingguy/chronytop",
+  "https://terminaltrove.com/tinmop/": "https://codeberg.org/cage/tinmop",
+  "https://terminaltrove.com/tinhorn/": "https://github.com/puradox/tinhorn",
+  "https://terminaltrove.com/lean-tui/": "https://codeberg.org/wvhulle/lean-tui",
+  "https://terminaltrove.com/stax/": "https://github.com/cesarferreira/stax",
+  "https://terminaltrove.com/texo/": "https://github.com/hexaquarks/texo"
 }
