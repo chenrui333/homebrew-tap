@@ -313,7 +313,8 @@ jobs:
   route-verification:
     name: cask-route-verification
     needs: conclusion
-    runs-on: ubuntu-slim
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
     if: always() && github.event_name == 'pull_request'
     steps:
       - name: Require this workflow's completed cask verification
@@ -325,7 +326,8 @@ jobs:
       success() &&
       github.event_name == 'pull_request' &&
       github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: ubuntu-slim
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       pull-requests: write
     steps:
