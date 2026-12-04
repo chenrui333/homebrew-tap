@@ -1,0 +1,22 @@
+.github/scripts/pr-pull-sweep.js
+  h_9df9c32c3f321d 1-2,12,24,51-57,60-61,63-66,79-80,82,87,89-91,95-104,120,136-149
+.github/scripts/pr-pull-sweep.test.js
+  h_9df9c32c3f321d 81-92,140,142-149,153-154,159-160,167,169-170,172,178,249-303
+.github/scripts/rerun-starved-jobs.js
+  h_9df9c32c3f321d 48-49,53,57-59,86-90,92,96-98
+.github/workflows/pr-pull-sweep.yml
+  h_9df9c32c3f321d 6-12,16,30-33,36-37,42,48
+AGENTS.md
+  h_9df9c32c3f321d 307-309
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "2697242851346c2b7b0e2b1acf91fe1a49219521",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
