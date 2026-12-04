@@ -2,6 +2,8 @@ name: Style drift
 
 # Pull requests only style the recipes they change, so a new Homebrew cop goes unnoticed until
 # an unrelated bump touches an offending file. Style the whole tap on a schedule instead.
+# A pull request that changes this check (Renovate bumps its container digest) runs it to prove
+# that it still works, without failing on the offenses already on main.
 on:
   schedule:
     - cron: "23 5 * * 1"
@@ -55,5 +57,11 @@ jobs:
           log="$RUNNER_TEMP/brew-style.log"
           status=0
           brew style Formula/ Casks/ 2>&1 | tee "$log" || status=$?
-          .github/scripts/style-drift-summary.sh "$log" "$status" | tee -a "$GITHUB_STEP_SUMMARY"
-          exit "$status"
+          result=0
+          .github/scripts/style-drift-summary.sh "$log" "$status" | tee -a "$GITHUB_STEP_SUMMARY" || result=$?
+          # The summary script exits 1 when offenses are the only reason `brew style` failed.
+          if [[ "$result" == 1 && "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
+            echo "::notice::brew style offenses do not fail a pull request run; the scheduled run reports them."
+            exit 0
+          fi
+          exit "$result"
