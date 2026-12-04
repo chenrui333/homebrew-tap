@@ -30,5 +30,10 @@ class Cpg < Formula
 
   test do
     assert_match version.to_s, shell_output("#{bin}/cpg --version")
+
+    # Flag validation runs before the capture file is opened, so no Hubble relay or fixture is needed.
+    output = shell_output("#{bin}/cpg replay flows.jsonl --ignore-protocol bogus 2>&1", 1)
+    assert_match 'unknown protocol "bogus": valid values are', output
+    refute_match "panic:", output
   end
 end
