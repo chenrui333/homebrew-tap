@@ -736,6 +736,31 @@ test("a queued formula conclusion can finish after label admission before public
   assert.deepEqual(result.effects, ["pull", "attest", "upload", "push", "label", "status"])
 })
 
+// Tests run 47077335579 behind failed publish run 47139508597: label-pr had finished and
+// formula-conclusion waited 12 minutes for a runner, so GitHub reported the run itself as queued.
+const queuedTailRun = sourceRun({status: "queued", conclusion: null})
+const queuedTailJobs = reportingJobs.map(job => ({
+  ...job,
+  ...(job.name === "label-pr" && {status: "completed", conclusion: "success"}),
+  ...(job.name === "formula-conclusion" && {status: "queued", conclusion: null}),
+}))
+
+test("a run reported as queued while formula-conclusion awaits a runner is still the reporting tail", () => {
+  const result = publish(bottlePr, {jobs: queuedTailJobs, responses: {
+    runs: [runPages([queuedTailRun]), runPages([queuedTailRun]), runPages([sourceRun()])],
+    "run:42": [queuedTailRun, queuedTailRun, sourceRun()],
+  }})
+  assert.equal(result.status, 0, result.stderr + result.stdout)
+  assert.deepEqual(result.effects, ["pull", "attest", "upload", "push", "label", "status"])
+})
+
+test("a run reported as queued cannot admit a matrix job that still waits for a runner", () => {
+  const jobs = queuedTailJobs.map(job => job.id === 3 ? {...job, status: "queued", conclusion: null} : job)
+  const result = publish(bottlePr, {sourceRuns: [queuedTailRun], jobs})
+  assertNotPublished(result)
+  assert.deepEqual(result.sleeps, [])
+})
+
 test("an in-progress label-only rerun inherits successful builds without inheriting the old label failure", () => {
   const active = sourceRun({run_attempt: 2, status: "in_progress", conclusion: null})
   const complete = sourceRun({run_attempt: 2})
@@ -792,6 +817,27 @@ test("a partial latest-jobs response is not evidence of a label-pr-only transiti
   assertNotPublished(result)
   assert.deepEqual(result.sleeps, [])
 })
+
+for (const [name, options, message] of [
+  ["a failed source run", {sourceRuns: [sourceRun({conclusion: "failure"})]},
+    /^::error::Tests run 42 attempt 1 is completed\/failure: /m],
+  ["an unfinished matrix",
+    {sourceRuns: [reportingRun], jobs: reportingJobs.map(job => job.id === 3 ? {...job, status: "queued", conclusion: null} : job)},
+    /^::error::Tests run 42 attempt 1 has unfinished or unsuccessful jobs[^\n]*\n(?:.*\n)*build-formula \(ubuntu-24\.04\) \(attempt 1\): queued\/null$/m],
+  ["a source run that never reports success", {sourceRuns: [queuedTailRun], jobs: queuedTailJobs},
+    /^::error::Timed out waiting for tests run 42 /m],
+  ["a PR that loses pr-pull during the wait", {sourceRuns: [reportingRun], jobs: reportingJobs, responses: {
+    pr: [bottleSourcePr(), bottleSourcePr({labels: []})],
+  }}, /^::error::PR #11999 changed state, head or labels while waiting for source CI\.$/m],
+  ["an unsuperseded failed-bottles artifact", {artifacts: [failedArtifact(), bottleArtifact()]},
+    /^::error::A failed-bottles artifact of tests run 42 was not superseded /m],
+]) {
+  test(`source qualification names its rejection of ${name}`, () => {
+    const result = validate(bottlePr, options)
+    assert.equal(result.status, 1, result.stderr + result.stdout)
+    assert.match(result.stdout, message)
+  })
+}
 
 test("a changed source head during the label-pr wait fails closed", () => {
   assertNotPublished(publish(bottlePr, {sourceRuns: [reportingRun], jobs: reportingJobs, responses: {
