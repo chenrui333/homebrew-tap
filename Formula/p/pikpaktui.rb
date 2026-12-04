@@ -1,8 +1,8 @@
 class Pikpaktui < Formula
   desc "TUI and CLI client for PikPak cloud storage"
   homepage "https://github.com/Bengerthelorf/pikpaktui"
-  url "https://github.com/Bengerthelorf/pikpaktui/archive/refs/tags/v0.0.68.tar.gz"
-  sha256 "c037254772cad60aadb470069abac3683b2a0f14b60d6052170ab1c1a2313153"
+  url "https://github.com/Bengerthelorf/pikpaktui/archive/refs/tags/v0.0.69.tar.gz"
+  sha256 "4f4eb0e7c80c080e3022cbe78937e28e86c0f6b49138ee3faeac7d4cbc9ada7a"
   license "Apache-2.0"
   head "https://github.com/Bengerthelorf/pikpaktui.git", branch: "main"
 
