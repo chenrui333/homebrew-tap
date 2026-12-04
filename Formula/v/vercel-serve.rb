@@ -46,13 +46,12 @@ class VercelServe < Formula
       </html>
     EOS
 
-    pid = spawn bin/"serve", "--listen", port.to_s
-    sleep 2
+    # Without a clipboard tool, the address copy crashes Node with an unhandled EPIPE.
+    with_test_process(bin/"serve", "--no-clipboard", "--listen", port.to_s) do
+      sleep 2
 
-    output = shell_output("curl -s http://localhost:#{port}")
-    assert_match "<h1>Hello, world!</h1>", output
-  ensure
-    Process.kill("TERM", pid)
-    Process.wait(pid)
+      output = shell_output("curl -s http://localhost:#{port}")
+      assert_match "<h1>Hello, world!</h1>", output
+    end
   end
 end
