@@ -184,9 +184,15 @@ jobs:
       run:
         shell: /bin/bash -e {0}
         working-directory: ${{matrix.workdir || github.workspace}}
+    # `brew test-bot` evaluates PR-supplied formulae and runs upstream build and test code, and brew
+    # keeps HOMEBREW_GITHUB_API_TOKEN readable while it evaluates a formula. Never put a maintainer
+    # token in this job: the read-only workflow token covers test-bot's GitHub API reads (pull
+    # request labels, check suites and artifacts of earlier runs, audit lookups).
+    permissions:
+      contents: read
     env:
-      GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
-      HOMEBREW_GITHUB_API_TOKEN: ${{secrets.HOMEBREW_GITHUB_API_TOKEN}}
+      GITHUB_TOKEN: ${{ github.token }}
+      HOMEBREW_GITHUB_API_TOKEN: ${{ github.token }}
       BOTTLES_DIR: ${{matrix.workdir || github.workspace}}/bottles
     steps:
       - name: Pre-test steps
