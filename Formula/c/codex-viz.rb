@@ -61,23 +61,12 @@ class CodexViz < Formula
     sessions = testpath/"sessions"
     sessions.mkpath
     port = free_port
-    pid = nil
 
-    pid = spawn(
-      {
-        "CODEX_SESSIONS_DIR"  => sessions.to_s,
-        "CODEX_VIZ_CACHE_DIR" => (testpath/"cache").to_s,
-      },
-      bin/"codex-viz", "-H", "127.0.0.1", "-p", port.to_s,
-      [:out, :err] => (testpath/"server.log").to_s
-    )
-
-    sleep 8
-    assert_match "Codex Viz", shell_output("curl -fsS http://127.0.0.1:#{port}")
-  ensure
-    if pid && Process.waitpid(pid, Process::WNOHANG).nil?
-      Process.kill("TERM", pid)
-      Process.wait(pid)
+    with_test_process("env", "CODEX_SESSIONS_DIR=#{sessions}", "CODEX_VIZ_CACHE_DIR=#{testpath}/cache",
+                      bin/"codex-viz", "-H", "127.0.0.1", "-p", port.to_s,
+                      out: (testpath/"server.log").to_s, err: [:child, :out]) do
+      sleep 8
+      assert_match "Codex Viz", shell_output("curl -fsS http://127.0.0.1:#{port}")
     end
   end
 end
