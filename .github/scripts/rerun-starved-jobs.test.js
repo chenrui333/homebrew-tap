@@ -83,11 +83,40 @@ test("the automatic rerun budget is bounded by the run attempt", () => {
   assert.equal(classifyRun(workflowRun({ run_attempt: 3 }), jobs(3), starvedAnnotations(), repository).rerun, false)
 })
 
-test("only failed same-repository pull request formula runs qualify", () => {
+// Cask run 47053574859 lost a macOS test job; run 47061373200 lost only its gate and label jobs.
+const caskRun = () => workflowRun({ path: ".github/workflows/cask-tests.yml" })
+const caskJobs = (...jobs) => [ran(1, "generate-matrix"), ran(2, "codex (macos-15)"), ...jobs]
+const notAcquired = (...ids) => new Map(ids.map(id => [id, [{ annotation_level: "failure", message: STARVED }]]))
+
+test("a cask run is rerun when a test job or only its gate jobs never acquired a runner", () => {
+  const lostTest = caskJobs(unacquired(3, "codex (macos-26)"), ran(4, "cask-conclusion", "failure"),
+    ran(5, "cask-route-verification", "failure"), skipped(6, "label-pr"))
+  assert.deepEqual(classifyRun(caskRun(), lostTest, notAcquired(3), repository),
+    { rerun: true, starved: ["codex (macos-26)"] })
+  const gates = caskJobs(ran(4, "cask-conclusion"), unacquired(5, "cask-route-verification"), unacquired(6, "label-pr"))
+  assert.deepEqual(classifyRun(caskRun(), gates, notAcquired(5, 6), repository),
+    { rerun: true, starved: ["cask-route-verification", "label-pr"] })
+})
+
+test("a cask test failure next to a starved job is left for a maintainer", () => {
+  const jobs = caskJobs(unacquired(3, "codex (macos-26)"), ran(4, "codex (ubuntu-24.04)", "failure"),
+    ran(5, "cask-conclusion", "failure"), ran(6, "cask-route-verification", "failure"))
+  const decision = classifyRun(caskRun(), jobs, notAcquired(3), repository)
+  assert.equal(decision.rerun, false)
+  assert.match(decision.reason, /codex \(ubuntu-24\.04\)/)
+})
+
+test("a workflow's gate job names do not excuse failures in the other workflow", () => {
+  const jobs = starvedMatrix()
+  jobs[5] = ran(6, "cask-conclusion", "failure")
+  assert.equal(classifyRun(workflowRun(), jobs, starvedAnnotations(), repository).rerun, false)
+})
+
+test("only failed same-repository pull request formula and cask runs qualify", () => {
   for (const overrides of [
     { event: "push" },
     { event: "merge_group" },
-    { path: ".github/workflows/cask-tests.yml" },
+    { path: ".github/workflows/merge-gate.yml" },
     { head_repository: { full_name: "fork/homebrew-tap" } },
     { head_repository: null },
     { conclusion: "cancelled" },
@@ -214,8 +243,17 @@ for (const [path, job] of [
   [".github/workflows/tests.yml", "set-environment"],
   [".github/workflows/tests.yml", "conclusion"],
   [".github/workflows/tests.yml", "label-pr"],
+  [".github/workflows/cask-tests.yml", "conclusion"],
+  [".github/workflows/cask-tests.yml", "route-verification"],
+  [".github/workflows/cask-tests.yml", "label-pr"],
+  [".github/workflows/formula-merge.yml", "cancel-stale-auto-merge"],
+  [".github/workflows/formula-merge.yml", "merge"],
+  [".github/workflows/publish-cask.yml", "cask-merge"],
+  [".github/workflows/renovate-workflow-automerge.yml", "classify"],
+  [".github/workflows/renovate-workflow-automerge.yml", "cancel-stale-auto-merge"],
+  [".github/workflows/renovate-workflow-automerge.yml", "merge"],
 ]) {
-  test(`${path} job ${job} gates or recovers formula PRs on a standard runner`, () => {
+  test(`${path} job ${job} gates or recovers PRs on a standard runner`, () => {
     const body = readFileSync(path, "utf8").split(`\n  ${job}:\n`)[1].split(/\n  [\w-]+:\n/)[0]
     assert.match(body.match(/^    runs-on: (\S+)/m)?.[1] ?? "", /^ubuntu-(latest|\d+\.\d+)$/)
   })

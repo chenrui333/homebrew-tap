@@ -1,8 +1,10 @@
-const WORKFLOW_PATH = ".github/workflows/tests.yml"
 // GitHub cancels a queued job with this annotation when no hosted runner ever picked it up.
 const STARVED_ANNOTATION = /^The job was not acquired by Runner of type hosted even after multiple attempts/
-// Jobs that fail only because a job they need was cancelled.
-const DEPENDENT_JOBS = new Set(["formula-conclusion"])
+// The pull request workflows covered, each with the jobs that fail only because a job they need was cancelled.
+const DEPENDENT_JOBS = {
+  ".github/workflows/tests.yml": new Set(["formula-conclusion"]),
+  ".github/workflows/cask-tests.yml": new Set(["cask-conclusion", "cask-route-verification"]),
+}
 // Attempts 1 and 2 may be rerun, so a head gets at most two automatic reruns.
 const MAX_RERUN_ATTEMPT = 2
 
@@ -16,9 +18,8 @@ function runnerStarved(job, annotations) {
 }
 
 function classifyRun(run, jobs, annotationsByJob, repository) {
-  if (run.event !== "pull_request" || run.path !== WORKFLOW_PATH) {
-    return { rerun: false, reason: "not a pull request formula test run" }
-  }
+  const dependent = run.event === "pull_request" && DEPENDENT_JOBS[run.path]
+  if (!dependent) return { rerun: false, reason: "not a pull request formula or cask test run" }
   if (run.repository?.full_name !== repository || run.head_repository?.full_name !== repository) {
     return { rerun: false, reason: "head is not in this repository" }
   }
@@ -37,7 +38,7 @@ function classifyRun(run, jobs, annotationsByJob, repository) {
   if (starved.length === 0) return { rerun: false, reason: "no job was left without a runner" }
 
   const other = unsuccessful.filter(job => !starved.includes(job) &&
-    !(job.conclusion === "failure" && DEPENDENT_JOBS.has(job.name)))
+    !(job.conclusion === "failure" && dependent.has(job.name)))
   if (other.length > 0) {
     return { rerun: false, reason: `other jobs did not succeed: ${other.map(job => job.name).join(", ")}` }
   }

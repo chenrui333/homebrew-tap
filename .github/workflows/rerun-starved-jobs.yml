@@ -1,9 +1,10 @@
-name: Rerun runner-starved formula jobs
+name: Rerun runner-starved formula and cask jobs
 
 on:
   workflow_run: # zizmor: ignore[dangerous-triggers] trusted default-branch policy; no PR code or secrets
     workflows:
       - Build and Test Formulae
+      - Build and Test Casks
     types:
       - completed
 
@@ -16,8 +17,8 @@ concurrency:
 jobs:
   rerun:
     name: rerun-starved-jobs
-    # GitHub cancels macOS jobs it could not place on a hosted runner, which fails
-    # formula-conclusion without any formula result. The policy script re-checks every
+    # GitHub cancels jobs it could not place on a hosted runner, which fails the run's
+    # conclusion job without any formula or cask result. The policy script re-checks every
     # condition against live API data and reruns at most attempts 1 and 2.
     if: >-
       github.event.workflow_run.event == 'pull_request' &&
