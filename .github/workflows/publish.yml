@@ -53,6 +53,7 @@ jobs:
         if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'pr-pull'
         env:
           GH_TOKEN: ${{ secrets.HOMEBREW_GITHUB_API_TOKEN }}
+          EVENT_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           set -euo pipefail
           # A bare `jq -e` guard exits without output; name the guard that rejected the publication.
@@ -76,7 +77,7 @@ jobs:
           fi
 
           if [[ "$draft" != "false" || "$base_branch" != "main" ||
-                "$head_repo" != "$GITHUB_REPOSITORY" || "$head_branch" == "main" ||
+                -z "$head_repo" || "$head_branch" == "main" ||
                 -z "$head_branch" || -z "$expected_head" || "$author_type" == "Bot" ]]; then
             echo "state=$state draft=$draft base=$base_branch head_repo=$head_repo branch=$head_branch"
             reject "PR must be an open, non-draft, same-repository PR targeting main"
@@ -110,6 +111,17 @@ jobs:
           if ! grep -Fxq 'pr-pull' <<< "$labels"; then
             echo "Refusing publication because the PR does not have the pr-pull label."
             exit 1
+          fi
+
+          # Maintainers add pr-pull to a fork PR after reviewing its green matrix. The bottle commit is
+          # pushed to the fork branch, so the contributor must allow maintainer edits.
+          if [[ "$head_repo" != "$GITHUB_REPOSITORY" ]]; then
+            [[ "$(jq -r '.maintainer_can_modify' <<< "$pr_data")" == true ]] ||
+              reject "Fork PR branch $head_repo:$head_branch does not allow maintainer edits, so its bottle commit cannot be pushed."
+            # A queued label event must publish the head the maintainer labeled, never a later fork push.
+            if [[ "$GITHUB_EVENT_NAME" == pull_request_target && "${EVENT_HEAD_SHA:-}" != "$expected_head" ]]; then
+              reject "Fork PR head moved from ${EVENT_HEAD_SHA:-an unknown head} to $expected_head after pr-pull was added; review it, then dispatch publish.yml."
+            fi
           fi
 
           {
@@ -166,8 +178,8 @@ jobs:
 
             if [[ "$reached_source_head" == true ]] && (( bottle_commits > 0 )); then
               source_tested="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/tests.yml/runs?head_sha=$candidate&event=pull_request&status=success" | \
-                jq -r --arg sha "$candidate" --arg repo "$GITHUB_REPOSITORY" --arg branch "$head_branch" '
-                  [.workflow_runs[] | select(.head_sha == $sha and .head_repository.full_name == $repo and .head_branch == $branch)] |
+                jq -r --arg sha "$candidate" --arg head_repo "$head_repo" --arg branch "$head_branch" '
+                  [.workflow_runs[] | select(.head_sha == $sha and .head_repository.full_name == $head_repo and .head_branch == $branch)] |
                   length > 0')"
               if [[ "$source_tested" == true ]]; then
                 echo "::warning::PR head $expected_head is $bottle_commits BrewTestBot bottle commit(s) on tested source head $candidate without a published-bottle status; reconciling."
@@ -191,7 +203,7 @@ jobs:
             delays=(5 10 20 30 60 60 60 60 60 60 60 60)
             for (( attempt = 0; attempt <= ${#delays[@]}; attempt++ )); do
               runs="$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/workflows/tests.yml/runs?head_sha=$expected_head&per_page=100")"
-              run="$(jq -ce --arg sha "$expected_head" --arg repo "$GITHUB_REPOSITORY" --arg branch "$head_branch" '
+              run="$(jq -ce --arg sha "$expected_head" --arg repo "$GITHUB_REPOSITORY" --arg head_repo "$head_repo" --arg branch "$head_branch" '
                 if length == 0 or
                    any(.[]; (.total_count | type) != "number" or (.workflow_runs | type) != "array")
                 then error("Incomplete workflow run response") else . end |
@@ -208,15 +220,15 @@ jobs:
                   (.event | type) == "string" and (.path | type) == "string")
                 then . else error("Unverifiable workflow run metadata") end |
                 sort_by(.created_at, .id) | last |
-                select(.head_sha == $sha and .head_repository.full_name == $repo and
+                select(.head_sha == $sha and .head_repository.full_name == $head_repo and
                   .repository.full_name == $repo and .head_branch == $branch and
                   .event == "pull_request" and .path == ".github/workflows/tests.yml") //
                 error("Newest tests run does not match the source PR")
               ' <<< "$runs")"
               run_id="$(jq -er '.id | select(type == "number" and . > 0 and . == floor)' <<< "$run")"
               run="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id")"
-              jq -e --argjson id "$run_id" --arg sha "$expected_head" --arg repo "$GITHUB_REPOSITORY" --arg branch "$head_branch" '
-                .id == $id and .head_sha == $sha and .head_repository.full_name == $repo and
+              jq -e --argjson id "$run_id" --arg sha "$expected_head" --arg repo "$GITHUB_REPOSITORY" --arg head_repo "$head_repo" --arg branch "$head_branch" '
+                .id == $id and .head_sha == $sha and .head_repository.full_name == $head_repo and
                 .repository.full_name == $repo and .head_branch == $branch and
                 .event == "pull_request" and .path == ".github/workflows/tests.yml" and
                 (.run_attempt | type == "number" and . > 0 and . == floor) and
@@ -229,6 +241,9 @@ jobs:
               if jq -e '.status == "completed" and .conclusion == "success"' > /dev/null <<< "$run"; then
                 break
               fi
+              # Fork runs skip label-pr and get pr-pull only after review, so they have no reporting tail.
+              [[ "$head_repo" == "$GITHUB_REPOSITORY" ]] ||
+                reject "Fork tests run $run_id attempt $run_attempt is $(jq -r '"\(.status)/\(.conclusion)"' <<< "$run"); fork publication requires a completed successful run."
               # GitHub reports a started run as queued again while no job runs and one still waits
               # for a runner, as formula-conclusion does once label-pr has finished.
               jq -e '(.status == "in_progress" or .status == "queued") and .conclusion == null' > /dev/null <<< "$run" ||
@@ -268,9 +283,9 @@ jobs:
                 echo "held=true" >> "$GITHUB_OUTPUT"
                 exit 0
               fi
-              jq -e --arg sha "$expected_head" --arg repo "$GITHUB_REPOSITORY" --arg branch "$head_branch" '
+              jq -e --arg sha "$expected_head" --arg head_repo "$head_repo" --arg branch "$head_branch" '
                 .state == "open" and .draft == false and .base.ref == "main" and
-                .head.sha == $sha and .head.repo.full_name == $repo and .head.ref == $branch and
+                .head.sha == $sha and .head.repo.full_name == $head_repo and .head.ref == $branch and
                 any(.labels[]; .name == "pr-pull")
               ' > /dev/null <<< "$pr_data" || reject "PR #$PR changed state, head or labels while waiting for source CI."
             done
@@ -340,6 +355,7 @@ jobs:
           VERIFIED_PUBLISHED_HEAD: ${{ steps.pr-details.outputs.published_head }}
           LEGACY_MARKER_AUTHOR: ${{ steps.pr-details.outputs.legacy_marker_author }}
           HEAD_BRANCH: ${{ steps.pr-details.outputs.head_branch }}
+          HEAD_REPO: ${{ steps.pr-details.outputs.head_repo }}
           RECOVERED_BOTTLE_COMMIT: ${{ steps.pr-details.outputs.recovered_bottle_commit }}
         run: |
           set -euo pipefail
@@ -354,9 +370,9 @@ jobs:
           state="$(jq -r '.state' <<< "$pr_data")"
           draft="$(jq -r '.draft' <<< "$pr_data")"
           base_branch="$(jq -r '.base.ref' <<< "$pr_data")"
-          remote_git_head="$(git ls-remote "https://github.com/$GITHUB_REPOSITORY.git" "refs/heads/$HEAD_BRANCH" | cut -f1)"
+          remote_git_head="$(git ls-remote "https://github.com/$HEAD_REPO.git" "refs/heads/$HEAD_BRANCH" | cut -f1)"
           if [[ "$state" != "open" || "$draft" != "false" || "$base_branch" != "main" ||
-                "$current_head_repo" != "$GITHUB_REPOSITORY" ||
+                -z "$HEAD_REPO" || "$current_head_repo" != "$HEAD_REPO" ||
                 "$current_head_branch" != "$HEAD_BRANCH" ||
                 -z "$VERIFIED_PUBLISHED_HEAD" || "$current_head_sha" != "$VERIFIED_PUBLISHED_HEAD" ||
                 "$remote_git_head" != "$VERIFIED_PUBLISHED_HEAD" ]]; then
@@ -410,16 +426,19 @@ jobs:
           GH_TOKEN: ${{ secrets.HOMEBREW_GITHUB_API_TOKEN }}
           EXPECTED_HEAD: ${{ steps.pr-details.outputs.expected_head }}
           HEAD_BRANCH: ${{ steps.pr-details.outputs.head_branch }}
+          HEAD_REPO: ${{ steps.pr-details.outputs.head_repo }}
         run: |
           set -euo pipefail
           gh pr checkout "$PR" --repo "$GITHUB_REPOSITORY"
+          # Fork PR branches live in the head repository; later steps verify and push through this remote.
+          git remote add pr-head "https://github.com/$HEAD_REPO.git"
 
           local_git_head="$(git rev-parse HEAD)"
-          remote_git_head="$(git ls-remote origin "refs/heads/$HEAD_BRANCH" | cut -f1)"
+          remote_git_head="$(git ls-remote pr-head "refs/heads/$HEAD_BRANCH" | cut -f1)"
           remote_pr_head="$(git ls-remote origin "refs/pull/$PR/head" | cut -f1)"
           local_branch="$(git branch --show-current)"
 
-          # GitHub can lose refs/pull/<N>/head while the PR API and its same-repository branch still
+          # GitHub can lose refs/pull/<N>/head while the PR API and its PR branch still
           # agree. Only a ref that exists and disagrees means the PR head moved.
           if [[ -z "$remote_pr_head" ]]; then
             echo "::warning::refs/pull/$PR/head is missing; relying on refs/heads/$HEAD_BRANCH."
@@ -470,6 +489,7 @@ jobs:
           REPO_PATH: ${{ steps.set-up-homebrew.outputs.repository-path }}
           EXPECTED_HEAD: ${{ steps.pr-details.outputs.expected_head }}
           HEAD_BRANCH: ${{ steps.pr-details.outputs.head_branch }}
+          HEAD_REPO: ${{ steps.pr-details.outputs.head_repo }}
           QUALIFIED_RUN_ID: ${{ steps.pr-details.outputs.qualified_run_id }}
           QUALIFIED_RUN_ATTEMPT: ${{ steps.pr-details.outputs.qualified_run_attempt }}
           GH_TOKEN: ${{ secrets.HOMEBREW_GITHUB_API_TOKEN }}
@@ -484,12 +504,12 @@ jobs:
             echo "PR was held before upload; skipping."
             exit 0
           fi
-          jq -e --arg sha "$EXPECTED_HEAD" --arg repo "$GITHUB_REPOSITORY" --arg branch "$HEAD_BRANCH" '
+          jq -e --arg sha "$EXPECTED_HEAD" --arg head_repo "$HEAD_REPO" --arg branch "$HEAD_BRANCH" '
             .state == "open" and .draft == false and .base.ref == "main" and
-            .head.sha == $sha and .head.repo.full_name == $repo and .head.ref == $branch and
+            .head.sha == $sha and .head.repo.full_name == $head_repo and .head.ref == $branch and
             any(.labels[]; .name == "pr-pull")
           ' > /dev/null <<< "$pr_data" || reject "PR #$PR changed state, head or labels before upload."
-          remote_git_head="$(git -C "$REPO_PATH" ls-remote origin "refs/heads/$HEAD_BRANCH" | cut -f1)"
+          remote_git_head="$(git -C "$REPO_PATH" ls-remote pr-head "refs/heads/$HEAD_BRANCH" | cut -f1)"
           if [[ "$remote_git_head" != "$EXPECTED_HEAD" ]]; then
             echo "::error::Branch $HEAD_BRANCH is at ${remote_git_head:-no commit}, not the qualified head $EXPECTED_HEAD."
             exit 1
@@ -498,7 +518,7 @@ jobs:
           # upload against a different newest run/attempt, even if the earlier admission was green.
           runs="$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/workflows/tests.yml/runs?head_sha=$EXPECTED_HEAD&per_page=100")"
           jq -e --argjson id "$QUALIFIED_RUN_ID" --argjson attempt "$QUALIFIED_RUN_ATTEMPT" \
-            --arg sha "$EXPECTED_HEAD" --arg repo "$GITHUB_REPOSITORY" --arg branch "$HEAD_BRANCH" '
+            --arg sha "$EXPECTED_HEAD" --arg repo "$GITHUB_REPOSITORY" --arg head_repo "$HEAD_REPO" --arg branch "$HEAD_BRANCH" '
             length > 0 and all(.[]; (.total_count | type) == "number" and (.workflow_runs | type) == "array") and
             (.[0].total_count as $total | all(.[]; .total_count == $total) and
               ([.[].workflow_runs[]] | length == $total and (map(.id) | unique | length) == $total)) and
@@ -506,7 +526,7 @@ jobs:
               all(.[]; (.id | type == "number" and . > 0 and . == floor) and
                 (.created_at | fromdateiso8601) > 0) and
               (sort_by(.created_at, .id) | last |
-                .head_sha == $sha and .head_repository.full_name == $repo and
+                .head_sha == $sha and .head_repository.full_name == $head_repo and
                 .repository.full_name == $repo and .head_branch == $branch and
                 .event == "pull_request" and .path == ".github/workflows/tests.yml" and
                 .id == $id and .run_attempt == $attempt and .status == "completed" and .conclusion == "success"))
@@ -514,9 +534,9 @@ jobs:
             reject "Tests run $QUALIFIED_RUN_ID attempt $QUALIFIED_RUN_ATTEMPT is no longer the newest successful source run."
           run="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$QUALIFIED_RUN_ID")"
           jq -e --argjson id "$QUALIFIED_RUN_ID" --argjson attempt "$QUALIFIED_RUN_ATTEMPT" \
-            --arg sha "$EXPECTED_HEAD" --arg repo "$GITHUB_REPOSITORY" --arg branch "$HEAD_BRANCH" '
+            --arg sha "$EXPECTED_HEAD" --arg repo "$GITHUB_REPOSITORY" --arg head_repo "$HEAD_REPO" --arg branch "$HEAD_BRANCH" '
             .id == $id and .run_attempt == $attempt and .head_sha == $sha and
-            .head_repository.full_name == $repo and .repository.full_name == $repo and
+            .head_repository.full_name == $head_repo and .repository.full_name == $repo and
             .head_branch == $branch and .event == "pull_request" and .path == ".github/workflows/tests.yml" and
             .status == "completed" and .conclusion == "success" and
             (.workflow_id | type == "number" and . > 0 and . == floor)
@@ -627,6 +647,7 @@ jobs:
         env:
           EXPECTED_HEAD: ${{ steps.pr-details.outputs.expected_head }}
           HEAD_BRANCH: ${{ steps.pr-details.outputs.head_branch }}
+          HEAD_REPO: ${{ steps.pr-details.outputs.head_repo }}
           GH_TOKEN: ${{ secrets.HOMEBREW_GITHUB_API_TOKEN }}
         run: |
           set -euo pipefail
@@ -644,8 +665,8 @@ jobs:
           current_head_repo="$(jq -r '.head.repo.full_name // empty' <<< "$pr_data")"
           current_head_branch="$(jq -r '.head.ref // empty' <<< "$pr_data")"
           current_head_sha="$(jq -r '.head.sha // empty' <<< "$pr_data")"
-          remote_git_head="$(git ls-remote origin "refs/heads/$HEAD_BRANCH" | cut -f1)"
-          if [[ "$current_head_repo" != "$GITHUB_REPOSITORY" ||
+          remote_git_head="$(git ls-remote pr-head "refs/heads/$HEAD_BRANCH" | cut -f1)"
+          if [[ -z "$HEAD_REPO" || "$current_head_repo" != "$HEAD_REPO" ||
                 "$current_head_branch" != "$HEAD_BRANCH" ||
                 "$current_head_sha" != "$EXPECTED_HEAD" ||
                 "$remote_git_head" != "$EXPECTED_HEAD" ]]; then
@@ -665,7 +686,7 @@ jobs:
         with:
           token: ${{ secrets.HOMEBREW_GITHUB_API_TOKEN }}
           directory: ${{ steps.set-up-homebrew.outputs.repository-path }}
-          remote: origin
+          remote: pr-head
           branch: ${{ steps.pr-details.outputs.head_branch }}
           remote_branch: ${{ steps.pr-details.outputs.head_branch }}
           tries: 1
@@ -677,6 +698,7 @@ jobs:
           PUBLISHED_HEAD: ${{ steps.pr-upload.outputs.published_head_sha }}
           EXPECTED_HEAD: ${{ steps.pr-details.outputs.expected_head }}
           HEAD_BRANCH: ${{ steps.pr-details.outputs.head_branch }}
+          HEAD_REPO: ${{ steps.pr-details.outputs.head_repo }}
           HOLD_PUBLISHED_HEAD: ${{ steps.push-admission.outputs.hold_published_head }}
           GH_TOKEN: ${{ secrets.HOMEBREW_GITHUB_API_TOKEN }}
         run: |
@@ -691,7 +713,7 @@ jobs:
           attempts=$(( ${#delays[@]} + 1 ))
 
           for (( attempt = 1; attempt <= attempts; attempt++ )); do
-            remote_git_head="$(git ls-remote origin "refs/heads/$HEAD_BRANCH" | cut -f1)"
+            remote_git_head="$(git ls-remote pr-head "refs/heads/$HEAD_BRANCH" | cut -f1)"
             if [[ "$remote_git_head" != "$PUBLISHED_HEAD" ]]; then
               echo "::error::PR branch head does not match the published bottle commit."
               echo "::error::Expected SHA1 $PUBLISHED_HEAD"
@@ -708,10 +730,10 @@ jobs:
               base_branch="$(jq -r '.base.ref' <<< "$pr_data")"
 
               if [[ "$state" != "open" || "$draft" != "false" || "$base_branch" != "main" ||
-                    "$current_head_repo" != "$GITHUB_REPOSITORY" ||
+                    -z "$HEAD_REPO" || "$current_head_repo" != "$HEAD_REPO" ||
                     "$current_head_branch" != "$HEAD_BRANCH" ]]; then
                 echo "::error::PR changed during bottle publication."
-                echo "::error::Expected open, non-draft PR $GITHUB_REPOSITORY:$HEAD_BRANCH targeting main"
+                echo "::error::Expected open, non-draft PR $HEAD_REPO:$HEAD_BRANCH targeting main"
                 echo "::error::Current PR $current_head_repo:$current_head_branch state=$state draft=$draft base=$base_branch"
                 exit 1
               fi
@@ -741,7 +763,7 @@ jobs:
           if [[ "$pr_head_verified" != true ]]; then
             if [[ "$pr_head_observed" != true ]]; then
               echo "::error::GitHub PR API never returned the PR head during bottle publication."
-              echo "::error::Expected PR head $GITHUB_REPOSITORY:$HEAD_BRANCH at $PUBLISHED_HEAD"
+              echo "::error::Expected PR head $HEAD_REPO:$HEAD_BRANCH at $PUBLISHED_HEAD"
               exit 1
             fi
             echo "::warning::GitHub PR API still reports $current_head_sha, but refs/heads/$HEAD_BRANCH is exactly the published bottle commit $PUBLISHED_HEAD; treating it as published."
