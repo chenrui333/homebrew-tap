@@ -8,10 +8,11 @@ class CodexAuth < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "706c124570886aa447b32ff5ab16a1f497f184906851f6483be786b6945c1f34"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "80f8547936be07b6e293752a5054b33b771e69c31cc4dc18e21902b5fce20de2"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "12d89eda0ead6b5e8b9b2ec2a4c02bf8a57436f4f4748039a91cb87396897dbc"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "dd96b3be7ad40cf18f78b31c2d9b91fe1270287c8cff39c3703c339a43fa3c1c"
+    manifest_sha256 "12115dc4fdad90a76a1b58cfe926a7f65e8552881894b76aef04a585702a865b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "a6d052c3ba6b97d352b62d8d58f490b570c36ea3bdbb89c32636f911bdebe8df"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2192fccbce3c4e1e4e1df03695f4bbc315f5982999921fa760d1d1960fb217d0"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "e79386de3af631b7f6b50a648758bfc514b747a686119dc0c5fce69ea2ff0373"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "ead8a63b8abba522792cd84f5f0d9a43528633ed2e2e1194652dea703d9fe798"
   end
 
   depends_on "zig" => :build
