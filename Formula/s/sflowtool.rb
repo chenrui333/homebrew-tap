@@ -40,5 +40,11 @@ class Sflowtool < Formula
 
   test do
     assert_match version.to_s, shell_output("#{bin}/sflowtool -h 2>&1")
+
+    # A 24-byte header with a zero magic number must be rejected by the pcap reader (exit -31).
+    (testpath/"bad.pcap").binwrite("\0" * 24)
+    output = shell_output("#{bin}/sflowtool -r bad.pcap 2>&1", 225)
+    assert_match "bad.pcap not recognized as a tcpdump file", output
+    assert_match "magic number = 00000000 instead of a1b2c3d4", output
   end
 end
