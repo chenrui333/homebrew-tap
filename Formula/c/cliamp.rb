@@ -35,6 +35,7 @@ class Cliamp < Formula
   end
 
   def install
+    # cgo is required everywhere: CoreAudio/MediaPlayer bindings on macOS, oto's ALSA driver on Linux.
     ENV["CGO_ENABLED"] = "1"
 
     system "go", "build", *std_go_args(ldflags: :goreleaser)
