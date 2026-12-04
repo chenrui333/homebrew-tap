@@ -8,11 +8,11 @@ class Bombadil < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "b497cea656bfd6bf4cf6c57e9207c1075198287d4d1d71073a93335c3e04f868"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "add47d3ff6c480d79bee3e24882a52f04192358f7996d3d7981ac6dd1802c865"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "4039a7ea6ed91018bf90e7c3439e7ab15aa4f469af959043585bd32e20f21880"
-    sha256 cellar: :any,                 arm64_linux:   "30570e066d5363d06fc24fa50d69c240690ec7588f1c68e3b394685e1176f830"
-    sha256 cellar: :any,                 x86_64_linux:  "e43c022b4f8c78c965d5e067669a99309a0b8f65f8d9a80f03873fab55af8a97"
+    manifest_sha256 "ebb57a641c76b199a2e8592f646b3ffb9a3029f5bd20d852cb9358b9ec7472de"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "3276804f41f466e382ba4456bebd5d609af9da952e1b81d9fd042efa437d6eff"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "5bb6c7871c41e4cf0ac9d9435d1c680895f6f1e852453812dcc767661db5c83d"
+    sha256 cellar: :any,                 arm64_linux:   "c24110e32d377754aed537dd3c5bee38b31c8bdd97a96de97da3411cb03dd84d"
+    sha256 cellar: :any,                 x86_64_linux:  "ff47ea17134ec10680c125b12004ffc23e63a0940948700391d96628f08b81f0"
   end
 
   depends_on "binaryen" => :build
