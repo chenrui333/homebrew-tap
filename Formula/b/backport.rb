@@ -1,14 +1,14 @@
 class Backport < Formula
   desc "CLI tool that automates the process of backporting commits"
   homepage "https://github.com/sorenlouv/backport"
-  url "https://registry.npmjs.org/backport/-/backport-12.1.7.tgz"
-  sha256 "42e8a7a0b581b9188ec4c3593204c3d85a9cde63a4719616668f1402900d4aed"
+  url "https://registry.npmjs.org/backport/-/backport-14.0.1.tgz"
+  sha256 "e003e1cb72ab15e492fb7b1306fd6c058adb5c48fb3a578351dfcba22c02d99d"
   license "Apache-2.0"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "b399645003054121fea05af91c89b8093587c193e32c10f72ff7e2e76c49f59f"
-    sha256 cellar: :any_skip_relocation, all: "11182196505a1119e9ffc230e27e3e52a070b5167338c592d9a19c62cb6e6190"
+    manifest_sha256 "fa02dc69467d8ede0b18b36d5b1daeb0393a0bd3df1d5764f147f76d81da1675"
+    sha256 cellar: :any_skip_relocation, all: "ac53a66bb47c09920e5fb902f43e82c5aedacca6f90b5ca4123222e2231eb61b"
   end
 
   depends_on "node"
