@@ -1,0 +1,15 @@
+Formula/v/vercel-serve.rb
+  h_9df9c32c3f321d 50-55
+  h_9df9c32c3f321d 49
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "59a2d3575890fa87987552d688d35077f5764a0a",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
