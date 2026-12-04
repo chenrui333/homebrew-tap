@@ -1,8 +1,8 @@
 class CpaUsageKeeper < Formula
   desc "CliProxyAPI usage tracker with SQLite storage and a web dashboard"
   homepage "https://github.com/Willxup/cpa-usage-keeper"
-  url "https://github.com/Willxup/cpa-usage-keeper/archive/refs/tags/v2.2.0.tar.gz"
-  sha256 "a499a00ae46215a858aa1dbba4237111aa2dd36990046078f27ad8609dea0cd3"
+  url "https://github.com/Willxup/cpa-usage-keeper/archive/refs/tags/v2.2.1.tar.gz"
+  sha256 "1aebaff31f9668feb6f80569df4fd86a4c73d1ad9b3cf1ab1551814b92e2dd6f"
   license "MIT"
   head "https://github.com/Willxup/cpa-usage-keeper.git", branch: "main"
 
