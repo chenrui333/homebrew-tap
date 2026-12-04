@@ -8,10 +8,11 @@ class Floci < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "093495865a1fdd0d2ad27bf9f57b1054e2138bbcb375248ed5f5bd243edb8836"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "093495865a1fdd0d2ad27bf9f57b1054e2138bbcb375248ed5f5bd243edb8836"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "65a34d7d1d7601f486c997dee6084f8f7c067fcc938f84231adb60708bc93d31"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "65a34d7d1d7601f486c997dee6084f8f7c067fcc938f84231adb60708bc93d31"
+    manifest_sha256 "e575d52029a7239f0126059bd1bd9bd72da3136c51080278ebb6649ab5d19a58"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "3107896afbd919a99920c7d011e9f49aacf606a1924b61167a8e93392dc5f5c6"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "3107896afbd919a99920c7d011e9f49aacf606a1924b61167a8e93392dc5f5c6"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "a13b8d8ffa3dfb18c8346a04f370539ba2d2c15614fba295be14de3dd0f2da4c"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "a13b8d8ffa3dfb18c8346a04f370539ba2d2c15614fba295be14de3dd0f2da4c"
   end
 
   depends_on "maven" => :build
