@@ -72,23 +72,20 @@ jobs:
           author_type="$(jq -r '.user.type // empty' <<< "$pr_data")"
 
           if [[ "$title" =~ [\$\`\;] ]]; then
-            echo "PR title contains suspicious characters"
-            exit 1
+            reject "PR title contains a character rejected for shell safety (\$, backtick or ;): rename the PR and re-dispatch publish"
           fi
 
           if [[ "$draft" != "false" || "$base_branch" != "main" ||
                 "$head_repo" != "$GITHUB_REPOSITORY" || "$head_branch" == "main" ||
                 -z "$head_branch" || -z "$expected_head" || "$author_type" == "Bot" ]]; then
-            echo "PR must be an open, non-draft, same-repository PR targeting main"
             echo "state=$state draft=$draft base=$base_branch head_repo=$head_repo branch=$head_branch"
-            exit 1
+            reject "PR must be an open, non-draft, same-repository PR targeting main"
           fi
 
           if [[ "$state" != "open" ]]; then
             merged="$(jq -r '.merged_at != null' <<< "$pr_data")"
             if [[ "$state" != "closed" || "$merged" != "true" ]]; then
-              echo "PR must be open unless it has already merged."
-              exit 1
+              reject "PR must be open unless it has already merged."
             fi
             echo "PR merged while publication was queued; nothing to publish."
             echo "publish=false" >> "$GITHUB_OUTPUT"

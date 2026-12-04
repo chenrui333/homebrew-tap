@@ -1056,3 +1056,10 @@ test("a failed recovery review hold cannot restore the published status or label
   assert.notEqual(result.status, 0, result.stderr + result.stdout)
   assert.deepEqual(result.effects, [])
 })
+
+test("a PR title with a shell metacharacter is rejected with an annotation", () => {
+  const result = validate({title: "example: add; network sandbox"})
+  assert.equal(result.status, 1, result.stderr + result.stdout)
+  assert.match(result.stdout, /^::error::PR title contains a character rejected for shell safety \(\$, backtick or ;\): rename the PR and re-dispatch publish$/m)
+  assert.doesNotMatch(result.stdout, /add; network/)
+})
