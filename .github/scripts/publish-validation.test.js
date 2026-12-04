@@ -95,7 +95,8 @@ else if (args.includes("push")) {
   state.pushed = true
   writeFileSync(root + "/state.json", JSON.stringify(state))
   appendFileSync(root + "/effects", "push\\n")
-} else if (!args.includes("fetch")) process.exit(99)
+} else if (args[0] === "remote") appendFileSync(root + "/remotes", args.slice(1).join(" ") + "\\n")
+else if (!args.includes("fetch")) process.exit(99)
 `
 const fakeBrew = `#!/usr/bin/env node
 const {readFileSync, writeFileSync, appendFileSync} = require("node:fs")
@@ -200,7 +201,7 @@ function publicationFixture(overrides, options, execute) {
     }
     writeFileSync(join(directory, "fixture.json"), JSON.stringify(data))
     writeFileSync(join(directory, "state.json"), JSON.stringify({calls: {}}))
-    for (const file of ["calls", "effects", "sleeps", "upload-flags"]) writeFileSync(join(directory, file), "")
+    for (const file of ["calls", "effects", "sleeps", "upload-flags", "remotes"]) writeFileSync(join(directory, file), "")
     for (const [file, source] of [["gh", fakeGh], ["git", fakeGit], ["brew", fakeBrew], ["sleep", fakeSleep]]) {
       writeFileSync(join(directory, file), source, {mode: 0o755})
     }
@@ -247,6 +248,8 @@ function publicationFixture(overrides, options, execute) {
           RUNNER_TEMP: directory, BOTTLE_PATH: outputs["pr-pull"]?.bottle_path || "",
           EXPECTED_HEAD: details.expected_head || data.pr.head.sha,
           HEAD_BRANCH: details.head_branch || data.pr.head.ref,
+          HEAD_REPO: details.head_repo || data.pr.head.repo?.full_name || "",
+          EVENT_HEAD_SHA: options.eventHeadSha ?? data.pr.head.sha,
           QUALIFIED_RUN_ID: details.qualified_run_id || "",
           QUALIFIED_RUN_ATTEMPT: details.qualified_run_attempt || "",
           PUBLISHED_HEAD: outputs["pr-upload"]?.published_head_sha || "",
@@ -266,7 +269,7 @@ function publicationFixture(overrides, options, execute) {
     const result = execute(run)
     const lines = file => readFileSync(join(directory, file), "utf8").trim().split("\n").filter(Boolean)
     return {...result, outputs, subjects, effects: lines("effects"), calls: lines("calls"), sleeps: lines("sleeps").map(Number),
-      uploadFlags: lines("upload-flags")}
+      uploadFlags: lines("upload-flags"), remotes: lines("remotes")}
   } finally {
     rmSync(directory, {recursive: true, force: true})
   }
@@ -310,7 +313,6 @@ test("open no-bottles publication remains a no-op", () => {
 
 for (const [name, overrides] of [
   ["closed unmerged PR", {state: "closed"}],
-  ["merged fork", {state: "closed", merged_at: "2026-10-03T15:48:09Z", head: {ref: "example", sha: "a".repeat(40), repo: {full_name: "other/tap"}}}],
   ["merged PR targeting another base", {state: "closed", merged_at: "2026-10-03T15:48:09Z", base: {ref: "other"}}],
   ["draft PR", {draft: true}],
 ]) {
@@ -426,7 +428,7 @@ const prAt = (sha, overrides = {}) => ({
   ...overrides,
 })
 
-function verify(prs, {branchHead = pushedSha} = {}) {
+function verify(prs, {branchHead = pushedSha, headRepo = repository} = {}) {
   const directory = mkdtempSync(join(tmpdir(), "publish-verify-"))
   try {
     writeFileSync(join(directory, "prs.json"), JSON.stringify(prs))
@@ -446,6 +448,7 @@ function verify(prs, {branchHead = pushedSha} = {}) {
         PUBLISHED_HEAD: pushedSha,
         EXPECTED_HEAD: headSha,
         HEAD_BRANCH: "network-sandbox/example",
+        HEAD_REPO: headRepo,
         HOLD_PUBLISHED_HEAD: "",
       },
     })
@@ -960,8 +963,71 @@ test("manual source publication still requires the current pr-pull admission lab
   assertNotPublished(publish({labels: []}, {eventName: "workflow_dispatch"}))
 })
 
-test("an open fork cannot enter trusted source qualification or publication", () => {
-  assertNotPublished(publish({head: {...prAt(headSha).head, repo: {full_name: "other/tap"}}, ...bottlePr}))
+test("a fork that does not allow maintainer edits cannot enter trusted source qualification or publication", () => {
+  const result = publish({head: {...prAt(headSha).head, repo: {full_name: "other/tap"}}, ...bottlePr})
+  assertNotPublished(result)
+  assert.match(result.stdout, /^::error::Fork PR branch other\/tap:network-sandbox\/example does not allow maintainer edits/m)
+})
+
+// PR #15364: a maintainer added pr-pull to a fork PR after approved tests run 47116804629 (attempt 1
+// action_required, attempt 2 green, label-pr skipped), and publish run 47242201960 refused every fork.
+const forkRepo = "kanywst/homebrew-tap-1"
+const forkPr = (overrides = {}) => bottleSourcePr({
+  head: {...prAt(headSha).head, repo: {full_name: forkRepo}}, maintainer_can_modify: true, ...overrides,
+})
+const forkRun = (overrides = {}) => sourceRun({run_attempt: 2, head_repository: {full_name: forkRepo}, ...overrides})
+
+for (const [name, options] of [
+  ["a pr-pull label event", {}],
+  ["a manual dispatch", {eventName: "workflow_dispatch", eventHeadSha: ""}],
+]) {
+  test(`${name} publishes a fork PR head qualified by its completed successful fork run`, () => {
+    const result = publish(forkPr(), {sourceRuns: [forkRun()], ...options})
+    assert.equal(result.status, 0, result.stderr + result.stdout)
+    assert.equal(result.outputs["pr-details"].head_repo, forkRepo)
+    assert.deepEqual(result.effects, ["pull", "attest", "upload", "push", "label", "status"])
+  })
+}
+
+test("fork checkout verifies and pushes the branch through the fork repository", () => {
+  const result = publicationFixture(forkPr(), {sourceRuns: [forkRun()]}, run => {
+    const admitted = run("Validate PR")
+    return admitted.status === 0 ? run("Checkout PR branch") : admitted
+  })
+  assert.equal(result.status, 0, result.stderr + result.stdout)
+  assert.deepEqual(result.remotes, [`add pr-head https://github.com/${forkRepo}.git`])
+})
+
+const forkTailJobs = reportingJobs.map(job => job.name === "label-pr" ? {...job, status: "completed", conclusion: "skipped"} : job)
+for (const [name, pr, run, message] of [
+  ["a fork run must already be complete because it never reports through label-pr", forkPr(), forkRun({run_attempt: 1, status: "in_progress", conclusion: null}),
+    /^::error::Fork tests run 42 attempt 1 is in_progress\/null; fork publication requires a completed successful run\.$/m],
+  ["a same-repository run still requires its label-pr reporting tail", bottlePr, reportingRun,
+    /^::error::Tests run 42 attempt 1 has unfinished or unsuccessful jobs besides its label-pr /m],
+]) {
+  test(`${name} instead of waiting`, () => {
+    const result = publish(pr, {sourceRuns: [run], jobs: forkTailJobs})
+    assertNotPublished(result)
+    assert.deepEqual(result.sleeps, [])
+    assert.match(result.stdout, message)
+  })
+}
+
+for (const [name, pr, options] of [
+  ["a same-repository run on the fork branch name", forkPr(), {sourceRuns: [sourceRun()]}],
+  ["a fork run for a same-repository PR", bottlePr, {sourceRuns: [forkRun()]}],
+  ["a failed fork run", forkPr(), {sourceRuns: [forkRun({conclusion: "failure"})]}],
+  ["a fork head pushed after the pr-pull label event", forkPr(), {sourceRuns: [forkRun()], eventHeadSha: sourceSha}],
+]) {
+  test(`${name} cannot qualify publication`, () => {
+    assertNotPublished(publish(pr, options))
+  })
+}
+
+test("verification accepts the pushed bottle commit on a fork PR branch", () => {
+  const fork = sha => prAt(sha, {head: {ref: "network-sandbox/example", sha, repo: {full_name: forkRepo}}})
+  const result = verify([fork(headSha), fork(pushedSha)], {headRepo: forkRepo})
+  assert.equal(result.status, 0, result.stderr + result.stdout)
 })
 
 test("no-bottles publication remains a no-op without source qualification", () => {
