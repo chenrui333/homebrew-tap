@@ -11,8 +11,8 @@ class Deface < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, all: "eee1af5c455f4decf104a673a08400dcb781aee02d1c7f73a0f5306644f1a388"
+    manifest_sha256 "68643fe4c3950e366d963c3883eab9b933851550509e17dbc39b73a1b7a568b4"
+    sha256 cellar: :any_skip_relocation, all: "f630e0185c05ea03ee94f627e8eec1926cba489d55004fb85af46e9a3f723e83"
   end
 
   depends_on "numpy" => :no_linkage
