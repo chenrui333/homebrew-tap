@@ -4,6 +4,7 @@ class Junit2html < Formula
   url "https://github.com/kitproj/junit2html/archive/refs/tags/v1.0.0.tar.gz"
   sha256 "a9940e248731f63665bb49f5d7b4ca32e612ccb396dc0d78a2515ab388bf0be9"
   license "MIT"
+  revision 1
   head "https://github.com/kitproj/junit2html.git", branch: "main"
 
   bottle do
