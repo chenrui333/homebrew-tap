@@ -7,7 +7,8 @@ class Codebuff < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, all: "769f102511e5405af434b4a08c6cdf0f570cf38de3891a09a032aad58a97d0fb"
+    manifest_sha256 "c806ede5da2bd1ec97ea7c8447b20300ac271574c397392a6e379a3a5b7a09b8"
+    sha256 cellar: :any_skip_relocation, all: "8dccbb9bfb469ecaf78eadac9a225931db9ecf849caef6cbdb9e94a3ca3f548c"
   end
 
   depends_on "node"
