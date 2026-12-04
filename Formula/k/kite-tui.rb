@@ -1,18 +1,18 @@
 class KiteTui < Formula
   desc "Terminal reader for Kagi News"
   homepage "https://github.com/KernelFreeze/kite-tui"
-  url "https://github.com/KernelFreeze/kite-tui/archive/refs/tags/0.1.1.tar.gz"
-  sha256 "0a1946783888fb51b6e6f8306e5953b344ad7d96a8eae58f0c101f1a4e3e4cd1"
+  url "https://github.com/KernelFreeze/kite-tui/archive/refs/tags/0.1.2.tar.gz"
+  sha256 "da94f7a5876361c37dc827d20579686ead2f7e0cea4cd21b50cb3f64e7596386"
   license "MIT"
   head "https://github.com/KernelFreeze/kite-tui.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 2
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "a4c092c213197da8aae8c14e9ce49a86647d42a7c7b7f396c970154601194519"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "da46fbdaacba12158d58c03a044461cdb02260b8868e93cbcd869e6445004099"
-    sha256 cellar: :any,                 arm64_linux:   "e332725b0b68955a8516dbffa407dc3bdcf20e9af1fc6cbbe08607284d2237e3"
-    sha256 cellar: :any,                 x86_64_linux:  "c6448b1044a4a10be044bc83d148522b90ec361b1c18dcd812be68bc46ce9eea"
+    manifest_sha256 "33d60c9bb6a4c32a635762878dcb2215403aaf5d758fe12866bd874a2593494a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "fbde3e69728c0284a52c8d4c992cacb6cc1412c385d61c1fe87f476a8eee2a7e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "7237906cc85562081900b42e651a7879b19f4a3b726d837a4694147d98d13793"
+    sha256 cellar: :any,                 arm64_linux:   "ea93ea6ce8778f686a322349c02abb88cf9605a79f246b5ff9533bc5c12ec8a2"
+    sha256 cellar: :any,                 x86_64_linux:  "1ecae76a933f3b0fd56cf87f535128fa39f7ed48f6becfbc3622ee087bdd2bc1"
   end
 
   depends_on "rust" => :build
