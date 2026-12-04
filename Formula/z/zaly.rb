@@ -8,11 +8,11 @@ class Zaly < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "1517a78809ce695178266899717c93212629f87b29ae193584f4c4583eca17d8"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e5d6d3efc5fbf466b8f3c8c3d17161095214e8feb135b12a6c96a18690a031ef"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "65d311212d6c6d859a83e71c0a3d674a216b2d8bd6fb318965a31d91d4947041"
-    sha256 cellar: :any,                 arm64_linux:   "fb2eca3e31727039f8d2afdba7179ce47034e85fcb0880a9da3c9c9b7f33aaf9"
-    sha256 cellar: :any,                 x86_64_linux:  "b424bd0139c251a07cd255a30265140dc93358475877584c7fe25c4d89f0693b"
+    manifest_sha256 "ed0e649813de4a1cf6bcee157c6f153f0299c696b2b5fb5acf35767c6b3d77fb"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "0b812aa6cbb68edac9fc311da9ab2a1700e8e2835caec21f40bc295ebfbf0bf8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "88836a5c14b1ace248990bfb4f3a722a886736c2e0540039276b37e1fdabd012"
+    sha256 cellar: :any,                 arm64_linux:   "c931d3d8bdbb391aa56579d9b49b42e7cea5292708c333cac88e387218e7ffeb"
+    sha256 cellar: :any,                 x86_64_linux:  "811a63da692683e27e2cba940fdcc208eef024e5409e7f33444d53c00c7e1279"
   end
 
   depends_on "bun" => :build
