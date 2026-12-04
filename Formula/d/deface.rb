@@ -6,6 +6,7 @@ class Deface < Formula
   url "https://files.pythonhosted.org/packages/1f/ac/4921cac040307d57d8e87ab4124e82f24dd492e1075bed5101cd8faf0dad/deface-1.5.0.tar.gz"
   sha256 "122468698f66cdec210dd581a73c94dfbf9a16cb16ae4644ae056534467d4934"
   license "MIT"
+  revision 1
   head "https://github.com/ORB-HD/deface.git", branch: "develop"
 
   bottle do
@@ -17,7 +18,7 @@ class Deface < Formula
   depends_on "numpy" => :no_linkage
   depends_on "opencv"
   depends_on "pillow" => :no_linkage
-  depends_on "python@3.14"
+  depends_on "python@3.15"
   depends_on "scikit-image" => :no_linkage
   depends_on "scipy" => :no_linkage
 
@@ -88,7 +89,7 @@ class Deface < Formula
 
   def install
     build_resources = %w[setuptools flit-core packaging wheel vcs-versioning setuptools-scm]
-    venv = virtualenv_create(libexec, "python3.14")
+    venv = virtualenv_create(libexec, "python3.15")
     build_resources.each { |name| venv.pip_install resource(name), build_isolation: false }
     venv.pip_install resources.reject { |resource| build_resources.include?(resource.name) }, build_isolation: false
     venv.pip_install_and_link buildpath, build_isolation: false
