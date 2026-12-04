@@ -1,8 +1,8 @@
 class Multica < Formula
   desc "Open-source managed agents platform for AI coding agents"
   homepage "https://github.com/multica-ai/multica"
-  url "https://github.com/multica-ai/multica/archive/refs/tags/v0.14.0.tar.gz"
-  sha256 "70442aea0ec22e80fb42fffebc1d327b0bfa2772f678ca2dd639a5c12947e2e6"
+  url "https://github.com/multica-ai/multica/archive/refs/tags/v0.14.1.tar.gz"
+  sha256 "11e3a40e293993463323c05d6ea2862dd487049a97f6cb598c857205a7632824"
   license :cannot_represent
   head "https://github.com/multica-ai/multica.git", branch: "main"
 
