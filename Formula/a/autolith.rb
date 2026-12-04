@@ -4,15 +4,16 @@ class Autolith < Formula
   url "https://github.com/lambda-symbolics/autolith/archive/refs/tags/v0.73.2.tar.gz"
   sha256 "69ec624002027c8d83dd6eb1f5f4b5ee0ea3fd2d0f9a22551697dcf21814d775"
   license "ISC"
+  revision 1
   head "https://github.com/lambda-symbolics/autolith.git", branch: "master"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "f9f553ad414b8cd18b7b34ff7ef4d838cddc169585d161026c6228db57673868"
-    sha256 cellar: :any, arm64_tahoe:   "ed0e01bf01c23352f3bf4dd70d635bd0db370b829fb698388a92dda92ea24061"
-    sha256 cellar: :any, arm64_sequoia: "dd88d97be03330f274a9eb1ed9eabe15e29a091ab5982f9dfd0e78d1f3403a33"
-    sha256 cellar: :any, arm64_linux:   "32a29fe92f8f4f99d22e180ec01d57ed318411d020a792f853f082016f7fd221"
-    sha256 cellar: :any, x86_64_linux:  "d8de807b6fb6e62c3ed2633d63cd8537e68dc3a6ac9a9b81151fef9c226ee5eb"
+    manifest_sha256 "2606d9ff2b772be46448943cf4784cc4c70d97fa6ea62a3260bcb3eb54fe4cc1"
+    sha256 cellar: :any, arm64_tahoe:   "6b3ffe2c6f281f92e1c5da5b9888d577fb4eca522258dc7880773bf58ec85173"
+    sha256 cellar: :any, arm64_sequoia: "5113f8ccff0f6a7c9fc9d30c21dc6c1456527ed9e4e00251668d667fa82d1e80"
+    sha256 cellar: :any, arm64_linux:   "cbca3530336bec70b1b309ba9255fe24e4033098131fb8d85fb27101b60743e4"
+    sha256 cellar: :any, x86_64_linux:  "921ffc6b2ef5a8d73908103c8dc608d0a3c39822747ef47f6d25491a07727a00"
   end
 
   depends_on "cmake" => :build
@@ -42,13 +43,13 @@ class Autolith < Formula
   end
 
   resource "fff" do
-    url "https://github.com/dmtrKovalenko/fff/archive/95fd777c2529fc7b4d7572dabff64cc07268f2c5.tar.gz"
-    sha256 "d2d96d7cc472571b23476b502a0b96f974f0e968c0f290b22078cc300bea6c64"
+    url "https://github.com/dmtrKovalenko/fff/archive/9a7b1c8fc1d20236a255bf3ddb24eeb761bd6bd9.tar.gz"
+    sha256 "9c571f3c6464a573d9aab83944052ca731e8c1f54ef0c5ee9d99bf4d3f565b96"
   end
 
   resource "colorlisp" do
-    url "https://github.com/lambda-symbolics/colorlisp/archive/c828aeae0f1bacce0ebe920958474a03042007fc.tar.gz"
-    sha256 "5ecdb881ebbbff1d6e9519e0c5411fe7ec6441e09eb8ae5e9ff25d73f173e510"
+    url "https://github.com/lambda-symbolics/colorlisp/archive/06a1eb8601d3ae042de19ad0c4f48a01f1f8cbbe.tar.gz"
+    sha256 "21492873873179585c48af8cedbcf7cfac7cf1b3f5c15dec9217d39a23743103"
   end
 
   resource "cl-exec-sandbox" do
@@ -116,6 +117,20 @@ class Autolith < Formula
   allow_network_access! :build
 
   def install
+    # Resources mirror upstream's lockfiles; fail a bump that leaves one behind instead of mixing sources.
+    if build.stable?
+      lock = (buildpath/"qlfile.lock").read
+      pins = %w[cl-exec-sandbox cl-skills colorlisp defingerprinter image-daemon sbcl-workers].to_h do |name|
+        [name, lock[/^\("#{Regexp.escape(name)}" \.\n.*\n.*:ref "(\h{40})"/, 1]]
+      end
+      pins["fff"] = (buildpath/"native/fff/commit").read.strip
+      sbcl_version = (buildpath/"sbcl.version").read.strip
+      pins["sbcl-source"] = "sbcl-#{sbcl_version}-source"
+      pins.each do |name, pin|
+        odie "resource \"#{name}\" must be pinned to #{pin.inspect}" if pin.nil? || resource(name).url.exclude?(pin)
+      end
+    end
+
     pkgshare.install buildpath.children
     runtime = libexec/"runtime"
     ENV.delete "SBCL_HOME"
