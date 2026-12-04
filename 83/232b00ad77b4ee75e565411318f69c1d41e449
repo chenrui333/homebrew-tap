@@ -1,0 +1,17 @@
+.github/scripts/build-job-secrets.test.js
+  h_9df9c32c3f321d 1-29
+.github/workflows/tests.yml
+  h_9df9c32c3f321d 187-189,194-195
+  h_9df9c32c3f321d 190-192
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "83232b00ad77b4ee75e565411318f69c1d41e449",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
