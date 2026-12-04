@@ -1,17 +1,18 @@
 class Sish < Formula
   desc "HTTP(S)/WS(S)/TCP Tunnels to localhost using only SSH"
   homepage "https://docs.ssi.sh/"
-  url "https://github.com/antoniomika/sish/archive/refs/tags/v4.1.1.tar.gz"
-  sha256 "c2a4d39ffe58acc5ca23de622d2ac4f646cecc0d4bdb0b8e26f1cbc44aa98b82"
+  url "https://github.com/antoniomika/sish/archive/refs/tags/v4.1.2.tar.gz"
+  sha256 "c9460e8a1ba3b064a896eebee3f29cac693fe4c8c855da6d9f8c06729c50090d"
   license "MIT"
   head "https://github.com/antoniomika/sish.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "57a47966e94b89473ec50ea1912f7e3eb8a022a868b80b0df7e5c9485dda48cc"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "57a47966e94b89473ec50ea1912f7e3eb8a022a868b80b0df7e5c9485dda48cc"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "f0558ce98e377dab86daa2043650d892850eb9295c6c042aff7b83d9e801a25c"
-    sha256 cellar: :any,                 x86_64_linux:  "203436b764532022eb882370b7fbfc3d73383deddcdd440b9578d4eea43fb75f"
+    manifest_sha256 "3467e4def677a04912ddd5533aff8e3d6c918b471d6962db3882a953da45b8d0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "feeb488e4669acee0b975ce508776f1a93893d6558674fa7eddd491eddfedfdb"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "feeb488e4669acee0b975ce508776f1a93893d6558674fa7eddd491eddfedfdb"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "d05f4145c850135c46fbd84c10d262d242e2b4c929b8bfae0bbbd21f763572c0"
+    sha256 cellar: :any,                 x86_64_linux:  "63050d6098043965520c0969869263bc32f2b25e33ee2038d05c173d53a1726e"
   end
 
   depends_on "go" => :build
