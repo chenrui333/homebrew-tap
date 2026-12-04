@@ -1,3 +1,5 @@
+const { MAX_RERUN_ATTEMPT, rerunStarvedRun } = require("./rerun-starved-jobs")
+
 const PUBLISHED_LABEL = "CI-published-bottle-commits"
 const PUBLISHED_HEAD_CONTEXT = "homebrew-tap/published-bottle-head"
 const TESTS = ".github/workflows/tests.yml"
@@ -7,8 +9,14 @@ const MERGE = ".github/workflows/formula-merge.yml"
 const DISPATCH_TITLE = { [PUBLISH]: "brew pr-pull", [MERGE]: "brew formula-merge" }
 // Actions drops events it cannot start within 30 minutes; a younger one may still be delivered.
 const GRACE_MS = 30 * 60 * 1000
-// Bounds what one sweep can start if a classification is ever wrong.
+// Bounds what one sweep can dispatch, and separately examine for a rerun, if a classification is ever wrong.
 const MAX_DISPATCHES = 5
+// A failed run older than this needs a maintainer whether or not a runner was ever missing.
+const STARVED_WINDOW_MS = 6 * 60 * 60 * 1000
+// A run can wait most of a day for a macOS runner before it fails.
+const STARVED_CREATED_MS = 24 * 60 * 60 * 1000
+// Event-driven sweeps are at least this far apart; each one examines the next slice of failed runs.
+const ROTATION_MS = 10 * 60 * 1000
 
 const newest = runs => runs.toSorted((a, b) => a.created_at.localeCompare(b.created_at) || a.id - b.id).at(-1)
 const headRuns = (pull, runs) => runs.filter(run => run.head_sha === pull.head.sha)
@@ -19,7 +27,7 @@ const none = reason => ({ action: "none", reason })
 const attention = reason => ({ action: "attention", reason })
 
 // Decides what a pr-pull PR needs from the runs on its head and the manual dispatches already made for it.
-// A dropped event leaves no run behind, so only a head with no attempt at all is re-dispatched, and only once:
+// A dropped event leaves no run behind, so only a head no attempt has judged is re-dispatched, and only once:
 // the dispatch itself becomes the attempt the next sweep sees.
 function classify({ pull, repository, published, runs, dispatches, now }) {
   const labels = new Set(pull.labels.map(label => label.name))
@@ -46,16 +54,22 @@ function classify({ pull, repository, published, runs, dispatches, now }) {
   const retries = dispatches.filter(run => run.path === workflow &&
     run.display_title === `${DISPATCH_TITLE[workflow]} #${pull.number}` && run.created_at >= tests.created_at)
   // formula-merge runs on every PR event and succeeds when it declines, so only a live one is evidence.
-  const attempts = workflow === MERGE
-    ? [...onHead.filter(run => run.path === MERGE && active(run)), ...retries]
-    : [...onHead.filter(run => run.path === PUBLISH && run.conclusion !== "skipped"), ...retries]
+  const started = [...onHead.filter(run => workflow === MERGE
+    ? run.path === MERGE && active(run)
+    : run.path === PUBLISH && run.conclusion !== "skipped"), ...retries]
+  // Neither workflow acts on a head whose CI has not finished: publish rejects it before changing
+  // anything. An attempt that ended before then is not evidence about the green head.
+  const premature = started.filter(run => !active(run) && run.updated_at < tests.updated_at)
+  const attempts = started.filter(run => !premature.includes(run))
   if (attempts.some(active)) return none(`${DISPATCH_TITLE[workflow]} is queued or running`)
   if (!attempts.length) {
-    return {
-      action: "dispatch",
-      workflow: workflow.split("/").at(-1),
-      reason: workflow === MERGE ? "CI passed but formula-merge never merged the PR" : "pr-pull never started a publish run",
+    if (workflow === MERGE) {
+      return { action: "dispatch", workflow: "formula-merge.yml", reason: "CI passed but formula-merge never merged the PR" }
     }
+    const reason = premature.length
+      ? `${DISPATCH_TITLE[PUBLISH]} run ${newest(premature).id} ended ${newest(premature).conclusion} before CI finished`
+      : "pr-pull never started a publish run"
+    return { action: "dispatch", workflow: "publish.yml", reason }
   }
   const last = newest(attempts)
   return attention(`${DISPATCH_TITLE[workflow]} run ${last.id} ended ${last.conclusion} and left the PR open`)
@@ -68,15 +82,15 @@ async function publishedHead(github, repo, ref) {
     status.creator?.login === "github-actions[bot]")?.state === "success"
 }
 
-async function sweep({ github, context, core }, { now = Date.now(), dryRun = false } = {}) {
+async function sweep(tools, { now = Date.now(), dryRun = false } = {}) {
+  const { github, context, core } = tools
   const repo = context.repo
+  const repository = `${repo.owner}/${repo.repo}`
   const pulls = (await github.paginate(github.rest.pulls.list, { ...repo, state: "open", base: "main", per_page: 100 }))
-    .filter(pull => pull.labels.some(label => label.name === "pr-pull"))
     .sort((a, b) => a.number - b.number)
-  if (!pulls.length) return []
 
   const candidates = []
-  for (const pull of pulls) {
+  for (const pull of pulls.filter(pull => pull.labels.some(label => label.name === "pr-pull"))) {
     const runs = await github.paginate(github.rest.actions.listWorkflowRunsForRepo, {
       ...repo, head_sha: pull.head.sha, per_page: 100,
     })
@@ -98,7 +112,7 @@ async function sweep({ github, context, core }, { now = Date.now(), dryRun = fal
   const results = []
   let dispatched = 0
   for (const { pull, runs, published } of candidates) {
-    const result = classify({ pull, repository: `${repo.owner}/${repo.repo}`, published, runs, dispatches, now })
+    const result = classify({ pull, repository, published, runs, dispatches, now })
     results.push({ number: pull.number, ...result })
     const line = `#${pull.number}: ${result.reason}`
     if (result.action === "attention") core.warning(line)
@@ -113,6 +127,31 @@ async function sweep({ github, context, core }, { now = Date.now(), dryRun = fal
       dispatched += 1
       core.notice(`${line}; dispatched ${result.workflow}`)
     }
+  }
+
+  // rerun-starved-jobs acts on a run's completion event. When that event is dropped or its job gets no
+  // runner, the starved run stays failed; the same policy and rerun budget decide here, past the grace period.
+  // One listing finds the failed runs of every open head, so a PR costs nothing until its CI fails.
+  const heads = new Map(pulls.filter(pull => pull.head.repo?.full_name === repository).map(pull => [pull.head.sha, pull]))
+  const failed = (heads.size ? await github.paginate(github.rest.actions.listWorkflowRuns, {
+    ...repo, workflow_id: "tests.yml", event: "pull_request", status: "failure",
+    created: `>=${new Date(now - STARVED_CREATED_MS).toISOString()}`, per_page: 100,
+  }) : []).filter(run => {
+    const age = now - Date.parse(run.updated_at)
+    return heads.has(run.head_sha) && run.run_attempt <= MAX_RERUN_ATTEMPT && age >= GRACE_MS && age < STARVED_WINDOW_MS
+  }).sort((a, b) => a.id - b.id)
+  // Most failed runs are real failures, examined again by every sweep until they leave the window.
+  // Examine a bounded slice that advances with time, so a starved run is reached within a few sweeps.
+  const first = Math.floor(now / ROTATION_MS) * MAX_DISPATCHES
+  const examined = failed.length <= MAX_DISPATCHES ? failed
+    : Array.from({ length: MAX_DISPATCHES }, (_, index) => failed[(first + index) % failed.length])
+  for (const tests of examined) {
+    const decision = await rerunStarvedRun(tools, tests, { dryRun })
+    if (!decision.rerun) continue
+    results.push({
+      number: heads.get(tests.head_sha).number, action: "rerun",
+      reason: `attempt ${tests.run_attempt} of CI run ${tests.id} never acquired a runner for: ${decision.starved.join(", ")}`,
+    })
   }
   return results
 }

@@ -78,6 +78,18 @@ test("a head is re-dispatched once: the earlier dispatch for this PR is the atte
   assert.equal(decide({ dispatches: [dispatch(PUBLISH, { status: "queued", conclusion: null })] }).action, "none")
 })
 
+test("an attempt that ended before CI finished on the head is not that head's attempt", () => {
+  // Publish run 47139508597 failed its admission 12 minutes before tests run 47077335579 turned green.
+  const early = { conclusion: "failure", created_at: "2026-12-02T17:19:23Z", updated_at: "2026-12-02T17:19:37Z" }
+  for (const options of [{ runs: [run(TESTS), run(PUBLISH, early)] }, { dispatches: [dispatch(PUBLISH, early)] }]) {
+    const result = decide(options)
+    assert.deepEqual([result.action, result.workflow], ["dispatch", "publish.yml"])
+    assert.match(result.reason, /ended failure before CI finished/)
+  }
+  const retried = decide({ runs: [run(TESTS), run(PUBLISH, early)], dispatches: [dispatch(PUBLISH, { conclusion: "failure" })] })
+  assert.equal(retried.action, "attention")
+})
+
 test("dispatches for another PR, another workflow or an earlier head do not count", () => {
   const result = decide({ dispatches: [
     dispatch(PUBLISH, { display_title: "brew pr-pull #1526" }),
@@ -125,34 +137,53 @@ test("failed CI on a published head is reported", () => {
   assert.equal(decide({ labels: publishedLabels, published: true, runs }).action, "attention")
 })
 
-function fixture(pulls, { statuses = [], testsStarted = {}, dispatches = [] } = {}) {
+function fixture(pulls, { statuses = [], testsStarted = {}, dispatches = [], ci = {}, jobs = [], annotations = [] } = {}) {
   const list = async () => {}, listWorkflowRunsForRepo = async () => {}, listWorkflowRuns = async () => {}
-  const dispatched = [], messages = [], dispatchQueries = []
+  const listJobsForWorkflowRunAttempt = async () => {}, listAnnotations = async () => {}
+  const dispatched = [], messages = [], dispatchQueries = [], failureQueries = [], reruns = [], calls = []
+  const headCi = new Map()
+  const tests = sha => {
+    if (!headCi.has(sha)) {
+      headCi.set(sha, run(TESTS, { head_sha: sha, created_at: testsStarted[sha] ?? "2026-12-02T14:01:25Z", ...ci }))
+    }
+    return headCi.get(sha)
+  }
   const github = {
     paginate: async (route, params) => {
-      if (route === list) return pulls
-      if (route === listWorkflowRunsForRepo) {
-        return [run(TESTS, { head_sha: params.head_sha, created_at: testsStarted[params.head_sha] ?? "2026-12-02T14:01:25Z" })]
+      if (route === list) return calls.push("pulls") && pulls
+      if (route === listWorkflowRunsForRepo) return calls.push("head runs") && [tests(params.head_sha)]
+      if (route === listWorkflowRuns && params.status === "failure") {
+        calls.push("failed runs")
+        failureQueries.push(params)
+        return pulls.map(({ head }) => tests(head.sha)).filter(({ conclusion }) => conclusion === "failure")
       }
+      if (route === listWorkflowRuns && params.head_sha) return calls.push("head runs") && [tests(params.head_sha)]
       if (route === listWorkflowRuns) {
+        calls.push("dispatches")
         dispatchQueries.push(params)
         return dispatches.filter(({ path }) => path.endsWith(`/${params.workflow_id}`))
       }
+      if (route === listJobsForWorkflowRunAttempt) return calls.push("jobs") && jobs
+      if (route === listAnnotations) return calls.push("annotations") && annotations
       throw new Error("Unexpected pagination")
     },
     rest: {
       pulls: { list },
-      repos: { listCommitStatusesForRef: async () => ({ data: statuses }) },
+      repos: { listCommitStatusesForRef: async () => calls.push("statuses") && { data: statuses } },
       actions: {
-        listWorkflowRunsForRepo, listWorkflowRuns,
+        listWorkflowRunsForRepo, listWorkflowRuns, listJobsForWorkflowRunAttempt,
         createWorkflowDispatch: async request => { dispatched.push(request) },
+        getWorkflowRun: async ({ run_id }) =>
+          calls.push("run") && { data: [...headCi.values()].find(({ id }) => id === run_id) },
+        reRunWorkflowFailedJobs: async ({ run_id }) => { reruns.push(run_id) },
       },
+      checks: { listAnnotations },
     },
   }
   const log = level => message => messages.push(`${level}: ${message}`)
   const core = { info: log("info"), notice: log("notice"), warning: log("warning") }
   const context = { repo: { owner: "chenrui333", repo: "homebrew-tap" } }
-  return { github, context, core, dispatched, messages, dispatchQueries }
+  return { github, context, core, dispatched, messages, dispatchQueries, failureQueries, reruns, calls }
 }
 
 test("the sweep dispatches each stalled PR from main with its number, oldest first", async () => {
@@ -221,6 +252,109 @@ test("one sweep starts a bounded number of runs and leaves the rest for the next
   const state = fixture(Array.from({ length: 7 }, (_, index) => pull(["pr-pull"], { number: 100 + index })))
   await sweep(state, { now })
   assert.deepEqual(state.dispatched.map(request => request.inputs.pr_number), ["100", "101", "102", "103", "104"])
+})
+
+// What rerun-starved-jobs requires of a run and its jobs before rerunning them.
+const starvedCi = (overrides = {}) => ({
+  conclusion: "failure", run_attempt: 1, workflow_id: 9, head_branch: "bump-demo-1.0.0",
+  repository: { full_name: repository }, head_repository: { full_name: repository }, ...overrides,
+})
+const unplaced = {
+  id: 4, name: "build-formula (macos-26, true)", status: "completed", conclusion: "cancelled", run_attempt: 1,
+  runner_id: null, runner_name: null, steps: [],
+}
+const dependent = {
+  id: 5, name: "formula-conclusion", status: "completed", conclusion: "failure", run_attempt: 1,
+  runner_id: 7, runner_name: "GitHub Actions 7", steps: [{ name: "Verify formula CI result" }],
+}
+const notAcquired = [{
+  annotation_level: "failure", message: "The job was not acquired by Runner of type hosted even after multiple attempts",
+}]
+const starvedHead = (options = {}) =>
+  fixture([pull(["go"])], { ci: starvedCi(), jobs: [unplaced, dependent], annotations: notAcquired, ...options })
+
+test("a starved CI run that rerun-starved-jobs never handled is rerun past the grace period", async () => {
+  const state = starvedHead()
+  const results = await sweep(state, { now })
+  assert.equal(state.reruns.length, 1)
+  assert.deepEqual(results.map(({ number, action }) => [number, action]), [[15260, "rerun"]])
+  assert.match(results[0].reason, /^attempt 1 of CI run \d+ never acquired a runner for: build-formula \(macos-26, true\)$/)
+})
+
+for (const [name, options, at = now] of [
+  ["its completion event may still be delivered", {}, now - 1],
+  ["it failed six hours ago", {}, FINISHED + 6 * 60 * 60 * 1000],
+  ["the automatic rerun budget is spent", { ci: starvedCi({ run_attempt: 3 }) }],
+  ["a job also failed on a runner", { jobs: [unplaced, { ...dependent, name: "build-formula (ubuntu-24.04)" }] }],
+  ["its cancellation was not a runner shortage", { annotations: [] }],
+]) {
+  test(`a failed CI run is not rerun when ${name}`, async () => {
+    const state = starvedHead(options)
+    assert.deepEqual(await sweep(state, { now: at }), [])
+    assert.deepEqual(state.reruns, [])
+  })
+}
+
+test("a fork's failed CI run is never rerun", async () => {
+  const state = fixture([pull(["go"], { head: { sha: HEAD, repo: { full_name: "fork/homebrew-tap" } } })],
+    { ci: starvedCi(), jobs: [unplaced, dependent], annotations: notAcquired })
+  assert.deepEqual(await sweep(state, { now }), [])
+  assert.deepEqual(state.reruns, [])
+})
+
+test("a dry run reports a starved CI run without rerunning it", async () => {
+  const state = starvedHead()
+  const results = await sweep(state, { now, dryRun: true })
+  assert.deepEqual(state.reruns, [])
+  assert.deepEqual(results.map(({ number, action }) => [number, action]), [[15260, "rerun"]])
+  assert.match(state.messages.join("\n"), /notice: Attempt 1 of run \d+ not rerun in a dry run/)
+})
+
+// Every sweep spends the hourly API budget that formula CI, publish and merge jobs share.
+const openPulls = count => Array.from({ length: count }, (_, index) => pull(["go"], {
+  number: 200 + index, head: { sha: String(index).padStart(40, "c"), repo: { full_name: repository } },
+}))
+
+test("open PRs without pr-pull cost one listing of recent failed CI runs, not a call each", async () => {
+  const state = fixture(openPulls(30))
+  assert.deepEqual(await sweep(state, { now }), [])
+  assert.deepEqual(state.calls, ["pulls", "failed runs"])
+  assert.deepEqual(state.failureQueries.map(({ workflow_id, event, status, created }) => [workflow_id, event, status, created]),
+    [["tests.yml", "pull_request", "failure", ">=2026-12-01T18:01:16.000Z"]])
+})
+
+test("one sweep examines a bounded slice of failed CI runs", async () => {
+  const realFailure = { ...dependent, name: "build-formula (ubuntu-24.04)" }
+  const state = fixture(openPulls(30), { ci: starvedCi(), jobs: [realFailure] })
+  assert.deepEqual(await sweep(state, { now }), [])
+  assert.deepEqual(state.calls, ["pulls", "failed runs", ...Array(5).fill(["run", "jobs"]).flat()])
+})
+
+test("successive sweeps reach every failed CI run in the window", async () => {
+  const state = fixture(openPulls(12), { ci: starvedCi(), jobs: [unplaced, dependent], annotations: notAcquired })
+  for (const minutes of [0, 10, 20]) {
+    const results = await sweep(state, { now: now + minutes * 60 * 1000 })
+    assert.equal(results.length, 5)
+  }
+  assert.equal(new Set(state.reruns).size, 12)
+})
+
+// Workflow concurrency is decided before a job's `if`. A run that entered the group and then skipped
+// its sweep would still replace a pending run, losing the recovery that run was about to do.
+test("only PR formula CI triggers the sweep, debounced, and every queued run sweeps", () => {
+  const workflow = readFileSync(".github/workflows/pr-pull-sweep.yml", "utf8")
+  assert.match(workflow,
+    /^  workflow_run:.*\n    workflows:\n      - Build and Test Formulae\n    types:\n      - completed\n(?:    #.*\n)*    branches-ignore:\n      - main\n  workflow_dispatch:/m)
+  // Only a dry run, which changes nothing, may leave the shared group.
+  assert.match(workflow, new RegExp("^concurrency:\\n(?:  #.*\\n)*  group: \\$\\{\\{ inputs\\.dry_run && " +
+    "format\\('pr-pull-sweep-dry-run-\\{0\\}', github\\.run_id\\) \\|\\| 'pr-pull-sweep' \\}\\}\\n  cancel-in-progress: false\\n", "m"))
+  const job = workflow.split("\n  sweep:\n")[1]
+  const condition = job.match(/^(?:    #.*\n)*    if: (.+)\n    runs-on:/)?.[1]
+  assert.ok(condition, "the sweep job keeps a single-line condition")
+  assert.doesNotMatch(condition, /github\.event/)
+  // With one running and one pending run, the pause caps event-driven sweeps at about six an hour.
+  assert.match(job, /^    steps:\n(?:      #.*\n)*      - name: .*\n        if: github\.event_name == 'workflow_run'\n        run: sleep 600\n/m)
+  assert.match(job, /^    timeout-minutes: 20$/m)
 })
 
 // The sweep recognises earlier dispatches only by the title these workflows give them.

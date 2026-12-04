@@ -45,18 +45,18 @@ function classifyRun(run, jobs, annotationsByJob, repository) {
   return { rerun: true, starved: starved.map(job => job.name) }
 }
 
-async function rerunStarvedJobs({ github, context, core }) {
+// Reruns the failed jobs of one attempt of a run when runner starvation is all that failed it.
+async function rerunStarvedRun({ github, context, core }, { id, run_attempt: attempt }, { dryRun = false } = {}) {
   const { owner, repo } = context.repo
   const repository = `${owner}/${repo}`
-  const event = context.payload.workflow_run
   const skip = reason => {
-    core.info(`Not rerunning run ${event.id}: ${reason}`)
+    core.info(`Not rerunning run ${id}: ${reason}`)
     return { rerun: false, reason }
   }
 
-  // The event can be stale by the time this job starts; only the live attempt counts.
-  const { data: run } = await github.rest.actions.getWorkflowRun({ owner, repo, run_id: event.id })
-  if (run.run_attempt !== event.run_attempt) return skip("a newer attempt already exists")
+  // The caller's view can be stale by the time this runs; only the live attempt counts.
+  const { data: run } = await github.rest.actions.getWorkflowRun({ owner, repo, run_id: id })
+  if (run.run_attempt !== attempt) return skip("a newer attempt already exists")
 
   const jobs = await github.paginate(github.rest.actions.listJobsForWorkflowRunAttempt, {
     owner, repo, run_id: run.id, attempt_number: run.run_attempt, per_page: 100,
@@ -83,9 +83,16 @@ async function rerunStarvedJobs({ github, context, core }) {
   })
   if (runs.some(other => other.id > run.id)) return skip("a newer run exists for this head")
 
+  const starved = `no runner was acquired for: ${decision.starved.join(", ")}`
+  if (dryRun) {
+    core.notice(`Attempt ${run.run_attempt} of run ${run.id} not rerun in a dry run; ${starved}`)
+    return decision
+  }
   await github.rest.actions.reRunWorkflowFailedJobs({ owner, repo, run_id: run.id })
-  core.notice(`Reran attempt ${run.run_attempt} of run ${run.id}; no runner was acquired for: ${decision.starved.join(", ")}`)
+  core.notice(`Reran attempt ${run.run_attempt} of run ${run.id}; ${starved}`)
   return decision
 }
 
-module.exports = { MAX_RERUN_ATTEMPT, classifyRun, rerunStarvedJobs }
+const rerunStarvedJobs = tools => rerunStarvedRun(tools, tools.context.payload.workflow_run)
+
+module.exports = { MAX_RERUN_ATTEMPT, classifyRun, rerunStarvedJobs, rerunStarvedRun }

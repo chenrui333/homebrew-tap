@@ -124,6 +124,7 @@ jobs:
       !cancelled() &&
       ((github.event_name != 'pull_request' && github.event_name != 'merge_group') || needs.tap-syntax.result == 'success')
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     needs: tap-syntax
     permissions:
       contents: read
@@ -241,6 +242,7 @@ jobs:
     needs: [tap-syntax, set-environment, build-formula]
     if: always() && (github.event_name == 'pull_request' || github.event_name == 'merge_group')
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Verify formula CI result
         env:
