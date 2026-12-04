@@ -1,0 +1,14 @@
+Formula/c/codex-viz.rb
+  h_9df9c32c3f321d 65-69
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "78e6b8ac6cc8555881b64d86c8bd1258fd0b79fa",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
