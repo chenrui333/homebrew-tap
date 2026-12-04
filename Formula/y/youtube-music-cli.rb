@@ -1,18 +1,18 @@
 class YoutubeMusicCli < Formula
   desc "Terminal user interface music player for YouTube Music"
   homepage "https://involvex.github.io/youtube-music-cli/"
-  url "https://github.com/involvex/youtube-music-cli/archive/refs/tags/v0.3.13.tar.gz"
-  sha256 "6c1429e96eb32ea79226ff46599d5e2340858f485b92a6db6d1f1ca632a259de"
+  url "https://github.com/involvex/youtube-music-cli/archive/refs/tags/v0.3.14.tar.gz"
+  sha256 "08a40b07fb46276a50e7a901a442631a170dbf9a6c492a0ef8f63cf075d77b44"
   license "MIT"
   head "https://github.com/involvex/youtube-music-cli.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "dd99b91c3dd93b41b026c474db98c95a96fc78a11b5361b6a2793f2486a99c4a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "90013163628afec8f437f47ba20200c6066b8080d8fc9cdec5a08cbd3f891d72"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "59abe2378b9bc62382ca6968a8d47a491bee619850a7ff7e78070f0764e4f604"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "956069879c8d35719bd1d8620e658280bc1ad03d8d692c533753805f6fc56d0e"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "fd421410e835f84dcb2c9d979c606c4e8f287d23808276f35db7e72d51b62573"
+    manifest_sha256 "677b1c8cd03b3da9bcb5b6bb9c28c5f585f7b11415028d96395ba291644c806b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "5bff7ca32b86a7dd5bb4155fc66830aaf50fcc925aecaf3dac85ab64b0d0d301"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "874bb47be85a6a77ee236625625a8ba1d4435caf33d1958742110d1d1ce4ae2f"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "0f290256917727e8901f082cfb957670b0856f126092602cc1e5687d1eb2d304"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "6e0eb85052b65c702175aef19048d2bf1036970b3075c1157cc72491542a0c81"
   end
 
   depends_on "bun"
