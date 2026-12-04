@@ -4,6 +4,7 @@ class Autolith < Formula
   url "https://github.com/lambda-symbolics/autolith/archive/refs/tags/v0.73.2.tar.gz"
   sha256 "69ec624002027c8d83dd6eb1f5f4b5ee0ea3fd2d0f9a22551697dcf21814d775"
   license "ISC"
+  revision 1
   head "https://github.com/lambda-symbolics/autolith.git", branch: "master"
 
   bottle do
@@ -42,13 +43,13 @@ class Autolith < Formula
   end
 
   resource "fff" do
-    url "https://github.com/dmtrKovalenko/fff/archive/95fd777c2529fc7b4d7572dabff64cc07268f2c5.tar.gz"
-    sha256 "d2d96d7cc472571b23476b502a0b96f974f0e968c0f290b22078cc300bea6c64"
+    url "https://github.com/dmtrKovalenko/fff/archive/9a7b1c8fc1d20236a255bf3ddb24eeb761bd6bd9.tar.gz"
+    sha256 "9c571f3c6464a573d9aab83944052ca731e8c1f54ef0c5ee9d99bf4d3f565b96"
   end
 
   resource "colorlisp" do
-    url "https://github.com/lambda-symbolics/colorlisp/archive/c828aeae0f1bacce0ebe920958474a03042007fc.tar.gz"
-    sha256 "5ecdb881ebbbff1d6e9519e0c5411fe7ec6441e09eb8ae5e9ff25d73f173e510"
+    url "https://github.com/lambda-symbolics/colorlisp/archive/06a1eb8601d3ae042de19ad0c4f48a01f1f8cbbe.tar.gz"
+    sha256 "21492873873179585c48af8cedbcf7cfac7cf1b3f5c15dec9217d39a23743103"
   end
 
   resource "cl-exec-sandbox" do
@@ -116,6 +117,20 @@ class Autolith < Formula
   allow_network_access! :build
 
   def install
+    # Resources mirror upstream's lockfiles; fail a bump that leaves one behind instead of mixing sources.
+    if build.stable?
+      lock = (buildpath/"qlfile.lock").read
+      pins = %w[cl-exec-sandbox cl-skills colorlisp defingerprinter image-daemon sbcl-workers].to_h do |name|
+        [name, lock[/^\("#{Regexp.escape(name)}" \.\n.*\n.*:ref "(\h{40})"/, 1]]
+      end
+      pins["fff"] = (buildpath/"native/fff/commit").read.strip
+      sbcl_version = (buildpath/"sbcl.version").read.strip
+      pins["sbcl-source"] = "sbcl-#{sbcl_version}-source"
+      pins.each do |name, pin|
+        odie "resource \"#{name}\" must be pinned to #{pin.inspect}" if pin.nil? || resource(name).url.exclude?(pin)
+      end
+    end
+
     pkgshare.install buildpath.children
     runtime = libexec/"runtime"
     ENV.delete "SBCL_HOME"
