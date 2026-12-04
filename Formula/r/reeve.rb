@@ -1,8 +1,8 @@
 class Reeve < Formula
   desc "Local web development stack manager"
   homepage "https://github.com/yetidevworks/reeve"
-  url "https://github.com/yetidevworks/reeve/archive/refs/tags/v1.1.4.tar.gz"
-  sha256 "35383fb834d5ef916ea842a5bd88faa02b20c81e27850d5b281133be777565fd"
+  url "https://github.com/yetidevworks/reeve/archive/refs/tags/v1.1.5.tar.gz"
+  sha256 "bfeb848243bef84063220cadc2850e66ec6a810fa635a518fc5aa59cc25e6c01"
   license "MIT"
   head "https://github.com/yetidevworks/reeve.git", branch: "main"
 
