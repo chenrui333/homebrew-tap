@@ -1,0 +1,14 @@
+Formula/s/sflowtool.rb
+  h_9df9c32c3f321d 43-48
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "19a87b18f37d0e9a043ffbb77f260aa887635cf6",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
