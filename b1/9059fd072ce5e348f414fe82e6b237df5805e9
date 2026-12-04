@@ -1,0 +1,24 @@
+.github/scripts/rerun-starved-jobs.js
+  h_9df9c32c3f321d 3-7,21-22,41
+.github/scripts/rerun-starved-jobs.test.js
+  h_9df9c32c3f321d 86-115,119,246-254,256
+.github/workflows/cask-tests.yml
+  h_9df9c32c3f321d 316-317,329-330
+.github/workflows/formula-merge.yml
+  h_9df9c32c3f321d 45-46
+.github/workflows/renovate-workflow-automerge.yml
+  h_9df9c32c3f321d 29,103,129
+.github/workflows/rerun-starved-jobs.yml
+  h_9df9c32c3f321d 1,7,20-21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b19059fd072ce5e348f414fe82e6b237df5805e9",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
