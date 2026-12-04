@@ -35,11 +35,9 @@ class Jsrpc < Formula
       BasicListen: "127.0.0.1:#{port}"
     YAML
 
-    pid = spawn bin/"jsrpc"
-    sleep 1
-    assert_match "{\"data\":{},\"status\":200}", shell_output("curl -s http://127.0.0.1:#{port}/list")
-  ensure
-    Process.kill("TERM", pid)
-    Process.wait(pid)
+    with_test_process(bin/"jsrpc") do
+      sleep 1
+      assert_match "{\"data\":{},\"status\":200}", shell_output("curl -s http://127.0.0.1:#{port}/list")
+    end
   end
 end
