@@ -1,4 +1,5 @@
 const assert = require("node:assert/strict")
+const { readFileSync } = require("node:fs")
 const test = require("node:test")
 const { MAX_RERUN_ATTEMPT, classifyRun, rerunStarvedJobs } = require("./rerun-starved-jobs")
 
@@ -204,3 +205,18 @@ test("does not rerun real failures", async () => {
   assert.equal((await run()).rerun, false)
   assert.deepEqual(state.reruns, [])
 })
+
+// ubuntu-slim left these jobs without a runner for 5 to 15 minutes on 2026-12-03 while ubuntu-latest
+// placed its jobs within seconds; two rerun jobs were never placed, so their starved runs stayed failed.
+for (const [path, job] of [
+  [".github/workflows/rerun-starved-jobs.yml", "rerun"],
+  [".github/workflows/pr-pull-sweep.yml", "sweep"],
+  [".github/workflows/tests.yml", "set-environment"],
+  [".github/workflows/tests.yml", "conclusion"],
+  [".github/workflows/tests.yml", "label-pr"],
+]) {
+  test(`${path} job ${job} gates or recovers formula PRs on a standard runner`, () => {
+    const body = readFileSync(path, "utf8").split(`\n  ${job}:\n`)[1].split(/\n  [\w-]+:\n/)[0]
+    assert.match(body.match(/^    runs-on: (\S+)/m)?.[1] ?? "", /^ubuntu-(latest|\d+\.\d+)$/)
+  })
+}

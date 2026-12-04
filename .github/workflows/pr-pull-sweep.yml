@@ -21,7 +21,7 @@ jobs:
   sweep:
     # publish.yml and formula-merge.yml only act when dispatched from main.
     if: github.repository == 'chenrui333/homebrew-tap' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-slim
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       actions: write # dispatch publish.yml and formula-merge.yml
