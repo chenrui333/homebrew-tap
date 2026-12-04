@@ -7,8 +7,8 @@ class Backport < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "b399645003054121fea05af91c89b8093587c193e32c10f72ff7e2e76c49f59f"
-    sha256 cellar: :any_skip_relocation, all: "11182196505a1119e9ffc230e27e3e52a070b5167338c592d9a19c62cb6e6190"
+    manifest_sha256 "fa02dc69467d8ede0b18b36d5b1daeb0393a0bd3df1d5764f147f76d81da1675"
+    sha256 cellar: :any_skip_relocation, all: "ac53a66bb47c09920e5fb902f43e82c5aedacca6f90b5ca4123222e2231eb61b"
   end
 
   depends_on "node"
