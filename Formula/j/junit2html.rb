@@ -9,10 +9,11 @@ class Junit2html < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "885b89ad42a6a91c0f8137bcca7e088de4c9928703368b4266e2611d957841a4"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "885b89ad42a6a91c0f8137bcca7e088de4c9928703368b4266e2611d957841a4"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "54596acda8a2efb1c7d9b5c1005237d530fdfb8dc9453079140e3732418f0d11"
+    manifest_sha256 "00f0677a431a8a36e556c4f8340efd8d7def083fd34ffcab1efc95a69a41997c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "1d4db5c9f986b52209dd8ace613a58408b8a8c36a3a298771189aa945f450835"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "1d4db5c9f986b52209dd8ace613a58408b8a8c36a3a298771189aa945f450835"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "d336a961d3aa5e3a04f3eaa98264204dd0cc802b2eb4e2313c63acd9de2f0830"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "02c2f5e562ee5b8da02172276ddc8edceb8f857fa00037b5911746a46e4d70b2"
   end
 
   depends_on "go" => :build
