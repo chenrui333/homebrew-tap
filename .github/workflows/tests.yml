@@ -1,14 +1,8 @@
 name: Build and Test Formulae
 
+# Pushes to main are not built: test-bot finds no formula diff on a branch push, so those runs
+# only held four runners, two of them macOS, to test nothing.
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - 'Formula/**'
-      - '.github/workflows/tests.yml'
-      - '.github/scripts/environment.js'
-      - '.github/scripts/environment.test.js'
   pull_request:
     branches:
       - main
@@ -19,6 +13,16 @@ on:
       - '.github/scripts/environment.test.js'
   merge_group:
   workflow_dispatch:
+    inputs:
+      formulae:
+        description: Formulae to build and test, comma-separated and tap-qualified (chenrui333/tap/hello)
+        required: true
+        type: string
+      macos:
+        description: Also build on the scarce macOS runners
+        required: false
+        type: boolean
+        default: false
 
 env:
   HOMEBREW_DEVELOPER: 1
@@ -204,6 +208,8 @@ jobs:
       - name: Run brew test-bot
         id: brew-test-bot-formulae
         working-directory: ${{ env.BOTTLES_DIR }}
+        env:
+          DISPATCH_FORMULAE: ${{ inputs.formulae }}
         run: |
           # Set Linux-specific environment variables if running on Linux
           if [[ "$RUNNER_OS" == "Linux" ]]; then
@@ -213,11 +219,12 @@ jobs:
             export PATH="/home/linuxbrew/.linuxbrew/bin:$PATH"
           fi
 
-          # Use detected formulae for PR and merge-group events, default args otherwise
+          # Pull requests and merge groups test the detected formulae; a manual dispatch names them.
           if [[ "${{ github.event_name }}" == "pull_request" || "${{ github.event_name }}" == "merge_group" ]]; then
             brew test-bot ${{ needs.set-environment.outputs.test-bot-formulae-args }}
           else
-            brew test-bot --only-formulae --root-url="https://ghcr.io/v2/chenrui333/tap"
+            brew test-bot --only-formulae --root-url="https://ghcr.io/v2/chenrui333/tap" \
+              --testing-formulae="$DISPATCH_FORMULAE"
           fi
 
       - name: Post-build steps

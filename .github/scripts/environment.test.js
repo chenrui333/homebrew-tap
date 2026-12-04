@@ -31,6 +31,7 @@ async function runEnvironment({
   mergeGroup,
   groupCommits = [],
   queuedLabels = {},
+  inputs,
 }) {
   const outputs = new Map()
   const apiCalls = []
@@ -90,6 +91,7 @@ async function runEnvironment({
     payload: {
       pull_request: {head: {sha: headSha, ref: headRef, repo: {full_name: headRepository}}, labels: labels.map((name) => ({name}))},
       merge_group: mergeGroup,
+      inputs,
     },
   }
   const core = {
@@ -200,14 +202,18 @@ test("pull request with no detected formulae does not build the full tap", async
   assert.equal(outputs.get("syntax-only"), "true")
 })
 
-test("push keeps the non-PR full formula matrix behavior", async () => {
-  const {outputs, apiCalls} = await runEnvironment({
-    formulaFile: "Formula/w/watchfiles.rb",
-    eventName: "push",
-  })
+test("manual dispatch builds on Linux unless it asks for macOS", async () => {
+  const runners = async (inputs) => {
+    const {outputs, apiCalls} = await runEnvironment({eventName: "workflow_dispatch", inputs})
+    assert.deepEqual(apiCalls, [])
+    return JSON.parse(outputs.get("build-matrix")).map(({runner}) => runner)
+  }
 
-  assert.deepEqual(apiCalls, [])
-  assert.deepEqual(JSON.parse(outputs.get("build-matrix")).map(({runner}) => runner), [
+  assert.deepEqual(await runners({formulae: "chenrui333/tap/hello", macos: "false"}), [
+    "ubuntu-24.04",
+    "ubuntu-24.04-arm",
+  ])
+  assert.deepEqual(await runners({formulae: "chenrui333/tap/hello", macos: "true"}), [
     "macos-26",
     "macos-15",
     "ubuntu-24.04",

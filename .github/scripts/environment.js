@@ -198,6 +198,11 @@ module.exports = async ({github, context, core}, formula_detect, {
     }
 
     async function detect_platform_scope() {
+        // A manual dispatch names its formulae; keep it off the scarce macOS runners unless asked.
+        if (context.eventName === 'workflow_dispatch') {
+            return String(context.payload?.inputs?.macos) === 'true' ? 'all' : 'linux'
+        }
+
         const linux_only = label_names.includes('linux-only')
         const macos_only = label_names.includes('macos-only')
         const formula_scope = await detect_platform_scope_from_formulae()
