@@ -1,6 +1,6 @@
 cask "agent-sessions" do
-  version "7.0.2"
-  sha256 "80800735958eb708b9fc11e5d4d5dcebf056972ddbb709ee7a93268ddb1cacca"
+  version "8.0"
+  sha256 "a19d4333616c36d61a7fab52960f3e64278c0491eff9082140e4ddd48b9de7ca"
 
   url "https://github.com/jazzyalex/agent-sessions/releases/download/v#{version}/AgentSessions-#{version}.dmg"
   name "AgentSessions"
