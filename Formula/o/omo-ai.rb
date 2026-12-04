@@ -1,8 +1,8 @@
 class OmoAi < Formula
   desc "Standalone Oh My OpenAgent coding agent, Senpi edition"
   homepage "https://github.com/code-yeongyu/oh-my-openagent"
-  url "https://github.com/code-yeongyu/oh-my-openagent/archive/refs/tags/v5.1.94.tar.gz"
-  sha256 "84a103ec5d9ecf3c9f8ec28d2ed92e821a6ffa5f0a03d1b83085691a5df1b93e"
+  url "https://github.com/code-yeongyu/oh-my-openagent/archive/refs/tags/v5.1.96.tar.gz"
+  sha256 "430ee6d9b73fe32eb56d2f4a0c08c94914482b5ac3e17844aad08d445daec8d3"
   # The launcher/engine are MIT; the bundled OpenAgent plugin is SUL-1.0.
   license :cannot_represent
   head "https://github.com/code-yeongyu/oh-my-openagent.git", branch: "dev"
