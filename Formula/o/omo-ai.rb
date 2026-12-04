@@ -1,19 +1,19 @@
 class OmoAi < Formula
   desc "Standalone Oh My OpenAgent coding agent, Senpi edition"
   homepage "https://github.com/code-yeongyu/oh-my-openagent"
-  url "https://github.com/code-yeongyu/oh-my-openagent/archive/refs/tags/v5.1.87.tar.gz"
-  sha256 "c4335764c90b81374f057bd563d17ede4cfe225b23f3643937dfc91e79c6b4ee"
+  url "https://github.com/code-yeongyu/oh-my-openagent/archive/refs/tags/v5.1.93.tar.gz"
+  sha256 "26ddbb3692021c8bc31fc9809278b94b2a3ad826db7bba9699cb55be3e384973"
   # The launcher/engine are MIT; the bundled OpenAgent plugin is SUL-1.0.
   license :cannot_represent
   head "https://github.com/code-yeongyu/oh-my-openagent.git", branch: "dev"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "9e00814fd0950a2027c196cff7f78c1ddb5324e89ba71baf53c6b3bf51fefba4"
-    sha256 cellar: :any, arm64_tahoe:   "c28653ab6b79a0c113e887569af5aa23d238e8109e605aebc8ff1afbbfd57460"
-    sha256 cellar: :any, arm64_sequoia: "09e511f03e37c0121507e7af19987090d44a131c14bfd29c2e8df279a36b37a3"
-    sha256 cellar: :any, arm64_linux:   "b36d5400af5ae1d341d9c0c45ca778dbe64cc5a9dd525d76ba36b12735ace454"
-    sha256 cellar: :any, x86_64_linux:  "e06899b66419f40264fe25bdcea80746beaec598b90077f52c210fedaf554a0b"
+    manifest_sha256 "cfad781d68cd569fcaf5c4d108f85c68904a66e389f8dcc056e4396ac42e4a76"
+    sha256 cellar: :any, arm64_tahoe:   "5ecb20c771172297579bd318a4b38774168e6bd3e9e91a1b30183beaf4f086b8"
+    sha256 cellar: :any, arm64_sequoia: "cc0d9f021439f1fb4c48d5875b84a6995539e7a6a4c862f34e66c9a538d7815b"
+    sha256 cellar: :any, arm64_linux:   "c433d066650227b652a836e48c8df7359e3a36a7a96e8b922ffb21bbaffc01f2"
+    sha256 cellar: :any, x86_64_linux:  "474358b9b0e263730b8b18dda904de6353a31ff5f0aa1d391335fa31d717fa34"
   end
 
   depends_on "pkgconf" => :build
@@ -37,10 +37,18 @@ class OmoAi < Formula
     sha256 "6f3854e067fd34abc31c1d3360a00ff65ca13df734b34dc09b23137dec5c4e86"
   end
 
-  # npm provenance maps @code-yeongyu/senpi@2026.11.28-2 to this immutable source commit.
+  # Upstream builds each @code-yeongyu/senpi npm release from its v<version> tag.
+  # `brew bump` re-pins this resource to the release the new launcher locks.
   resource "senpi" do
-    url "https://github.com/code-yeongyu/senpi/archive/51d08fe6dfed11880f285e6caef62cac5f0fee2d.tar.gz"
-    sha256 "e788867c2addce0f870498fa029ec58ae01196cd3c9e67e196afcc0b1344378f"
+    url "https://github.com/code-yeongyu/senpi/archive/refs/tags/v2026.12.3.tar.gz"
+    sha256 "6e02e39cde9a7f4b68f83a64fd9352747a586fe4149299ed5e46ff58a1545241"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/code-yeongyu/oh-my-openagent/refs/tags/v#{LATEST_VERSION}/packages/omo-native/package.json"
+      strategy :json do |json|
+        json.dig("dependencies", "@code-yeongyu/senpi")
+      end
+    end
   end
 
   resource "sandbox-helper-sources" do
@@ -72,11 +80,22 @@ class OmoAi < Formula
 
   def fetch
     bun = formula_opt_bin("bun")/"bun"
+    resource("senpi").stage(buildpath/"senpi")
+    # The launcher imports the exact engine release it locks; fail before any dependency download.
+    locked_engine = JSON.parse((buildpath/"packages/omo-native/package.json").read)
+                        .dig("dependencies", "@code-yeongyu/senpi")
+    staged_engine = JSON.parse((buildpath/"senpi/packages/coding-agent/package.json").read).fetch("version")
+    if staged_engine != locked_engine
+      odie <<~EOS
+        Senpi resource #{staged_engine} does not match locked #{locked_engine}.
+        Pin the `senpi` resource to:
+          https://github.com/code-yeongyu/senpi/archive/refs/tags/v#{locked_engine}.tar.gz
+      EOS
+    end
     system bun, "install", "--frozen-lockfile", "--ignore-scripts"
     cd "packages/lsp-daemon" do
       system "npm", "ci", "--ignore-scripts", "--no-audit", "--no-fund"
     end
-    resource("senpi").stage(buildpath/"senpi")
     cd "senpi" do
       system bun, "install", "--frozen-lockfile", "--ignore-scripts"
       system "cargo", "fetch", *std_cargo_fetch_args
@@ -93,11 +112,6 @@ class OmoAi < Formula
     platform = OS.mac? ? "darwin" : "linux"
     arch = Hardware::CPU.arm? ? "arm64" : "x64"
     host = "#{platform}-#{arch}"
-    # The launcher imports the exact engine release it locks; fail early when the resource lags a bump.
-    locked_engine = JSON.parse((buildpath/"packages/omo-native/package.json").read)
-                        .dig("dependencies", "@code-yeongyu/senpi")
-    staged_engine = JSON.parse((buildpath/"senpi/packages/coding-agent/package.json").read).fetch("version")
-    odie "Senpi resource #{staged_engine} does not match locked #{locked_engine}" if staged_engine != locked_engine
     # Compile the real native core, including audio/Yoga integrations, with relocatable Mach-O padding.
     native_name = OS.mac? ? "libopentui.dylib" : "libopentui.so"
     native_arch = Hardware::CPU.arm? ? "aarch64" : "x86_64"
