@@ -10,10 +10,11 @@ class Giq < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "9102d1121133baaa1cebb5eeea4f2643c055098a9bee27e19bd1aa2c9626fead"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "65335953de0742665b2360152ef4bc1868a07a9f5f2ff752b54283d2d279095d"
-    sha256 cellar: :any_skip_relocation, ventura:       "54807639589164b28a27f1acc2c466b6b3b708ce7f7afd1ba01c5046945f2a41"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "84b4ae33b6ecbf843735047696f41abee9b49bf99bde3c3aec612e6fb67bfc9b"
+    manifest_sha256 "5a61665664f723f2c1aa77e9c8e75ac35ee7833d4ffbe584f9402c532b3f4c66"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "6be4fdcd6a00a257cec353659f7bb2b989cd6548f9d9922c38fc73aeca2de947"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "6be4fdcd6a00a257cec353659f7bb2b989cd6548f9d9922c38fc73aeca2de947"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "466a06b0de16b15c0c2b8401c57bcfc8ed054728215f2a067931d9cbcad3c7d5"
+    sha256 cellar: :any,                 x86_64_linux:  "451f5dec4582d6d54d7141b6b34608b338aa774f857400ec26d3ac0dcb7915df"
   end
 
   depends_on "go" => :build
