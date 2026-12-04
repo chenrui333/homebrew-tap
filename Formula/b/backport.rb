@@ -1,8 +1,8 @@
 class Backport < Formula
   desc "CLI tool that automates the process of backporting commits"
   homepage "https://github.com/sorenlouv/backport"
-  url "https://registry.npmjs.org/backport/-/backport-12.1.7.tgz"
-  sha256 "42e8a7a0b581b9188ec4c3593204c3d85a9cde63a4719616668f1402900d4aed"
+  url "https://registry.npmjs.org/backport/-/backport-14.0.1.tgz"
+  sha256 "e003e1cb72ab15e492fb7b1306fd6c058adb5c48fb3a578351dfcba22c02d99d"
   license "Apache-2.0"
 
   bottle do
