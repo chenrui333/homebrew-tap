@@ -1,8 +1,8 @@
 class Codemark < Formula
   desc "Structural code bookmarks"
   homepage "https://github.com/DanielCardonaRojas/codemark"
-  url "https://github.com/DanielCardonaRojas/codemark/archive/refs/tags/0.9.3.tar.gz"
-  sha256 "dcd6a4af67394ee9a61363d03ae5eafd4d2ba5787d365dd1f32bd1b1917b3cf8"
+  url "https://github.com/DanielCardonaRojas/codemark/archive/refs/tags/0.9.4.tar.gz"
+  sha256 "95924c9802a51474bf8210ebb1f61b2888bdd546c521a576bb2ba37eac7d6b8c"
   license "MIT"
   head "https://github.com/DanielCardonaRojas/codemark.git", branch: "main"
 
