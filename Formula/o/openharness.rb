@@ -6,6 +6,7 @@ class Openharness < Formula
   url "https://files.pythonhosted.org/packages/67/65/213f553f06ddb3f23249ea7691b1adde7c362ade1422232d265b062571b7/openharness_ai-0.1.9.tar.gz"
   sha256 "b9f6231c8680577504ba29bff50d3b13132b59a5f5be11f1cb59b6f13dfce578"
   license "MIT"
+  revision 1
   head "https://github.com/HKUDS/OpenHarness.git", branch: "main"
 
   bottle do
@@ -23,7 +24,7 @@ class Openharness < Formula
   depends_on "cryptography" => :no_linkage
   depends_on "libyaml"
   depends_on "pydantic" => :no_linkage
-  depends_on "python@3.13"
+  depends_on "python@3.14"
   depends_on "rpds-py" => :no_linkage
 
   pypi_packages exclude_packages: %w[certifi cryptography pydantic pydantic-core rpds-py],
@@ -503,12 +504,12 @@ class Openharness < Formula
       wheel
     ]
 
-    ENV.append_path "PYTHONPATH", formula_opt_lib("maturin")/Language::Python.site_packages("python3.13")
+    ENV.append_path "PYTHONPATH", formula_opt_prefix("maturin")/Language::Python.site_packages("python3.14")
     ENV["CARGO_NET_OFFLINE"] = "true"
     # Cython is only a build tool for pyyaml and the aio-libs extensions; skip compiling Cython itself.
     ENV["NO_CYTHON_COMPILE"] = "true"
 
-    venv = virtualenv_create(libexec, "python3.13")
+    venv = virtualenv_create(libexec, "python3.14")
     build_resources.each do |name|
       venv.pip_install resource(name), build_isolation: false
     end
@@ -520,5 +521,13 @@ class Openharness < Formula
     assert_match version.to_s, shell_output("#{bin}/oh --version")
     assert_match "Auth sources:", shell_output("#{bin}/oh auth status")
     assert_match "claude-api", shell_output("#{bin}/oh provider list")
+
+    (testpath/"usage.py").write <<~PYTHON
+      from openharness.api.usage import UsageSnapshot
+
+      usage = UsageSnapshot.model_validate_json('{"input_tokens":12,"output_tokens":3}')
+      print(usage.total_tokens)
+    PYTHON
+    assert_equal "15", shell_output("#{libexec}/bin/python usage.py").chomp
   end
 end
