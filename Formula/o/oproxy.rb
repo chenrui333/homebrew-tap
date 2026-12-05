@@ -56,13 +56,12 @@ class Oproxy < Formula
 
     ENV["OPROXY_CONFIG"] = config.to_s
 
-    pid = spawn bin/"oproxy"
-    sleep 3
+    with_test_process bin/"oproxy" do
+      sleep 3
 
-    output = shell_output("curl -s http://127.0.0.1:#{port}/health")
-    assert_match '"status":"ok"', output
-    assert_path_exists testpath/"certs/root.crt"
-  ensure
-    Process.kill("TERM", pid) if pid
+      output = shell_output("curl -fsS http://127.0.0.1:#{port}/health")
+      assert_match '"status":"ok"', output
+      assert_path_exists testpath/"certs/root.crt"
+    end
   end
 end
