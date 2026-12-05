@@ -5,14 +5,16 @@ class Ghfetch < Formula
   url "https://github.com/orangekame3/ghfetch/archive/refs/tags/v0.0.19.tar.gz"
   sha256 "ad7199da9a19d966fa88c14f5365d076661390b014653932ff7e7a39845d0431"
   license "MIT"
+  revision 1
   head "https://github.com/orangekame3/ghfetch.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "b93296bd439faab021d03290a9c866488ff21262da42de66cc979d8a6024ba2a"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "461d3a8a47a88366c0b437938a0a3adeaf54c406d79fe1f8d2f78f65d2813b53"
-    sha256 cellar: :any_skip_relocation, ventura:       "3aa68fdd9475008ea5e6fac84b095f89c07e8ea1a499e8b4c43a2abeead515d3"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "f8dfd9538f2a3d58e3d53063bbaa041a8f4b136fee56d82357ddafde113a2c27"
+    manifest_sha256 "b66b94c71147a482456bb131bde686251b518841ac733a12ee86614703a30455"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "621408cc401048983c949990ae6ea025eb08a48072f788c6153f8a17ae81d2e1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "621408cc401048983c949990ae6ea025eb08a48072f788c6153f8a17ae81d2e1"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "99fc2c4d6bfbdf4b1ecff1e9cb8b374b64ba6a047f4f48b636705be5896f1232"
+    sha256 cellar: :any,                 x86_64_linux:  "18b255a94cb8be6ce951ffdc1d6acd535ec38d3566b866d13d70c5f9692c367c"
   end
 
   depends_on "go" => :build
