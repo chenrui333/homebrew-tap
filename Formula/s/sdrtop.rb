@@ -1,8 +1,8 @@
 class Sdrtop < Formula
   desc "Terminal spectrum monitor for software-defined radios"
   homepage "https://github.com/musithang/sdrtop"
-  url "https://github.com/musithang/sdrtop/archive/refs/tags/v0.8.2.tar.gz"
-  sha256 "fe2b00ca09452c230d8fa1d0c81dcfefef78bcc193c6542378c611402864e1e9"
+  url "https://github.com/musithang/sdrtop/archive/refs/tags/v0.8.3.tar.gz"
+  sha256 "ddb948a80086094931c49d0f4ab7981d3aa324eaf656cb0e9fe63b2ee591ebe4"
   license "GPL-3.0-or-later"
   head "https://github.com/musithang/sdrtop.git", branch: "main"
 
