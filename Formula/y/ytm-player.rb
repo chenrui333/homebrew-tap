@@ -11,8 +11,8 @@ class YtmPlayer < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, all: "876de784209b0a7dbfa3efe74172231721a8f76542d19a7cc9487cbb93a9c6ee"
+    manifest_sha256 "5c4691186920c98440b0a4c502f4899b160261b86811877d724710f920ad1b9d"
+    sha256 cellar: :any_skip_relocation, all: "3cc6a902805200464e948041eca3e0a04730aae4346a16e11356bd5c90b9e0b8"
   end
 
   depends_on "mpv"
