@@ -6,29 +6,33 @@ class AutoFaviconMcpServer < Formula
   url "https://files.pythonhosted.org/packages/96/8a/b5b31cb7b0dbca78e4ee946749a367aa137043e488f4fd5882af51b619fb/auto_favicon-1.0.1.tar.gz"
   sha256 "afefc789e83f88356ad30fc05b802e74e6a5b934692bb07f051710b8b0200fda"
   license "MIT"
+  revision 1
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any,                 arm64_sequoia: "f0476e48dbebb8462f179d1639728cc15ca0528c5f18ff25b15532a46a27d430"
-    sha256 cellar: :any,                 arm64_sonoma:  "86f361f58c7d4dccb656db132edebcb85ee8249c5a1c1142e3fd4a1703507627"
-    sha256 cellar: :any,                 ventura:       "0095222a7882e0ab3ba39da041ab5a5b2d38ed27dcca8ea8cf6c83c9b6f14428"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "4ad22c3709753a17c3e94d65bcd9a857314056d52a6990114e32f2380b08ab0d"
+    manifest_sha256 "6ed2c4a7fb9d05833cea23929eb9f9ed8df203fd22d475d8667ca65c3441f024"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c1af37dce933c5392f5a7ff865477183bf3db33cbe506ed6bbe55562e6ec3a53"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e4a79c4db66c34a832bb5843083a4438790cc036d5d5008dec7e72f8598457fe"
+    sha256 cellar: :any,                 arm64_linux:   "dfadb5b1e352f4d06d6dd4f2501153de7fdae2eddba7d9a7d82bccc57799976d"
+    sha256 cellar: :any,                 x86_64_linux:  "5bdf55bcdfdd2d3c9676018efe1027f9ce5ab5ae281c71200b97d85168cb57df"
   end
 
   depends_on "pkgconf" => :build
   depends_on "certifi" => :no_linkage
+  depends_on "cryptography" => :no_linkage
   depends_on "pillow" => :no_linkage
   depends_on "pydantic" => :no_linkage
-  depends_on "python@3.13"
+  depends_on "python@3.14"
   depends_on "rpds-py" => :no_linkage
 
+  # The server imports mcp.server.fastmcp, which was removed in MCP 2.
   pypi_packages extra_packages:   %w[
-                  calver cython dunamai expandvars flit-core hatch-fancy-pypi-readme hatch-vcs hatchling
+                  mcp<2 calver cython dunamai expandvars flit-core hatch-fancy-pypi-readme hatch-vcs hatchling
                   jinja2 markupsafe packaging pathspec pkgconfig pluggy poetry-core setuptools setuptools-scm tomlkit
                   trove-classifiers
                   uv-dynamic-versioning vcs-versioning wheel
                 ],
-                exclude_packages: %w[certifi pillow pydantic pydantic-core rpds-py]
+                exclude_packages: %w[certifi cryptography pillow pydantic pydantic-core rpds-py]
 
   resource "calver" do
     url "https://files.pythonhosted.org/packages/4a/96/0c57e3e228ffc54074867406b659b197678674f1f0bf600d114965289834/calver-2025.10.20.tar.gz"
@@ -216,8 +220,8 @@ class AutoFaviconMcpServer < Formula
   end
 
   resource "mcp" do
-    url "https://files.pythonhosted.org/packages/66/3c/82c400c2d50afdac4fbefb5b4031fd327e2ad1f23ccef8eee13c5909aa48/mcp-1.13.1.tar.gz"
-    sha256 "165306a8fd7991dc80334edd2de07798175a56461043b7ae907b279794a834c5"
+    url "https://files.pythonhosted.org/packages/ba/93/0142dc84a666daf8ad51a34268f34c12fd6fda4f3810c4be2504eecc8212/mcp-1.30.0.tar.gz"
+    sha256 "445414625fce5c295faa505bb11bacece661ab6f4028d57c935db57820b7a3e4"
   end
 
   resource "multidict" do
@@ -238,6 +242,11 @@ class AutoFaviconMcpServer < Formula
   resource "pydantic-settings" do
     url "https://files.pythonhosted.org/packages/68/85/1ea668bbab3c50071ca613c6ab30047fb36ab0da1b92fa8f17bbc38fd36c/pydantic_settings-2.10.1.tar.gz"
     sha256 "06f0062169818d0f5524420a360d632d5857b83cffd4d42fe29597807a1614ee"
+  end
+
+  resource "pyjwt" do
+    url "https://files.pythonhosted.org/packages/43/ea/5194e52748b0da83d71e082d75496eaec6e58f419f5e184786ded517e6a9/pyjwt-2.15.1.tar.gz"
+    sha256 "4f259e80cdfb6b3fc18a7de51fd1ef9ec79652f25019bae68975ca2468a34df8"
   end
 
   resource "python-dotenv" do
@@ -276,8 +285,8 @@ class AutoFaviconMcpServer < Formula
   end
 
   resource "starlette" do
-    url "https://files.pythonhosted.org/packages/15/b9/cc3017f9a9c9b6e27c5106cc10cc7904653c3eec0729793aec10479dd669/starlette-0.47.3.tar.gz"
-    sha256 "6bc94f839cc176c4858894f1f8908f0ab79dfec1a6b8402f6da9be26ebea52e9"
+    url "https://files.pythonhosted.org/packages/7b/2b/3850dc6bf7ef71b088962eba31dafc6cffd2f96e577ebb0bb316df96da3e/starlette-1.7.0.tar.gz"
+    sha256 "c79f74ea63cff761804fbbfb182f1e0b440c2d07b164d24700c5a1bab5d6ff5d"
   end
 
   resource "urllib3" do
@@ -323,7 +332,7 @@ class AutoFaviconMcpServer < Formula
       wheel
     ]
 
-    venv = virtualenv_create(libexec, "python3.13")
+    venv = virtualenv_create(libexec, "python3.14")
     build_resources.each do |name|
       venv.pip_install resource(name), build_isolation: false
     end
@@ -333,12 +342,23 @@ class AutoFaviconMcpServer < Formula
 
   test do
     json = <<~JSON
-      {"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26"}}
+      {"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"Homebrew","version":"1.0"}}}
       {"jsonrpc":"2.0","method":"notifications/initialized","params":{}}
       {"jsonrpc":"2.0","id":2,"method":"tools/list","params":{"cursor":null}}
     JSON
 
     output = pipe_output("#{bin}/auto-favicon 2>&1", json, 0)
     assert_match "Download an image from a URL and generate a complete favicon set", output
+
+    (testpath/"favicon.py").write <<~PYTHON
+      from pathlib import Path
+      from auto_favicon.server import create_favicon_set
+      from PIL import Image
+
+      create_favicon_set(Path("#{test_fixtures("test.png")}").read_bytes(), "icons")
+      with Image.open("icons/favicon-32x32.png") as icon:
+          print(icon.format, *icon.size)
+    PYTHON
+    assert_equal "PNG 32 32", shell_output("#{libexec}/bin/python favicon.py").chomp
   end
 end
