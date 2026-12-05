@@ -8,10 +8,11 @@ class Tilia < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d557cf49cafb929fe1cf65851e8a181a781e9aeda5eb1200ad7896d2551db62c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "36fabee5570740c7f86b1607f4f89d0c17ddc4e713d9c7d536695a6c760848d8"
-    sha256 cellar: :any,                 arm64_linux:   "d3d24072ac7a74ee20979ae79999dc7ad1a5c872b7f7eed04e2c00ad49a65398"
-    sha256 cellar: :any,                 x86_64_linux:  "aefef3ec7618b158567928ecfd7c26eee209a0ebddaa58c8d551ec4344064496"
+    manifest_sha256 "a0fafe9b8b6f7fd7b477afecbf8e64a38bbbdd1e6ee81f19969e106075100482"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "15b8ded7bc1c7632b1ac81699c56add71ec9830bee8621ebb8a71fdbaa04b00d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "d8a5f0535a6b68e0281bfa6ec087647cb1aef9b598154a7c198497ebd81cce45"
+    sha256 cellar: :any,                 arm64_linux:   "57bf49e97e03203003ed17e025ca303c98767ea026dfc073b1c6d7badedf307b"
+    sha256 cellar: :any,                 x86_64_linux:  "38d01cd5a564a20141fa8ddd6eddafa9a6b8cc99128eee2671ca42d6f83813ad"
   end
 
   # Tilia consults Cabal build plans and GHC's package database at runtime.
