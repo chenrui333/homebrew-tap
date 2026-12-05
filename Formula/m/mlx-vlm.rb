@@ -6,12 +6,14 @@ class MlxVlm < Formula
   url "https://files.pythonhosted.org/packages/34/d8/42c40e2d3ca9fafef53effc3f0ea303b5ba82f386a2d86f0e93757572f74/mlx_vlm-0.7.12.tar.gz"
   sha256 "379eec215d144ae1b6bbe60602e10409ed74f50d88e26d93ba82dcb97b38b360"
   license "MIT"
+  revision 1
   head "https://github.com/Blaizzy/mlx-vlm.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any, arm64_tahoe:   "97b5422f86418f30e8e3157ab3eee10a5f8e060de527a9974b94523007864b57"
-    sha256 cellar: :any, arm64_sequoia: "7cc595351c1a8e3d4817ea685583013c5ea48a310743559e53b7700f179250e9"
+    manifest_sha256 "1cb0c83d7ba93b9f5e8454ededc76e21bcdf33eb2e0540ae9ce23d4ea711a9ba"
+    sha256 cellar: :any, arm64_tahoe:   "077072aa0085fed341ec07bd9c68ac638e6c4c76860dfe81a035ccb310f4ce29"
+    sha256 cellar: :any, arm64_sequoia: "7d9614866cb534fc2772e1213349b7f0f009539fc728672d6bb78e6178f137d9"
   end
 
   depends_on "cmake" => :build
@@ -32,7 +34,7 @@ class MlxVlm < Formula
   depends_on "mlx-lm"
   depends_on "numpy"
   depends_on "openblas"
-  # opencv dropped because homebrew-core opencv is still python@3.14-only; restore when it supports 3.15.
+  depends_on "opencv" => :no_linkage
   depends_on "pillow" => :no_linkage
   depends_on "pydantic" => :no_linkage
   depends_on "python@3.15"
@@ -419,6 +421,13 @@ class MlxVlm < Formula
       import pathlib
       from importlib.metadata import version
       import requests
+
+      from PIL import Image
+      from mlx_vlm.models.minicpm_ocr.processing_minicpm_ocr import adaptive_upsize_tier
+
+      image = Image.new("L", (20, 20), 255)
+      image.paste(0, (4, 4, 6, 8))
+      assert adaptive_upsize_tier(image, 5, 2, 0) == "full"
 
       module_path = pathlib.Path("#{libexec}") / "lib/python3.15/site-packages/mlx_vlm/prompt_utils.py"
       spec = importlib.util.spec_from_file_location("mlx_vlm_prompt_utils", module_path)
