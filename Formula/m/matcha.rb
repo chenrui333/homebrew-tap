@@ -1,8 +1,8 @@
 class Matcha < Formula
   desc "Terminal email client built with Bubble Tea"
   homepage "https://matcha.email/"
-  url "https://github.com/floatpane/matcha/archive/refs/tags/v1.6.0.tar.gz"
-  sha256 "1008b4ef733001ff64ed17688f22645290b2f6a2b1df49c3b65cc3b27860569a"
+  url "https://github.com/floatpane/matcha/archive/refs/tags/v1.7.0.tar.gz"
+  sha256 "82b00cc6e99a3f9ad6721f553db9752fea4ae56a57ba2da78c2480e79c2369e0"
   license "MIT"
   head "https://github.com/floatpane/matcha.git", branch: "master"
 
