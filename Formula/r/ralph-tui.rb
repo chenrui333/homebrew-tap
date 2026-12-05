@@ -33,9 +33,11 @@ class RalphTui < Formula
 
     system bun, "run", "build"
 
-    mv opentui_dir/libopentui, opentui_dir/"#{libopentui}.raw"
-    system "gzip", "-9f", opentui_dir/"#{libopentui}.raw"
+    # Bun can hardlink this file to its cache; gzip only the private staging copy.
+    cp opentui_dir/libopentui, opentui_dir/"#{libopentui}.raw"
+    system "gzip", "-9", opentui_dir/"#{libopentui}.raw"
     mv opentui_dir/"#{libopentui}.raw.gz", opentui_dir/"#{libopentui}.gz"
+    rm opentui_dir/libopentui
     rm opentui_dir/"index.ts"
     (opentui_dir/"index.ts").write <<~TS
       import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
