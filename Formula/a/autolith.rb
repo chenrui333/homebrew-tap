@@ -1,18 +1,18 @@
 class Autolith < Formula
   desc "Live, self-modifying Common Lisp coding agent"
   homepage "https://github.com/lambda-symbolics/autolith"
-  url "https://github.com/lambda-symbolics/autolith/archive/refs/tags/v0.73.3.tar.gz"
-  sha256 "586888487eca83764d6ae6db667198d9288bfa596ba6f7430bab26b9d725e358"
+  url "https://github.com/lambda-symbolics/autolith/archive/refs/tags/v0.74.0.tar.gz"
+  sha256 "7baff7b3b33bd2396ebaf7a2e715e708b7c80e4e225bd9d453588db71d0879ef"
   license "ISC"
   head "https://github.com/lambda-symbolics/autolith.git", branch: "master"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "c9ba3644e0e5d6ffb7bb6173f557751e7b0c4bec7d4b4526ca493ccc6924833b"
-    sha256 cellar: :any, arm64_tahoe:   "4ffcfa31af1e8c54978e1de11bf581f2fb868f9ff9c5b40b0f6b65217ea92269"
-    sha256 cellar: :any, arm64_sequoia: "73c75f8bd5e88c59b93d0e45518905afded6918ca6f0b58f858fe82ebc75cddb"
-    sha256 cellar: :any, arm64_linux:   "b94cb6e004aa7f57de042399f38f527d0f12a854432ea44fafef969bf7d315bd"
-    sha256 cellar: :any, x86_64_linux:  "f53fca0edac0a5213547d5895335b0ae2c4d85a1a093e8b98a79bf4d87adda04"
+    manifest_sha256 "1c5924c22629559155ecd0d9eb94ca0d91ae624eccbba13036ca1bf434905cfa"
+    sha256 cellar: :any, arm64_tahoe:   "37e81cb6a9fb2b0fdb6a6eb289aab89c02dd9a09c74027ffedba1d33e265cad7"
+    sha256 cellar: :any, arm64_sequoia: "1c93f891c7ec10e2ada38aef9a7f7f6bd6ec4c4fe71d9fb19396d978ea51a2f7"
+    sha256 cellar: :any, arm64_linux:   "ba095f2b1f3750b6041cc58c8b656591e2af92ec307c25a922e65e487765c4fb"
+    sha256 cellar: :any, x86_64_linux:  "b860c0d3646d0115e64c8386357d029a0a574f0026d040173c6be5755c0babdb"
   end
 
   depends_on "cmake" => :build
@@ -47,8 +47,8 @@ class Autolith < Formula
   end
 
   resource "colorlisp" do
-    url "https://github.com/lambda-symbolics/colorlisp/archive/06a1eb8601d3ae042de19ad0c4f48a01f1f8cbbe.tar.gz"
-    sha256 "21492873873179585c48af8cedbcf7cfac7cf1b3f5c15dec9217d39a23743103"
+    url "https://github.com/lambda-symbolics/colorlisp/archive/414b50d8a620d2fa55d5839515bf4c54fab8193d.tar.gz"
+    sha256 "4430226d7f4b6f050c90841cfd91834ef6193062e46ecfc3bc7f5dbf3e7ca270"
   end
 
   resource "cl-exec-sandbox" do
@@ -67,8 +67,8 @@ class Autolith < Formula
   end
 
   resource "image-daemon" do
-    url "https://github.com/lambda-symbolics/image-daemon/archive/dc59d530dceb7e117828005db0d35ecd339c3217.tar.gz"
-    sha256 "1779d00ce4d9bb74f6fb92995621b84f809eec21632aec58d38201566da7fc22"
+    url "https://github.com/lambda-symbolics/image-daemon/archive/69e2867ecca76a7baaaa1eb14a73f6f43fe1513d.tar.gz"
+    sha256 "f823fd5b36b3b5e1fce9c1cdc036a63c54934f3f4f4983c20240b01159bad047"
 
     # Keep the runtime and message API's package exports idempotent.
     patch do
