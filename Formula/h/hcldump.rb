@@ -5,14 +5,16 @@ class Hcldump < Formula
   version "0.0.0"
   sha256 "dd58066f20000b68599c038e90479aca2bacd0700546050d7f6eaf030e51cd22"
   # no license
+  revision 1
   head "https://github.com/magodo/hcldump.git", branch: "master"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "f5faf44f9fc4c5b5799fbd6afc4e3953b30c530727309dc8f187d9f989731129"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "305f323cd3a1ac8bcc59799500a919bed98e5ba4a535815b01b7c3581619d2b8"
-    sha256 cellar: :any_skip_relocation, ventura:       "2cc350ebbaea9b90b4f7691ddf025169b39f33e74afad7fe6a7042f3ab9b23c8"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "b8e62781833b2ec892a3f58423f303447bdd013a9c71099a8233a6221575d1a4"
+    manifest_sha256 "6354c73d1bbd75278ae2d113a148492002a188bea01838ea86387c455ec3da51"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f4fda856cf8ed90e79c2361641985406782f1b0f9c6e48f3a5a94dc70267a4bd"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "f4fda856cf8ed90e79c2361641985406782f1b0f9c6e48f3a5a94dc70267a4bd"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "d891aad2b36c54e211504b20ec3c83dd214be545649734f974fc5a3ad93b4293"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "93fa5df7b6e2eaa804379891b320bf9d6fc61f1e98246ab6fdb4d4471286c631"
   end
 
   depends_on "go" => :build
