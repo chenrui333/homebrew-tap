@@ -4,6 +4,7 @@ class RalphTui < Formula
   url "https://github.com/subsy/ralph-tui/archive/refs/tags/v0.12.0.tar.gz"
   sha256 "2acc8812f65a6a5fdede1c46f73671435afbadddc83bce0a6b52ed0a0a11bd9a"
   license "MIT"
+  revision 1
   head "https://github.com/subsy/ralph-tui.git", branch: "main"
 
   bottle do
@@ -33,7 +34,7 @@ class RalphTui < Formula
     system bun, "run", "build"
 
     mv opentui_dir/libopentui, opentui_dir/"#{libopentui}.raw"
-    system "gzip", "-9", opentui_dir/"#{libopentui}.raw"
+    system "gzip", "-9f", opentui_dir/"#{libopentui}.raw"
     mv opentui_dir/"#{libopentui}.raw.gz", opentui_dir/"#{libopentui}.gz"
     rm opentui_dir/"index.ts"
     (opentui_dir/"index.ts").write <<~TS
