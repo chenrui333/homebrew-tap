@@ -29,27 +29,25 @@ class Pomossh < Formula
   end
 
   test do
+    require "io/wait"
     require "socket"
 
     log = testpath/"server.log"
-    pid = nil
-    pid = spawn(bin/"pomossh", "-ssh", out: log.to_s, err: log.to_s)
+    with_test_process bin/"pomossh", "-ssh", out: log.to_s, err: log.to_s do
+      port_open = false
+      10.times do
+        TCPSocket.open("127.0.0.1", 13234) do |socket|
+          assert socket.wait_readable(5), "pomossh did not send an SSH banner"
+          assert_match(/\ASSH-2\.0-/, socket.gets)
+        end
+        port_open = true
+        break
+      rescue Errno::ECONNREFUSED
+        sleep 1
+      end
 
-    port_open = false
-    10.times do
-      TCPSocket.new("127.0.0.1", 13234).close
-      port_open = true
-      break
-    rescue Errno::ECONNREFUSED
-      sleep 1
-    end
-
-    assert port_open, "pomossh SSH server did not start"
-    assert_match "Starting SSH server", log.read
-  ensure
-    if pid
-      Process.kill("TERM", pid)
-      Process.wait(pid)
+      assert port_open, "pomossh SSH server did not start"
+      assert_match "Starting SSH server", log.read
     end
   end
 end
