@@ -52,24 +52,22 @@ class Sshmail < Formula
 
     system "ssh-keygen", "-t", "ed25519", "-N", "", "-f", ssh_key
 
-    pid = spawn({ "HUB_PORT" => port.to_s, "BBS_DATA_DIR" => data_dir.to_s },
-                bin/"sshmail-hub", [:out, :err] => log_file.to_s)
-    sleep 2
+    with_test_process "env", "HUB_PORT=#{port}", "BBS_DATA_DIR=#{data_dir}", bin/"sshmail-hub",
+                      [:out, :err] => log_file.to_s do
+      sleep 2
 
-    register = shell_output("ssh -o BatchMode=yes -o IdentitiesOnly=yes " \
+      register = shell_output("ssh -o BatchMode=yes -o IdentitiesOnly=yes " \
+                              "-o StrictHostKeyChecking=no " \
+                              "-o UserKnownHostsFile=#{known_hosts} -o LogLevel=ERROR " \
+                              "-i #{ssh_key} -p #{port} 127.0.0.1 register testagent")
+      assert_match "\"ok\": true", register
+      assert_match "\"name\": \"testagent\"", register
+
+      output = shell_output("ssh -o BatchMode=yes -o IdentitiesOnly=yes " \
                             "-o StrictHostKeyChecking=no " \
                             "-o UserKnownHostsFile=#{known_hosts} -o LogLevel=ERROR " \
-                            "-i #{ssh_key} -p #{port} 127.0.0.1 register testagent")
-    assert_match "\"ok\": true", register
-    assert_match "\"name\": \"testagent\"", register
-
-    output = shell_output("ssh -o BatchMode=yes -o IdentitiesOnly=yes " \
-                          "-o StrictHostKeyChecking=no " \
-                          "-o UserKnownHostsFile=#{known_hosts} -o LogLevel=ERROR " \
-                          "-i #{ssh_key} -p #{port} 127.0.0.1 whoami")
-    assert_match "\"name\": \"testagent\"", output
-  ensure
-    Process.kill("TERM", pid) if pid
-    Process.wait(pid) if pid
+                            "-i #{ssh_key} -p #{port} 127.0.0.1 whoami")
+      assert_match "\"name\": \"testagent\"", output
+    end
   end
 end
