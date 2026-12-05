@@ -1,8 +1,8 @@
 class VapiMcpServer < Formula
   desc "MCP server for Vapi AI"
   homepage "https://github.com/vapiai/mcp-server"
-  url "https://registry.npmjs.org/@vapi-ai/mcp-server/-/mcp-server-0.3.0.tgz"
-  sha256 "9153eb2b1b5b076c3500d4e8a7d26f0e5e7e48cb3fa1d8f5b0e2297fea868576"
+  url "https://registry.npmjs.org/@vapi-ai/mcp-server/-/mcp-server-0.4.0.tgz"
+  sha256 "b1b4f7300ac5c4a935726e204058a1b3a6f7befc029b2f793cd79afb6b70fe81"
   license "MIT"
 
   bottle do
