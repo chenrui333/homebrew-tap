@@ -29,16 +29,15 @@ class Pomossh < Formula
   end
 
   test do
-    require "io/wait"
     require "socket"
+    require "timeout"
 
     log = testpath/"server.log"
     with_test_process bin/"pomossh", "-ssh", out: log.to_s, err: log.to_s do
       port_open = false
       10.times do
         TCPSocket.open("127.0.0.1", 13234) do |socket|
-          assert socket.wait_readable(5), "pomossh did not send an SSH banner"
-          assert_match(/\ASSH-2\.0-/, socket.gets)
+          assert_equal "SSH-2.0-", Timeout.timeout(5) { socket.read(8) }
         end
         port_open = true
         break
