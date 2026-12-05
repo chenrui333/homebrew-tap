@@ -10,11 +10,11 @@ class StrimziKafkaCli < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "9dcd78af1ca99f9485c2495bc4a856cfd9a86f0bb195b0655a0398b229c6bc68"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e6b88589499bbf3b46fc461875693faff30e4763bf48efcf5ab7626911bb37e6"
-    sha256 cellar: :any,                 arm64_linux:   "79b5cb4043e4b2c38f084c03a8146ae4af10a655dd56f8caa96b93cfce065e33"
-    sha256 cellar: :any,                 x86_64_linux:  "4a37dee54cba3b50e8a5292a59ad8064c4696c50164a310a670172ed79581257"
+    manifest_sha256 "f48d46a3aa73f03d10a5bac1d716b277a848eaa58877263242f514770dab5a26"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "7f25252807272d7ccce55ddbdfab39e58dd59c63bc5d6307bfd9066b46ffea12"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "37b8804461dc5ff4709a9316e704336991b0e12dd7fd232f485c9dc9a5affd0e"
+    sha256 cellar: :any,                 arm64_linux:   "98f163931672ff6ff0bd8299aee39f7b179d71a848085f35b89f58e19094c815"
+    sha256 cellar: :any,                 x86_64_linux:  "2470cab51d900327b75d37b8e8aebe3bfaadd0e48bede65b80e98845a282324d"
   end
 
   depends_on "certifi" => :no_linkage
