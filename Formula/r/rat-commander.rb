@@ -1,8 +1,8 @@
 class RatCommander < Formula
   desc "Dual-pane terminal file manager with a built-in viewer and editor"
   homepage "https://github.com/dividebysandwich/rat-commander"
-  url "https://github.com/dividebysandwich/rat-commander/archive/refs/tags/v1.10.0.tar.gz"
-  sha256 "420ef5fdcb8884d262652766282acd597854e50b797bb6d86a9086a46b69aa4b"
+  url "https://github.com/dividebysandwich/rat-commander/archive/refs/tags/v1.10.1.tar.gz"
+  sha256 "2f836f8fdea84d3268eb5db0b6e99363d12ae4fbd091486900392fd8221f99f9"
   license "GPL-2.0-only"
   head "https://github.com/dividebysandwich/rat-commander.git", branch: "main"
 
