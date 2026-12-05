@@ -6,6 +6,7 @@ class MlxVlm < Formula
   url "https://files.pythonhosted.org/packages/34/d8/42c40e2d3ca9fafef53effc3f0ea303b5ba82f386a2d86f0e93757572f74/mlx_vlm-0.7.12.tar.gz"
   sha256 "379eec215d144ae1b6bbe60602e10409ed74f50d88e26d93ba82dcb97b38b360"
   license "MIT"
+  revision 1
   head "https://github.com/Blaizzy/mlx-vlm.git", branch: "main"
 
   bottle do
@@ -32,7 +33,7 @@ class MlxVlm < Formula
   depends_on "mlx-lm"
   depends_on "numpy"
   depends_on "openblas"
-  # opencv dropped because homebrew-core opencv is still python@3.14-only; restore when it supports 3.15.
+  depends_on "opencv" => :no_linkage
   depends_on "pillow" => :no_linkage
   depends_on "pydantic" => :no_linkage
   depends_on "python@3.15"
@@ -419,6 +420,13 @@ class MlxVlm < Formula
       import pathlib
       from importlib.metadata import version
       import requests
+
+      from PIL import Image
+      from mlx_vlm.models.minicpm_ocr.processing_minicpm_ocr import adaptive_upsize_tier
+
+      image = Image.new("L", (20, 20), 255)
+      image.paste(0, (4, 4, 6, 8))
+      assert adaptive_upsize_tier(image, 5, 2, 0) == "full"
 
       module_path = pathlib.Path("#{libexec}") / "lib/python3.15/site-packages/mlx_vlm/prompt_utils.py"
       spec = importlib.util.spec_from_file_location("mlx_vlm_prompt_utils", module_path)
