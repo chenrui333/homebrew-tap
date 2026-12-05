@@ -10,10 +10,11 @@ class AutoFaviconMcpServer < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any,                 arm64_sequoia: "f0476e48dbebb8462f179d1639728cc15ca0528c5f18ff25b15532a46a27d430"
-    sha256 cellar: :any,                 arm64_sonoma:  "86f361f58c7d4dccb656db132edebcb85ee8249c5a1c1142e3fd4a1703507627"
-    sha256 cellar: :any,                 ventura:       "0095222a7882e0ab3ba39da041ab5a5b2d38ed27dcca8ea8cf6c83c9b6f14428"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "4ad22c3709753a17c3e94d65bcd9a857314056d52a6990114e32f2380b08ab0d"
+    manifest_sha256 "6ed2c4a7fb9d05833cea23929eb9f9ed8df203fd22d475d8667ca65c3441f024"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c1af37dce933c5392f5a7ff865477183bf3db33cbe506ed6bbe55562e6ec3a53"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e4a79c4db66c34a832bb5843083a4438790cc036d5d5008dec7e72f8598457fe"
+    sha256 cellar: :any,                 arm64_linux:   "dfadb5b1e352f4d06d6dd4f2501153de7fdae2eddba7d9a7d82bccc57799976d"
+    sha256 cellar: :any,                 x86_64_linux:  "5bdf55bcdfdd2d3c9676018efe1027f9ce5ab5ae281c71200b97d85168cb57df"
   end
 
   depends_on "pkgconf" => :build
