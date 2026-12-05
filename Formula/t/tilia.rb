@@ -1,8 +1,8 @@
 class Tilia < Formula
   desc "Formatter for Haskell source code"
   homepage "https://github.com/mrkkrp/tilia"
-  url "https://hackage.haskell.org/package/tilia-0.1.4.0/tilia-0.1.4.0.tar.gz"
-  sha256 "0e024104e10c1a02526eecf31f0bf1063d8df423376a0b3511ef6adc862240ae"
+  url "https://hackage.haskell.org/package/tilia-0.2.0.1/tilia-0.2.0.1.tar.gz"
+  sha256 "f958e2bad7945e5761e68bf6a6ede9f6ea874f5e217558d0be0f200cf6624d1e"
   license "BSD-3-Clause"
   head "https://github.com/mrkkrp/tilia.git", branch: "master"
 
