@@ -9,9 +9,11 @@ class RalphTui < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "97ae222b6a69ba53e8319cab14141817db5403960f2fde3650e0a8ed1b090916"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "fb98ff401d356579f93dd4195c15f76d5d5e35520cd499241d858f7c793b076e"
+    manifest_sha256 "5d34ebee46c28894e66d23282ff65de63787e956a1be5849eb4636036e25897d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "3bb6b1c88a2201eaf48344aa554573b8986362fd14ad4fb43ab0a8ec9d82f085"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "610ac10f98eac903029b79ae215d28dec20f4c688cff50339672e88701c24c11"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "a5b2e4251e4c260ed64dd94fad0d404363ce2f97ea11f69a7e37d4912995edde"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "1c1f87cc9d26857bd57d8e92dcf732c628d2c0bd7a9e1cfe2e199f8f040734d9"
   end
 
   depends_on "bun"
