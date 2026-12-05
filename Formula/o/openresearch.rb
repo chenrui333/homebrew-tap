@@ -1,18 +1,18 @@
 class Openresearch < Formula
   desc "Local-first workspace for research agents"
   homepage "https://openresearch.sh/"
-  url "https://github.com/alphaXiv/OpenResearch/archive/refs/tags/v0.2.31.tar.gz"
-  sha256 "f722d10bb4e8190cefa048c34220a88228990b8ff5544939fcc9d56ab563a7be"
+  url "https://github.com/alphaXiv/OpenResearch/archive/refs/tags/v0.2.32.tar.gz"
+  sha256 "0c5167082ac8763670cca68d7da7363ddb955ad1936ff6198bda06937d1de213"
   license "MIT"
   head "https://github.com/alphaXiv/OpenResearch.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "317e3cc468bfb359dedd92a1cbea35260bf87e20f382da02eca4d5ccf027680a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "4614095c21e6105a5fba6015afc9c4f48214c4857349fc738359c65a2b399684"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "5d6364796cf5773fb6ce18423ea2804f93f73e30dc152f42df6c86db16bd6f72"
-    sha256 cellar: :any,                 arm64_linux:   "317602262a5e60293bb7141c5163d7ef04b5ea63f8ed6dc378a3e134b7f737e8"
-    sha256 cellar: :any,                 x86_64_linux:  "4371859930836071fe682196ca6c8028d28da4a142094c0d7fa4dd82d3aeb2af"
+    manifest_sha256 "a7d8c16ac0fb844d1712e07eb0265a6809386dbdca19609ff96286eefa190cdc"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "5640119b6c49f6682de9de434fb49da977032dba03602ca096d4c8b731fb99ce"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "38cc1cb9071eaa93dc1c68c430ddd7718a06b939daa55f8dede9b38baa4e8531"
+    sha256 cellar: :any,                 arm64_linux:   "41d6eab9ec21ae437f29ce47986cca8a94c377e8e168fd426130280b786c4866"
+    sha256 cellar: :any,                 x86_64_linux:  "79d8e9239c21ccb64daedfc6fd496bd9eac857d3aed8806298c511f430a64d41"
   end
 
   depends_on "node" => :build
@@ -51,6 +51,7 @@ class Openresearch < Formula
     end
     cd "ui" do
       system "pnpm", "install", "--frozen-lockfile", "--ignore-scripts"
+      ENV.append "NODE_OPTIONS", "--max-old-space-size=4096" if OS.mac?
       system "pnpm", "build"
     end
     system "cargo", "install", *std_cargo_args
