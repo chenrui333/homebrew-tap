@@ -103,18 +103,19 @@ jobs:
 
             formula_name="${qualified_formula##*/}"
             echo "::group::Bump $qualified_formula"
-            # Scheduled runs can wait in the GitHub queue. Refresh before each
-            # candidate so stale formula files cannot conflict with origin/main.
-            git -C "$tap_path" fetch --no-tags origin main
-            git -C "$tap_path" switch --force --detach origin/main
-            git -C "$tap_path" reset --hard origin/main
-
             existing_pr_number="$(jq -r --arg formula "$formula_name" \
               -f "$RUNNER_TEMP/autobump-pr-number.jq" <<< "$open_prs")"
             if [[ -n "$existing_pr_number" ]]; then
               skipped_formulae+=("$qualified_formula: existing bump PR #$existing_pr_number")
               echo "::notice::Skipping $qualified_formula because bump PR #$existing_pr_number is already open."
+              echo "::endgroup::"
+              continue
             else
+              # Scheduled runs can wait in the GitHub queue. Refresh before each
+              # candidate so stale formula files cannot conflict with origin/main.
+              git -C "$tap_path" fetch --no-tags origin main
+              git -C "$tap_path" switch --force --detach origin/main
+              git -C "$tap_path" reset --hard origin/main
               bump_log="$(mktemp)"
               if brew bump --full-name --no-fork --open-pr --formula "$qualified_formula" >"$bump_log" 2>&1; then
                 cat "$bump_log"
