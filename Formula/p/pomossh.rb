@@ -30,26 +30,23 @@ class Pomossh < Formula
 
   test do
     require "socket"
+    require "timeout"
 
     log = testpath/"server.log"
-    pid = nil
-    pid = spawn(bin/"pomossh", "-ssh", out: log.to_s, err: log.to_s)
+    with_test_process bin/"pomossh", "-ssh", out: log.to_s, err: log.to_s do
+      port_open = false
+      10.times do
+        TCPSocket.open("127.0.0.1", 13234) do |socket|
+          assert_equal "SSH-2.0-", Timeout.timeout(5) { socket.read(8) }
+        end
+        port_open = true
+        break
+      rescue Errno::ECONNREFUSED
+        sleep 1
+      end
 
-    port_open = false
-    10.times do
-      TCPSocket.new("127.0.0.1", 13234).close
-      port_open = true
-      break
-    rescue Errno::ECONNREFUSED
-      sleep 1
-    end
-
-    assert port_open, "pomossh SSH server did not start"
-    assert_match "Starting SSH server", log.read
-  ensure
-    if pid
-      Process.kill("TERM", pid)
-      Process.wait(pid)
+      assert port_open, "pomossh SSH server did not start"
+      assert_match "Starting SSH server", log.read
     end
   end
 end
