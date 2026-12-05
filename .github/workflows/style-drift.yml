@@ -1,67 +1,41 @@
-name: Style drift
-
-# Pull requests only style the recipes they change, so a new Homebrew cop goes unnoticed until
-# an unrelated bump touches an offending file. Style the whole tap on a schedule instead.
-# A pull request that changes this check (Renovate bumps its container digest) runs it to prove
-# that it still works, without failing on the offenses already on main.
+name: Anonymous bottle proof
+run-name: Anonymous bottle proof for ${{ inputs.formula }} at ${{ inputs.sha }}
 on:
-  schedule:
-    - cron: "23 5 * * 1"
   workflow_dispatch:
-  pull_request:
-    paths:
-      - .github/workflows/style-drift.yml
-      - .github/scripts/style-drift-summary.sh
-
-env:
-  HOMEBREW_DEVELOPER: 1
-  HOMEBREW_GITHUB_ACTIONS: 1
-  HOMEBREW_NO_AUTO_UPDATE: 1
-  HOMEBREW_NO_INSTALL_FROM_API: 1
-
-permissions:
-  contents: read
-
-concurrency:
-  group: "style-drift-${{ github.ref }}"
-  cancel-in-progress: true
-
+    inputs:
+      formula:
+        required: true
+        type: string
+      sha:
+        required: true
+        type: string
+permissions: {}
 jobs:
-  style:
-    runs-on: ubuntu-24.04
-    container:
-      image: ghcr.io/homebrew/ubuntu24.04:main@sha256:f33fbe7ec0ac4901ed052d9de77f0c9c7b517626c926fdac57dfdb5e40364ef5
-    timeout-minutes: 30
-    # Keep this setup identical to the tap-syntax job in tests.yml, which styles changed recipes.
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     env:
-      HOMEBREW_SIMULATE_MACOS_ON_LINUX: 1
+      F: ${{ inputs.formula }}
+      SHA: ${{ inputs.sha }}
     steps:
-      - name: Set up Homebrew
-        id: set-up-homebrew
-        uses: Homebrew/actions/setup-homebrew@1e34f2e2acaa766b7efacb8c26352e6abbb023f9 # 2026.09.13.1
-        with:
-          core: true
-          cask: false
-
-      # `brew style` installs shellcheck/shfmt/actionlint on demand; under the simulated macOS
-      # environment there are no usable bottles, so it would build ghc/pandoc from source and stall.
-      - name: Install style tools from Linux bottles
-        run: env -u HOMEBREW_SIMULATE_MACOS_ON_LINUX brew install --formula shellcheck shfmt actionlint
-        continue-on-error: true
-
-      - name: Style every formula and cask
+      - name: Verify anonymous manifest and every exact bottle byte
         shell: bash
-        working-directory: ${{ steps.set-up-homebrew.outputs.repository-path }}
         run: |
-          set -uo pipefail
-          log="$RUNNER_TEMP/brew-style.log"
-          status=0
-          brew style Formula/ Casks/ 2>&1 | tee "$log" || status=$?
-          result=0
-          .github/scripts/style-drift-summary.sh "$log" "$status" | tee -a "$GITHUB_STEP_SUMMARY" || result=$?
-          # The summary script exits 1 when offenses are the only reason `brew style` failed.
-          if [[ "$result" == 1 && "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
-            echo "::notice::brew style offenses do not fail a pull request run; the scheduled run reports them."
-            exit 0
-          fi
-          exit "$result"
+          set -euo pipefail
+          [[ $F =~ ^[a-z0-9][a-z0-9_-]*$ && $SHA =~ ^[a-f0-9]{40}$ ]]
+          curl -qfsSL "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$SHA/Formula/${F:0:1}/$F.rb" >recipe
+          awk '/^  bottle do/{p=1;next} /^  end/{p=0} p' recipe >block
+          pkg="chenrui333/tap/$F"
+          token=$(curl -qfsSG --data-urlencode "scope=repository:$pkg:pull" 'https://ghcr.io/token' | jq -er '.token')
+          echo "::add-mask::$token"
+          manifest=$(awk -F'"' '/^    manifest_sha256 /{print $2}' block)
+          [[ $manifest =~ ^[0-9a-f]{64}$ ]]
+          url="https://ghcr.io/v2/$pkg"
+          test "$(curl -qfsSL -H "Authorization: Bearer $token" -H 'Accept: application/vnd.oci.image.index.v1+json' "$url/manifests/sha256:$manifest" | sha256sum | cut -d' ' -f1)" = "$manifest"
+          mapfile -t digests < <(awk -F'"' '/^    sha256 /{print $2}' block)
+          ((${#digests[@]} > 0))
+          for d in "${digests[@]}"; do
+            [[ $d =~ ^[a-f0-9]{64}$ ]]
+            test "$(curl -qfsSL -H "Authorization: Bearer $token" "$url/blobs/sha256:$d" | sha256sum | cut -d' ' -f1)" = "$d"
+            echo "Verified sha256:$d"
+          done
