@@ -53,7 +53,7 @@ class Collie < Formula
     # A production install does not prune an existing development tree.
     rm_r "node_modules"
     system "bun", "install", "--frozen-lockfile", "--production", "--ignore-scripts"
-    pkgshare.install "bin", "bridge", "cli", "docs", "scripts", "systemd", "node_modules",
+    pkgshare.install "bin", "bridge", "cli", "docs", "scripts", "systemd", "tree", "node_modules",
                      "package.json", "herdr-plugin.toml"
     (pkgshare/"web").install "web/dist", "web/src"
     (bin/"collie").write_env_script pkgshare/"bin/collie", COLLIE_PLUGIN_ROOT: pkgshare
