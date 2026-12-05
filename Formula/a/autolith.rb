@@ -47,8 +47,8 @@ class Autolith < Formula
   end
 
   resource "colorlisp" do
-    url "https://github.com/lambda-symbolics/colorlisp/archive/06a1eb8601d3ae042de19ad0c4f48a01f1f8cbbe.tar.gz"
-    sha256 "21492873873179585c48af8cedbcf7cfac7cf1b3f5c15dec9217d39a23743103"
+    url "https://github.com/lambda-symbolics/colorlisp/archive/414b50d8a620d2fa55d5839515bf4c54fab8193d.tar.gz"
+    sha256 "4430226d7f4b6f050c90841cfd91834ef6193062e46ecfc3bc7f5dbf3e7ca270"
   end
 
   resource "cl-exec-sandbox" do
@@ -67,8 +67,8 @@ class Autolith < Formula
   end
 
   resource "image-daemon" do
-    url "https://github.com/lambda-symbolics/image-daemon/archive/dc59d530dceb7e117828005db0d35ecd339c3217.tar.gz"
-    sha256 "1779d00ce4d9bb74f6fb92995621b84f809eec21632aec58d38201566da7fc22"
+    url "https://github.com/lambda-symbolics/image-daemon/archive/69e2867ecca76a7baaaa1eb14a73f6f43fe1513d.tar.gz"
+    sha256 "f823fd5b36b3b5e1fce9c1cdc036a63c54934f3f4f4983c20240b01159bad047"
 
     # Keep the runtime and message API's package exports idempotent.
     patch do
