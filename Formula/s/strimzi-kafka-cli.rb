@@ -6,6 +6,7 @@ class StrimziKafkaCli < Formula
   url "https://files.pythonhosted.org/packages/84/37/4199817701f0a8d366640abe03339d293c737fba8a65fdbc67535c400792/strimzi_kafka_cli-1.0.0b13.tar.gz"
   sha256 "970df9d0952dd10b2e16c524f762b4f51d6e694df0d1e98d0fc831c16b54ae74"
   license "Apache-2.0"
+  revision 1
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
@@ -19,7 +20,7 @@ class StrimziKafkaCli < Formula
   depends_on "certifi" => :no_linkage
   depends_on "cryptography" => :no_linkage
   depends_on "libyaml"
-  depends_on "python@3.13"
+  depends_on "python@3.14"
 
   pypi_packages exclude_packages: %w[certifi cffi cryptography pycparser],
                 extra_packages:   %w[
@@ -162,7 +163,7 @@ class StrimziKafkaCli < Formula
     # Cython is only needed at build time; skip compiling Cython itself
     ENV["NO_CYTHON_COMPILE"] = "true"
 
-    venv = virtualenv_create(libexec, "python3.13")
+    venv = virtualenv_create(libexec, "python3.14")
     build_resources.each do |name|
       venv.pip_install resource(name), build_isolation: false
     end
@@ -183,5 +184,17 @@ class StrimziKafkaCli < Formula
   test do
     output = shell_output("#{bin}/kfk --version 2>&1", 1)
     assert_match "Invalid kube-config file. No configuration found", output
+
+    (testpath/"credential.py").write <<~PYTHON
+      from cryptography.hazmat.primitives.asymmetric import rsa
+      from google.auth.crypt import RSASigner, RSAVerifier
+
+      key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+      signature = RSASigner(key).sign(b"cluster")
+      verifier = RSAVerifier(key.public_key())
+      assert verifier.verify(b"cluster", signature)
+      assert not verifier.verify(b"other", signature)
+    PYTHON
+    system libexec/"bin/python", "credential.py"
   end
 end
