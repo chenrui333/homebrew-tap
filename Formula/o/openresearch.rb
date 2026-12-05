@@ -51,6 +51,7 @@ class Openresearch < Formula
     end
     cd "ui" do
       system "pnpm", "install", "--frozen-lockfile", "--ignore-scripts"
+      ENV.append "NODE_OPTIONS", "--max-old-space-size=4096" if OS.mac?
       system "pnpm", "build"
     end
     system "cargo", "install", *std_cargo_args
