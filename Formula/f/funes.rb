@@ -4,6 +4,7 @@ class Funes < Formula
   url "https://github.com/huggingface/funes/archive/refs/tags/v1.14.0.tar.gz"
   sha256 "6f4f57b27a1d44c72fb2458cf4c65c6bcf351bacb72c4838adb774768919ea74"
   license "Apache-2.0"
+  revision 1
   head "https://github.com/huggingface/funes.git", branch: "main"
 
   bottle do
@@ -19,7 +20,7 @@ class Funes < Formula
   depends_on "pkgconf" => :build
   depends_on "protobuf" => :build
   depends_on "rust" => :build
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   deny_network_access!
 
