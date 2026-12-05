@@ -8,11 +8,11 @@ class FlowNetwork < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "12750b2d0588149332c36fdb47b336f9a7f843089cee4a5f6b1bf0ddb8baf6de"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "2aba16d406c6090e525434dc93f17e0397477ca8a28c498b08b71fe9488fd563"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "d840954e90802e84e3c905b0d769000442cba24244ad6ee0bcf20361dc540864"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "545d537e52ef7ca15a7e584f94a689bdf46c6763117719475c9fb84507ddc528"
-    sha256 cellar: :any,                 x86_64_linux:  "7908b73ce7a4b2b350897d77ac3727ce0f34d3b603229b7c221ed3bb705a1793"
+    manifest_sha256 "390811ad2fc7d895abb61913d407d8bdf3ca34547b341ff24640998b9cbe5ec2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "4fb1bedc9875ffaad2f11e52b69df711ac5c198aafa1ec05c7225b365a619786"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "34b8890ea536d2b003cab2ed4fbf0103daa552f52d1cc73c33dcf9343e148e14"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "6b355d2da4fd71e02fc67e51d9c98de8f85185b68d0b3e44f7efc4eba93c4514"
+    sha256 cellar: :any,                 x86_64_linux:  "04a0037078701810a7661fa170bd233bd178674f68c275b7a444aa44fa520842"
   end
 
   depends_on "go" => :build
