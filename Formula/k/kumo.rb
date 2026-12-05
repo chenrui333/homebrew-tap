@@ -40,11 +40,7 @@ class Kumo < Formula
     log_file = testpath/"kumo.log"
     data_dir = testpath/"data"
 
-    pid = spawn({ "KUMO_DATA_DIR" => data_dir.to_s },
-                bin/"kumo",
-                [:out, :err] => log_file.to_s)
-
-    begin
+    with_test_process "env", "KUMO_DATA_DIR=#{data_dir}", bin/"kumo", [:out, :err] => log_file.to_s do
       15.times do
         break if quiet_system "curl", "-fsS", "http://127.0.0.1:4566/health"
 
@@ -52,9 +48,6 @@ class Kumo < Formula
       end
 
       assert_match '{"status":"healthy"}', shell_output("curl -fsS http://127.0.0.1:4566/health")
-    ensure
-      Process.kill("TERM", pid)
-      Process.wait(pid)
     end
   end
 end
