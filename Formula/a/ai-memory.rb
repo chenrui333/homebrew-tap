@@ -1,8 +1,8 @@
 class AiMemory < Formula
   desc "Long-term memory for AI coding agents"
   homepage "https://github.com/akitaonrails/ai-memory"
-  url "https://github.com/akitaonrails/ai-memory/archive/refs/tags/v3.7.2.tar.gz"
-  sha256 "bed59079af50638840d064ac9a9855535eea0e7aa29f355661c937936c65d247"
+  url "https://github.com/akitaonrails/ai-memory/archive/refs/tags/v3.7.3.tar.gz"
+  sha256 "ac99905f60865076be08ddbc551e387a3c22d0bc00029e3dcd61608ae317e496"
   license "MIT"
   head "https://github.com/akitaonrails/ai-memory.git", branch: "main"
 
