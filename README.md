@@ -673,6 +673,7 @@ brew install --cask <tool>
 - `mcp-server-tester`
 - `mcp-use`
 - `mcpd`
+- `mcpfs`
 - `mcporter`
 - `mcptoon`
 - `mdbook-linkcheck`
