@@ -11,8 +11,9 @@ class MlxVlm < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any, arm64_tahoe:   "97b5422f86418f30e8e3157ab3eee10a5f8e060de527a9974b94523007864b57"
-    sha256 cellar: :any, arm64_sequoia: "7cc595351c1a8e3d4817ea685583013c5ea48a310743559e53b7700f179250e9"
+    manifest_sha256 "1cb0c83d7ba93b9f5e8454ededc76e21bcdf33eb2e0540ae9ce23d4ea711a9ba"
+    sha256 cellar: :any, arm64_tahoe:   "077072aa0085fed341ec07bd9c68ac638e6c4c76860dfe81a035ccb310f4ce29"
+    sha256 cellar: :any, arm64_sequoia: "7d9614866cb534fc2772e1213349b7f0f009539fc728672d6bb78e6178f137d9"
   end
 
   depends_on "cmake" => :build
