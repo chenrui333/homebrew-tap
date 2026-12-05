@@ -6,15 +6,16 @@ class Openharness < Formula
   url "https://files.pythonhosted.org/packages/67/65/213f553f06ddb3f23249ea7691b1adde7c362ade1422232d265b062571b7/openharness_ai-0.1.9.tar.gz"
   sha256 "b9f6231c8680577504ba29bff50d3b13132b59a5f5be11f1cb59b6f13dfce578"
   license "MIT"
+  revision 1
   head "https://github.com/HKUDS/OpenHarness.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any, arm64_tahoe:   "13a4c30ae00678c2d32c25da1ec85428ca0e68ea86b388692a425a0bf41cef16"
-    sha256 cellar: :any, arm64_sequoia: "47eb979bafbc86aa266fd1c838d52d77b62748a7d897e6577bcdf29f39e4cda4"
-    sha256 cellar: :any, arm64_linux:   "a2d0be5c030b2ae69d8671f10035faaff34380b68b9ac41c7733c28ca9f88493"
-    sha256 cellar: :any, x86_64_linux:  "30743caf0e242815ba3e9902829b91c1c8f5b9f1f4fdd56c7fa02d80e93360b6"
+    manifest_sha256 "788d21d57a01685c26cb73775e9a85bc819b0065b026743aa715415e406874b1"
+    sha256 cellar: :any, arm64_tahoe:   "207f920ce25421e5b504c31c968bd4c29d74fe49b9f12c3061fda06c8950b27c"
+    sha256 cellar: :any, arm64_sequoia: "e594fb73d36413f9b064d8187760ff6e3ac8df2c694ca74ff46d26bd3fc8c4c9"
+    sha256 cellar: :any, arm64_linux:   "f3c835d1e33e946cc00b95c24bbc9f9d2061eef60be32cacd01f70c22c3bf7d4"
+    sha256 cellar: :any, x86_64_linux:  "538d0be32527b3e7498aa34aa6668700fbd98035f8952065940980ca5a319cb8"
   end
 
   depends_on "maturin" => :build
@@ -23,7 +24,7 @@ class Openharness < Formula
   depends_on "cryptography" => :no_linkage
   depends_on "libyaml"
   depends_on "pydantic" => :no_linkage
-  depends_on "python@3.13"
+  depends_on "python@3.14"
   depends_on "rpds-py" => :no_linkage
 
   pypi_packages exclude_packages: %w[certifi cryptography pydantic pydantic-core rpds-py],
@@ -503,12 +504,12 @@ class Openharness < Formula
       wheel
     ]
 
-    ENV.append_path "PYTHONPATH", formula_opt_lib("maturin")/Language::Python.site_packages("python3.13")
+    ENV.append_path "PYTHONPATH", formula_opt_prefix("maturin")/Language::Python.site_packages("python3.14")
     ENV["CARGO_NET_OFFLINE"] = "true"
     # Cython is only a build tool for pyyaml and the aio-libs extensions; skip compiling Cython itself.
     ENV["NO_CYTHON_COMPILE"] = "true"
 
-    venv = virtualenv_create(libexec, "python3.13")
+    venv = virtualenv_create(libexec, "python3.14")
     build_resources.each do |name|
       venv.pip_install resource(name), build_isolation: false
     end
@@ -520,5 +521,13 @@ class Openharness < Formula
     assert_match version.to_s, shell_output("#{bin}/oh --version")
     assert_match "Auth sources:", shell_output("#{bin}/oh auth status")
     assert_match "claude-api", shell_output("#{bin}/oh provider list")
+
+    (testpath/"usage.py").write <<~PYTHON
+      from openharness.api.usage import UsageSnapshot
+
+      usage = UsageSnapshot.model_validate_json('{"input_tokens":12,"output_tokens":3}')
+      print(usage.total_tokens)
+    PYTHON
+    assert_equal "15", shell_output("#{libexec}/bin/python usage.py").chomp
   end
 end
