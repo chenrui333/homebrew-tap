@@ -1,8 +1,8 @@
 class Termtastic < Formula
   desc "Meshtastic console client"
   homepage "https://github.com/acelot/termtastic"
-  url "https://github.com/acelot/termtastic/archive/refs/tags/v1.2.0.tar.gz"
-  sha256 "1f92a4f400309091647c1557586889a4f78962f2e7ae10debef40ee5edfee61b"
+  url "https://github.com/acelot/termtastic/archive/refs/tags/v1.3.0.tar.gz"
+  sha256 "fc62fd73c422a6fff96318247c1610292ed61d013fc1511875a245b42a5130c3"
   license "GPL-3.0-only"
   head "https://github.com/acelot/termtastic.git", branch: "master"
 
