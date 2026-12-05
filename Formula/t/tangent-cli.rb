@@ -2,8 +2,8 @@ class TangentCli < Formula
   desc "Stream processing with real languages, not DSLs"
   homepage "https://github.com/EthanBlackburn/tangent"
   url "https://github.com/EthanBlackburn/tangent.git",
-      tag:      "v0.4.1",
-      revision: "512c18fc8d56ad69182e9b11a64906b6791f0f30"
+      tag:      "v0.5.0",
+      revision: "cfc69a1cb36e6e8b2548e3d517fa2a176ef36a80"
   license "MPL-2.0"
   head "https://github.com/EthanBlackburn/tangent.git", branch: "main"
 
