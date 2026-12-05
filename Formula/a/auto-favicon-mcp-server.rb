@@ -6,6 +6,7 @@ class AutoFaviconMcpServer < Formula
   url "https://files.pythonhosted.org/packages/96/8a/b5b31cb7b0dbca78e4ee946749a367aa137043e488f4fd5882af51b619fb/auto_favicon-1.0.1.tar.gz"
   sha256 "afefc789e83f88356ad30fc05b802e74e6a5b934692bb07f051710b8b0200fda"
   license "MIT"
+  revision 1
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
@@ -19,7 +20,7 @@ class AutoFaviconMcpServer < Formula
   depends_on "certifi" => :no_linkage
   depends_on "pillow" => :no_linkage
   depends_on "pydantic" => :no_linkage
-  depends_on "python@3.13"
+  depends_on "python@3.14"
   depends_on "rpds-py" => :no_linkage
 
   pypi_packages extra_packages:   %w[
@@ -323,7 +324,7 @@ class AutoFaviconMcpServer < Formula
       wheel
     ]
 
-    venv = virtualenv_create(libexec, "python3.13")
+    venv = virtualenv_create(libexec, "python3.14")
     build_resources.each do |name|
       venv.pip_install resource(name), build_isolation: false
     end
@@ -333,12 +334,23 @@ class AutoFaviconMcpServer < Formula
 
   test do
     json = <<~JSON
-      {"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26"}}
+      {"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"Homebrew","version":"1.0"}}}
       {"jsonrpc":"2.0","method":"notifications/initialized","params":{}}
       {"jsonrpc":"2.0","id":2,"method":"tools/list","params":{"cursor":null}}
     JSON
 
     output = pipe_output("#{bin}/auto-favicon 2>&1", json, 0)
     assert_match "Download an image from a URL and generate a complete favicon set", output
+
+    (testpath/"favicon.py").write <<~PYTHON
+      from pathlib import Path
+      from auto_favicon.server import create_favicon_set
+      from PIL import Image
+
+      create_favicon_set(Path("#{test_fixtures("test.png")}").read_bytes(), "icons")
+      with Image.open("icons/favicon-32x32.png") as icon:
+          print(icon.format, *icon.size)
+    PYTHON
+    assert_equal "PNG 32 32", shell_output("#{libexec}/bin/python favicon.py").chomp
   end
 end
