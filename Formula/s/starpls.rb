@@ -6,6 +6,15 @@ class Starpls < Formula
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/withered-magic/starpls.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "0d742439f69b9494e6aec41fc90e115d2a108f5cbf2d82f47749204e15a2a1da"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "3e7030d8c5848ca8996a02f7c4462ac9b65c5065a31cbb104e128b5b6a6bae40"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "443e735ec60fa7439bbf09337e7d8279752c37a57d445a4b204395e791029b09"
+    sha256 cellar: :any,                 arm64_linux:   "02b4fa536815abcfece0a68b6d87f00a3428d23437a87f0069001096a859348f"
+    sha256 cellar: :any,                 x86_64_linux:  "d84ebdd79bf620afe9f57989361c07bfd6ed0707de8c217a853eb674d67c72df"
+  end
+
   depends_on "protobuf" => :build
   depends_on "rust" => :build
   # Bazel 8 fetches external rules even for an empty legacy workspace.
