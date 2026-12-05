@@ -1,18 +1,18 @@
 class AiMemory < Formula
   desc "Long-term memory for AI coding agents"
   homepage "https://github.com/akitaonrails/ai-memory"
-  url "https://github.com/akitaonrails/ai-memory/archive/refs/tags/v3.7.2.tar.gz"
-  sha256 "bed59079af50638840d064ac9a9855535eea0e7aa29f355661c937936c65d247"
+  url "https://github.com/akitaonrails/ai-memory/archive/refs/tags/v3.7.3.tar.gz"
+  sha256 "ac99905f60865076be08ddbc551e387a3c22d0bc00029e3dcd61608ae317e496"
   license "MIT"
   head "https://github.com/akitaonrails/ai-memory.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "31388dd9f797abed57fadd143a24cc986bc80b8ac3ac665d809c419d303d8e5e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "62851cfa478e9f686b2dda0b1c61077ae49e990ef8fcebda097f12a8e12ea38a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "6c99a968352cc671f68fdf35e8cfa8492e652ec83bb657670c3b271da9306bc6"
-    sha256 cellar: :any,                 arm64_linux:   "ef3a74be79778cde2873a88de017fefa725c35878275fcc41a780e24c506d2c0"
-    sha256 cellar: :any,                 x86_64_linux:  "4770386a4750fc1a789b2f0323a7e24fe31713550cb17a833378652559a76213"
+    manifest_sha256 "1cf50d45c1661af10f8ad5333b31659891e3001e96eb6d4ead01a97b25c06aa7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f9e76d784503dd0daeb08890e51e0f6668d84fd97cbc8ed73bed68ef88b54486"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "491afbd6bbadfff519de06ffc0da94519f39725fee37880f107d4f51e847c93a"
+    sha256 cellar: :any,                 arm64_linux:   "76ea501c501010645aada6f96abcfaf177971bfd39d40ef35d399f88e44c5d79"
+    sha256 cellar: :any,                 x86_64_linux:  "ee71136ebad725cc7942554bf804d74f9bc8f40797a8c5760a4e9a2c1d6134a7"
   end
 
   depends_on "pkgconf" => :build
