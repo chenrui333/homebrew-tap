@@ -30,16 +30,10 @@ class Starcharts < Formula
   end
 
   test do
-    pid = spawn bin/"starcharts"
-
-    sleep 2
-
-    begin
-      output = shell_output("curl -s http://localhost:3000")
-      assert_match "meta name=\"description\" content=\"StarCharts\"", output.strip
-    ensure
-      Process.kill("TERM", pid)
-      Process.wait(pid)
+    address = "127.0.0.1:#{free_port}"
+    with_test_process "env", "LISTEN=#{address}", bin/"starcharts" do
+      output = shell_output("curl --fail --silent --show-error --retry 5 --retry-connrefused http://#{address}/")
+      assert_match 'meta name="description" content="StarCharts"', output
     end
   end
 end
