@@ -75,9 +75,8 @@ class Reasonix < Formula
     assert_match version.to_s, shell_output("#{bin}/reasonix --version")
 
     port = free_port
-    pid = spawn bin/"reasonix", "serve", "--addr", "127.0.0.1:#{port}", "--auth", "none",
-                out: (testpath/"server.log").to_s, err: (testpath/"server.log").to_s
-    begin
+    with_test_process bin/"reasonix", "serve", "--addr", "127.0.0.1:#{port}", "--auth", "none",
+                      out: (testpath/"server.log").to_s, err: (testpath/"server.log").to_s do
       output = ""
       60.times do
         output = shell_output("curl --silent http://127.0.0.1:#{port}/ 2>/dev/null || true")
@@ -87,9 +86,6 @@ class Reasonix < Formula
       end
       assert_match "<html", output
       assert_match "/assets/", output
-    ensure
-      Process.kill("TERM", pid)
-      Process.wait(pid)
     end
   end
 end
