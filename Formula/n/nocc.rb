@@ -43,15 +43,11 @@ class Nocc < Formula
       int main() { return 0; }
     CPP
 
-    server_pid = spawn bin/"nocc-server", "-port", port.to_s
-    sleep 2
+    with_test_process bin/"nocc-server", "-port", port.to_s do
+      sleep 2
 
-    begin
       system bin/"nocc", ENV.cxx, testpath/"test.cpp", "-o", testpath/"test", "-c"
-      assert_path_exists testpath/"test"
-    ensure
-      Process.kill("TERM", server_pid)
-      Process.wait(server_pid)
+      assert_predicate testpath/"test", :size?
     end
   end
 end
