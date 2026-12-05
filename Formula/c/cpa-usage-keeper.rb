@@ -71,9 +71,8 @@ class CpaUsageKeeper < Formula
       BACKUP_ENABLED=false
       LOG_FILE_ENABLED=false
     ENV
-    pid = spawn bin/"cpa-usage-keeper", "--env", testpath/"keeper.env", "--host", "127.0.0.1",
-                out: (testpath/"server.log").to_s, err: (testpath/"server.log").to_s
-    begin
+    with_test_process bin/"cpa-usage-keeper", "--env", testpath/"keeper.env", "--host", "127.0.0.1",
+                      out: (testpath/"server.log").to_s, err: (testpath/"server.log").to_s do
       output = ""
       60.times do
         output = shell_output("curl --silent http://127.0.0.1:#{port}/healthz 2>/dev/null || true")
@@ -87,9 +86,6 @@ class CpaUsageKeeper < Formula
       assert_match "/assets/", dashboard
       # Liveness can succeed before storage startup; verify the persistent store too.
       assert_path_exists testpath/"data/app.db"
-    ensure
-      Process.kill("TERM", pid)
-      Process.wait(pid)
     end
   end
 end
