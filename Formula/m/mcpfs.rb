@@ -10,9 +10,9 @@ class Mcpfs < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "48c6208fef7e52b9321c7a17981eb3fd1ae0aa4a21a1e47c7f1d429e160cf08e"
-    sha256 cellar: :any, arm64_linux:  "5e9a231d154631e204ea07cd1fa21477b6af1623d57aa29be3755c1ec187a754"
-    sha256 cellar: :any, x86_64_linux: "b513addc09704ecd0a24add13485e721f6cfdf973691c0aba290406ebc4840c4"
+    manifest_sha256 "63ce4cebb59050bcfd199117f3cbba83121db54939f107c67c0a8b3e5807e3e2"
+    sha256 cellar: :any, arm64_linux:  "d633a1c7df72e68b5d4ec404982bee05bcc4b2c3e3db634ffd8d6ac984adff3a"
+    sha256 cellar: :any, x86_64_linux: "2b9f520b1af568a2436c79aeb68f0593599d320dd1d26dea32e6f58521f10c0c"
   end
 
   depends_on "pkgconf" => :build
