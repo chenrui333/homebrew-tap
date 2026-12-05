@@ -1,18 +1,18 @@
 class Y509 < Formula
   desc "Inspect and validate X.509 certificate chains"
   homepage "https://github.com/dyokto/y509"
-  url "https://github.com/dyokto/y509/archive/refs/tags/v1.18.0.tar.gz"
-  sha256 "67b34ecd76bde828429c83236504a4c5d3c47f36093a79c1b2b27d004d590ce8"
+  url "https://github.com/dyokto/y509/archive/refs/tags/v1.19.0.tar.gz"
+  sha256 "2882babe33d0023bbbd5d7a00ca52b6490ce5d2b7ec4b6ad388a89f553ba1ee3"
   license "Apache-2.0"
   head "https://github.com/dyokto/y509.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "fb896486278cb3eab79c4abbe8581166b69f081df6ff7f26ba704e5d30bd9c69"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b4e8c937399ce7156fc8b2fd5f1461f8514418141f971c1312af9c1a7abe3d5d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "b4e8c937399ce7156fc8b2fd5f1461f8514418141f971c1312af9c1a7abe3d5d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "435dd3e3f694f8e7f1fb83b301a27d8f6d290a608f6656b2c578a3af46313e95"
-    sha256 cellar: :any,                 x86_64_linux:  "7706b79dae78077128d04515f1e27532c05c048b895436ce0890756d6f24031c"
+    manifest_sha256 "4f76f5d20c38a60382a3e902c582595c32c9b8986802236e5be7fc729122df2f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f9f99e27992603292d9bf9ff1e0ad61a432a5b51a6dbd04660b76aaec043c359"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "f9f99e27992603292d9bf9ff1e0ad61a432a5b51a6dbd04660b76aaec043c359"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "3defe785683f7ae65910edcb3132359ea738b5e792312a6f1a0ebdebe6ffe98e"
+    sha256 cellar: :any,                 x86_64_linux:  "38a608c03faa52bdd1f424fd816dec498ae741c761d23817b773c181135047d4"
   end
 
   depends_on "go" => :build
