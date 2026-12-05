@@ -5,6 +5,7 @@ class Mcpfs < Formula
   version "0.0.0-20261201"
   sha256 "d608c86cc90cfd5f4b78f75583472a716a6407ea1511d2354d3e3a7621905fff"
   license "Apache-2.0"
+  revision 1
   head "https://github.com/openai/mcpfs.git", branch: "main"
 
   bottle do
@@ -17,7 +18,7 @@ class Mcpfs < Formula
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on :linux
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   deny_network_access!
 
