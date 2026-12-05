@@ -13,7 +13,9 @@ class Openwiki < Formula
 
   def fetch
     ENV.prepend_path "PATH", formula_opt_bin("pnpm@11")
-    system "pnpm", "fetch", "--frozen-lockfile", "--ignore-scripts", "--store-dir", buildpath/"pnpm-store"
+    # Nested pnpm commands must reuse the verified package manager and dependency store offline.
+    Pathname("pnpm-workspace.yaml").open("a") { |file| file.puts "\nstoreDir: ./pnpm-store" }
+    system "pnpm", "fetch", "--frozen-lockfile", "--ignore-scripts"
     rm_r "node_modules" if (buildpath/"node_modules").exist?
   end
 
@@ -21,10 +23,10 @@ class Openwiki < Formula
     ENV.prepend_path "PATH", formula_opt_bin("pnpm@11")
     ENV["npm_config_build_from_source"] = "true"
     ENV["npm_config_nodedir"] = formula_opt_prefix("node")
-    system "pnpm", "install", "--offline", "--frozen-lockfile", "--store-dir", buildpath/"pnpm-store"
+    system "pnpm", "install", "--offline", "--frozen-lockfile"
     system "pnpm", "run", "build"
     rm_r "node_modules"
-    system "pnpm", "install", "--prod", "--offline", "--frozen-lockfile", "--store-dir", buildpath/"pnpm-store"
+    system "pnpm", "install", "--prod", "--offline", "--frozen-lockfile"
 
     libexec.install "dist", "integrations", "skills", "node_modules", "package.json"
     bin.install_symlink libexec/"dist/cli/cli.js" => "openwiki"
