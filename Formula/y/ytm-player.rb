@@ -6,22 +6,23 @@ class YtmPlayer < Formula
   url "https://github.com/peternaame-boop/ytm-player/archive/refs/tags/v1.9.3.tar.gz"
   sha256 "6eeb105e902b43648d50d8f23392861a72aa43b9e4fee0cae10bddb0902f526d"
   license "MIT"
+  revision 1
   head "https://github.com/peternaame-boop/ytm-player.git", branch: "master"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, all: "876de784209b0a7dbfa3efe74172231721a8f76542d19a7cc9487cbb93a9c6ee"
+    manifest_sha256 "5c4691186920c98440b0a4c502f4899b160261b86811877d724710f920ad1b9d"
+    sha256 cellar: :any_skip_relocation, all: "3cc6a902805200464e948041eca3e0a04730aae4346a16e11356bd5c90b9e0b8"
   end
 
   depends_on "mpv"
   depends_on "pillow" => :no_linkage
-  depends_on "python@3.13"
+  depends_on "python@3.14"
 
   pypi_packages extra_packages: %w[
     calver flit-core hatch-vcs hatchling pathspec pluggy poetry-core setuptools setuptools-scm tomlkit
     trove-classifiers vcs-versioning
-  ]
+  ], exclude_packages: ["pillow"]
 
   resource "aiosqlite" do
     url "https://files.pythonhosted.org/packages/4e/8a/64761f4005f17809769d23e518d915db74e6310474e733e3593cfc854ef1/aiosqlite-0.22.1.tar.gz"
@@ -207,7 +208,7 @@ class YtmPlayer < Formula
       hatch-vcs
     ]
 
-    venv = virtualenv_create(libexec, "python3.13")
+    venv = virtualenv_create(libexec, "python3.14")
     build_resources.each do |name|
       venv.pip_install resource(name), build_isolation: false
     end
@@ -217,5 +218,14 @@ class YtmPlayer < Formula
 
   test do
     assert_match version.to_s, shell_output("#{bin}/ytm --version 2>&1")
+
+    (testpath/"album_art.py").write <<~PYTHON
+      from pathlib import Path
+      from ytm_player.ui.widgets.album_art import AlbumArt
+
+      image = Path("#{test_fixtures("test.png")}").read_bytes()
+      print(AlbumArt._image_to_half_blocks(image, 2, 1).plain)
+    PYTHON
+    assert_equal "▀▀", shell_output("#{libexec}/bin/python album_art.py").chomp
   end
 end
