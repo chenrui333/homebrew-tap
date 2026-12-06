@@ -6,6 +6,7 @@ class Jocalsend < Formula
   # https://git.kittencollective.com/nebkor/joecalsend/src/branch/main/LICENSE.md
   # dual license
   # license :unfree
+  revision 1
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
@@ -20,7 +21,7 @@ class Jocalsend < Formula
   depends_on "rust" => :build
 
   on_linux do
-    depends_on "openssl@3"
+    depends_on "openssl@4"
   end
 
   # The only runtime path starts the LAN service (UDP multicast bind on the local address); build stays offline.
