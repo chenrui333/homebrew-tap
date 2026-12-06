@@ -4,6 +4,7 @@ class Ck < Formula
   url "https://github.com/BeaconBay/ck/archive/refs/tags/0.8.1.tar.gz"
   sha256 "69678a5c6e619693ec0fa1743acb42e1ec2b3365487cf918c800ed2f6b2cac2a"
   license any_of: ["MIT", "Apache-2.0"]
+  revision 1
   head "https://github.com/BeaconBay/ck.git", branch: "main"
 
   bottle do
@@ -17,7 +18,10 @@ class Ck < Formula
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "onnxruntime"
-  depends_on "openssl@3"
+
+  on_linux do
+    depends_on "openssl@4" => :build
+  end
 
   deny_network_access!
 
