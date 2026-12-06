@@ -8,9 +8,9 @@ class Hyprmoncfg < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "d0d4d82e48cdd852ef2ce68ffcd3f5e3f5bc49f9064d3cf28a7196d606455836"
-    sha256 cellar: :any_skip_relocation, arm64_linux:  "2a89ab7d341aa01ee3a0e196b46033b0ff41111590d353ccd089a508c465a76c"
-    sha256 cellar: :any,                 x86_64_linux: "ad1d345f21a118f87cd6e12f451b9bb5fd25158c2c4485be6c61a77a2eb2650c"
+    manifest_sha256 "072200ecc3fa8762fb99a8dfc8c5e20bb97e7362aa6ffdf4a8f20a3ab96acece"
+    sha256 cellar: :any_skip_relocation, arm64_linux:  "88cb480e06997e2515b374ac3e48d247f4b430ea633db2f2aebfdca484b7f20d"
+    sha256 cellar: :any,                 x86_64_linux: "7f2f717ce90560838e9e565be8fb1ff65edad1b92b34a2f183426370339d495a"
   end
 
   depends_on "go" => :build
