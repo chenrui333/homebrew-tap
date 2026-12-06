@@ -8,11 +8,11 @@ class YoutubeMusicCli < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "dea2498565268280520e04c25df7cccdc44eb0984e450b5542fdea61d0db4118"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f2e5e612404bb08dc8d5f0095f561c8f3132e85f540c864ad150545b95990753"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "8a7798b152c9d07ebd1c5bd1c8dac13551e58cbc7aa75ecca14234a557e71122"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "b70b01c2bd1478848550e7d0ccfb18f35f1d2b61c55b62c53a49e2381fa3349e"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "0960bc8e8ade6bad0ad628be7db679a1de91702e3e813e9d506d4bedbba1774a"
+    manifest_sha256 "5ec8f38155c053374ea30249aee5cb8549d19f82a047f2674a94e4306288a889"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "9e1f5b9500582801daa30afd815890a34e9b98728048067d8983e0ffe9a2f9c1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2ceef266f053990c24ab8277330005f0563e31599361ed7b1cbc788c69dc5a91"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "2364de5d4c88a5a3027ee225edda8cf88bfb0010ce5314291b1cf7612f23a6bd"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "0ca2d7da94ce6e2aee67764ae172b6e07a0e3eac334af32a37157b059fea240d"
   end
 
   depends_on "bun"
