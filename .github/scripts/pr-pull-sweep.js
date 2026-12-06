@@ -29,7 +29,7 @@ const attention = reason => ({ action: "attention", reason })
 // Decides what a pr-pull PR needs from the runs on its head and the manual dispatches already made for it.
 // A dropped event leaves no run behind, so only a head no attempt has judged is re-dispatched, and only once:
 // the dispatch itself becomes the attempt the next sweep sees.
-function classify({ pull, repository, published, runs, dispatches, now, reviewAt }) {
+function classify({ pull, repository, published, runs, dispatches, now, sourceRecheck }) {
   const labels = new Set(pull.labels.map(label => label.name))
   const sourceFirst = labels.has("CI-first-bottle") && !labels.has("pr-pull")
   if ((!labels.has("pr-pull") && !sourceFirst) || labels.has("in progress") || pull.draft || pull.base.ref !== "main" ||
@@ -62,7 +62,7 @@ function classify({ pull, repository, published, runs, dispatches, now, reviewAt
   // anything. An attempt that ended before then is not evidence about the green head.
   const premature = started.filter(run => !active(run) && run.updated_at < tests.updated_at)
   const attempts = started.filter(run => !premature.includes(run) &&
-    !(sourceFirst && reviewAt && !active(run) && run.updated_at < reviewAt && retries.length < 3))
+    !(sourceFirst && sourceRecheck && run.conclusion === 'success' && retries.length < 3))
   if (attempts.some(active)) return none(`${DISPATCH_TITLE[workflow]} is queued or running`)
   if (!attempts.length) {
     if (workflow === MERGE) {
@@ -113,18 +113,29 @@ async function sweep(tools, { now = Date.now(), dryRun = false } = {}) {
 
   const results = []
   let dispatched = 0
+  let rechecks = 0
   for (const { pull, runs, published } of candidates) {
-    // Review completion itself is not a trusted write trigger. Allow a fresh bounded decision after
-    // a real review changed since the last dispatch, not after every comment or label edit.
-    let reviewAt
-    if (pull.labels.some(label => label.name === "CI-first-bottle")) {
-      const last = newest(dispatches.filter(r => r.path === MERGE && r.display_title === `brew formula-merge #${pull.number}`))
-      if (last && !active(last) && pull.updated_at > last.updated_at) {
-        const {data: reviews} = await github.rest.pulls.listReviews({...repo, pull_number: pull.number, per_page: 100})
-        if (reviews.length < 100) reviewAt = reviews.map(r => r.submitted_at).filter(Boolean).sort().at(-1)
+    // A deferred successful dispatch has no receipt. Wake it only when the controller's live
+    // checks/review predicates pass, including withdrawal/dismissal or a non-test check clearing.
+    let sourceRecheck = false
+    if (rechecks < MAX_DISPATCHES && pull.labels.some(({name}) => name === "CI-first-bottle") &&
+        !pull.draft && !pull.labels.some(({name}) => ["in progress", "CI-hold-published-head", "pr-pull"].includes(name))) {
+      const tests = headTests(pull, runs)
+      const previous = dispatches.filter(r => tests && r.created_at >= tests.created_at && r.path === MERGE &&
+        r.display_title === `brew formula-merge #${pull.number}`)
+      const last = newest(previous)
+      if (last?.conclusion === "success" && previous.length < 3 && now - Date.parse(last.updated_at) >= GRACE_MS) {
+        rechecks++
+        const {data} = await github.rest.actions.listWorkflowRunArtifacts({...repo, run_id: last.id, per_page: 1})
+        if (data.total_count === 0) {
+          const {execFileSync} = require("node:child_process")
+          sourceRecheck = execFileSync("python3", [require("node:path").join(__dirname, "first-bottle.py"), "ready"], {
+            env: {...process.env, PR: String(pull.number)}, encoding: "utf8", timeout: 30000,
+          }).trim() === "true"
+        }
       }
     }
-    const result = classify({ pull, repository, published, runs, dispatches, now, reviewAt })
+    const result = classify({ pull, repository, published, runs, dispatches, now, sourceRecheck })
     results.push({ number: pull.number, ...result })
     const line = `#${pull.number}: ${result.reason}`
     if (result.action === "attention") core.warning(line)

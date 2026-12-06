@@ -12,7 +12,7 @@ from pathlib import Path
 from urllib.parse import urlencode
 
 ctl = importlib.import_module('first-bottle')
-from first_bottle_artifacts import ROOT, unpack
+from first_bottle_artifacts import ROOT, install_hash, unpack
 
 
 def render(doc):
@@ -92,6 +92,22 @@ def validate(doc, source, dest):
         filename = name+'--'+version+'.'+tag+'.bottle.tar.gz'
         ctl.require(tag in {*expected,'all'} and label == version+'.'+tag and tag not in actual and
                     layer['annotations']['org.opencontainers.image.title'] == filename and desc['annotations']['sh.brew.bottle.digest'] == sha, 'foreign layer')
+        # Homebrew can read either the index descriptor or the individual manifest to install a
+        # bottle. Both need the SAME qualified tab (including runtime dependencies), paths and sizes.
+        annotations=desc['annotations']
+        child=manifest['annotations']
+        ctl.require(all(child.get(k)==v for k,v in annotations.items()), 'child manifest disagrees with index')
+        for attrs in (annotations,child):
+            tab=json.loads(attrs['sh.brew.tab'],object_pairs_hook=pairs)
+            fingerprint=install_hash(tab,attrs['sh.brew.bottle.size'],attrs['sh.brew.bottle.installed_size'],attrs.get('sh.brew.path_exec_files'))
+            seals=doc['bottles']['install']
+            if tag=='all':
+                ctl.require(len(seals)>1 and not any(s['padded'] for s in seals.values()) and
+                            fingerprint in {s['all'] for s in seals.values()} and 'platform' not in desc,'unqualified all-bottle tab')
+            else:
+                platform=desc['platform']
+                ctl.require(fingerprint==seals[tag]['native'] and platform['os']==('linux' if tag.endswith('_linux') else 'darwin') and
+                            platform['architecture']==('amd64' if tag=='x86_64_linux' else 'arm64'),'wrong platform or install metadata')
         actual[tag] = sha
         subjects.append(sha+'  '+filename)
     ctl.require(actual == expected or (set(actual)=={'all'} and set(actual.values())==set(expected.values())), 'render changed source layers')
@@ -123,7 +139,7 @@ def validate(doc, source, dest):
     return top['digest'],subjects
 
 
-def registry(doc, dest, digest, subjects):
+def registry(doc, dest, digest, subjects, verify_only=False):
     name = Path(doc['path']).stem.replace('@','/').replace('+','x')
     pkg = 'chenrui333/tap/'+name
     uri = 'docker://ghcr.io/'+pkg+':'+doc['bottles']['version']
@@ -134,6 +150,7 @@ def registry(doc, dest, digest, subjects):
         args = ['skopeo','inspect','--authfile',auth,'--raw',uri]
         found = subprocess.run(args,capture_output=True)
         if found.returncode:
+            ctl.require(not verify_only, 'merged metadata tag unavailable; refusing to recreate it during recovery')
             ctl.require(re.search(rb'(?:manifest unknown|name unknown|MANIFEST_UNKNOWN|NAME_UNKNOWN)',found.stderr,re.I),
                         'registry lookup failed; not treating failure as absence')
             subprocess.run(['skopeo','copy','--authfile',auth,'--all','--format','oci','--preserve-digests',
@@ -161,6 +178,47 @@ def admission(doc):
     return main,ctl.current_source(doc,main)
 
 
+def check_tip(doc,base,blob,sha):
+    head = ctl.api('commits/'+sha)
+    ctl.require(len(head['parents'])==1 and len(head['files'])==1 and
+                (head['files'][0]['filename'],head['files'][0]['status'],head['files'][0]['sha'])==(doc['path'],'modified',blob),
+                'existing metadata tip differs; never overwrite it')
+    parent = head['parents'][0]['sha']
+    ancestry = ctl.api(f'compare/{parent}...{base}?per_page=1')
+    ctl.require(ancestry['merge_base_commit']['sha']==parent and ctl.recipe(doc['path'],parent)[0]==doc['blob'],
+                'metadata tip contains unrelated ancestry')
+
+
+def check_proposal(doc,base,blob,existing):
+    check_tip(doc,base,blob,existing['head']['sha'])
+    files=ctl.api(f"pulls/{existing['number']}/files?per_page=2")
+    ctl.require(len(files)==1 and (files[0]['filename'],files[0]['sha'],files[0]['status'])==(doc['path'],blob,'modified'),
+                'full metadata PR diff changed')
+    if existing['merged']:
+        ctl.require(ctl.recipe(doc['path'],base)[0]==blob and ctl.recipe(doc['path'],existing['merge_commit_sha'])[0]==blob,
+                    'merged metadata is not exactly the verified bytes on main')
+    else:
+        ctl.require(existing['state']=='open' and existing['draft'] and ctl.recipe(doc['path'],base)[0]==doc['blob'],
+                    'metadata PR closed, no longer a draft, or source changed; inspect before recovery')
+
+
+def live_target(doc,dest):
+    p = ctl.api(f"pulls/{doc['pr']}")
+    ctl.require(p['merged'] and not {'in progress','CI-hold-published-head'}.intersection(ctl.labels(p)) and
+                (ctl.LABEL in ctl.labels(p) or os.getenv('MANUAL')=='true'), 'held or retired intake')
+    base = ctl.api('git/ref/heads/main')['object']['sha']
+    if ctl.recipe(doc['path'],base)[0] == doc['blob']:
+        return base,False
+    # The only exception is the exact reviewed proposal already merged; recovery may verify it
+    # but must never upload/recreate a tag in that case. Check the ENTIRE proposal before effects.
+    content=(dest/'formula.rb').read_bytes()
+    blob=hashlib.sha1(f'blob {len(content)}\0'.encode()+content).hexdigest()
+    existing=ctl.proposal(doc)
+    ctl.require(existing and existing['merged'],'main changed since source admission')
+    check_proposal(doc,base,blob,existing)
+    return base,True
+
+
 def metadata(doc, dest, digest, base):
     pr = doc['pr']
     name = Path(doc['path']).stem
@@ -169,26 +227,8 @@ def metadata(doc, dest, digest, base):
     content = (dest/'formula.rb').read_bytes()
     blob = ctl.api('git/blobs','POST',dict(content=base64.b64encode(content).decode(),encoding='base64'))['sha']
     existing = ctl.proposal(doc)
-    def check_tip(sha):
-        head = ctl.api('commits/'+sha)
-        ctl.require(len(head['parents'])==1 and len(head['files'])==1 and
-                    (head['files'][0]['filename'],head['files'][0]['status'],head['files'][0]['sha'])==(doc['path'],'modified',blob),
-                    'existing metadata tip differs; never overwrite it')
-        parent = head['parents'][0]['sha']
-        ancestry = ctl.api(f'compare/{parent}...{base}?per_page=1')
-        ctl.require(ancestry['merge_base_commit']['sha']==parent and ctl.recipe(doc['path'],parent)[0]==doc['blob'],
-                    'metadata tip contains unrelated ancestry')
     if existing:
-        check_tip(existing['head']['sha'])
-        files=ctl.api(f"pulls/{existing['number']}/files?per_page=2")
-        ctl.require(len(files)==1 and (files[0]['filename'],files[0]['sha'],files[0]['status'])==(doc['path'],blob,'modified'),
-                    'full metadata PR diff changed')
-        if existing['merged']:
-            ctl.require(ctl.recipe(doc['path'],base)[0]==blob and ctl.recipe(doc['path'],existing['merge_commit_sha'])[0]==blob,
-                        'merged metadata is not exactly the verified bytes on main')
-        else:
-            ctl.require(existing['state']=='open' and existing['draft'] and ctl.recipe(doc['path'],base)[0]==doc['blob'],
-                        'metadata PR closed, no longer a draft, or source changed; inspect before recovery')
+        check_proposal(doc,base,blob,existing)
         print('Review:',existing['html_url'])
         return
     ctl.require(ctl.recipe(doc['path'],base)[0]==doc['blob'], 'main changed; do not open metadata PR')
@@ -200,12 +240,16 @@ def metadata(doc, dest, digest, base):
         ctl.api('git/refs','POST',dict(ref='refs/heads/'+branch,sha=commit))
     else:
         ctl.require(len(refs)==1 and refs[0]['ref']=='refs/heads/'+branch, 'branch namespace collision')
-        check_tip(refs[0]['object']['sha'])
+        commit=refs[0]['object']['sha']
+        check_tip(doc,base,blob,commit)
     body = (f"Source #{pr}, blob {doc['blob']}, [tested run](https://github.com/{ctl.REPO}/actions/runs/{doc['run']}/attempts/{doc['attempt']}).\n\n"
             f'Anonymous OCI index and layer bytes verified: {digest}. Compare the current main recipe blob with the source above before review/merge. '
             'Close instead of rebasing over changed recipe bytes. No auto-merge or publication labels.')
     result = ctl.api('pulls','POST',dict(head=branch,base='main',draft=True,title=name+': add first bottle metadata',body=body))
-    print('Review:',result['html_url'])
+    created=ctl.api(f"pulls/{result['number']}")
+    ctl.require(ctl.same(created) and created['head']['sha']==commit and created['head']['ref']==branch and created['draft'] and created['changed_files']==1,'created metadata PR tip or state changed')
+    check_proposal(doc,ctl.api('git/ref/heads/main')['object']['sha'],blob,created)
+    print('Review:',created['html_url'])
 
 
 if __name__ == '__main__':
@@ -219,6 +263,7 @@ if __name__ == '__main__':
         if cmd=='inspect':
             base,source = admission(doc)
             digest,subjects = validate(doc,source,dest)
+            live_target(doc,dest)
             plan.write_text(json.dumps(dict(receipt=doc,digest=digest,subjects=subjects,
                 recipe=hashlib.sha256((dest/'formula.rb').read_bytes()).hexdigest())))
             (dest.parent/'subjects.txt').write_text('\n'.join(subjects)+'\n')
@@ -226,12 +271,11 @@ if __name__ == '__main__':
             # No untrusted process runs in this job. Revalidate live state, not the large sealed layers.
             verified=json.loads(plan.read_bytes())
             ctl.require(verified['receipt']==doc and verified['recipe']==hashlib.sha256((dest/'formula.rb').read_bytes()).hexdigest(), 'render plan changed')
-            p=ctl.api(f"pulls/{doc['pr']}")
-            ctl.require(p['merged'] and not {'in progress','CI-hold-published-head'}.intersection(ctl.labels(p)), 'held or not merged')
-            base=ctl.api('git/ref/heads/main')['object']['sha']
-            ctl.current_source(doc,base)
+            # Recheck archive availability/receipt and the live target at both external write boundaries.
+            admission(doc)
+            base,verify_only=live_target(doc,dest)
             if cmd=='publish':
-                registry(doc,dest,verified['digest'],verified['subjects'])
+                registry(doc,dest,verified['digest'],verified['subjects'],verify_only)
             elif cmd=='metadata':
                 metadata(doc,dest,verified['digest'],base)
             else:

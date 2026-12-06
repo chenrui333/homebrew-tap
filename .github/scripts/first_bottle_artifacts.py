@@ -18,6 +18,11 @@ def check(ok, reason):
         raise ValueError(reason)
 
 
+def install_hash(tab,size,installed,paths):
+    payload=json.dumps([tab,str(size),str(installed),paths or ''],sort_keys=True,separators=(',',':'))
+    return hashlib.sha256(payload.encode()).hexdigest()
+
+
 def inspect(z, doc, tag, directory=None):
     name = Path(doc['path']).stem
     members = z.namelist()
@@ -50,12 +55,17 @@ def inspect(z, doc, tag, directory=None):
             shutil.copyfileobj(src,dst)
     cellar = info.get('cellar', b.get('cellar'))
     check(cellar in ('any','any_skip_relocation','/opt/homebrew/Cellar','/usr/local/Cellar','/home/linuxbrew/.linuxbrew/Cellar'), 'unsupported bottle cellar')
-    return version, info['sha256'], f['tap_git_revision'], cellar
+    tab=info['tab']
+    check(isinstance(tab,dict) and tab and isinstance(tab.get('runtime_dependencies',[]),list), 'missing install tab')
+    args=(z.getinfo(filename).file_size,info['installed_size'],','.join(info.get('path_exec_files') or []))
+    install=dict(native=install_hash(tab,*args), all=install_hash({k:v for k,v in tab.items() if k not in ('arch','built_on')},*args),
+                 padded=tab.get('padded_prefix') is True)
+    return version, info['sha256'], f['tap_git_revision'], cellar, install
 
 
 def unpack(doc, api, gh, materialize=False):
     del gh
-    layers, cellars, revisions, versions = {}, {}, set(), set()
+    layers, cellars, install, revisions, versions = {}, {}, {}, set(), set()
     for tag,(aid,digest) in doc['bundles'].items():
         check(type(aid) is int and aid > 0, 'invalid artifact ID')
         with tempfile.TemporaryFile() as archive:
@@ -63,7 +73,7 @@ def unpack(doc, api, gh, materialize=False):
             archive.seek(0)
             check('sha256:' + hashlib.file_digest(archive,'sha256').hexdigest() == digest, 'archive digest mismatch')
             with zipfile.ZipFile(archive) as z:
-                v,layers[tag],rev,cellars[tag] = inspect(z,doc,tag,Path.cwd() if materialize else None)
+                v,layers[tag],rev,cellars[tag],install[tag] = inspect(z,doc,tag,Path.cwd() if materialize else None)
                 revisions.add(rev)
                 versions.add(v)
     check(len(versions) == len(revisions) == 1, 'mixed tested versions or checkouts')
@@ -72,4 +82,4 @@ def unpack(doc, api, gh, materialize=False):
         parents = api('commits/' + tested)['parents']
         check(len(parents)==2 and parents[1]['sha'] == doc['head'], 'unrelated test merge')
     check(api(f"contents/{doc['path']}?ref={tested}")['sha'] == doc['blob'], 'tested checkout had different recipe')
-    return dict(version=versions.pop(), layers=layers, cellars=cellars, tested=tested)
+    return dict(version=versions.pop(), layers=layers, cellars=cellars, install=install, tested=tested)

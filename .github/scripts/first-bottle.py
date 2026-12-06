@@ -302,6 +302,7 @@ def claim(pr):
         print('Held; no publication attempt consumed.')
         return
     if count >= 3 and os.getenv('MANUAL') != 'true':
+        status(sha,WORK,'failure',f'Attempt {count}: automatic budget exhausted; inspect and recover manually')
         add_label(pr, ISSUE)
         retire(pr)
         raise ValueError('automatic attempts exhausted; inspect original PR and dispatch explicitly')
@@ -361,4 +362,4 @@ if __name__ == '__main__':
     command = sys.argv[1]
     pr = select() if command == 'claim' else int(os.environ['PR'])
     if pr:
-        {'route': route, 'prepare': prepare, 'merge': merge, 'claim': claim, 'qualify-claim': qualify_claim, 'finish': finish}[command](pr)
+        {'ready': lambda n: print(str(ready(n)).lower()), 'route': route, 'prepare': prepare, 'merge': merge, 'claim': claim, 'qualify-claim': qualify_claim, 'finish': finish}[command](pr)

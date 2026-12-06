@@ -37,6 +37,7 @@ jobs:
     timeout-minutes: 20
     permissions:
       actions: write # dispatch publish.yml and formula-merge.yml; rerun runner-starved CI jobs
+      statuses: read # source-first live check/review readiness
       checks: read # read the runner-acquisition annotation
       contents: read
       pull-requests: read
@@ -57,6 +58,7 @@ jobs:
       - name: Re-dispatch or rerun what a dropped event left stalled
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
         env:
+          GH_TOKEN: ${{ github.token }}
           DRY_RUN: ${{ inputs.dry_run }}
         with:
           script: |

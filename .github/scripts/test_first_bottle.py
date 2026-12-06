@@ -12,7 +12,7 @@ from unittest.mock import Mock, patch
 
 ctl = importlib.import_module('first-bottle')
 oci = importlib.import_module('first-bottle-oci')
-from first_bottle_artifacts import inspect, ROOT
+from first_bottle_artifacts import inspect, install_hash, ROOT
 
 
 class SourceFirst(unittest.TestCase):
@@ -69,11 +69,11 @@ class SourceFirst(unittest.TestCase):
             archive=io.BytesIO()
             with zipfile.ZipFile(archive,'w') as z:
                 z.writestr(stem+'.json',json.dumps({'chenrui333/tap/example':dict(formula=f,bottle=dict(root_url=ROOT,rebuild=0,cellar='any',
-                           tags={tag:dict(local_filename=local,sha256=sha)}))}))
+                           tags={tag:dict(local_filename=local,sha256=sha,installed_size=19,tab=dict(runtime_dependencies=[]))}))}))
                 z.writestr(stem+'.tar.gz',tarbytes)
                 if extra: z.writestr('../foreign','outside')
             with zipfile.ZipFile(archive) as z:
-                if ok: self.assertEqual(inspect(z,doc,tag),('1.0',sha,'c'*40,'any'))
+                if ok: self.assertEqual(inspect(z,doc,tag)[:4],('1.0',sha,'c'*40,'any'))
                 else:
                     with self.assertRaises(ValueError): inspect(z,doc,tag)
 
@@ -89,7 +89,7 @@ class SourceFirst(unittest.TestCase):
         with patch.dict(os.environ,{'MANUAL':'false'}), patch.object(ctl,'api',return_value=pr), patch.object(ctl,'work_status',return_value=pending), \
              patch.object(ctl,'status') as status,patch.object(ctl,'add_label') as terminal,patch.object(ctl,'retire') as retire:
             with self.assertRaisesRegex(ValueError,'attempts exhausted'): ctl.claim(37)
-            status.assert_not_called()
+            self.assertEqual(status.call_args.args[2],'failure')
             terminal.assert_called_once_with(37,ctl.ISSUE)
             retire.assert_called_once_with(37)
 
@@ -137,15 +137,19 @@ class SourceFirst(unittest.TestCase):
             sha=layer['digest'][7:]
             filename='example--1.0.arm64_linux.bottle.tar.gz'
             layer['annotations']={'org.opencontainers.image.title':filename}
-            manifest=descriptor(dict(schemaVersion=2,config=descriptor({},'config.v1+json'),layers=[layer]),'manifest.v1+json')
-            manifest['annotations']={'org.opencontainers.image.ref.name':'1.0.arm64_linux','sh.brew.bottle.digest':sha}
+            tab=dict(runtime_dependencies=[])
+            annotations={'org.opencontainers.image.ref.name':'1.0.arm64_linux','sh.brew.bottle.digest':sha,'sh.brew.tab':json.dumps(tab),'sh.brew.bottle.size':str(layer['size']),'sh.brew.bottle.installed_size':'29'}
+            manifest=descriptor(dict(schemaVersion=2,config=descriptor({},'config.v1+json'),layers=[layer],annotations=annotations),'manifest.v1+json')
+            manifest['annotations']=annotations
+            manifest['platform']=dict(os='linux',architecture='arm64')
             top=descriptor(dict(schemaVersion=2,annotations={'org.opencontainers.image.title':'chenrui333/tap/example'},manifests=[manifest]),'index.v1+json')
             root=dict(schemaVersion=2,manifests=[top])
             (image/'oci-layout').write_text('{"imageLayoutVersion":"1.0.0"}')
             (image/'index.json').write_text(json.dumps(root))
             digest=top['digest']
             block=f'  bottle do\n    root_url "{ROOT}"\n    manifest_sha256 "{digest[7:]}"\n    sha256 cellar: :any, arm64_linux: "{sha}"\n  end\n\n'
-            doc=dict(path=self.file['filename'],bottles=dict(version='1.0',layers=dict(arm64_linux=sha),cellars=dict(arm64_linux='any')))
+            doc=dict(path=self.file['filename'],bottles=dict(version='1.0',layers=dict(arm64_linux=sha),cellars=dict(arm64_linux='any'),
+                     install=dict(arm64_linux=dict(native=install_hash(tab,layer['size'],29,None),padded=False))))
             src='class Example < Formula\n  def install\n  end\nend\n'
             rendered=src.replace('  def install',block+'  def install')
             formula=dest/'formula.rb'
@@ -158,3 +162,31 @@ class SourceFirst(unittest.TestCase):
             formula.write_text(rendered)
             (image/'index.json').write_text(json.dumps(root).replace('"mediaType":','"MEDIATYPE":"unrelated", "mediaType":'))
             with self.assertRaisesRegex(ValueError,'ambiguous OCI JSON'): oci.validate(doc,src.encode(),dest)
+
+    def test_private_denied_or_conflicting_registry_cannot_reach_publication(self):
+        doc=dict(path=self.file['filename'],bottles=dict(version='1.0'))
+        for code,stdout,stderr in [(1,b'',b'unauthorized'),(0,b'other tag',b'')]:
+            calls=[]
+            def run(args,**kwargs):
+                calls.append(args[:2])
+                return ctl.subprocess.CompletedProcess(args,code if args[1]=='inspect' else 0,stdout,stderr)
+            with patch.dict(os.environ,dict(GITHUB_ACTOR='unit',PACKAGE_TOKEN='fixture-only')),patch.object(oci.subprocess,'run',side_effect=run):
+                with self.assertRaises(ValueError): oci.registry(doc,Path('/unused'),'sha256:'+'0'*64,[])
+                self.assertNotIn(['skopeo','copy'],calls)
+
+    def test_removed_label_after_inspection_revokes_automatic_transfer(self):
+        with patch.dict(os.environ,{'MANUAL':'false'}),patch.object(ctl,'api',return_value=dict(merged=True,labels=[])) as api:
+            with self.assertRaisesRegex(ValueError,'retired intake'): oci.live_target(dict(pr=37),Path('/unused'))
+            api.assert_called_once_with('pulls/37')
+
+    def test_merged_metadata_duplicate_requires_exact_blob_before_registry(self):
+        doc=dict(pr=37,path=self.file['filename'],blob='b'*40)
+        existing=dict(head=dict(sha='e'*40),merged=True)
+        with tempfile.TemporaryDirectory() as directory:
+            dest=Path(directory)
+            (dest/'formula.rb').write_bytes(b'qualified exact recipe')
+            p=dict(merged=True,labels=[dict(name=ctl.LABEL)])
+            tip=dict(parents=[dict(sha='a'*40)],files=[dict(filename=doc['path'],status='modified',sha='c'*40)])
+            with patch.object(ctl,'api',side_effect=[p,dict(object=dict(sha='d'*40)),tip]),\
+                 patch.object(ctl,'recipe',return_value=('c'*40,b'changed')),patch.object(ctl,'proposal',return_value=existing):
+                with self.assertRaisesRegex(ValueError,'metadata tip differs'): oci.live_target(doc,dest)
