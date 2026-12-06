@@ -4,6 +4,7 @@ class EveryCode < Formula
   url "https://github.com/just-every/code/archive/refs/tags/v0.6.196.tar.gz"
   sha256 "3e1a7df62c0c48cf18c197958e42452fac6220534e7d20ee13adb8ea1c440253"
   license "Apache-2.0"
+  revision 1
   head "https://github.com/just-every/code.git", branch: "main"
 
   bottle do
@@ -16,7 +17,17 @@ class EveryCode < Formula
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  depends_on "openssl@3"
+
+  on_linux do
+    depends_on "openssl@4"
+  end
+
+  # Use Rust bindings that support OpenSSL 4.
+  patch do
+    file "patches/every-code/0.6.196-openssl4.patch"
+    type :unofficial
+    resolves "https://github.com/rust-openssl/rust-openssl/pull/2591"
+  end
 
   deny_network_access!
 
