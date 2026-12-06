@@ -19,11 +19,11 @@ class Polymaster < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 2
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "33f4eb245c555e99838aff0eca8d74abfd8fc7166119fd2cea512a99c7737d60"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "59b6c11521812012f5acba0ddb6dc90836a7f4bf53c34283c0ffc87f4c51a117"
-    sha256 cellar: :any,                 arm64_linux:   "a43149cd4b932ec319cac0f4afc2e96d3fe1a466cf74706be7629b90e9a10760"
-    sha256 cellar: :any,                 x86_64_linux:  "b06fe6ba7d6884ea56f1e8e1bcbe76b63207525829b5045da6ea3ff38eb288e2"
+    manifest_sha256 "e0cc0ccf54b89a92218e8fccce0701c4cc119ebf2cd37ce630be39438981681b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "37b8a57be4af2661371ff7e5b207a662193a305dabc18fa45e4da42623d0b452"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a9bd201998f838155b2eaca0bdf6a8287fdd2287e4b6e0a31ced43ab2d7406c5"
+    sha256 cellar: :any,                 arm64_linux:   "6199ddb258262a245aed9738acc786566d5b3aabfeab920c6a01c0a0b6e28bb8"
+    sha256 cellar: :any,                 x86_64_linux:  "2a4d20679289f7b0b0df3de2bd935d23c9bea9978045e8589b887e15a962de92"
   end
 
   head do
