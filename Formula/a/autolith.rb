@@ -321,8 +321,8 @@ class Autolith < Formula
     assert_path_exists image_root/"active/manifest.sexp"
     assert_path_exists image_root/"recovery/manifest.sexp"
 
-    system formula_opt_bin("openssl@4")/"openssl", "req", "-x509", "-newkey", "ec", "-pkeyopt", "ec_paramgen_curve:P-256",
-           "-noenc", "-keyout", File::NULL, "-out", "cert.pem", "-subj", "/CN=example.test"
+    system formula_opt_bin("openssl@4")/"openssl", "req", "-x509", "-newkey", "ec",
+           "-pkeyopt", "ec_paramgen_curve:P-256", "-noenc", "-keyout", File::NULL, "-out", "cert.pem", "-subj", "/CN=example.test"
     (testpath/"crypto.lisp").write <<~LISP
       (load "#{pkgshare}/.qlot/setup.lisp")
       (ql:quickload :cl+ssl :silent t)
