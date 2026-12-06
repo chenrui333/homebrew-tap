@@ -1,19 +1,19 @@
 class OmoAi < Formula
   desc "Standalone Oh My OpenAgent coding agent, Senpi edition"
   homepage "https://github.com/code-yeongyu/oh-my-openagent"
-  url "https://github.com/code-yeongyu/oh-my-openagent/archive/refs/tags/v5.1.99.tar.gz"
-  sha256 "6d2744aaf3031dd3bd509260dc97f17d1d3654b29e7f3734a349382dc9ab8b56"
+  url "https://github.com/code-yeongyu/oh-my-openagent/archive/refs/tags/v5.1.100.tar.gz"
+  sha256 "0fac6838c2d32ec26e29d63ce00a55390d881f317d4ac1ecced7589ad4722668"
   # The launcher/engine are MIT; the bundled OpenAgent plugin is SUL-1.0.
   license :cannot_represent
   head "https://github.com/code-yeongyu/oh-my-openagent.git", branch: "dev"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "ddd2e9c9761db46d9e265622ccfd461d97eac3abac1ac9df85f185edbff1eb69"
-    sha256 cellar: :any, arm64_tahoe:   "e47e9fc65fe4b0e9ca56cebfffa1fee5572dfa41c50545b51344b9da6bfc3d65"
-    sha256 cellar: :any, arm64_sequoia: "c289a835b8e82432007db65559b6276360bee53cba7eb2bac2985c2c3769949d"
-    sha256 cellar: :any, arm64_linux:   "ae080d8bbf0939e7bb8acde9de4fd37a38665d4b18283e6871513009c10501ac"
-    sha256 cellar: :any, x86_64_linux:  "1e3e5c4cc96548cc3f8dbc497cd1e078dbe54d388985f2ecca01d82e4f4a3b06"
+    manifest_sha256 "ad743f5b7d5a477a56388ab332fd5488c51139549b1003ca576f0279d14f7a50"
+    sha256 cellar: :any, arm64_tahoe:   "c116e9bb3ba1b5c0ae844dca46d4f0b3f4aa0bd08a054b75b039c62e12429542"
+    sha256 cellar: :any, arm64_sequoia: "1a3fc9d9caa4faa196b22d2b2a5448729680075e6572e1526f9afda1eb02533c"
+    sha256 cellar: :any, arm64_linux:   "e2ad7af1f6399cbe5af2a45f0aa9ace6715401b5820f731742ffbaeb51d55dab"
+    sha256 cellar: :any, x86_64_linux:  "a1bac7fe0b02b72a4887a3449813c7dcdfbf5d486f9c06b130620a83616a0ebc"
   end
 
   depends_on "pkgconf" => :build
