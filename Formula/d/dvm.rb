@@ -17,6 +17,10 @@ class Dvm < Formula
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
+  on_linux do
+    depends_on "openssl@4" => :build
+  end
+
   deny_network_access!
 
   def fetch
@@ -24,6 +28,7 @@ class Dvm < Formula
   end
 
   def install
+    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@4") if OS.linux?
     system "cargo", "install", *std_cargo_args
 
     generate_completions_from_executable(bin/"dvm", "completions")
