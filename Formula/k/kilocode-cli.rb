@@ -1,18 +1,18 @@
 class KilocodeCli < Formula
   desc "AI coding agent with a terminal UI, local console, and sandboxed tools"
   homepage "https://kilo.ai/cli"
-  url "https://github.com/Kilo-Org/kilocode/archive/refs/tags/v7.8.43.tar.gz"
-  sha256 "2ce8d1c12d4e86777b7eb86596d9f73d645a5a4370d2ff2da69c879066ea2b56"
+  url "https://github.com/Kilo-Org/kilocode/archive/refs/tags/v7.8.44.tar.gz"
+  sha256 "ae682967aea1736d43e5fb062b515211209c9f8ad49fd5b3d8caee7cf654b1b7"
   license "MIT"
   head "https://github.com/Kilo-Org/kilocode.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "fb17337f26a33221758dafb32456eca3f55204fecda67fa11fd97762aabf1d99"
-    sha256 arm64_tahoe:   "56082f3be416e38276352843febb4895373cef01a497ccff59b0257af99cf8fd"
-    sha256 arm64_sequoia: "9574b9e079e799d13a0cf3393f063a547d147967535bc914682d7435eced66b4"
-    sha256 arm64_linux:   "300cb2a2656045d91285ad5047a24ac8941869136a243123727cef4adc00bbee"
-    sha256 x86_64_linux:  "15cb19a4b4baf9942b3113ab90e535b98859c7173ecdb3b7e34c591806366ad6"
+    manifest_sha256 "2d1a7609663d6e30366022e93f8c6ff065345ddcc4c3d42f63a22a2d766ce053"
+    sha256 arm64_tahoe:   "fb389f6497f3e6d27a829b7fea471d0fd2f6fb6636bcdac04c62ed9a2a5669b0"
+    sha256 arm64_sequoia: "2578c8f8ef88fe868901bacb92bce62fed6af48add3fb782b4390aba7840afb9"
+    sha256 arm64_linux:   "b68ea0e2b74897d1ab8f531666f133bcd5e0970a4b9e8c29312e32a5eb65c4af"
+    sha256 x86_64_linux:  "ffdace0cefc7b677b7b462cd24faa4d657d1e595825455f00dc1fed70d7d20a5"
   end
 
   depends_on "bun" => :build
