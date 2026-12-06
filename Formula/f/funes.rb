@@ -4,22 +4,22 @@ class Funes < Formula
   url "https://github.com/huggingface/funes/archive/refs/tags/v1.14.0.tar.gz"
   sha256 "6f4f57b27a1d44c72fb2458cf4c65c6bcf351bacb72c4838adb774768919ea74"
   license "Apache-2.0"
+  revision 1
   head "https://github.com/huggingface/funes.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "4a3b23f2f5dbe0a664857d5d65dbb350c8dbc1076db21aefaf814007cdb9cba7"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "54d872faa8fbd52d690b9bb8c2038855b39b3bd1bb5402fa4f9a97539c098673"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2b014ce25c99dfad04d5ff94b1b5f29122a7b70fe1cdf59e685e86032a01a403"
-    sha256 cellar: :any,                 arm64_linux:   "31e3001aaeeea465dd642610bf2da11bf281f2ea70bd567dc17cbaab47901e48"
-    sha256 cellar: :any,                 x86_64_linux:  "1715047527b486e1b48df627e013c529a6e1e898590fe7edbb62f2161eb82761"
+    manifest_sha256 "6b400694e250ef4a076059dfd96dc7d6417174246fefa5337d8ae06f74cc029f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "5be7a5c7a672344f22934aecc8a05366655ecd654ee10948e0d26a9099f22393"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2039b899862317e32f632da504ccfe2063592ce99ddb67293d43a22469e50f4f"
+    sha256 cellar: :any,                 arm64_linux:   "c7bfba9323656883629befc060facf712e4deecc0ad08ee1a38847aa84a49d2f"
+    sha256 cellar: :any,                 x86_64_linux:  "60d01eb83c453b8260802257037cd2e4c90254762f8af08e10cfc8572554abfd"
   end
 
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "protobuf" => :build
   depends_on "rust" => :build
-  depends_on "openssl@3"
 
   deny_network_access!
 
