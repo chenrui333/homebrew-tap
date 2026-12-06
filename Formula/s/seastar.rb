@@ -16,11 +16,11 @@ class Seastar < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b281d9ded7be77e1653d2d9a4faa1d5d2edbc647c545c14babe4edb68ed3f8c2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "51672d085b1351eeaa4784da71a8d73dd2e40dbb144dfd26484b0296401486d2"
-    sha256 cellar: :any,                 arm64_linux:   "4ad346b56560ac5786f8e379ddd70c5e5140420d759e90b58aa4b47da0c410e0"
-    sha256 cellar: :any,                 x86_64_linux:  "0c26f69e6263fb52fce41641aa4627e2c2ffbd9ae8f5b12540fa4034b68ff05b"
+    manifest_sha256 "a3a4f07b1288d1a29f61443f8b1cb53af655583c4ab93ec826914fc32d94dfc4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "175cc7aa7cc421288925b7668970f7e7010664fe7aa98f097fcf269244bdc7f4"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "b6dbfbf4f54b6b7befbca62136dc2127c6d6ba85b46fa72c9ff3d3fdb25e3722"
+    sha256 cellar: :any,                 arm64_linux:   "933e7d6ae4e9174bb00d87c19623c8991493580c9c6fc596c7fe22ef592e1aff"
+    sha256 cellar: :any,                 x86_64_linux:  "b19b75afa90af5ba9e67741a63bb7148b82aa737d10149fb203b07201a9647aa"
   end
 
   head do
