@@ -5,6 +5,7 @@ class But < Formula
   sha256 "4eb588359948699057c80426840024c3e824c89a5d3136ecbb7f1af8f1c7818a"
   # Functional Source License 1.1 with a future MIT grant, not current MIT.
   license :cannot_represent
+  revision 1
   head "https://github.com/gitbutlerapp/gitbutler.git", branch: "master"
 
   bottle do
@@ -15,9 +16,9 @@ class But < Formula
     sha256 cellar: :any,                 x86_64_linux:  "a28ec381cf203025ad437412cf9511f8ec1ce5be9c5fe6770c401ad34e42dd58"
   end
 
+  depends_on "openssl@4" => :build
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  depends_on "openssl@3"
   depends_on "zstd"
 
   on_linux do
