@@ -6,15 +6,16 @@ class Llmswap < Formula
   url "https://files.pythonhosted.org/packages/83/41/0b78de32065a6e43c055938e207b7442e69bfd77fb803bfed8aff44f6eb2/llmswap-5.7.0.tar.gz"
   sha256 "e44164e39b778962e00cb94e97e8710458b7e4c5c39c18e080091a5768be8894"
   license "MIT"
+  revision 1
   head "https://github.com/sreenathmmenon/llmswap.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 2
-    sha256 cellar: :any, arm64_tahoe:   "4d8914919ea41e096acdaf358f23d336ff382c583e406440156c0ff3eaa74aa9"
-    sha256 cellar: :any, arm64_sequoia: "6daf5d2c4051a1be2b599125f5537d707da63d5a9c48e58401f7f4cb7eb4b204"
-    sha256 cellar: :any, arm64_linux:   "581e98991a2da5f8c52a18525a047a6a7841c16ccd3e703ddc5d58813e548cf7"
-    sha256 cellar: :any, x86_64_linux:  "06adb00103c545474e9036fc3a35999badc893f8308eccb04b6e2f0123c84673"
+    manifest_sha256 "77b49fa1c0e5f22027c1cc1edf18157bf54caaf1fbc502e7e2343baa208d6e39"
+    sha256 cellar: :any, arm64_tahoe:   "ab9246088bbd6656d0c4341972f70cb62ebfd7d6a772946275e6c0b19252b710"
+    sha256 cellar: :any, arm64_sequoia: "85c7b133b5076bd5da01aad7b6c555ef7559e682321e9b1a62d2c5178ebe1764"
+    sha256 cellar: :any, arm64_linux:   "34f573a77b55bfb99d66cc17009e72038d1a9fc598e38b0558dfe4e0a69cc18b"
+    sha256 cellar: :any, x86_64_linux:  "387bee62d7332d03d43d74883cf9ca2645385200146e566d409bf47209c5b2b5"
   end
 
   depends_on "maturin" => :build
@@ -26,10 +27,13 @@ class Llmswap < Formula
   depends_on "libffi"
   depends_on "libyaml"
   depends_on "numpy"
-  depends_on "openssl@3"
   depends_on "pydantic" => :no_linkage
   depends_on "python@3.14"
   depends_on "re2"
+
+  on_linux do
+    depends_on "openssl@4"
+  end
 
   pypi_packages exclude_packages: %w[certifi cryptography numpy pydantic],
                 extra_packages:   %w[
@@ -358,7 +362,7 @@ class Llmswap < Formula
     ENV["GRPC_PYTHON_BUILD_SYSTEM_OPENSSL"] = "1"
     ENV["GRPC_PYTHON_BUILD_SYSTEM_RE2"] = "1"
     # Rust TLS must use the declared provider, not an indirect cryptography dependency.
-    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@3").to_s
+    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@4").to_s if OS.linux?
 
     # `tokenizers` and `hf-xet` build PyO3 extensions through maturin.
     ENV.append_to_rustflags "-C link-arg=-Wl,-undefined,dynamic_lookup"
@@ -425,6 +429,7 @@ class Llmswap < Formula
       from io import BytesIO
       from pathlib import Path
       import fastavro
+      import hf_xet
       import yaml
       from frozenlist import FrozenList
       from yarl import URL
@@ -458,6 +463,15 @@ class Llmswap < Formula
       fastavro.writer(buffer, schema, records)
       buffer.seek(0)
       assert list(fastavro.reader(buffer)) == records
+      data = b"native Xet file round trip"
+      endpoint = f"local://{Path.cwd() / 'cas'}"
+      session = hf_xet.XetSession()
+      commit = session.new_upload_commit(endpoint=endpoint)
+      upload = commit.start_upload_bytes(data, sha256=hf_xet.SKIP_SHA256)
+      commit.wait_to_finish()
+      with session.new_file_download_group(endpoint=endpoint) as group:
+          group.start_download_file(upload.result().xet_info, "restored.bin")
+      assert Path("restored.bin").read_bytes() == data
       values = FrozenList([1, 2])
       values.append(3)
       values.freeze()
