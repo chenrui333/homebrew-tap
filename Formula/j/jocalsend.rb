@@ -6,21 +6,22 @@ class Jocalsend < Formula
   # https://git.kittencollective.com/nebkor/joecalsend/src/branch/main/LICENSE.md
   # dual license
   # license :unfree
+  revision 1
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "fbe1b51a10578a7d79a041d07adf3b62549e2fbdbe30c2da8d661b9fbb85b71a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ab603641aa265242375973566e6717a1acb1716865b3c27ed7b1393120bbb196"
-    sha256 cellar: :any,                 arm64_linux:   "df28d3d746bb1df5d67b22e6f7bf58b43dede7b69cff4621d3f5705207eb1769"
-    sha256 cellar: :any,                 x86_64_linux:  "38703b920bfd270c82a8028cb527ffeda80deefd03f70baa647b108e3508aff3"
+    manifest_sha256 "d48c72d48b4144076ea6460150050a21f81b3f0a967c2ba2ff89f788e3ad4602"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "5e1146233b0acf9cea035354dd4fb8e6691683fd6c0db119fc777eedd61a3893"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "1dfaab530eae260aa3da2a38ac945e8702826a74e1adc60107e23e2e08033f87"
+    sha256 cellar: :any,                 arm64_linux:   "6b95fb3c1d2e2b883b16750df389d843abf072589a7bda9278845ddad76f9fd2"
+    sha256 cellar: :any,                 x86_64_linux:  "ff1e2b6293d14044b2e374ced68440c410e44cec3aebc26a6229cdd24249feb9"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
   on_linux do
-    depends_on "openssl@3"
+    depends_on "openssl@4"
   end
 
   # The only runtime path starts the LAN service (UDP multicast bind on the local address); build stays offline.
