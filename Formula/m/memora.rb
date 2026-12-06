@@ -6,15 +6,16 @@ class Memora < Formula
   url "https://github.com/agentic-mcp-tools/memora/archive/refs/tags/v0.4.3.tar.gz"
   sha256 "a111da9c05107a79f6e52b104a124768f0a800225aa9e27294c68222c7623c13"
   license "MIT"
-  revision 1
+  revision 2
   head "https://github.com/agentic-mcp-tools/memora.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any, arm64_tahoe:   "0c0b667569f57d7be3d7bd0fe5e726c24a63979f3cd61efe99b44cc7a5336c6a"
-    sha256 cellar: :any, arm64_sequoia: "2fef2cb0ca77f805d53fd2225374018b40648f3cbbc5976ef2519b942d56c327"
-    sha256 cellar: :any, arm64_linux:   "d3e04ff4e3af7aea8c75a4e5a22bd7217923ce04875905bd1e1e70c632fd6607"
-    sha256 cellar: :any, x86_64_linux:  "4173bb8d86061592cce9a4d4c92529c66c9531cafb8da2063f6e352c4d4a8588"
+    manifest_sha256 "70483c1920192147524e5506c867299bddb994cf351c823baa97f45e1bf188a2"
+    sha256 cellar: :any, arm64_tahoe:   "a759f83843df2fa66d622d0c4c9e607aad7d802160c1addcd9b5bb1cfb8555ef"
+    sha256 cellar: :any, arm64_sequoia: "2a2907b692a81277e5a388cdfe87b2cab40b11633e38c7fe43ef9ee7a86250ad"
+    sha256 cellar: :any, arm64_linux:   "a8fa1f7541ea570e1320529d0e2848d777425025fec199181f185a7f8c7b4d74"
+    sha256 cellar: :any, x86_64_linux:  "affdd34935c7855c984cfeb8876f03ce87f4c2eaa93ee5064c0f635546695f4b"
   end
 
   depends_on "maturin" => :build
@@ -26,10 +27,6 @@ class Memora < Formula
   depends_on "pydantic" => :no_linkage
   depends_on "python@3.14"
   depends_on "rpds-py" => :no_linkage
-
-  on_linux do
-    depends_on "openssl@3"
-  end
 
   pypi_packages exclude_packages: %w[certifi cryptography pillow pydantic rpds-py],
                 extra_packages:   %w[
