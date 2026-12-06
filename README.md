@@ -779,6 +779,7 @@ brew install --cask <tool>
 - `openresearch`
 - `opensnitch-tui`
 - `openspecui`
+- `openwiki`
 - `oproxy`
 - `optimizt`
 - `optivorbis`
