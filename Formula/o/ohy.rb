@@ -13,11 +13,11 @@ class Ohy < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 2
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "1376117bab8dbb472902a7a7089f12100fc480c5202047c5b3ff45645a129c6b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "875c48bc2d14e186a7698b7813d1a76c48ed14a5461eeea4daa698dbc0ed7fe0"
-    sha256 cellar: :any,                 arm64_linux:   "741c1e2ff35e18426620bcc260b916564dce312ca702a4a15dc70a8206939ab9"
-    sha256 cellar: :any,                 x86_64_linux:  "af9accd845777253440fb4249635f70c28c2032fed030eba687be253a8c9d1f4"
+    manifest_sha256 "fcf680bedde6a55822325f983f308b7c58f2b45d1e87124f35fdd248a2079b14"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "728baa71bf46d8145247d85c0573ad0dbacc9e895d4db635e2feb3a331411c27"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "658a0803330a4afecb6310b316d209b6093749880b513b8ab330b6291a95ee1b"
+    sha256 cellar: :any,                 arm64_linux:   "7428b7c3f3cc3627bd578194d92c40bf2091740fb68a9539721a26affe1527b0"
+    sha256 cellar: :any,                 x86_64_linux:  "a675bdcbed3033b3c34c64ff7c494d18b97400f9996678bd98ee05928ca23fb3"
   end
 
   depends_on "pkgconf" => :build
