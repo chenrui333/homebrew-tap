@@ -6,6 +6,7 @@ class Llmswap < Formula
   url "https://files.pythonhosted.org/packages/83/41/0b78de32065a6e43c055938e207b7442e69bfd77fb803bfed8aff44f6eb2/llmswap-5.7.0.tar.gz"
   sha256 "e44164e39b778962e00cb94e97e8710458b7e4c5c39c18e080091a5768be8894"
   license "MIT"
+  revision 1
   head "https://github.com/sreenathmmenon/llmswap.git", branch: "main"
 
   bottle do
@@ -26,10 +27,13 @@ class Llmswap < Formula
   depends_on "libffi"
   depends_on "libyaml"
   depends_on "numpy"
-  depends_on "openssl@3"
   depends_on "pydantic" => :no_linkage
   depends_on "python@3.14"
   depends_on "re2"
+
+  on_linux do
+    depends_on "openssl@4"
+  end
 
   pypi_packages exclude_packages: %w[certifi cryptography numpy pydantic],
                 extra_packages:   %w[
@@ -358,7 +362,7 @@ class Llmswap < Formula
     ENV["GRPC_PYTHON_BUILD_SYSTEM_OPENSSL"] = "1"
     ENV["GRPC_PYTHON_BUILD_SYSTEM_RE2"] = "1"
     # Rust TLS must use the declared provider, not an indirect cryptography dependency.
-    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@3").to_s
+    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@4").to_s if OS.linux?
 
     # `tokenizers` and `hf-xet` build PyO3 extensions through maturin.
     ENV.append_to_rustflags "-C link-arg=-Wl,-undefined,dynamic_lookup"
@@ -425,6 +429,7 @@ class Llmswap < Formula
       from io import BytesIO
       from pathlib import Path
       import fastavro
+      import hf_xet
       import yaml
       from frozenlist import FrozenList
       from yarl import URL
@@ -458,6 +463,15 @@ class Llmswap < Formula
       fastavro.writer(buffer, schema, records)
       buffer.seek(0)
       assert list(fastavro.reader(buffer)) == records
+      data = b"native Xet file round trip"
+      endpoint = f"local://{Path.cwd() / 'cas'}"
+      session = hf_xet.XetSession()
+      commit = session.new_upload_commit(endpoint=endpoint)
+      upload = commit.start_upload_bytes(data, sha256=hf_xet.SKIP_SHA256)
+      commit.wait_to_finish()
+      with session.new_file_download_group(endpoint=endpoint) as group:
+          group.start_download_file(upload.result().xet_info, "restored.bin")
+      assert Path("restored.bin").read_bytes() == data
       values = FrozenList([1, 2])
       values.append(3)
       values.freeze()
