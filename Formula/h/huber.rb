@@ -25,6 +25,14 @@ class Huber < Formula
     depends_on "zlib-ng-compat"
   end
 
+  # Keep the unsupported macOS standard-library preference out of the command-line parser.
+  patch do
+    url "https://github.com/innobead/huber/commit/515b36089f4ac1e58862f9c62ebbd74f4fc1825c.patch?full_index=1"
+    sha256 "9659c8bd36b4137aa857a090305e26d3ca332e6cf50cb405c105d55c1d64321b"
+    type :unofficial
+    resolves "https://github.com/innobead/huber/issues/161", "https://github.com/innobead/huber/pull/163"
+  end
+
   # Use Rust bindings that support OpenSSL 4 (rust-openssl/rust-openssl#2591).
   patch :DATA
 
