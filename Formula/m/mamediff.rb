@@ -1,8 +1,8 @@
 class Mamediff < Formula
   desc "TUI editor for managing unstaged and staged Git diffs"
   homepage "https://github.com/sile/mamediff"
-  url "https://github.com/sile/mamediff/archive/refs/tags/v0.5.1.tar.gz"
-  sha256 "9ec2412b6d472b9f122218a2f82c1a098f9b484c4970e69dfd3e71e92ea4eb0c"
+  url "https://github.com/sile/mamediff/archive/refs/tags/v0.6.0.tar.gz"
+  sha256 "b0ae84dce3fc8b60adf29cdfa4ca488f99785b410e3a9b715dfd0d6b4abc6950"
   license "MIT"
   head "https://github.com/sile/mamediff.git", branch: "main"
 
