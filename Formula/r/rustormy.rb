@@ -4,6 +4,7 @@ class Rustormy < Formula
   url "https://github.com/Tairesh/rustormy/archive/refs/tags/v0.5.3.tar.gz"
   sha256 "5b0f455259d62f824f4f0b07de4fd524e3f972a63fee383dcd91adb0c59a2b67"
   license "MIT"
+  revision 1
   head "https://github.com/Tairesh/rustormy.git", branch: "main"
 
   bottle do
@@ -16,10 +17,6 @@ class Rustormy < Formula
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-
-  on_linux do
-    depends_on "openssl@3"
-  end
 
   deny_network_access!
 
