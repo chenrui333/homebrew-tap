@@ -11,10 +11,11 @@ class Cccc < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any, arm64_tahoe:   "37af40aeb1541c10b0c76c2c6f2d330f1dc3f2702923543b1c92104f71958a42"
-    sha256 cellar: :any, arm64_sequoia: "41a8f94790ab5c44d02da0b433bbbdbef57cf2fb70c05c18038074f4b566efdd"
-    sha256 cellar: :any, arm64_linux:   "138278c0f8bf43358cdc24e9f76eaf3eb2d05fb7e7445a774837d030a20bce28"
-    sha256 cellar: :any, x86_64_linux:  "d11318cbcb7f5b9571febf25e26edba3f7f1f6f9b05abb47f60c5609b239b54c"
+    manifest_sha256 "a85bc8c00fd1aacad90455ee133247354675d7b78214932e54a322b23a1ec939"
+    sha256 cellar: :any, arm64_tahoe:   "6936f9c0447a223aa6465112a0cd434938773ba54f3576a0f8a286578cae64db"
+    sha256 cellar: :any, arm64_sequoia: "30895e1f249c554a44778f9dbc68f8654be69afadd3c7cc8e76f6131c473b3de"
+    sha256 cellar: :any, arm64_linux:   "1763ebcd931c6b009bb5df82ba546eddbdd857f24c4bab67c65f3bae486d7aef"
+    sha256 cellar: :any, x86_64_linux:  "2c17b5a9dd78bca69d1ddc03254835bf6dbc9cb8e432277ba8c4c64beb73c442"
   end
 
   depends_on "maturin" => :build
