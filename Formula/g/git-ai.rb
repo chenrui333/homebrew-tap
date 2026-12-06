@@ -4,6 +4,7 @@ class GitAi < Formula
   url "https://github.com/git-ai-project/git-ai/archive/refs/tags/v1.7.7.tar.gz"
   sha256 "cde5895fc91cf8cc9f3e8fd90aa7c93ccb84cf76b1e6d529c8e488eb92c74608"
   license "Apache-2.0"
+  revision 1
   head "https://github.com/git-ai-project/git-ai.git", branch: "main"
 
   livecheck do
@@ -13,18 +14,18 @@ class GitAi < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "a243e9a18a174158136c72e5a78f15c8f2963d7895d74310820ce7fa4bafe0f2"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "7bc82270e2c4068e1bf2b2e1f7c6fdbdf6fcbf920c38c76c87eab31e11813aff"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "1458b89a7ea3aba9861db324b3d0009f2602fb08ae8ed6c28bc1089a15fae4bb"
-    sha256 cellar: :any,                 arm64_linux:   "6e75b78145ed6dd9801b5a176549d635cf6c680ea28c5726bdbae478d235232c"
-    sha256 cellar: :any,                 x86_64_linux:  "ad0c92feb565da6cb17c6a0a76e4bb484960b057de7e4de2b23b1c75b3d47fe6"
+    manifest_sha256 "5cf80636b8a688d26e712d332b0ea41b72ba522b563a5b38757ad259bbcf9675"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "18adff8987d5b1d19feea24e9ea13ae30af794f650cb594a406483a8bfbbcdd4"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "259b6e75c832c971044a31e191db745e80c4bced126a2a055643e82942f034bc"
+    sha256 cellar: :any,                 arm64_linux:   "47cfade470b546574ca536a8d10662156836122df5a478f5e43430f96387731c"
+    sha256 cellar: :any,                 x86_64_linux:  "ef5879770f67417248d52b6a7d4188b97f6cc5882a6b8dca2724c3043c20c8f4"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
   on_linux do
-    depends_on "openssl@3"
+    depends_on "openssl@4"
   end
 
   deny_network_access!
