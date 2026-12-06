@@ -4,14 +4,16 @@ class ChessTui < Formula
   url "https://github.com/thomas-mauran/chess-tui/archive/refs/tags/2.9.0.tar.gz"
   sha256 "6ffe4c1b7177ed3a546c0b1b82f22f595c16de3989404e49041aacf7624a7584"
   license "MIT"
+  revision 1
   head "https://github.com/thomas-mauran/chess-tui.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "188cb7afacd0ddb323832ae7e7007cab7146e17547fad5c77f3a459cb2860b96"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2f175459a4fba7bb91145285b810d4eb217387f946132feae2c12e32283eb36c"
-    sha256 cellar: :any,                 arm64_linux:   "6ce2529c3cbf4e2feae55b07f975ade1b6123ebea900bba2953d0d22a4ddee08"
-    sha256 cellar: :any,                 x86_64_linux:  "80cc5ecabb7bb793cf90cdf2240a2293fef79e2ecff74e1d3a12dd18a7120970"
+    manifest_sha256 "17569d73140902ae8ea1a4fdda4edc4a18a66b338b69725b1d836e94139c276e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b8e39f221b65a5c8166c4f284de4fc80682b1c48a749dc3e6128371448c66679"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a2ca0d21ce00e5e45187a6bd201dff11c92240b64c251c6a2aa19d0799cb6a80"
+    sha256 cellar: :any,                 arm64_linux:   "706abe77470d0ada87ebd0d27772f128973568198a94e6985135d477a857a9ee"
+    sha256 cellar: :any,                 x86_64_linux:  "918ca88d44d2eac285a40bd355fe367b4c1737ab19723b733922ad32ffff0fcb"
   end
 
   depends_on "pkgconf" => :build
@@ -19,7 +21,6 @@ class ChessTui < Formula
 
   on_linux do
     depends_on "alsa-lib"
-    depends_on "openssl@3"
   end
 
   deny_network_access!
