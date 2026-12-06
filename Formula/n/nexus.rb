@@ -19,11 +19,11 @@ class Nexus < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "35aab69eab85456d6b1c1347d71996ab9c706424315e2a5ff71f012631c321e0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ce20878b84d33a82d49af8860eb8aa144d4873b61e388fc37819b163b11768f5"
-    sha256 cellar: :any,                 arm64_linux:   "62a13184032c87ccb20185adbdddb68bf950837e09de597d1eef0dd4a27c0d93"
-    sha256 cellar: :any,                 x86_64_linux:  "2ef527ed73bbc8bb68e01dfe1478548a6ba83d8ec8c76cf8c0d7e9ac7f96a08d"
+    manifest_sha256 "fb230d984428e293776e6df4d4f841652417cde5951241a09c6ccf9f27b192f2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "39d53d0964a111a9f1ec2dd83bc145a6a3f180fcde47fab1b68fa05609030b0d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e8b23002eec6ca9c68f8472b8b071c57db74b03075c802991385962d708d4784"
+    sha256 cellar: :any,                 arm64_linux:   "76dc99f49d27bd4eda1c3ade264c4e963900685fcef75355d3ace92705438c61"
+    sha256 cellar: :any,                 x86_64_linux:  "10e0ca9fe81ff6ffcfac0533697cf118510b0fb41105cb37355c81b5c75194b6"
   end
 
   head do
