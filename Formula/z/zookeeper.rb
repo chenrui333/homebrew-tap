@@ -5,6 +5,7 @@ class Zookeeper < Formula
   mirror "https://archive.apache.org/dist/zookeeper/zookeeper-3.9.4/apache-zookeeper-3.9.4.tar.gz"
   sha256 "b84d0847d5b56c984fe3e50fdd28702340e66db5fd00701fa553d9899b09cabe"
   license "Apache-2.0"
+  revision 1
   head "https://gitbox.apache.org/repos/asf/zookeeper.git", branch: "master"
 
   livecheck do
@@ -13,11 +14,11 @@ class Zookeeper < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any, arm64_tahoe:   "3843c9736f1b6fe8a0fc34b42354bc9016dcf604e7ecc3788c4aa654c1e46dda"
-    sha256 cellar: :any, arm64_sequoia: "b8bb1bcf5a1e7fb758c477c65f5b0a0113b2e79622268a1aab246057623769d9"
-    sha256 cellar: :any, arm64_linux:   "2006bc52bf17f30a488b15a176a8130be53b7c575e428a0cb4c7d9d8873c49e1"
-    sha256 cellar: :any, x86_64_linux:  "5acaf1f140c3bd588508c7019c7ab1d3386da6235af64224b86fd8b0f36b31bd"
+    manifest_sha256 "73b01d21964492954a2617e0c1abb4043e46c274fc2ed3ce9a4ad97f5f4fc465"
+    sha256 cellar: :any, arm64_tahoe:   "6be50f9a6d731523bdac0d9a4a66c9fac251071718e237059377af5372113a87"
+    sha256 cellar: :any, arm64_sequoia: "fe6e5ba9634e5e2f3f99683237338c18f26bf12709f85b2e27a7e6ce0a2349ce"
+    sha256 cellar: :any, arm64_linux:   "3ec204b7ab3ab94cf3a8a740053c2aa66b661efa84a6f471e202b1331b0ac5a0"
+    sha256 cellar: :any, x86_64_linux:  "cd70923495c13cd695c6071b530eadb2adfe8097db03061b8aeb0db3b18302ac"
   end
 
   depends_on "autoconf" => :build
@@ -28,13 +29,13 @@ class Zookeeper < Formula
   depends_on "pkgconf" => :build
 
   depends_on "openjdk@21"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   # Maven resolves plugins and artifacts for the full-build profile during packaging; go-offline does not cover them.
   allow_network_access! :build
 
   def install
-    system "mvn", "install", "-Pfull-build", "-DskipTests"
+    system "mvn", "install", "-Pfull-build", "-DskipTests", "-Dc-client-openssl=#{formula_opt_prefix("openssl@4")}"
 
     system "tar", "-xf", "zookeeper-assembly/target/apache-zookeeper-#{version}-bin.tar.gz"
     binpfx = "apache-zookeeper-#{version}-bin"
@@ -83,5 +84,20 @@ class Zookeeper < Formula
   test do
     output = shell_output("#{bin}/zkServer -h 2>&1")
     assert_match "Using config: #{pkgetc}/zoo.cfg", output
+
+    # The single-threaded C client only opens a connection when its event loop is driven.
+    (testpath/"client.c").write <<~C
+      #include <zookeeper/zookeeper.h>
+
+      int main(void) {
+        zhandle_t *client = zookeeper_init_ssl("127.0.0.1:2181", "ca,cert,key,password", NULL, 3000, NULL, NULL, 0);
+        if (!client) return 1;
+        int timeout = zoo_recv_timeout(client);
+        return zookeeper_close(client) != ZOK || timeout != 3000;
+      }
+    C
+    system ENV.cc, "client.c", "-DHAVE_OPENSSL_H", "-I#{include}", "-I#{formula_opt_include("openssl@4")}",
+                   "-L#{lib}", "-lzookeeper_st", "-o", "client"
+    system "./client"
   end
 end
