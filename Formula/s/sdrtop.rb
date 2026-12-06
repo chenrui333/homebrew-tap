@@ -15,7 +15,12 @@ class Sdrtop < Formula
     sha256 cellar: :any,                 x86_64_linux:  "5c67921f63415bff202773cc06da717158fea0677de73298a7ed82d5d077fb2e"
   end
 
+  depends_on "pkgconf" => :build
   depends_on "rust" => :build
+
+  on_linux do
+    depends_on "alsa-lib"
+  end
 
   deny_network_access!
 
