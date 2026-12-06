@@ -4,6 +4,7 @@ class Tatuin < Formula
   url "https://github.com/panter-dsd/tatuin/archive/refs/tags/v0.27.0.tar.gz"
   sha256 "c4225a1630f7ea1b102965fbf64c06d60a71a7e940b4869b4f2705fbddf42d5f"
   license "MIT"
+  revision 1
   head "https://github.com/panter-dsd/tatuin.git", branch: "master"
 
   bottle do
@@ -15,12 +16,9 @@ class Tatuin < Formula
     sha256 cellar: :any,                 x86_64_linux:  "5d585b13fecd0a3449e388843b9d7fcc27167d2645fd4878b4e60cafecb9f88d"
   end
 
+  depends_on "openssl@4" => :build
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-
-  on_linux do
-    depends_on "openssl@3"
-  end
 
   deny_network_access!
 
@@ -29,6 +27,8 @@ class Tatuin < Formula
   end
 
   def install
+    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@4")
+    ENV["OPENSSL_NO_VENDOR"] = "1"
     system "cargo", "install", *std_cargo_args
   end
 
