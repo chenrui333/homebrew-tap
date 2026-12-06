@@ -5,6 +5,7 @@ class Huber < Formula
   url "https://github.com/innobead/huber/archive/refs/tags/v1.0.11.tar.gz"
   sha256 "7648c2840c2747fce2079e19cd57702b573bc03e200400f53125a47f37c4b817"
   license "Apache-2.0"
+  revision 1
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
@@ -18,10 +19,17 @@ class Huber < Formula
   depends_on "cmake" => :build
   depends_on "rust" => :build
 
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   on_linux do
     depends_on "zlib-ng-compat"
+  end
+
+  # Use Rust bindings that support OpenSSL 4.
+  patch do
+    file "patches/huber/1.0.11-openssl4.patch"
+    type :unofficial
+    resolves "https://github.com/rust-openssl/rust-openssl/pull/2591"
   end
 
   deny_network_access!
@@ -32,7 +40,7 @@ class Huber < Formula
 
   def install
     # Ensure that the `openssl` crate picks up the intended library.
-    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@3")
+    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@4")
     ENV["OPENSSL_NO_VENDOR"] = "1"
 
     system "cargo", "install", *std_cargo_args(path: "huber")
@@ -40,10 +48,15 @@ class Huber < Formula
 
   test do
     require "utils/linkage"
+    require "yaml"
+
+    ENV.delete "GITHUB_TOKEN"
+    system bin/"huber", "--huber-dir", testpath, "--github-base-uri", "https://example.invalid", "config", "save"
+    assert_equal "https://example.invalid", YAML.safe_load_file(testpath/"config.yaml").fetch("github_base_uri")
 
     [
-      formula_opt_lib("openssl@3")/shared_library("libcrypto"),
-      formula_opt_lib("openssl@3")/shared_library("libssl"),
+      formula_opt_lib("openssl@4")/shared_library("libcrypto"),
+      formula_opt_lib("openssl@4")/shared_library("libssl"),
     ].each do |library|
       assert Utils.binary_linked_to_library?(bin/"huber", library),
              "No linkage with #{library.basename}! Cargo is likely using a vendored version."
