@@ -1,8 +1,8 @@
 class YoutubeMusicCli < Formula
   desc "Terminal user interface music player for YouTube Music"
   homepage "https://involvex.github.io/youtube-music-cli/"
-  url "https://github.com/involvex/youtube-music-cli/archive/refs/tags/v0.3.15.tar.gz"
-  sha256 "7268791cc1f60fcee7caca13a7fbd973c25aea8f6b6670587dbade603c1d1c70"
+  url "https://github.com/involvex/youtube-music-cli/archive/refs/tags/v0.3.16.tar.gz"
+  sha256 "a60aa8271976beb0e9fc89ea91781ec77a7893a08cb1cde6ffcfc7591dafeb74"
   license "MIT"
   head "https://github.com/involvex/youtube-music-cli.git", branch: "main"
 
