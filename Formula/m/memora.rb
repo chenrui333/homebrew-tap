@@ -6,7 +6,7 @@ class Memora < Formula
   url "https://github.com/agentic-mcp-tools/memora/archive/refs/tags/v0.4.3.tar.gz"
   sha256 "a111da9c05107a79f6e52b104a124768f0a800225aa9e27294c68222c7623c13"
   license "MIT"
-  revision 1
+  revision 2
   head "https://github.com/agentic-mcp-tools/memora.git", branch: "main"
 
   bottle do
@@ -26,10 +26,6 @@ class Memora < Formula
   depends_on "pydantic" => :no_linkage
   depends_on "python@3.14"
   depends_on "rpds-py" => :no_linkage
-
-  on_linux do
-    depends_on "openssl@3"
-  end
 
   pypi_packages exclude_packages: %w[certifi cryptography pillow pydantic rpds-py],
                 extra_packages:   %w[
