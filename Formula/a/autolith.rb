@@ -4,15 +4,16 @@ class Autolith < Formula
   url "https://github.com/lambda-symbolics/autolith/archive/refs/tags/v0.74.0.tar.gz"
   sha256 "7baff7b3b33bd2396ebaf7a2e715e708b7c80e4e225bd9d453588db71d0879ef"
   license "ISC"
+  revision 1
   head "https://github.com/lambda-symbolics/autolith.git", branch: "master"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "1c5924c22629559155ecd0d9eb94ca0d91ae624eccbba13036ca1bf434905cfa"
-    sha256 cellar: :any, arm64_tahoe:   "37e81cb6a9fb2b0fdb6a6eb289aab89c02dd9a09c74027ffedba1d33e265cad7"
-    sha256 cellar: :any, arm64_sequoia: "1c93f891c7ec10e2ada38aef9a7f7f6bd6ec4c4fe71d9fb19396d978ea51a2f7"
-    sha256 cellar: :any, arm64_linux:   "ba095f2b1f3750b6041cc58c8b656591e2af92ec307c25a922e65e487765c4fb"
-    sha256 cellar: :any, x86_64_linux:  "b860c0d3646d0115e64c8386357d029a0a574f0026d040173c6be5755c0babdb"
+    manifest_sha256 "2abc8a39e959563ade66c7e0493b185177fbff81830ca05951b6c256141f03a0"
+    sha256 cellar: :any, arm64_tahoe:   "6a72b28b60a9bcdc6d3e0ff3e8ed4747e2be34d00abd6867f6e7e3a181dbca75"
+    sha256 cellar: :any, arm64_sequoia: "32dbe59d1899a9d48ff25d780ffe2a9ae7c40e3b040ee6304cf82e1077788145"
+    sha256 cellar: :any, arm64_linux:   "3ef027ed9fbf2ff19f9fad9251ff521a14e637825426c90aa13965920125c760"
+    sha256 cellar: :any, x86_64_linux:  "142c41e7f2e861fad9bf268c49a7aeb256c4617d22a90a431601b3dea0aa0fa0"
   end
 
   depends_on "cmake" => :build
@@ -23,7 +24,7 @@ class Autolith < Formula
   depends_on "libffi"
   depends_on "libyaml"
   depends_on "onnxruntime"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "perl"
 
   on_linux do
@@ -39,6 +40,12 @@ class Autolith < Formula
   resource "qlot" do
     url "https://github.com/fukamachi/qlot/archive/refs/tags/1.8.4.tar.gz"
     sha256 "fcb8d8f1d45a22ea3b81c92be90f85d5cb299faf8faaa94b3dac0684f309a391"
+  end
+
+  # The bootstrap Quicklisp snapshot predates CL+SSL's OpenSSL 4 hostname and shutdown fixes.
+  resource "cl+ssl" do
+    url "https://github.com/cl-plus-ssl/cl-plus-ssl/archive/2f59226c91aa5667688d52dd60944a612ee688a1.tar.gz"
+    sha256 "2524ab70ad26c032ccf70f0743ee69d86fb1617992a1194cab4901cb8f0db9f0"
   end
 
   resource "fff" do
@@ -145,7 +152,7 @@ class Autolith < Formula
     ENV.prepend_path "PATH", runtime/"bin"
     ENV["AUTOLITH_SBCL"] = runtime/"bin/sbcl"
     ENV["AUTOLITH_SBCL_SOURCE_ROOT"] = libexec/"sbcl-source"
-    library_paths = %w[libffi libyaml openssl@3].map { |dep| formula_opt_lib(dep) }.join(":")
+    library_paths = %w[libffi libyaml openssl@4].map { |dep| formula_opt_lib(dep) }.join(":")
     ENV[OS.mac? ? "DYLD_FALLBACK_LIBRARY_PATH" : "LD_LIBRARY_PATH"] = library_paths
 
     resource("cl-exec-sandbox").stage do
@@ -193,19 +200,33 @@ class Autolith < Formula
     # Materialize Lisp releases in the keg instead of linking the disposable build HOME cache.
     ENV["QLOT_NO_CACHE"] = "1"
     resource("qlot").stage libexec/"qlot"
+    # Qlot 1.8.4 ignores inherited ASDF configuration and searches its project tree first.
+    bindings = libexec/"qlot/homebrew-cl+ssl"
+    resource("cl+ssl").stage bindings
+    config = bindings/"src/config.lisp"
+    config.append_lines <<~LISP
+      (cl+ssl/config:define-libssl-path "#{formula_opt_lib("openssl@4")}/#{shared_library("libssl")}")
+      (cl+ssl/config:define-libcrypto-path "#{formula_opt_lib("openssl@4")}/#{shared_library("libcrypto")}")
+    LISP
+    # Keep the application's lock and Qlot's own TLS bootstrap on the same upstream binding.
+    inreplace [pkgshare/"qlfile", pkgshare/"qlfile.lock"],
+              "d7a92f9ed0cbae10f07b1b9a9c3c5cc179798748", "2f59226c91aa5667688d52dd60944a612ee688a1"
     system "sh", libexec/"qlot/scripts/setup.sh"
-    # Qlot's bootstrap Quicklisp CL+SSL predates OpenSSL 4; select the declared OpenSSL 3 ABI.
     qlot_setup = libexec/"qlot-homebrew-setup.lisp"
     qlot_setup.write <<~LISP
       (load "#{libexec}/qlot/.qlot/setup.lisp")
       (ql:quickload "cl+ssl/config" :silent t)
-      (cl+ssl/config:define-libssl-path "#{formula_opt_lib("openssl@3")}/#{shared_library("libssl")}")
-      (cl+ssl/config:define-libcrypto-path "#{formula_opt_lib("openssl@3")}/#{shared_library("libcrypto")}")
+      (assert (equal (truename (asdf:system-source-file :cl+ssl)) (truename #P"#{bindings}/cl+ssl.asd")))
+      (ql:quickload "cl+ssl" :silent t)
+      (assert (= 4 (ldb (byte 4 28) (cl+ssl::openssl-version-num))))
     LISP
-    ENV["QLOT_SETUP_FILE"] = qlot_setup
-    cd pkgshare do
-      system libexec/"qlot/bin/qlot", "install", "--jobs", "1"
+    with_env(QLOT_SETUP_FILE: qlot_setup) do
+      cd pkgshare do
+        system libexec/"qlot/bin/qlot", "install", "--jobs", "1"
+      end
     end
+    installed_bindings = pkgshare.glob(".qlot/dists/cl+ssl/software/*").fetch(0)
+    cp config, installed_bindings/"src/config.lisp"
     %w[cl-skills image-daemon sbcl-workers].each do |name|
       destination = pkgshare.glob(".qlot/dists/#{name}/software/*").fetch(0)
       resource(name).stage { cp_r Pathname.pwd.children, destination }
@@ -275,7 +296,7 @@ class Autolith < Formula
       export CL_EXEC_SANDBOX_PROCESS_GROUP_HELPER="#{libexec}/cl-exec-sandbox-process-group"
       #{linux_helpers}
       export #{library_path_env}="#{library_paths}"
-      state="${XDG_DATA_HOME:-$HOME/.local/share}/autolith/homebrew/#{version}"
+      state="${XDG_DATA_HOME:-$HOME/.local/share}/autolith/homebrew/#{pkg_version}"
       mkdir -p "$state/fasls"
       export ASDF_OUTPUT_TRANSLATIONS="(:output-translations (t \\"$state/fasls/\\") :ignore-inherited-configuration)"
       "#{formula_opt_bin("perl")}/perl" "#{libexec}/materialize-images.pl" "$state/images" "#{pkgshare}" "$AUTOLITH_SBCL"
@@ -296,8 +317,25 @@ class Autolith < Formula
     assert_match version.to_s, shell_output("#{bin}/autolith --version")
     output = shell_output("#{bin}/autolith --pristine models")
     assert_match(/gpt-|claude-|gemini-/, output)
-    image_root = testpath/".local/share/autolith/homebrew"/version.to_s/"images"
+    image_root = testpath/".local/share/autolith/homebrew"/pkg_version.to_s/"images"
     assert_path_exists image_root/"active/manifest.sexp"
     assert_path_exists image_root/"recovery/manifest.sexp"
+
+    system formula_opt_bin("openssl@4")/"openssl", "req", "-x509", "-newkey", "ec",
+           "-pkeyopt", "ec_paramgen_curve:P-256", "-noenc", "-keyout", File::NULL,
+           "-outform", "DER", "-out", "cert.der", "-subj", "/CN=example.test"
+    (testpath/"crypto.lisp").write <<~LISP
+      (load "#{pkgshare}/.qlot/setup.lisp")
+      (ql:quickload :cl+ssl :silent t)
+      (dolist (library '((cl+ssl::libssl . "#{formula_opt_lib("openssl@4")}/#{shared_library("libssl")}")
+                         (cl+ssl::libcrypto . "#{formula_opt_lib("openssl@4")}/#{shared_library("libcrypto")}")))
+        (assert (equal (truename (cffi:foreign-library-pathname (car library))) (truename (cdr library)))))
+      (assert (= 4 (ldb (byte 4 28) (cl+ssl::openssl-version-num))))
+      (cl+ssl:ssl-ctx-free (cl+ssl:make-context))
+      (let ((cert (cl+ssl:decode-certificate-from-file #P"cert.der")))
+        (unwind-protect (assert (cl+ssl:verify-hostname cert "example.test"))
+          (cl+ssl:x509-free cert)))
+    LISP
+    system libexec/"runtime/bin/sbcl", "--script", "crypto.lisp"
   end
 end
