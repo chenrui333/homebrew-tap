@@ -1022,6 +1022,7 @@ brew install --cask <tool>
 - `ssx`
 - `starcharts`
 - `starlit`
+- `starpls`
 - `statoscope`
 - `steamfetch`
 - `strace-tui`
