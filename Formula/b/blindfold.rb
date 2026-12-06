@@ -1,10 +1,16 @@
 class Blindfold < Formula
   desc "Generator of .gitignore files using gitignore.io"
   homepage "https://github.com/Eoin-McMahon/Blindfold"
-  url "https://github.com/Eoin-McMahon/blindfold/archive/refs/tags/v1.2.0.tar.gz"
-  sha256 "526ca5d4361a24ea6cb3422515c04519d2b738bab86de52358099ec37a61d59d"
   license "MIT"
+  revision 1
   head "https://github.com/Eoin-McMahon/Blindfold.git", branch: "master"
+
+  stable do
+    url "https://github.com/Eoin-McMahon/blindfold/archive/refs/tags/v1.2.0.tar.gz"
+    sha256 "526ca5d4361a24ea6cb3422515c04519d2b738bab86de52358099ec37a61d59d"
+
+    patch :DATA
+  end
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
@@ -18,10 +24,15 @@ class Blindfold < Formula
   depends_on "rust" => :build
 
   on_linux do
-    depends_on "openssl@3"
+    depends_on "openssl@4"
   end
 
-  patch :DATA
+  # Use Rust bindings that support OpenSSL 4.
+  patch do
+    file "patches/blindfold/1.2.0-openssl4.patch"
+    type :unofficial
+    resolves "https://github.com/rust-openssl/rust-openssl/pull/2591"
+  end
 
   deny_network_access!
 
