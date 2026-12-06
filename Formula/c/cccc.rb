@@ -6,15 +6,16 @@ class Cccc < Formula
   url "https://files.pythonhosted.org/packages/0f/13/efb91aa70efde2c4f818240dafab1d8946629c3756cfd1089b33227d9a07/cccc_pair-0.4.35.tar.gz"
   sha256 "b99bdbc929a5b36e934162eaccadb67147c0d03bff5b66139fa115238ace233a"
   license "Apache-2.0"
-  revision 1
+  revision 2
   head "https://github.com/ChesterRa/cccc.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any, arm64_tahoe:   "37af40aeb1541c10b0c76c2c6f2d330f1dc3f2702923543b1c92104f71958a42"
-    sha256 cellar: :any, arm64_sequoia: "41a8f94790ab5c44d02da0b433bbbdbef57cf2fb70c05c18038074f4b566efdd"
-    sha256 cellar: :any, arm64_linux:   "138278c0f8bf43358cdc24e9f76eaf3eb2d05fb7e7445a774837d030a20bce28"
-    sha256 cellar: :any, x86_64_linux:  "d11318cbcb7f5b9571febf25e26edba3f7f1f6f9b05abb47f60c5609b239b54c"
+    manifest_sha256 "a85bc8c00fd1aacad90455ee133247354675d7b78214932e54a322b23a1ec939"
+    sha256 cellar: :any, arm64_tahoe:   "6936f9c0447a223aa6465112a0cd434938773ba54f3576a0f8a286578cae64db"
+    sha256 cellar: :any, arm64_sequoia: "30895e1f249c554a44778f9dbc68f8654be69afadd3c7cc8e76f6131c473b3de"
+    sha256 cellar: :any, arm64_linux:   "1763ebcd931c6b009bb5df82ba546eddbdd857f24c4bab67c65f3bae486d7aef"
+    sha256 cellar: :any, x86_64_linux:  "2c17b5a9dd78bca69d1ddc03254835bf6dbc9cb8e432277ba8c4c64beb73c442"
   end
 
   depends_on "maturin" => :build
@@ -24,7 +25,7 @@ class Cccc < Formula
   depends_on "certifi" => :no_linkage
   depends_on "cffi" => :no_linkage
   depends_on "libyaml"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "pydantic" => :no_linkage
   depends_on "python@3.14"
 
@@ -86,6 +87,22 @@ class Cccc < Formula
   resource "cryptography" do
     url "https://files.pythonhosted.org/packages/47/93/ac8f3d5ff04d54bc814e961a43ae5b0b146154c89c61b47bb07557679b18/cryptography-46.0.7.tar.gz"
     sha256 "e4cfd68c5f3e0bfdad0d38e023239b96a2fe84146481852dffbcca442c245aa5"
+
+    # Use opaque ASN.1 string types with OpenSSL 4.
+    patch do
+      url "https://github.com/pyca/cryptography/commit/76ad3dd2c30c16cec8cbc79db3240418e5d26614.patch?full_index=1"
+      sha256 "aabf7f25050b4eccb7b86c2284143e809250e46764b44e9eefad4b7359dce217"
+      type :backport
+      resolves "https://github.com/pyca/cryptography/pull/14698"
+    end
+
+    # Pin the OpenSSL 4-capable Rust bindings in the original SDK's dependency graph.
+    patch do
+      url "https://raw.githubusercontent.com/chenrui333/homebrew-tap/9dab1637843b2db95a74487d8a2ddf739346a195/patches/cccc/46.0.7-rust-openssl-lock.patch"
+      sha256 "d1940d503ac89cc507e257581a157a716dc45e3a88de5b9653ff8f4142482255"
+      type :unofficial
+      resolves "https://github.com/pyca/cryptography/pull/14696"
+    end
   end
 
   # GHSA-m2h6-j472-rp4c: distinguish permitted and excluded wildcard DNS constraints.
@@ -395,7 +412,7 @@ class Cccc < Formula
     ENV["CARGO_NET_OFFLINE"] = "true"
     ENV["NO_CYTHON_COMPILE"] = "true"
     ENV["PYYAML_FORCE_LIBYAML"] = "1"
-    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@3")
+    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@4")
     ENV["OPENSSL_NO_VENDOR"] = "1"
 
     build_python = formula_opt_bin("python@3.14")/"python3.14"
@@ -479,6 +496,8 @@ class Cccc < Formula
       assert yaml.load(yaml.dump({"route": "offline"}, Dumper=yaml.CSafeDumper),
                        Loader=yaml.CSafeLoader) == {"route": "offline"}
 
+      from cryptography.hazmat.backends.openssl.backend import backend
+      assert backend.openssl_version_text().startswith("OpenSSL 4."), backend.openssl_version_text()
       assert version("cryptography") == "46.0.7"
       key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
       name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, "Homebrew fixture")])
