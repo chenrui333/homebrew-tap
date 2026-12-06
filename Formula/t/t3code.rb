@@ -4,14 +4,16 @@ class T3code < Formula
   url "https://github.com/pingdotgg/t3code/archive/refs/tags/v0.1.6.tar.gz"
   sha256 "3cebef4166dab372d731731c99c3f10668eb32e9829f9c495b91da59f4e6124b"
   license "MIT"
+  revision 1
   head "https://github.com/pingdotgg/t3code.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any, arm64_tahoe:   "23ba970380be83e15955184f3ddfa4fe23dd3ca589a4172e9c118cf67c12529e"
-    sha256 cellar: :any, arm64_sequoia: "368e00eae28ea421280e2d7914c07088f42f904e2a7a9f74e346fca9a257cee1"
-    sha256 cellar: :any, arm64_linux:   "26586088ee4398e4eb8cb77c5a5dd530406cb2dd4c32d1687faa4b9e6c99b5f6"
-    sha256 cellar: :any, x86_64_linux:  "ae638b2308f24eb9f893a466358f7e7e9d932220ae9258a489562ff5958c742d"
+    manifest_sha256 "925687a3366b2716be2954aad4c33b1e2e37418e252c0e8da18b322c02af1d4d"
+    sha256 cellar: :any, arm64_tahoe:   "09041ec1ae5a3aec094369f9d01268c84e77fa43cc608507ff56e22da622ba81"
+    sha256 cellar: :any, arm64_sequoia: "489d6b6f38a6e85bc4b9f535f808db158b9bf0740d753ae55a29067306e0d8e2"
+    sha256 cellar: :any, arm64_linux:   "da6a417225e4f8ffc771334d21515d2bb8b3fe9457c67b7f3606a87340d79f51"
+    sha256 cellar: :any, x86_64_linux:  "fa5752c355141a9b642276c6bf8129a240810677934d242a906eebd4c1a22b4a"
   end
 
   depends_on "cmake" => :build
@@ -20,7 +22,6 @@ class T3code < Formula
   depends_on "python@3.14" => :build
   depends_on "rust" => :build
   depends_on "node"
-  depends_on "openssl@3"
 
   on_linux do
     depends_on "zlib-ng-compat"
