@@ -6,7 +6,7 @@ class Cccc < Formula
   url "https://files.pythonhosted.org/packages/0f/13/efb91aa70efde2c4f818240dafab1d8946629c3756cfd1089b33227d9a07/cccc_pair-0.4.35.tar.gz"
   sha256 "b99bdbc929a5b36e934162eaccadb67147c0d03bff5b66139fa115238ace233a"
   license "Apache-2.0"
-  revision 2
+  revision 3
   head "https://github.com/ChesterRa/cccc.git", branch: "main"
 
   bottle do
@@ -97,11 +97,7 @@ class Cccc < Formula
     end
 
     # Pin the OpenSSL 4-capable Rust bindings in the original SDK's dependency graph.
-    patch do
-      file "patches/cccc/46.0.7-rust-openssl-lock.patch"
-      type :unofficial
-      resolves "https://github.com/pyca/cryptography/pull/14696"
-    end
+    patch :DATA
   end
 
   # GHSA-m2h6-j472-rp4c: distinguish permitted and excluded wildcard DNS constraints.
@@ -527,3 +523,43 @@ class Cccc < Formula
            "--python=#{libexec}/bin/python", "check"
   end
 end
+
+__END__
+Select rust-openssl bindings with OpenSSL 4.1 support in the 46.0.7 lockfile.
+Upstream OpenSSL 4 adoption: https://github.com/pyca/cryptography/pull/14696
+Bindings release: https://github.com/rust-openssl/rust-openssl/pull/2711
+
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -207,15 +207,14 @@
+ 
+ [[package]]
+ name = "openssl"
+-version = "0.10.74"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "24ad14dd45412269e1a30f52ad8f0664f0f4f4a89ee8fe28c3b3527021ebb654"
++version = "0.10.82"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "4de8111e94a56adca7ebfe6c365b6d42f99deb69b74b6becacd4204e2f193aa2"
+ dependencies = [
+  "bitflags",
+  "cfg-if",
+  "foreign-types",
+  "libc",
+- "once_cell",
+  "openssl-macros",
+  "openssl-sys",
+ ]
+@@ -233,9 +232,9 @@
+ 
+ [[package]]
+ name = "openssl-sys"
+-version = "0.9.110"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "0a9f0075ba3c21b09f8e8b2026584b1d18d49388648f2fbbf3c97ea8deced8e2"
++version = "0.9.118"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "19c413d6ec9ebaf5e1c829d355cb3e9f783778d700f135be0921d52fce3c60ae"
+ dependencies = [
+  "cc",
+  "libc",
