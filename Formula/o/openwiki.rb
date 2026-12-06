@@ -6,6 +6,15 @@ class Openwiki < Formula
   license "MIT"
   head "https://github.com/langchain-ai/openwiki.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "62a6fcf33644167a8b331791c6d5f61e3caffc91f15ad6489d7e5cc224519541"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "2a6c679c43689c1c893e5ad52ab39a48413ae52fc9a0f02c8958a97bba0473ae"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "1096cd7f7194f0b9a319cdbbb803658fb2f4b45f67539afdf2d720df14867e05"
+    sha256 cellar: :any,                 arm64_linux:   "dd8111aba2cad7fd04f49ffe0fbe04b7b0950e4ed2f857157b65741babf513eb"
+    sha256 cellar: :any,                 x86_64_linux:  "534eb5f67752737189b062ac549e6d39149542e3c205941ee3d0c25891ec4b1f"
+  end
+
   depends_on "pnpm@11" => :build
   depends_on "node"
 
