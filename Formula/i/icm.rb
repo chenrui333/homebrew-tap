@@ -4,15 +4,16 @@ class Icm < Formula
   url "https://github.com/rtk-ai/icm/archive/refs/tags/icm-v0.11.6.tar.gz"
   sha256 "23de5bf821352e88aca320657a4d9b0ee3f58d48dedf79e08ac814d8f2a364ee"
   license "Apache-2.0"
+  revision 1
   head "https://github.com/rtk-ai/icm.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "7504534ca38df694cccd4942c72ae429bf81b9eeaed3f03fced604f10221c978"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "84f86436773f3f34b1d7259b8b365a935bde818dfab5bd7563af6bf1e155d2cd"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "7edb2e2e7b95382d80878b716345e60426d14f2c6d9ae2337f8ce79ca614b6a0"
-    sha256 cellar: :any,                 arm64_linux:   "cd28d240df2b17fc6e65b52c2e615d72cc73c98fd368c74a996c12ac2d18791b"
-    sha256 cellar: :any,                 x86_64_linux:  "c8aa28828d5dd69de7fc078e3972d7835cc54c840e7c0d9fd37f7cef4afd2049"
+    manifest_sha256 "3268b07c8fea7354ae96f7d1abdff31d2a94cd44332ed50dd6239e9bea19ec1b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "57ca79228654a09653fb3c811480ea558ce1e592b1c3b532fd4d98f96bbbb219"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "711c6faa8c315517be6d580467b3befaecbef8d2a689ee127c8697a7858efe0a"
+    sha256 cellar: :any,                 arm64_linux:   "be28a37b792508c3e1d87ec8bf9708f4d96e7ae6764c62ed50228752b40a3ff7"
+    sha256 cellar: :any,                 x86_64_linux:  "1beaa801b5f562ad0311add72aece06ed1c9db949f05b1e47013e56e946be009"
   end
 
   depends_on "bun" => :build
@@ -20,7 +21,6 @@ class Icm < Formula
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "onnxruntime"
-  depends_on "openssl@3"
 
   deny_network_access!
 
