@@ -10,12 +10,11 @@ class Gritql < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "813f99e6a4a8969e4135948c466b99fae6b73ddfd681185f060c258ccf6a727f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "13d71a08405879b1c42a993c78e83d081466d0f2afa1c1d37b1d51ea5fb3b4d9"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "971dc949ec27962552d1e74faba0818e767531b6d1d04ea178837ef275c2433a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "6c2882d668b02b66423205a7bca0c9127db6ff1a972e408179a97177051dea93"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "50782edde61d78b81c49abdbcd2d2529c868c64575ca84a43817eaea13f71f88"
+    manifest_sha256 "3ace3f236f2eecf71ec611c8e77025e12ac0a23537eba15696ac4884e7899bf0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "9ea64060cb5d713b860840200b496b0e8b02bc3d945b71a3832086568af02bd0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "eefbdbcbccb900613ebf00a7e6cceef88504c57b09699ad841c2638f1024f2cd"
+    sha256 cellar: :any,                 arm64_linux:   "479b591012ecf0cccb86787d8a94834f0cd768c64693b284f0eb0e6390806d7d"
+    sha256 cellar: :any,                 x86_64_linux:  "a80401177dfe51dce0f4f4f8b844e03e8812d544d31d3e34955e6dcd5979226a"
   end
 
   depends_on "pkgconf" => :build
