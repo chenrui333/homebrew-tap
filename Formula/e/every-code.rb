@@ -9,10 +9,11 @@ class EveryCode < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "daebb5b46d55af9ceb0eabb1ce2ee4413902ddd24343e8314f545926ebad01e5"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "966fe89bdbb4aff2ab513d5cb26a3058540952daaf1f028239f760933227cf3d"
-    sha256 cellar: :any,                 arm64_linux:   "4631c6f6d06b905659e705decef9641b017478942913ddc93e362a20b8830b7a"
-    sha256 cellar: :any,                 x86_64_linux:  "eb7971732b16e6a002884cd220b66922ca74d9d18cfd9e0e920bb03d38ddd95c"
+    manifest_sha256 "7a7c25e16550bf0fa254f84849383a54f09df55022e161833c456fa70eb9458e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "5ecd109964d319d670446358ec0a1f5092b7eb5164e99d5e6fc137bdbff0fef9"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "6353dbecd9e2568c9d3b46c71c39160d504563a48416db29c977776b459253d3"
+    sha256 cellar: :any,                 arm64_linux:   "3f070b3ae6d14a5c6c120d69273346d4aca054209d009b7ea31c1b8614840405"
+    sha256 cellar: :any,                 x86_64_linux:  "fb90c63c688b10191e6b12032b4e20026f9495170b26d51702bc9e94a1869cb5"
   end
 
   depends_on "pkgconf" => :build
