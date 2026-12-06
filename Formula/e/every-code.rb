@@ -22,12 +22,8 @@ class EveryCode < Formula
     depends_on "openssl@4"
   end
 
-  # Use Rust bindings that support OpenSSL 4.
-  patch do
-    file "patches/every-code/0.6.196-openssl4.patch"
-    type :unofficial
-    resolves "https://github.com/rust-openssl/rust-openssl/pull/2591"
-  end
+  # Use Rust bindings that support OpenSSL 4 (rust-openssl/rust-openssl#2591).
+  patch :DATA
 
   deny_network_access!
 
@@ -65,3 +61,37 @@ class EveryCode < Formula
     assert_match "Not logged in", shell_output("#{bin}/every-code login status 2>&1", 1)
   end
 end
+
+__END__
+--- a/code-rs/Cargo.lock
++++ b/code-rs/Cargo.lock
+@@ -4473,15 +4473,14 @@
+
+ [[package]]
+ name = "openssl"
+-version = "0.10.74"
++version = "0.10.82"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "24ad14dd45412269e1a30f52ad8f0664f0f4f4a89ee8fe28c3b3527021ebb654"
++checksum = "4de8111e94a56adca7ebfe6c365b6d42f99deb69b74b6becacd4204e2f193aa2"
+ dependencies = [
+  "bitflags 2.10.0",
+  "cfg-if",
+  "foreign-types",
+  "libc",
+- "once_cell",
+  "openssl-macros",
+  "openssl-sys",
+ ]
+@@ -4514,9 +4513,9 @@
+
+ [[package]]
+ name = "openssl-sys"
+-version = "0.9.110"
++version = "0.9.118"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "0a9f0075ba3c21b09f8e8b2026584b1d18d49388648f2fbbf3c97ea8deced8e2"
++checksum = "19c413d6ec9ebaf5e1c829d355cb3e9f783778d700f135be0921d52fce3c60ae"
+ dependencies = [
+  "cc",
+  "libc",
