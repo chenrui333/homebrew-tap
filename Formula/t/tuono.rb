@@ -4,6 +4,7 @@ class Tuono < Formula
   url "https://github.com/tuono-labs/tuono/archive/refs/tags/v0.19.7.tar.gz"
   sha256 "e74a90396d220302a55b378913467f09b717f5157e12201d0da3d120cfcde08b"
   license "MIT"
+  revision 1
   head "https://github.com/tuono-labs/tuono.git", branch: "main"
 
   bottle do
@@ -19,7 +20,7 @@ class Tuono < Formula
   depends_on "rust" => :build
 
   on_linux do
-    depends_on "openssl@3"
+    depends_on "openssl@4"
   end
 
   deny_network_access!
