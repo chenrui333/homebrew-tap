@@ -4,6 +4,7 @@ class Icm < Formula
   url "https://github.com/rtk-ai/icm/archive/refs/tags/icm-v0.11.6.tar.gz"
   sha256 "23de5bf821352e88aca320657a4d9b0ee3f58d48dedf79e08ac814d8f2a364ee"
   license "Apache-2.0"
+  revision 1
   head "https://github.com/rtk-ai/icm.git", branch: "main"
 
   bottle do
@@ -20,7 +21,6 @@ class Icm < Formula
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "onnxruntime"
-  depends_on "openssl@3"
 
   deny_network_access!
 
