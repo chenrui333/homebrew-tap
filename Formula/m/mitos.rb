@@ -4,6 +4,7 @@ class Mitos < Formula
   url "https://github.com/mitos-editor/mitos/archive/refs/tags/v0.2.1.tar.gz"
   sha256 "e203cf8b37fef3a2ddb4fb3154dfabb111d5ae63d1c4679eec6a056e0b1e7839"
   license "MPL-2.0"
+  revision 1
   head "https://github.com/mitos-editor/mitos.git", branch: "main"
 
   bottle do
@@ -20,7 +21,6 @@ class Mitos < Formula
   uses_from_macos "curl"
 
   on_linux do
-    depends_on "openssl@3"
     depends_on "zlib-ng-compat"
   end
 
