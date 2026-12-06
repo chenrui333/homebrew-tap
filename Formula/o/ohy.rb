@@ -5,6 +5,7 @@ class Ohy < Formula
   version "0.0.0"
   sha256 "2a4d81d68f429cb30b070ed03f1cf02c38b2da4317d5fe91e29be37decc51734"
   license "MIT"
+  revision 1
 
   livecheck do
     skip "no tagged releases"
@@ -28,7 +29,7 @@ class Ohy < Formula
     depends_on "glib"
     depends_on "gtk+3"
     depends_on "libsoup"
-    depends_on "openssl@3"
+    depends_on "openssl@4"
     depends_on "webkitgtk"
   end
 
