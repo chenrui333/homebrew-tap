@@ -61,6 +61,19 @@ __END__
 diff --git a/Cargo.lock b/Cargo.lock
 --- a/Cargo.lock
 +++ b/Cargo.lock
+@@ -391,9 +391,9 @@
+ 
+ [[package]]
+ name = "curl-sys"
+-version = "0.4.82+curl-8.14.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c4d63638b5ec65f1a4ae945287b3fd035be4554bbaf211901159c9a2a74fb5be"
++version = "0.4.87+curl-8.19.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "61a460380f0ef783703dcbe909107f39c162adeac050d73c850055118b5b6327"
+ dependencies = [
+  "cc",
+  "libc",
 @@ -1153,15 +1153,14 @@
  
  [[package]]
