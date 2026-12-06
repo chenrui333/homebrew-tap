@@ -4,20 +4,22 @@ class Dvm < Formula
   url "https://github.com/justjavac/dvm/archive/refs/tags/v1.11.7.tar.gz"
   sha256 "c3e3954f4fb6053c9ff411bb6a76491e0505ca89ade98a7f49b314830b471300"
   license "MIT"
+  revision 1
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "6bbce9cd6111e1586bb52276d614bedd78b1c4dcf306f1a8e7870ec26ddf78b7"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "9cb7ea0874045da5387971e2af85881c59137aa56b0a98dbbdc8026138ebd9fa"
-    sha256 cellar: :any,                 arm64_linux:   "afc70045c168b44dad130c3b1e06d00ae364127a2ee1d21640f3b8125da85acf"
-    sha256 cellar: :any,                 x86_64_linux:  "7c28ccaee8475ab46ef80669913379fcf07ab3c7eaaa96ba62a2f9d12972eeb7"
+    manifest_sha256 "7d99781d7a71c51b820093d25d8d329e51ead19ee0f7e347f5e4f9ee320caa6d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c7afe0ae066f959e2962e42c0afd0bc2265493b47dcdf264272817198c3c9ddb"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "c3e912cb0ef40b846529ab7a1dbabf0a981c6af300d83bfcbb43b042f70e2c1f"
+    sha256 cellar: :any,                 arm64_linux:   "f72da4b03282735aaca61d54e7b51fd95c48b98a3ab6618cf781746179fd20ce"
+    sha256 cellar: :any,                 x86_64_linux:  "c33534393c1f26c9bf32debe05213c9f577001d22931fc2b95e1b8a6eee3af3b"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
   on_linux do
-    depends_on "openssl@3"
+    depends_on "openssl@4" => :build
   end
 
   deny_network_access!
@@ -27,6 +29,7 @@ class Dvm < Formula
   end
 
   def install
+    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@4") if OS.linux?
     system "cargo", "install", *std_cargo_args
 
     generate_completions_from_executable(bin/"dvm", "completions")
