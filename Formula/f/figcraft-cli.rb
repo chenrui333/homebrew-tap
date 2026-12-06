@@ -13,11 +13,11 @@ class FigcraftCli < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "7a6e2170ccd992bbd0e1d62830d861859666a2517935c02eb06c6daa55117fdd"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d9da238f90035c0b9f68b3d481882ee422d824b5c28e00a9111e661da7caa0ae"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a8a58f54131cd173994522cb99d18a23368d41873b0841159cbb12197eb6718d"
-    sha256 cellar: :any,                 arm64_linux:   "26f343c370d8029966bd2180472170ff316d22727c0df2f0d2864b7ce95540cd"
-    sha256 cellar: :any,                 x86_64_linux:  "157ac6065ae932bd552b1cccee9f897a603f3ffbca9bdf1f311a414a0394e174"
+    manifest_sha256 "94eb8db3beec885c41ca3ff623f530eada0af8c625d9950d2e2f98cc69b79a09"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f6773657aeacdd2965558b96b4dedae2b5fd2d15db58c6932b3072394975e37e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "4e15d5d56fb6320eff3fedcb7b69879f57c2c08144caba40d739b97a661d2419"
+    sha256 cellar: :any,                 arm64_linux:   "d25e6886efd6977568c8c81621443b014c325acfba27ddfb4feef0cb17bdb073"
+    sha256 cellar: :any,                 x86_64_linux:  "e3de88c023c1c5a94fe261ace4c19d85e35cea9da7fc40e31d0ddcdaa3da43ba"
   end
 
   depends_on "rust" => :build
