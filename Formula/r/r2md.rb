@@ -24,8 +24,14 @@ class R2md < Formula
 
   deny_network_access!
 
+  # Keep the native TLS bindings reproducible with OpenSSL 4.
+  patch do
+    file "patches/r2md/0.4.4-rust-openssl-lock.patch"
+    type :unofficial
+    resolves "https://github.com/rust-openssl/rust-openssl/pull/2711"
+  end
+
   def fetch
-    system "cargo", "update", "-p", "openssl", "--precise", "0.10.82"
     system "cargo", "fetch", *std_cargo_fetch_args
   end
 
