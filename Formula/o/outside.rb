@@ -1,10 +1,17 @@
 class Outside < Formula
   desc "Multi-purpose weather client for your terminal"
   homepage "https://github.com/BaconIsAVeg/outside"
-  url "https://github.com/BaconIsAVeg/outside/archive/refs/tags/v0.5.0.tar.gz"
-  sha256 "012cde0c824c044a15dd3a053b3a84c3d7aeb08f922215e50d70b0e426478de4"
   license "AGPL-3.0-or-later"
+  revision 1
   head "https://github.com/BaconIsAVeg/outside.git", branch: "main"
+
+  stable do
+    url "https://github.com/BaconIsAVeg/outside/archive/refs/tags/v0.5.0.tar.gz"
+    sha256 "012cde0c824c044a15dd3a053b3a84c3d7aeb08f922215e50d70b0e426478de4"
+
+    # Build the release with Rust bindings that support OpenSSL 4.
+    patch :DATA
+  end
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
@@ -17,11 +24,15 @@ class Outside < Formula
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  depends_on "openssl@3"
 
   uses_from_macos "curl"
 
+  on_macos do
+    depends_on "openssl@4" => :build
+  end
+
   on_linux do
+    depends_on "openssl@4"
     depends_on "zlib-ng-compat"
   end
 
@@ -32,9 +43,8 @@ class Outside < Formula
   end
 
   def install
-    inreplace "Cargo.toml", 'openssl = { version = "0.10", features = ["vendored"] }', 'openssl = "0.10"'
-
-    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@3")
+    ENV["OPENSSL_NO_VENDOR"] = "1"
+    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@4")
 
     system "cargo", "install", *std_cargo_args
   end
@@ -46,3 +56,40 @@ class Outside < Formula
     assert_match "TUI mode cannot be used with streaming mode", output
   end
 end
+
+__END__
+diff --git a/Cargo.lock b/Cargo.lock
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -1153,15 +1153,14 @@
+ 
+ [[package]]
+ name = "openssl"
+-version = "0.10.73"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "8505734d46c8ab1e19a1dce3aef597ad87dcb4c37e7188231769bd6bd51cebf8"
++version = "0.10.82"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "4de8111e94a56adca7ebfe6c365b6d42f99deb69b74b6becacd4204e2f193aa2"
+ dependencies = [
+  "bitflags 2.9.1",
+  "cfg-if",
+  "foreign-types",
+  "libc",
+- "once_cell",
+  "openssl-macros",
+  "openssl-sys",
+ ]
+@@ -1194,9 +1193,9 @@
+ 
+ [[package]]
+ name = "openssl-sys"
+-version = "0.9.109"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "90096e2e47630d78b7d1c20952dc621f957103f8bc2c8359ec81290d75238571"
++version = "0.9.118"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "19c413d6ec9ebaf5e1c829d355cb3e9f783778d700f135be0921d52fce3c60ae"
+ dependencies = [
+  "cc",
+  "libc",
