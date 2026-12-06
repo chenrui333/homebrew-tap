@@ -8,7 +8,3 @@ paths:
     ignore:
       # The same supported queue setting has the schema gap documented above.
       - '^unexpected key "queue" for "concurrency" section\.'
-  .github/workflows/first-bottle.yml:
-    ignore:
-      # Same supported queue setting as the serialized legacy publisher above.
-      - '^unexpected key "queue" for "concurrency" section\.'

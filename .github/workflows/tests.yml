@@ -269,11 +269,10 @@ jobs:
           exit 1
 
   label-pr:
-    needs: [tap-syntax, build-formula]
+    needs: build-formula
     if: >-
       success() &&
       github.event_name == 'pull_request' &&
-      !startsWith(github.event.pull_request.head.ref, 'automation/first-bottle/') &&
       github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     permissions:
@@ -318,30 +317,9 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.HOMEBREW_GITHUB_API_TOKEN }}
 
-      - name: Read base-branch routing policy
-        if: >-
-          env.skip_label == 'false' && env.has_bottle_json == 'true' &&
-          (needs.tap-syntax.outputs.added_formulae != '' || contains(github.event.pull_request.labels.*.name, 'CI-first-bottle'))
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          ref: ${{ github.event.pull_request.base.sha }}
-          persist-credentials: false
-          sparse-checkout: .github/scripts
-
-      - name: "Route PR #${{ github.event.pull_request.number }} at ${{ github.event.pull_request.head.sha }}"
-        id: route
-        if: >-
-          env.skip_label == 'false' && env.has_bottle_json == 'true' &&
-          (needs.tap-syntax.outputs.added_formulae != '' || contains(github.event.pull_request.labels.*.name, 'CI-first-bottle'))
-        env:
-          GH_TOKEN: ${{ secrets.HOMEBREW_GITHUB_API_TOKEN }}
-          PR: ${{ github.event.pull_request.number }}
-          HEAD: ${{ github.event.pull_request.head.sha }}
-        run: python3 .github/scripts/first-bottle.py route
-
       - name: Label the PR with 'pr-pull'
         if: >-
-          env.skip_label == 'false' && steps.route.outputs.source != 'true' &&
+          env.skip_label == 'false' &&
           (env.has_bottle_json == 'true' ||
            contains(github.event.pull_request.labels.*.name, 'CI-no-bottles'))
         run: |

@@ -102,7 +102,6 @@ jobs:
           draft="$(jq -r '.draft' <<< "$pr_data")"
           base_branch="$(jq -r '.base.ref' <<< "$pr_data")"
           head_repo="$(jq -r '.head.repo.full_name // empty' <<< "$pr_data")"
-          head_branch="$(jq -r '.head.ref' <<< "$pr_data")"
           head_sha="$(jq -r '.head.sha' <<< "$pr_data")"
 
           if [[ "$state" != open || "$draft" != false || "$base_branch" != main ||
@@ -117,18 +116,6 @@ jobs:
           fi
 
           labels="$(jq -r '[.labels[].name] | join("\n")' <<< "$pr_data")"
-          if [[ "$head_branch" == automation/first-bottle/* ]]; then
-            echo 'Generated metadata is for independent review, not automatic merge.'
-            exit 0
-          fi
-          if grep -Fxq CI-first-bottle <<< "$labels" && ! grep -Fxq pr-pull <<< "$labels"; then
-            {
-              echo "first_bottle=true"
-              echo "pr_number=$PR_NUMBER"
-              echo "head_sha=$head_sha"
-            } >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
           no_bottles=false
           if grep -Fxq 'CI-no-bottles' <<< "$labels"; then
             no_bottles=true
@@ -180,40 +167,6 @@ jobs:
             echo "pr_number=$PR_NUMBER"
             echo "no_bottles=$no_bottles"
           } >> "$GITHUB_OUTPUT"
-
-      - name: Read trusted source merge policy
-        if: steps.validate.outputs.first_bottle == 'true' && github.ref == 'refs/heads/main'
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          ref: ${{ github.workflow_sha }}
-          persist-credentials: false
-          sparse-checkout: .github/scripts
-
-      - name: Qualify exact source and prepare immutable publication intent
-        id: intake
-        if: steps.validate.outputs.first_bottle == 'true' && github.ref == 'refs/heads/main'
-        env:
-          PR: ${{ steps.validate.outputs.pr_number }}
-          HEAD: ${{ steps.validate.outputs.head_sha }}
-        run: python3 .github/scripts/first-bottle.py prepare
-
-      - name: Seal controller receipt for this source PR
-        id: receipt
-        if: steps.intake.outputs.qualified == 'true'
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: first-bottle-intent-${{ github.run_id }}-${{ github.run_attempt }}-${{ steps.validate.outputs.pr_number }}
-          path: ${{ runner.temp }}/receipt.json
-          if-no-files-found: error
-          retention-days: 90
-
-      - name: Recheck the source head and request its normal merge
-        if: steps.intake.outputs.qualified == 'true'
-        env:
-          PR: ${{ steps.validate.outputs.pr_number }}
-          INTENT_ID: ${{ steps.receipt.outputs.artifact-id }}
-          INTENT_DIGEST: ${{ steps.receipt.outputs.artifact-digest }}
-        run: python3 .github/scripts/first-bottle.py merge
 
       - name: Wait for successful checks on the published head
         if: steps.validate.outputs.eligible == 'true'
@@ -268,12 +221,13 @@ jobs:
           echo "Timed out waiting for checks on the published PR head."
           exit 1
 
-      - name: Verify anonymous access to first-publish bottles
+      - name: Verify uploaded first-publish manifest with registry credentials
         id: bottle-access
         if: steps.validate.outputs.eligible == 'true'
         env:
           EXPECTED_HEAD_SHA: ${{ steps.validate.outputs.head_sha }}
           PR_NUMBER: ${{ steps.validate.outputs.pr_number }}
+          NO_BOTTLES: ${{ steps.validate.outputs.no_bottles }}
         shell: bash
         run: |
           set -euo pipefail
@@ -283,6 +237,12 @@ jobs:
             echo "available=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
+
+          if [[ "$NO_BOTTLES" == true ]]; then
+            echo "::warning::A new formula must publish bottles; leaving the PR open."
+            exit 0
+          fi
+          echo "new_formula=true" >> "$GITHUB_OUTPUT"
 
           file="$(jq -er '.[0].filename' <<< "$files")"
           if [[ ! "$file" =~ ^Formula/([a-z0-9]/)?[a-z0-9][a-z0-9+_.-]*(@[a-z0-9][a-z0-9+_.-]*)?\.rb$ ]]; then
@@ -301,21 +261,29 @@ jobs:
           name="${file##*/}"
           name="${name%.rb}"
           package="chenrui333/tap/${name//@//}"
-          if ! token="$(curl --disable --fail --silent --show-error --max-time 20 --get \
+          # The publisher and merge controller already use this package-capable credential.
+          # Authenticate only to GHCR; never put credentials in command arguments or logs.
+          # Anonymous availability is a separate, batched maintainer operation.
+          if [[ ! "$GITHUB_REPOSITORY_OWNER" =~ ^[a-zA-Z0-9-]+$ || ! "$GH_TOKEN" =~ ^[a-zA-Z0-9_]+$ ]]; then
+            echo "::warning::Missing or unsupported registry credential; leaving the PR open."
+            exit 0
+          fi
+          if ! token="$(printf 'user = "%s:%s"\n' "$GITHUB_REPOSITORY_OWNER" "$GH_TOKEN" | \
+              curl --disable --config - --fail --silent --show-error --max-time 20 --get \
               --data-urlencode service=ghcr.io --data-urlencode "scope=repository:$package:pull" \
-              https://ghcr.io/token | jq -er '.token | select(type == "string" and length > 0)')"; then
-            echo "::warning::GHCR did not grant anonymous pull access to $package; leaving the PR open."
+              https://ghcr.io/token | jq -er '.token | select(type == "string" and test("^[A-Za-z0-9._~+/=-]+$"))')"; then
+            echo "::warning::GHCR did not grant authenticated pull access to $package; leaving the PR open."
             exit 0
           fi
 
           manifest="$(mktemp)"
           trap 'rm -f "$manifest"' EXIT
-          if ! curl --disable --fail --silent --show-error --max-time 20 \
-              -H "Authorization: Bearer $token" \
+          if ! printf 'header = "Authorization: Bearer %s"\n' "$token" | \
+              curl --disable --config - --fail --silent --show-error --max-time 20 \
               -H 'Accept: application/vnd.oci.image.index.v1+json, application/vnd.docker.distribution.manifest.list.v2+json' \
               -o "$manifest" "https://ghcr.io/v2/$package/manifests/sha256:$digest" ||
              [[ "$(sha256sum "$manifest" | cut -d ' ' -f 1)" != "$digest" ]]; then
-            echo "::warning::Exact bottle manifest is not accessible anonymously for $package; leaving the PR open."
+            echo "::warning::Exact uploaded bottle manifest could not be verified with registry credentials for $package; leaving the PR open."
             exit 0
           fi
 
@@ -326,6 +294,7 @@ jobs:
         env:
           EXPECTED_HEAD_SHA: ${{ steps.validate.outputs.head_sha }}
           PR_NUMBER: ${{ steps.validate.outputs.pr_number }}
+          NEW_FORMULA: ${{ steps.bottle-access.outputs.new_formula }}
         shell: bash
         run: |
           set -euo pipefail
@@ -355,6 +324,7 @@ jobs:
              grep -Fxq 'in progress' <<< "$labels" ||
              ! grep -Fxq 'pr-pull' <<< "$labels" ||
              ! grep -Fxq 'CI-no-fail-fast' <<< "$labels" ||
+             { [[ "$NEW_FORMULA" == true && "$no_bottles" == true ]]; } ||
              { [[ "$no_bottles" != true ]] &&
                { [[ "$published" != true ]] ||
                  ! grep -Fxq 'CI-published-bottle-commits' <<< "$labels"; }; }; then
@@ -421,7 +391,8 @@ jobs:
                { ! grep -Fxq 'CI-no-bottles' <<< "$labels" &&
                  ! grep -Fxq 'CI-published-bottle-commits' <<< "$labels"; } ||
                ! grep -Fxq 'CI-no-fail-fast' <<< "$labels" ||
-               grep -Fxq 'in progress' <<< "$labels"; then
+               grep -Fxq 'in progress' <<< "$labels" ||
+               { [[ "$NEW_FORMULA" == true ]] && grep -Fxq 'CI-no-bottles' <<< "$labels"; }; then
               echo "PR #$PR_NUMBER became ineligible during the merge retry; leaving it open."
               exit 0
             fi
