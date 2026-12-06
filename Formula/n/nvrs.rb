@@ -10,11 +10,11 @@ class Nvrs < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "10669ba00e469a617a2eb9bed8b55fa698fb696979eba8258528960a575e0dcc"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "8a9b0ae387fe16feadc37b86a4f51f2e3d53d62b0b8cd5e44116bfb1aadd4d7c"
-    sha256 cellar: :any,                 arm64_linux:   "fa06df1587dafd7f80af1c99fac5b76b230240f3da2293387afb1a50a48c3d68"
-    sha256 cellar: :any,                 x86_64_linux:  "bf87b31c929a1104344a65fabfc3e17a4e0d91e514b0213e82b7a37565476bef"
+    manifest_sha256 "c7126eae50953e703073168ba28a4967bc1e5883e6cf87eb5f98891a03ebe979"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "52c13f253a764fa228dde4b622853cc98d82c65ee3b3e2d505815f6822899f9f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "57dd702253071fbfd17b8122983c39abf507af6293669d3e60085ad498b61857"
+    sha256 cellar: :any,                 arm64_linux:   "1358aad7942992937350763aa243ae2629a39c45f86f6a758f71ebff6b686951"
+    sha256 cellar: :any,                 x86_64_linux:  "df8ba24140ed27338969e3cd6a3c083c89f421e1576bde7bc5c05236023a78f1"
   end
 
   depends_on "pkgconf" => :build
