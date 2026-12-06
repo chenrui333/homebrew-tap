@@ -10,11 +10,11 @@ class Ccboard < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d9292ebe1226c247a08ab798c9d2b82457f11144f294e8a63da0ede49ad21256"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "1b35061671cadd88fd5a3bc2a34532dd14c465cda95d76de9d49c62c38a44f4b"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "411368b3eb70e83cd163f2bc9712ed9487ea29784c811fccbc1ef74051c328c6"
-    sha256 cellar: :any,                 arm64_linux:   "fc97cfb19dd40f177f0619e8098646531101c198db02b14c9880f34360821f26"
-    sha256 cellar: :any,                 x86_64_linux:  "5539a86e7f65ff82bf4c88e5debcda4167aac524311a379db6696aaa9c8dc1c5"
+    manifest_sha256 "96de24d4899feb0eb123ec653d32966ee9ad0d1c6486ec95b386e7d9a3f8dca4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f0754d0d2bbdbe70ce536f92701b46266133cbc4a0c40010ae07e6a348595f15"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "1525a89bb2eca2a52516b72070683adafb4d707614ae5e1b87c16f8756e00a09"
+    sha256 cellar: :any,                 arm64_linux:   "70ceab544ce824375ce78cabf763c1a22cfe1ae8c0e72d51649a241b416c49c3"
+    sha256 cellar: :any,                 x86_64_linux:  "42784db72e4261731699b792e6c2f275110e571c7ca7e4498a21e6794449c7bb"
   end
 
   depends_on "pkgconf" => :build
