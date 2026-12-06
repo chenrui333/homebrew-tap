@@ -282,23 +282,22 @@ brew style <formula>
 
 ## Merge Path
 
-- For new single-added bottle-free same-repo formula PRs only, use [source-first intake](docs/tap-maintenance.md#source-first-intake-and-recovery): merge the qualified source through the controller before upload, then publish against the immutable merge receipt and review the metadata PR independently. Never manually merge an unqualified source, fabricate a published status, or override explicit holds. Generated `automation/first-bottle/` metadata PRs are reviewed exceptions, never inputs to legacy auto-publish/merge.
-- Outside that lane, any formula PR that is not labeled `CI-syntax-only` MUST go through the `pr-pull` process.
-  - This includes new formulae on the legacy route, version bumps, revision rebuilds, and formula fixes that should produce or refresh bottles.
+- Every new formula PR MUST go through the `pr-pull` process. Never use `CI-syntax-only` or `CI-no-bottles` for new formulae. Existing formula PRs that are not labeled `CI-syntax-only` also MUST go through `pr-pull`.
+  - This includes new formulae, version bumps, revision rebuilds, and formula fixes that should produce or refresh bottles.
   - After checks pass, wait for the test workflow to add `pr-pull`, then let the publishing workflow add the bottle commit to the PR branch. Do not merge bottle-producing PRs before that bottle commit lands and its CI reruns; afterward, merge through the repository's normal merge policy.
   - Formula PRs explicitly labeled `CI-no-bottles` still require `pr-pull` and all required checks on the current head, but the publishing workflow skips bottle commits and the formula-merge workflow can merge once those checks pass. Use this only when the formula already has the required bottle metadata or the change intentionally does not require a bottle refresh.
 - Never force-push `main` to `main`.
   - `git push --force-with-lease` is only for PR head branches that you explicitly verified are not `main`.
   - When updating `main`, use a normal `git push origin main`.
   - If local `main` and `origin/main` diverge, run `git pull --rebase origin main`, resolve conflicts locally, and then push normally.
-- Outside reviewed source-first metadata PRs, manual merges are acceptable only for PRs explicitly labeled `CI-syntax-only`, meaning CI should run syntax checks only and no bottle-producing build should occur. `CI-no-bottles` PRs merge through the automated formula-merge workflow, not manually.
-- Outside source-first intake (or after its immutable artifacts expire), if a new formula lands on `main` without a `bottle do` block, open a one-formula follow-up PR that only adds or increments `revision` to force a fresh bottle build, and wait for its published bottle commit before merging it through the repository's normal merge policy.
+- Manual merges of formula changes are acceptable only for **existing** formula PRs explicitly labeled `CI-syntax-only`, meaning CI should run syntax checks only and no bottle-producing build should occur. `CI-no-bottles` PRs merge through the automated formula-merge workflow, not manually.
+- If a new formula lands on `main` without a `bottle do` block, open a one-formula follow-up PR that only adds or increments `revision` to force a fresh bottle build, and wait for its published bottle commit before merging it through the repository's normal merge policy.
 
 ### Publish and CI Recovery
 
 - The published-bottle head is tracked by the `homebrew-tap/published-bottle-head` commit status. Do not post marker comments or approvals to record it.
 - For exact published-head review before merge, opt in with `CI-hold-published-head` before the publisher's pre-push admission. Source qualification and bottle upload remain unchanged; the publisher adds `in progress` only after verifying the pushed or recovered bottle head, before recording published success.
-  - Remove both `CI-hold-published-head` and `in progress` only after current-head CI, final-HEAD review, and anonymous exact bottle-byte verification pass.
+  - Remove both `CI-hold-published-head` and `in progress` only after current-head CI, final-HEAD review, and exact bottle verification pass. Existing formula updates retain anonymous verification; new formulae may use authenticated verification while their package is private.
   - This is not a source-qualification or approval bypass. Ordinary PRs and `CI-no-bottles` no-ops keep their existing routes.
 - PR titles must not contain `$`, backtick or `;` (publish rejects them); rename the PR and re-dispatch publish.
 - Never close and reopen a PR to retrigger CI: closing deletes the head branch, and restoring it means recreating the ref.
@@ -360,7 +359,7 @@ For formula patch PR triage, follow this exact sequence:
    pr="$(gh pr view --json number -q .number)"
    gh pr edit "$pr" --add-label CI-no-fail-fast
    ```
-6. For source-first intake follow the Merge Path above, including independent metadata review. Otherwise, for any formula PR not labeled `CI-syntax-only`, stop after the branch is green and labeled correctly, then wait for `publish.yml` to add the bottle commit to the PR branch and for CI to rerun against that head before merging through the repository's normal merge policy.
+6. For any formula PR not labeled `CI-syntax-only`, stop after the branch is green and labeled correctly, then wait for `publish.yml` to add the bottle commit to the PR branch and for CI to rerun against that head before merging through the repository's normal merge policy.
    - Do NOT merge a bottle-producing formula PR before its bottle commit lands.
    - If the goal is to regenerate missing bottles for a merged formula, open a one-formula `revision` follow-up PR and wait for its published bottle commit before merging it through the repository's normal merge policy.
 7. If triaging many open PRs, dedupe only version-bump PRs for the same formula by keeping only the latest one.
@@ -423,7 +422,7 @@ You MUST verify all items before submitting:
 - Never commit formula or cask changes directly to `main`; always use a PR branch
 - Keep diffs minimal and focused
 - Provide only essential context in PR description
-- Outside source-first intake, for any formula PR not labeled `CI-syntax-only`, use the `pr-pull` path so the publishing workflow adds the bottle commit to the PR branch before final integration through the repository's normal merge policy.
+- For any formula PR not labeled `CI-syntax-only`, use the `pr-pull` path so the publishing workflow adds the bottle commit to the PR branch before final integration through the repository's normal merge policy. New formulae must publish before merging; private GHCR packages may remain private until an authorized batch visibility operation.
 
 ### MUST NOT
 
@@ -432,7 +431,7 @@ You MUST verify all items before submitting:
 - Include large logs or verbose output in PR body
 - Add non-Homebrew usage caveats in PR body
 - Include unrelated refactors or cleanups
-- Except for the qualified source-first controller, do not merge bottle-producing formula PRs with `gh pr merge` before the published bottle commit lands and its CI reruns.
+- Do not merge bottle-producing formula PRs with `gh pr merge` before the published bottle commit lands and its CI reruns.
 
 ## PR Description Template
 

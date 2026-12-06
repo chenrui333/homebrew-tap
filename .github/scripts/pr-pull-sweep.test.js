@@ -365,16 +365,3 @@ for (const [path, title] of Object.entries(DISPATCH_TITLE)) {
       `github.event_name == 'workflow_dispatch' && format('${title} #{0}', inputs.pr_number) || ''`)
   })
 }
-
-test("completed sweeps visit every deferred intake regardless of timer cadence", () => {
-  const numbers = Array.from({length: 15}, (_, i) => i+1)
-  let cursor = 0
-  const visited = []
-  for (const _tick of ["09:13", "09:43", "10:13"]) {
-    const window = require("./pr-pull-sweep").sourceWindow(numbers, cursor)
-    visited.push(...window)
-    cursor = window.at(-1)
-  }
-  assert.deepEqual(visited, numbers)
-  assert.deepEqual(require("./pr-pull-sweep").sourceWindow(numbers, cursor), numbers.slice(0,5))
-})

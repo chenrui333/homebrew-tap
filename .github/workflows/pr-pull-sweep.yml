@@ -54,30 +54,14 @@ jobs:
           persist-credentials: false
           sparse-checkout: .github/scripts
 
-      # Cursor is scheduling advice, never merge evidence. Keep it in the main-ref cache;
-      # only a completed sweep with more candidates than its budget saves a new value.
-      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ${{ runner.temp }}/first-bottle-cursor
-          key: first-bottle-cursor-v1-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: first-bottle-cursor-v1-
-
       - name: Re-dispatch or rerun what a dropped event left stalled
-        id: sweep
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
         env:
-          GH_TOKEN: ${{ github.token }}
           DRY_RUN: ${{ inputs.dry_run }}
         with:
           script: |
             const { sweep } = require('./.github/scripts/pr-pull-sweep.js')
-            const fs = require('node:fs')
-            const file = require('node:path').join(process.env.RUNNER_TEMP, 'first-bottle-cursor')
-            const cursor = fs.existsSync(file) ? Number(fs.readFileSync(file, 'utf8')) : 0
-            const results = await sweep({ github, context, core }, { dryRun: process.env.DRY_RUN === 'true',
-              cursor: Number.isSafeInteger(cursor) ? cursor : 0,
-              advance: n => { fs.writeFileSync(file, String(n)); core.setOutput('moved', 'true') },
-            })
+            const results = await sweep({ github, context, core }, { dryRun: process.env.DRY_RUN === 'true' })
             const stalled = results.filter(({ action }) => action !== 'none')
             if (stalled.length) {
               await core.summary.addHeading('Stalled pr-pull PRs', 2).addTable([
@@ -85,9 +69,3 @@ jobs:
                 ...stalled.map(({ number, action, workflow, reason }) => [`#${number}`, workflow || action, reason]),
               ]).write()
             }
-
-      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        if: steps.sweep.outputs.moved == 'true'
-        with:
-          path: ${{ runner.temp }}/first-bottle-cursor
-          key: first-bottle-cursor-v1-${{ github.run_id }}-${{ github.run_attempt }}

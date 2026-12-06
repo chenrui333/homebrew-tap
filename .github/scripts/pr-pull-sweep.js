@@ -29,10 +29,9 @@ const attention = reason => ({ action: "attention", reason })
 // Decides what a pr-pull PR needs from the runs on its head and the manual dispatches already made for it.
 // A dropped event leaves no run behind, so only a head no attempt has judged is re-dispatched, and only once:
 // the dispatch itself becomes the attempt the next sweep sees.
-function classify({ pull, repository, published, runs, dispatches, now, sourceRecheck }) {
+function classify({ pull, repository, published, runs, dispatches, now }) {
   const labels = new Set(pull.labels.map(label => label.name))
-  const sourceFirst = labels.has("CI-first-bottle") && !labels.has("pr-pull")
-  if ((!labels.has("pr-pull") && !sourceFirst) || labels.has("in progress") || pull.draft || pull.base.ref !== "main" ||
+  if (!labels.has("pr-pull") || labels.has("in progress") || pull.draft || pull.base.ref !== "main" ||
       pull.head.repo?.full_name !== repository || pull.user?.type === "Bot") {
     return none("not eligible for publication")
   }
@@ -51,7 +50,7 @@ function classify({ pull, repository, published, runs, dispatches, now, sourceRe
   }
   if (now - Date.parse(tests.updated_at) < GRACE_MS) return none("CI finished recently")
 
-  const workflow = sourceFirst || bottled || labels.has("CI-no-bottles") ? MERGE : PUBLISH
+  const workflow = bottled || labels.has("CI-no-bottles") ? MERGE : PUBLISH
   const retries = dispatches.filter(run => run.path === workflow &&
     run.display_title === `${DISPATCH_TITLE[workflow]} #${pull.number}` && run.created_at >= tests.created_at)
   // formula-merge runs on every PR event and succeeds when it declines, so only a live one is evidence.
@@ -61,8 +60,7 @@ function classify({ pull, repository, published, runs, dispatches, now, sourceRe
   // Neither workflow acts on a head whose CI has not finished: publish rejects it before changing
   // anything. An attempt that ended before then is not evidence about the green head.
   const premature = started.filter(run => !active(run) && run.updated_at < tests.updated_at)
-  const attempts = started.filter(run => !premature.includes(run) &&
-    !(sourceFirst && sourceRecheck && run.conclusion === 'success' && retries.length < 3))
+  const attempts = started.filter(run => !premature.includes(run))
   if (attempts.some(active)) return none(`${DISPATCH_TITLE[workflow]} is queued or running`)
   if (!attempts.length) {
     if (workflow === MERGE) {
@@ -84,13 +82,7 @@ async function publishedHead(github, repo, ref) {
     status.creator?.login === "github-actions[bot]")?.state === "success"
 }
 
-function sourceWindow(numbers, cursor) {
-  if (numbers.length <= MAX_DISPATCHES) return numbers
-  const start = numbers.findIndex(n => n > cursor)
-  return Array.from({length: MAX_DISPATCHES}, (_, i) => numbers[(Math.max(0,start) + i) % numbers.length])
-}
-
-async function sweep(tools, { now = Date.now(), dryRun = false, cursor = 0, advance } = {}) {
+async function sweep(tools, { now = Date.now(), dryRun = false } = {}) {
   const { github, context, core } = tools
   const repo = context.repo
   const repository = `${repo.owner}/${repo.repo}`
@@ -98,7 +90,7 @@ async function sweep(tools, { now = Date.now(), dryRun = false, cursor = 0, adva
     .sort((a, b) => a.number - b.number)
 
   const candidates = []
-  for (const pull of pulls.filter(pull => pull.labels.some(label => ["pr-pull", "CI-first-bottle"].includes(label.name)))) {
+  for (const pull of pulls.filter(pull => pull.labels.some(label => label.name === "pr-pull"))) {
     const runs = await github.paginate(github.rest.actions.listWorkflowRunsForRepo, {
       ...repo, head_sha: pull.head.sha, per_page: 100,
     })
@@ -119,30 +111,8 @@ async function sweep(tools, { now = Date.now(), dryRun = false, cursor = 0, adva
 
   const results = []
   let dispatched = 0
-  const sources = candidates.filter(({pull}) => pull.labels.some(({name}) => name === "CI-first-bottle"))
-  const window = sourceWindow(sources.map(({pull}) => pull.number), cursor)
-  const recheckWindow = new Set(window)
   for (const { pull, runs, published } of candidates) {
-    // A deferred successful dispatch has no receipt. Wake it only when the controller's live
-    // checks/review predicates pass, including withdrawal/dismissal or a non-test check clearing.
-    let sourceRecheck = false
-    if (recheckWindow.has(pull.number) &&
-        !pull.draft && !pull.labels.some(({name}) => ["in progress", "CI-hold-published-head", "pr-pull"].includes(name))) {
-      const tests = headTests(pull, runs)
-      const previous = dispatches.filter(r => tests && r.created_at >= tests.created_at && r.path === MERGE &&
-        r.display_title === `brew formula-merge #${pull.number}`)
-      const last = newest(previous)
-      if (last?.conclusion === "success" && previous.length < 3 && now - Date.parse(last.updated_at) >= GRACE_MS) {
-        const {data} = await github.rest.actions.listWorkflowRunArtifacts({...repo, run_id: last.id, per_page: 1})
-        if (data.total_count === 0) {
-          const {execFileSync} = require("node:child_process")
-          sourceRecheck = execFileSync("python3", [require("node:path").join(__dirname, "first-bottle.py"), "ready"], {
-            env: {...process.env, PR: String(pull.number)}, encoding: "utf8", timeout: 30000,
-          }).trim() === "true"
-        }
-      }
-    }
-    const result = classify({ pull, repository, published, runs, dispatches, now, sourceRecheck })
+    const result = classify({ pull, repository, published, runs, dispatches, now })
     results.push({ number: pull.number, ...result })
     const line = `#${pull.number}: ${result.reason}`
     if (result.action === "attention") core.warning(line)
@@ -183,8 +153,7 @@ async function sweep(tools, { now = Date.now(), dryRun = false, cursor = 0, adva
       reason: `attempt ${tests.run_attempt} of CI run ${tests.id} never acquired a runner for: ${decision.starved.join(", ")}`,
     })
   }
-  if (!dryRun && sources.length > MAX_DISPATCHES && advance) advance(window.at(-1))
   return results
 }
 
-module.exports = { DISPATCH_TITLE, GRACE_MS, classify, sourceWindow, sweep }
+module.exports = { DISPATCH_TITLE, GRACE_MS, classify, sweep }
