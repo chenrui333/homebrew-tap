@@ -4,6 +4,7 @@ class Vento < Formula
   url "https://github.com/kyotalab/vento/archive/refs/tags/v0.3.0.tar.gz"
   sha256 "493ca4d72c756ecc0773cfc2fca1731b03d4a3781107b2e32c2586c5c3600488"
   license "MIT"
+  revision 1
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
@@ -16,11 +17,14 @@ class Vento < Formula
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  # Build the release with Rust bindings that support OpenSSL 4.
+  patch :DATA
 
   deny_network_access!
 
@@ -39,3 +43,21 @@ class Vento < Formula
     assert_match "Error: Failed to load default application configuration", output
   end
 end
+
+__END__
+diff --git a/Cargo.lock b/Cargo.lock
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -1114,9 +1114,9 @@
+ 
+ [[package]]
+ name = "openssl-sys"
+-version = "0.9.109"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "90096e2e47630d78b7d1c20952dc621f957103f8bc2c8359ec81290d75238571"
++version = "0.9.118"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "19c413d6ec9ebaf5e1c829d355cb3e9f783778d700f135be0921d52fce3c60ae"
+ dependencies = [
+  "cc",
+  "libc",
