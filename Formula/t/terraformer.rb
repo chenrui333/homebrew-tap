@@ -1,8 +1,8 @@
 class Terraformer < Formula
   desc "CLI tool to generate terraform files from existing infrastructure"
   homepage "https://github.com/chenrui333/terraformer"
-  url "https://github.com/chenrui333/terraformer/archive/refs/tags/v0.13.17.tar.gz"
-  sha256 "ca5e610581ddf258fa8a4aa5602072a903444e7a15813bec988a2b1cb82a4ed2"
+  url "https://github.com/chenrui333/terraformer/archive/refs/tags/v0.13.18.tar.gz"
+  sha256 "e29e71db138237c8f1da25218dffeb2d7664996a380ed6a488f90d07cfd55308"
   license "Apache-2.0"
   head "https://github.com/chenrui333/terraformer.git", branch: "main"
 
@@ -13,11 +13,11 @@ class Terraformer < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "c062f6f4729ca632df968e46c7a2bd03fcc59b77702d1dae9b832e5e4c221ca2"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "269b2b172bcc86772f381735c04e2789b6b927f5b18cc6fc99d6eb997f048ab4"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "269b2b172bcc86772f381735c04e2789b6b927f5b18cc6fc99d6eb997f048ab4"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "dc205bc0892faca63d963bdca901b9bb59b75b29c26ec2f8e11296ce0cf02e10"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "2ed678114d43fbd658be76b96811a0e6db156f74d039fdf84c7d72e7a04fbe3d"
+    manifest_sha256 "c5bd6d1b89ec58e3121bbb0a32c14c647e5fdc77af65bd9c01174d42a1ed14c5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "928ddabc294287cdaed03cdd26cb14217b6c7ed3dc91f1e130be5b64a0761f70"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "928ddabc294287cdaed03cdd26cb14217b6c7ed3dc91f1e130be5b64a0761f70"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "f9fbba7d46faca678cdb49eb2e7a063ed5070b8102a12be9aa1fee99edf4f551"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "b72ef3c56b72ee60b00191dd9455ac0730296f20a55378683e424a0448d2bbe3"
   end
 
   depends_on "go" => :build
