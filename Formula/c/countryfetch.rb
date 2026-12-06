@@ -1,10 +1,29 @@
 class Countryfetch < Formula
   desc "Neofetch-like tool for fetching information about your country"
   homepage "https://github.com/nik-rev/countryfetch"
-  url "https://github.com/nik-rev/countryfetch/archive/refs/tags/v0.2.0.tar.gz"
-  sha256 "a41f2108ab81af92a4a5550f87409fd0291c710b640fb8edea06392f8b669c4e"
   license any_of: ["Apache-2.0", "MIT"]
+  revision 1
   head "https://github.com/nik-rev/countryfetch.git", branch: "main"
+
+  stable do
+    url "https://github.com/nik-rev/countryfetch/archive/refs/tags/v0.2.0.tar.gz"
+    sha256 "a41f2108ab81af92a4a5550f87409fd0291c710b640fb8edea06392f8b669c4e"
+
+    on_macos do
+      depends_on "openssl@4" => :build
+    end
+
+    on_linux do
+      depends_on "openssl@4"
+    end
+
+    # Use Rust bindings that support OpenSSL 4.
+    patch do
+      file "patches/countryfetch/0.2.0-openssl4.patch"
+      type :unofficial
+      resolves "https://github.com/rust-openssl/rust-openssl/pull/2591"
+    end
+  end
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
@@ -17,7 +36,6 @@ class Countryfetch < Formula
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  depends_on "openssl@3"
 
   deny_network_access!
 
@@ -26,11 +44,13 @@ class Countryfetch < Formula
   end
 
   def install
-    inreplace "Cargo.toml", 'openssl = { version = "0.10", features = ["vendored"] }', 'openssl = "0.10"'
+    if build.stable?
+      inreplace "Cargo.toml", 'openssl = { version = "0.10", features = ["vendored"] }', 'openssl = "0.10"'
 
-    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@3")
-    ENV["OPENSSL_NO_VENDOR"] = "1"
-    ENV.prepend_path "PKG_CONFIG_PATH", formula_opt_lib("openssl@3")/"pkgconfig"
+      ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@4")
+      ENV["OPENSSL_NO_VENDOR"] = "1"
+      ENV.prepend_path "PKG_CONFIG_PATH", formula_opt_lib("openssl@4")/"pkgconfig"
+    end
 
     system "cargo", "install", *std_cargo_args
   end
