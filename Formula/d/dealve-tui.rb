@@ -4,7 +4,7 @@ class DealveTui < Formula
   url "https://github.com/kurama/dealve-tui/archive/refs/tags/v1.0.2.tar.gz"
   sha256 "b7361e77437307ba967eba74afbdb771712160e5980b5f6d5dfb2deb624f2ad7"
   license any_of: ["MIT", "Apache-2.0"]
-  revision 1
+  revision 2
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
@@ -17,7 +17,17 @@ class DealveTui < Formula
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  depends_on "openssl@3"
+
+  on_linux do
+    depends_on "openssl@4"
+  end
+
+  # Use Rust bindings that support OpenSSL 4.
+  patch do
+    file "patches/dealve-tui/1.0.2-openssl4.patch"
+    type :unofficial
+    resolves "https://github.com/rust-openssl/rust-openssl/pull/2591"
+  end
 
   deny_network_access!
 
@@ -26,11 +36,7 @@ class DealveTui < Formula
   end
 
   def install
-    openssl = Formula["openssl@3"]
-    ENV["OPENSSL_DIR"] = openssl.opt_prefix
-    ENV["OPENSSL_LIB_DIR"] = openssl.opt_lib
-    ENV["OPENSSL_INCLUDE_DIR"] = openssl.opt_include
-    ENV.prepend_path "PKG_CONFIG_PATH", openssl.opt_lib/"pkgconfig"
+    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@4") if OS.linux?
     system "cargo", "install", "--bin", "dealve", *std_cargo_args(path: "tui")
   end
 
