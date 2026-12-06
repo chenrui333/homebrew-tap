@@ -4,21 +4,22 @@ class Steamfetch < Formula
   url "https://github.com/unhappychoice/steamfetch/archive/refs/tags/v0.5.8.tar.gz"
   sha256 "891fddcbd0542c628d40d68c03f2b1e9604d73de9df91d010de6a8e195088e53"
   license "ISC"
+  revision 1
   head "https://github.com/unhappychoice/steamfetch.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any, arm64_tahoe:   "39168919f1dd93fa7d543e9d3b3a99b2f0db944f2f6f585323fdbb42d8f7db9b"
-    sha256 cellar: :any, arm64_sequoia: "974236551990c56188b775f066601ae5740a3df67919a5eb8d1d01a45acc8977"
-    sha256 cellar: :any, arm64_linux:   "d5c39fe2bd6274013181e63a1ea8eedd566bf05afa5882728e323dd0d3c10d9a"
-    sha256 cellar: :any, x86_64_linux:  "72a99fd3c19d4412f622fa5c0011e4ebdea06d49f18a7dcae5301e2737d18777"
+    manifest_sha256 "36be0b868d295b858c11e094c3764bc569b42e96b90d5c60a1afa49f94e3d04f"
+    sha256 cellar: :any, arm64_tahoe:   "c07d93a6fa6c21c95927bba1b43b939ffb26ede7c8ca2c20fdd2e7fdff788472"
+    sha256 cellar: :any, arm64_sequoia: "e602fad79b38c16793e7104adff070dc930548e51fb19b04938ba33086ac121c"
+    sha256 cellar: :any, arm64_linux:   "d8ad968a3c61c995762f6adb17757bf5baa0c0f279164a58d91eaab1596bb561"
+    sha256 cellar: :any, x86_64_linux:  "6508a8b6846eef8e882dd9a4a9d60098687d33e7073c86fb864bc1aa7b65b1ee"
   end
 
   depends_on "rust" => :build
 
   on_linux do
     depends_on "pkgconf" => :build
-    depends_on "openssl@3"
   end
 
   deny_network_access!
