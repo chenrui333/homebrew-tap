@@ -5,6 +5,7 @@ class Termide < Formula
       tag:      "0.51.0",
       revision: "3a176eadf408b7fbfd71fe61fc42918cb2cc1b0b"
   license "MIT"
+  revision 1
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
@@ -17,7 +18,6 @@ class Termide < Formula
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  depends_on "openssl@3"
 
   on_linux do
     depends_on "zlib-ng-compat"
