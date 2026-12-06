@@ -5,6 +5,7 @@ class Auox < Formula
   version "0.0.1"
   sha256 "5fa0c17426ab4554f6d3c4d04aed25e1bc007312790ff107853d84260d6a8028"
   license "MIT"
+  revision 1
   head "https://github.com/sverrejb/auox.git", branch: "main"
 
   bottle do
@@ -20,7 +21,14 @@ class Auox < Formula
   depends_on "rust" => :build
 
   on_linux do
-    depends_on "openssl@3"
+    depends_on "openssl@4"
+  end
+
+  # Use Rust bindings that support OpenSSL 4.
+  patch do
+    file "patches/auox/0.0.1-openssl4.patch"
+    type :unofficial
+    resolves "https://github.com/rust-openssl/rust-openssl/pull/2591"
   end
 
   deny_network_access!
