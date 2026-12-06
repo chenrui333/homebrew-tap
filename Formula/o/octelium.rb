@@ -1,8 +1,8 @@
 class Octelium < Formula
   desc "Next-gen FOSS zero-trust platform—self-hosted VPN, ZTNA, API gateway & homelab"
   homepage "https://octelium.com/docs/octelium/latest/overview/intro"
-  url "https://github.com/octelium/octelium/archive/refs/tags/v0.53.0.tar.gz"
-  sha256 "96f36b51811d9772486d16c0970a0a006bac0666e5ea092bae93187aa7cd34ae"
+  url "https://github.com/octelium/octelium/archive/refs/tags/v0.54.0.tar.gz"
+  sha256 "06fcc95bdf97040ad68e02b9cdf6bc1f7d277b83f190b50d78938ce0d213d126"
   license "Apache-2.0"
   head "https://github.com/octelium/octelium.git", branch: "main"
 
