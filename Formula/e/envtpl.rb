@@ -1,8 +1,8 @@
 class Envtpl < Formula
   desc "Render Go templates on the command-line with shell environment variables"
   homepage "https://github.com/chenrui333/envtpl"
-  url "https://github.com/chenrui333/envtpl/archive/refs/tags/v2.0.7.tar.gz"
-  sha256 "e6d212e203ef595679ff0ebd01177839252fcaec4a97508815d5236f8d0dff96"
+  url "https://github.com/chenrui333/envtpl/archive/refs/tags/v2.0.8.tar.gz"
+  sha256 "f20e7b28e21d3bfb587b2f03328e39f8c9440b7e8d3224c41c8ac8277a4148de"
   license "MIT"
   head "https://github.com/chenrui333/envtpl.git", branch: "main"
 
