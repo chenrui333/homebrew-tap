@@ -1,18 +1,18 @@
 class FlowNetwork < Formula
   desc "Real-time network throughput dashboard"
   homepage "https://github.com/programmersd21/flow"
-  url "https://github.com/programmersd21/flow/archive/refs/tags/v0.4.3.tar.gz"
-  sha256 "3b7ccf367f53f9da609ef9edecdb87aeab5d4c5a9ffaa5878d5cdec71ed59005"
+  url "https://github.com/programmersd21/flow/archive/refs/tags/v0.4.4.tar.gz"
+  sha256 "5680ba684005109c7595dd5b73928ca5e8bc121c595326f223e18b73165a49f1"
   license "MIT"
   head "https://github.com/programmersd21/flow.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "390811ad2fc7d895abb61913d407d8bdf3ca34547b341ff24640998b9cbe5ec2"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "4fb1bedc9875ffaad2f11e52b69df711ac5c198aafa1ec05c7225b365a619786"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "34b8890ea536d2b003cab2ed4fbf0103daa552f52d1cc73c33dcf9343e148e14"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "6b355d2da4fd71e02fc67e51d9c98de8f85185b68d0b3e44f7efc4eba93c4514"
-    sha256 cellar: :any,                 x86_64_linux:  "04a0037078701810a7661fa170bd233bd178674f68c275b7a444aa44fa520842"
+    manifest_sha256 "ab87eb59df10d767658532db24db5e4b866d3c07c8ff20e1e52cd8b374902d1e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c9f4fed98754bfcaef9c472b5fa0db31b7c6566de4d4ee73969f52c2f7b85afa"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "106519dc8323a23c7d5b12c8a7fbbfb6945589872fd63a57414dc263906b576f"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "f26e1be2a4fb52c19fce3f05fd9f2c9532246549927320e0bbee1885b9722d8a"
+    sha256 cellar: :any,                 x86_64_linux:  "1723a9762297de0f06318d322118a586d822b83538e0128ad89781a31cd6ffb2"
   end
 
   depends_on "go" => :build
