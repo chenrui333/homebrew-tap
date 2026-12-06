@@ -5,6 +5,7 @@ class Mdslw < Formula
   url "https://github.com/razziel89/mdslw/archive/refs/tags/0.18.0.tar.gz"
   sha256 "4a6bb638a6632ce9a75aa6d4b02cb7c987432068e0f91b970fa9cc20392d7d36"
   license "GPL-3.0-or-later"
+  revision 1
   head "https://github.com/razziel89/mdslw.git", branch: "main"
 
   bottle do
@@ -17,10 +18,6 @@ class Mdslw < Formula
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-
-  on_linux do
-    depends_on "openssl@3"
-  end
 
   # Homebrew-specific: build.rs downloads CLDR sentence-break suppressions from the
   # unpinned cldr-json main branch; pin them here so the build is offline and reproducible.
