@@ -1224,6 +1224,7 @@ brew install --cask <tool>
 - `zmpl`
 - `zombie`
 - `zookeeper`
+- `zprint`
 - `zsh-vi-man`
 - `ztl`
 - `zu`
