@@ -200,7 +200,8 @@ class Autolith < Formula
     # Materialize Lisp releases in the keg instead of linking the disposable build HOME cache.
     ENV["QLOT_NO_CACHE"] = "1"
     resource("qlot").stage libexec/"qlot"
-    bindings = libexec/"qlot-cl+ssl"
+    # Qlot 1.8.4 ignores inherited ASDF configuration and searches its project tree first.
+    bindings = libexec/"qlot/homebrew-cl+ssl"
     resource("cl+ssl").stage bindings
     config = bindings/"src/config.lisp"
     config.append_lines <<~LISP
@@ -210,19 +211,18 @@ class Autolith < Formula
     # Keep the application's lock and Qlot's own TLS bootstrap on the same upstream binding.
     inreplace [pkgshare/"qlfile", pkgshare/"qlfile.lock"],
               "d7a92f9ed0cbae10f07b1b9a9c3c5cc179798748", "2f59226c91aa5667688d52dd60944a612ee688a1"
-    with_env(CL_SOURCE_REGISTRY: "#{bindings}//:") do
-      system "sh", libexec/"qlot/scripts/setup.sh"
-      qlot_setup = libexec/"qlot-homebrew-setup.lisp"
-      qlot_setup.write <<~LISP
-        (load "#{libexec}/qlot/.qlot/setup.lisp")
-        (asdf:load-asd #P"#{bindings}/cl+ssl.asd")
-        (ql:quickload "cl+ssl" :silent t)
-        (assert (= 4 (ldb (byte 4 28) (cl+ssl::openssl-version-num))))
-      LISP
-      with_env(QLOT_SETUP_FILE: qlot_setup) do
-        cd pkgshare do
-          system libexec/"qlot/bin/qlot", "install", "--jobs", "1"
-        end
+    system "sh", libexec/"qlot/scripts/setup.sh"
+    qlot_setup = libexec/"qlot-homebrew-setup.lisp"
+    qlot_setup.write <<~LISP
+      (load "#{libexec}/qlot/.qlot/setup.lisp")
+      (ql:quickload "cl+ssl/config" :silent t)
+      (assert (equal (truename (asdf:system-source-file :cl+ssl)) (truename #P"#{bindings}/cl+ssl.asd")))
+      (ql:quickload "cl+ssl" :silent t)
+      (assert (= 4 (ldb (byte 4 28) (cl+ssl::openssl-version-num))))
+    LISP
+    with_env(QLOT_SETUP_FILE: qlot_setup) do
+      cd pkgshare do
+        system libexec/"qlot/bin/qlot", "install", "--jobs", "1"
       end
     end
     installed_bindings = pkgshare.glob(".qlot/dists/cl+ssl/software/*").fetch(0)
