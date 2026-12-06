@@ -4,7 +4,7 @@ class Tredis < Formula
   url "https://github.com/huseyinbabal/tredis/archive/refs/tags/v1.2.0.tar.gz"
   sha256 "cabecaa55b0dce4162f88c27a4949102e53563a0cd0945116a6408d6f122b306"
   license "MIT"
-  revision 1
+  revision 2
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
@@ -17,7 +17,13 @@ class Tredis < Formula
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  depends_on "openssl@3"
+
+  on_linux do
+    depends_on "openssl@4"
+  end
+
+  # Build the release with Rust bindings that support OpenSSL 4.
+  patch :DATA
 
   deny_network_access!
 
@@ -26,11 +32,14 @@ class Tredis < Formula
   end
 
   def install
-    openssl = Formula["openssl@3"]
-    ENV["OPENSSL_DIR"] = openssl.opt_prefix
-    ENV["OPENSSL_LIB_DIR"] = openssl.opt_lib
-    ENV["OPENSSL_INCLUDE_DIR"] = openssl.opt_include
-    ENV.prepend_path "PKG_CONFIG_PATH", openssl.opt_lib/"pkgconfig"
+    if OS.linux?
+      openssl = Formula["openssl@4"]
+      ENV["OPENSSL_DIR"] = openssl.opt_prefix
+      ENV["OPENSSL_LIB_DIR"] = openssl.opt_lib
+      ENV["OPENSSL_INCLUDE_DIR"] = openssl.opt_include
+      ENV.prepend_path "PKG_CONFIG_PATH", openssl.opt_lib/"pkgconfig"
+      ENV["OPENSSL_NO_VENDOR"] = "1"
+    end
 
     system "cargo", "install", *std_cargo_args
   end
@@ -43,3 +52,40 @@ class Tredis < Formula
     assert_match "possible values: off, error, warn, info, debug", output
   end
 end
+
+__END__
+diff --git a/Cargo.lock b/Cargo.lock
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -1194,15 +1194,14 @@
+ 
+ [[package]]
+ name = "openssl"
+-version = "0.10.75"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "08838db121398ad17ab8531ce9de97b244589089e290a384c900cb9ff7434328"
++version = "0.10.82"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "4de8111e94a56adca7ebfe6c365b6d42f99deb69b74b6becacd4204e2f193aa2"
+ dependencies = [
+  "bitflags 2.10.0",
+  "cfg-if",
+  "foreign-types",
+  "libc",
+- "once_cell",
+  "openssl-macros",
+  "openssl-sys",
+ ]
+@@ -1235,9 +1234,9 @@
+ 
+ [[package]]
+ name = "openssl-sys"
+-version = "0.9.111"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "82cab2d520aa75e3c58898289429321eb788c3106963d0dc886ec7a5f4adc321"
++version = "0.9.118"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "19c413d6ec9ebaf5e1c829d355cb3e9f783778d700f135be0921d52fce3c60ae"
+ dependencies = [
+  "cc",
+  "libc",
