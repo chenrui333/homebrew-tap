@@ -4,6 +4,7 @@ class Gitpane < Formula
   url "https://github.com/affromero/gitpane/archive/refs/tags/v0.20.4.tar.gz"
   sha256 "bc275f4ec958fddb81f5a1be6355e598460bd891bb9cf7a3a884cb7b79fc8aa3"
   license "MIT"
+  revision 1
   head "https://github.com/affromero/gitpane.git", branch: "main"
 
   bottle do
@@ -15,8 +16,8 @@ class Gitpane < Formula
     sha256 cellar: :any,                 x86_64_linux:  "f1ff89376c9ba98c75b1749a79a5e51d496c37612528af492810e65097102b9e"
   end
 
+  depends_on "openssl@4" => :build
   depends_on "rust" => :build
-  depends_on "openssl@3"
 
   on_linux do
     depends_on "zlib-ng-compat"
@@ -29,7 +30,7 @@ class Gitpane < Formula
   end
 
   def install
-    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@3")
+    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@4")
     system "cargo", "install", *std_cargo_args
   end
 
