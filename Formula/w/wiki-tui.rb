@@ -18,11 +18,11 @@ class WikiTui < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "5641b6422e93fb7126a562e23a55b16fa703e6b2f0d2f1de52d44f4a9145d93b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "7afa531968e6720d9265f71c5820891811b1bcc5a1ec996481d9d33392f020ba"
-    sha256 cellar: :any,                 arm64_linux:   "a43476f6b2e7b0c0f3c3eddb8e3f6ac43a935f0756af687cbcce62b468007ae4"
-    sha256 cellar: :any,                 x86_64_linux:  "7b29da06a9c45b1496cbd2832b4760aeeba7666591afa0961dc2f2112d243309"
+    manifest_sha256 "8731afbc69f7d6487d3f5261130e380cc083b7a64019526016c666b2348f04a3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "8dc9dc88cd7042fa7f1c8e21a0c755eb559bf21110eef91aa477c524a5c275ec"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "d8b7462d4cc4721c6dd77221c434da2997bc41671521157b8895f7c91bae834c"
+    sha256 cellar: :any,                 arm64_linux:   "89a7038301d792ef25f7d2ba3af9c23d6d3b945633e1625f7dfc85fe40ad5a4d"
+    sha256 cellar: :any,                 x86_64_linux:  "fcf9c25f23cbbab69d4bfdaaa740e3102c1cc065a9caae263469cffeb23b8b4e"
   end
 
   head do
