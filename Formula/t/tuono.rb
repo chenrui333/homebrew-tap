@@ -9,11 +9,11 @@ class Tuono < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "99ef70436fe3429f8a2e4b823435d6b9a87a6152642cca0cb1862ac5d88ef965"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a8a7e5ab46c11b5e34e550b477921bfeeaf32addb5e81f471e6e8874d4c01d38"
-    sha256 cellar: :any,                 arm64_linux:   "58063b0162e3a3f21e3dd10bb18aea0d3e743c97d3729a654ebbeb124321a0cb"
-    sha256 cellar: :any,                 x86_64_linux:  "fdf53ebbce1c4b87651f2903fc897c4aa0b709a358945009a5fe97c4b10de2ad"
+    manifest_sha256 "8f00d7f1d9c1b2f6a8d742bcfea59658c63b44331cbf94e075bb53a539aa239c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f9cb3287128c06b89c6a8d12089fc62ba7c981184373894cb7bda94fb5d3227b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2703991b19e4207a26b9ebc7d16763d2838e041f75ed8d600ad1209f0a19e5e1"
+    sha256 cellar: :any,                 arm64_linux:   "aa3286ec9d56a22de50d5563247472a78f2e841d4797a7cc9694dce514012a5a"
+    sha256 cellar: :any,                 x86_64_linux:  "ba39e42cf2d812679381f3a1d7ab2ef25db56162016fdbcf8dcb80a7371e8757"
   end
 
   depends_on "pkgconf" => :build
