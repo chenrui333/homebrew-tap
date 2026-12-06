@@ -4,20 +4,21 @@ class Localgpt < Formula
   url "https://github.com/localgpt-app/localgpt/archive/refs/tags/v0.7.0.tar.gz"
   sha256 "5555908f6ed7b5dde1dbf2f6e57a8b3e47d1a9eafc18a701f4508adfb381fd96"
   license "Apache-2.0"
+  revision 1
   head "https://github.com/localgpt-app/localgpt.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d8ca359d9b3c4f2e84fe335caf05e7a4b7dc5fe960a352d045c4e6fd8448bc58"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "64d7d66bc698a19dddf8390dabc75341fb8e6c48aa31431afafe4ecdd1ef2f3e"
-    sha256 cellar: :any,                 arm64_linux:   "0a60c4fd19fa72eb880683ab8ddcf649e8fb3e1d5e1ad3afdeafdf7fff9a48b2"
-    sha256 cellar: :any,                 x86_64_linux:  "88c614cd92ae2a59b72b3d62ae38bee125f5d883965895d8dee4c7b713b0d3d4"
+    manifest_sha256 "905898404a04227324deaccb3a6b79105e35fbdd4e2f8b1646e37a19450107b6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "4fea984a3de9c58ba6b2b296eb459819ca5d726d8a2e0d47c475478b75f98e37"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "0f0205e1b607b5fabdcc7bc6be272a6234afb0b2ac34f1058e4d3c09760fab79"
+    sha256 cellar: :any,                 arm64_linux:   "7bedad4ddfcb14ba238740a95354cef8a3c27b0901f38115896c027800d5b0c2"
+    sha256 cellar: :any,                 x86_64_linux:  "14b8657186c1a453e03dc9b0e4e7be3b1176a796b1e673fcbed0b7a94e1ef8bb"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "onnxruntime"
-  depends_on "openssl@3"
 
   on_linux do
     depends_on "libx11"
@@ -26,6 +27,7 @@ class Localgpt < Formula
     depends_on "libxkbcommon"
     depends_on "libxrandr"
     depends_on "mesa"
+    depends_on "openssl@4"
     depends_on "wayland"
   end
 
@@ -37,7 +39,6 @@ class Localgpt < Formula
 
   def install
     # Link brewed libraries instead of downloading ONNX or vendoring OpenSSL.
-    inreplace "Cargo.toml", '"native-tls-vendored"', '"native-tls"'
     ENV["OPENSSL_NO_VENDOR"] = "1"
     ENV["ORT_LIB_LOCATION"] = formula_opt_lib("onnxruntime")
     ENV["ORT_PREFER_DYNAMIC_LINK"] = "1"
