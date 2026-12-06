@@ -1,19 +1,18 @@
 class Autolith < Formula
   desc "Live, self-modifying Common Lisp coding agent"
   homepage "https://github.com/lambda-symbolics/autolith"
-  url "https://github.com/lambda-symbolics/autolith/archive/refs/tags/v0.74.0.tar.gz"
-  sha256 "7baff7b3b33bd2396ebaf7a2e715e708b7c80e4e225bd9d453588db71d0879ef"
+  url "https://github.com/lambda-symbolics/autolith/archive/refs/tags/v0.74.1.tar.gz"
+  sha256 "80e99957c76ed661076952c7e7c5011cb6c31cc4450a4aac0080874baa6149cb"
   license "ISC"
-  revision 1
   head "https://github.com/lambda-symbolics/autolith.git", branch: "master"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "2abc8a39e959563ade66c7e0493b185177fbff81830ca05951b6c256141f03a0"
-    sha256 cellar: :any, arm64_tahoe:   "6a72b28b60a9bcdc6d3e0ff3e8ed4747e2be34d00abd6867f6e7e3a181dbca75"
-    sha256 cellar: :any, arm64_sequoia: "32dbe59d1899a9d48ff25d780ffe2a9ae7c40e3b040ee6304cf82e1077788145"
-    sha256 cellar: :any, arm64_linux:   "3ef027ed9fbf2ff19f9fad9251ff521a14e637825426c90aa13965920125c760"
-    sha256 cellar: :any, x86_64_linux:  "142c41e7f2e861fad9bf268c49a7aeb256c4617d22a90a431601b3dea0aa0fa0"
+    manifest_sha256 "78f14f26308518e96af1052271289c05003df75831044a987532398ddd1850c8"
+    sha256 cellar: :any, arm64_tahoe:   "41b8b9220b35cb8ef7f55770c995f2efcd9cf5fd05ad522d7abc84b59cdc733e"
+    sha256 cellar: :any, arm64_sequoia: "3fd2f267280c57a023c95b15660f3e70d18163a5b138d466eac76a854e6cb3d7"
+    sha256 cellar: :any, arm64_linux:   "75df353fe389d884052cce9ea04be1b8e194d7d91983fcf842b65a3370218d20"
+    sha256 cellar: :any, x86_64_linux:  "166db1e0fb4d09767f119bb56077433951de76cbadf35fb6ded18b6f56282868"
   end
 
   depends_on "cmake" => :build
