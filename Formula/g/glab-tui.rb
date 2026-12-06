@@ -2,8 +2,8 @@ class GlabTui < Formula
   desc "Terminal interface for GitLab and GitHub"
   homepage "https://github.com/rcieri/glab-tui"
   url "https://github.com/rcieri/glab-tui.git",
-      tag:      "v0.9.5",
-      revision: "8b571f2608bda48816f3475fe9e37d4bfc33c11c"
+      tag:      "v0.10.0",
+      revision: "8bde09c6a7c41d2d5e192a5b2cb6703f87987e42"
   license "MIT"
   head "https://github.com/rcieri/glab-tui.git", branch: "main"
 
