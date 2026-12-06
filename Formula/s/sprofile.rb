@@ -41,9 +41,6 @@ class Sprofile < Formula
   deny_network_access!
 
   def fetch
-    # Fix the stale sprofile version in the v0.2.0 lockfile (Cargo.toml is 0.2.0).
-    # TODO: Remove in the next release.
-    inreplace "Cargo.lock", "name = \"sprofile\"\nversion = \"0.1.1\"", "name = \"sprofile\"\nversion = \"0.2.0\""
     system "cargo", "fetch", *std_cargo_fetch_args
   end
 
@@ -100,3 +97,12 @@ diff --git a/Cargo.lock b/Cargo.lock
  dependencies = [
   "cc",
   "libc",
+@@ -1644,7 +1643,7 @@
+ 
+ [[package]]
+ name = "sprofile"
+-version = "0.1.1"
++version = "0.2.0"
+ dependencies = [
+  "anyhow",
+  "crossterm",
