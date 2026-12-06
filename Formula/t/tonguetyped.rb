@@ -4,12 +4,14 @@ class Tonguetyped < Formula
   url "https://github.com/cheerfulScumbag/tonguetyped/archive/refs/tags/v0.3.2.tar.gz"
   sha256 "e7e36f482b4e2651681f2804b33d7a7906564f3d62fb4e914d8a2a5c8d5e18b3"
   license "MIT"
+  revision 1
   head "https://github.com/cheerfulScumbag/tonguetyped.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any, arm64_linux:  "1412ff1503d849fd0c952f49b6f80853cdbfa11fef4d4af8b78595ab9842becf"
-    sha256 cellar: :any, x86_64_linux: "0d86239ce866f68ff783194471d2d3ee709f938b6a827b2b5b4cc9e227c22a53"
+    manifest_sha256 "0286297d90a154e54bbf626f26302adfc26edb96d09393e03c3732a44855d715"
+    sha256 cellar: :any, arm64_linux:  "4fe2902a03693f5cf24eda2851745941d3552ffa852992d5c612dad7a09a119b"
+    sha256 cellar: :any, x86_64_linux: "cf035ad80c15f1b4e8bb5933873ecf456a74634add213eb8c2f89c80cd36541f"
   end
 
   depends_on "cmake" => :build
@@ -23,7 +25,7 @@ class Tonguetyped < Formula
   depends_on "libxkbcommon"
   depends_on :linux
   depends_on "onnxruntime"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "vulkan-loader"
   depends_on "wayland"
   depends_on "wl-clipboard"
@@ -43,10 +45,13 @@ class Tonguetyped < Formula
     ENV["ORT_PREFER_DYNAMIC_LINK"] = "1"
     ENV["CMAKE_POLICY_VERSION_MINIMUM"] = "3.5"
     system "cargo", "install", *std_cargo_args, "--features", "gpu-vulkan"
-    bash_completion.install "target/release/dist/completions/tonguetyped.bash" => "tonguetyped"
-    zsh_completion.install "target/release/dist/completions/_tonguetyped"
-    fish_completion.install "target/release/dist/completions/tonguetyped.fish"
-    man1.install Dir["target/release/dist/man/*.1"]
+
+    # Cargo 1.100 adds a package directory to OUT_DIR, shifting the generated dist tree.
+    completions = buildpath.glob("target/release/**/dist/completions/tonguetyped.bash").fetch(0).dirname
+    bash_completion.install completions/"tonguetyped.bash" => "tonguetyped"
+    zsh_completion.install completions/"_tonguetyped"
+    fish_completion.install completions/"tonguetyped.fish"
+    man1.install (completions.parent/"man").glob("*.1")
     pkgshare.install "data"
   end
 
