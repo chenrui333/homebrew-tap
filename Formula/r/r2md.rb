@@ -8,11 +8,11 @@ class R2md < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "2d418b7515f35a0f4b6de6326ef7f1306b5dae4f13516aa6f7947d65a23df074"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "d16f601a70a9f680c89fbed8282e3aad690e58bd0cafa06ced7f5e88f0cb759d"
-    sha256 cellar: :any,                 arm64_linux:   "d69ee6f31b6c020ed4af651acf242070c3c96d0b37b98fe0cf28a43545de6a9a"
-    sha256 cellar: :any,                 x86_64_linux:  "104bbc428f5196d7301352823a530fb0a974b2840d9b27134f052509f764e9fd"
+    manifest_sha256 "e1bd1220d02e5a599ef84017ba7a5ffcb9189c7f2efe150191c60b00c20d59f9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "ecdb7fcb7480da0e9c28989400bc2ce9886a4409088c87c244f562945790a2c4"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ea30015864da6dd3ba1e61cd3fc6f0328a02bb42bed1b856319ff361d79e356b"
+    sha256 cellar: :any,                 arm64_linux:   "73cb2c8a4ba5847a0661187cc8a0049ad57689e1ba65c9555149f9654b4e9087"
+    sha256 cellar: :any,                 x86_64_linux:  "91ec9b56d22af751c6d795be208687f9e73453ea227890b300d542a5d441d51b"
   end
 
   depends_on "pkgconf" => :build
