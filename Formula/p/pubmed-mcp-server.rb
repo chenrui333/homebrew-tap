@@ -6,7 +6,7 @@ class PubmedMcpServer < Formula
   url "https://files.pythonhosted.org/packages/1b/d6/387bd43f8604e29ab0b0dcaede155677019edf637e5248094ef212a9dc94/mcp_simple_pubmed-0.1.16.tar.gz"
   sha256 "eb9f72a50420eaefaf424ea545e6712b80ed9aa8f1334ab6ea2ddf26ee11f578"
   license "MIT"
-  revision 2
+  revision 3
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
@@ -37,7 +37,6 @@ class PubmedMcpServer < Formula
 
   on_linux do
     depends_on "bzip2" # for uv-build
-    depends_on "openssl@3"
   end
 
   pypi_packages exclude_packages: %w[certifi cronsim cryptography numpy pydantic rpds-py],
