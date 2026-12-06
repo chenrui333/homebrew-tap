@@ -28,10 +28,11 @@ class Blindfold < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "877eca16cbd5d3f6e73e6bca90e6d4d9e6d03f1fb8448d6e8353eb1e2b38aa04"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "1d764a7d46151e5059571c9a7d85388d16605e16a3a74d72391e793922cc0e7d"
-    sha256 cellar: :any_skip_relocation, ventura:       "227f7227b14333a8bf12279df1f9fef9d3f3c3b282770c0a992e36a47e9e344e"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "4cafd2904cccfb3d60ca0def9e7687375f19aefc62b888607a2af866fba93e3e"
+    manifest_sha256 "c21b7d4d9e8ec719d369f6aa8f55698f9a7b4f8a1c725e9687d4e0de1bcbcb0b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "63a1624aa72090aafde1cfaf8dec781e7230cda55e61eb4a0f7871cae4ac2bdb"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "49b24fec270a3d8d4adf8c76309fc62eb817a533ed21c4d7232dd8b7b1bf8d2a"
+    sha256 cellar: :any,                 arm64_linux:   "420815f81a3cda87f5f3182f627eb12147d8c8b68f18c391fb08bca2ec54475c"
+    sha256 cellar: :any,                 x86_64_linux:  "651aa0c470100e97918c7b16f67f372878070e1815bd089a1be3646c0b9108c6"
   end
 
   depends_on "pkgconf" => :build
