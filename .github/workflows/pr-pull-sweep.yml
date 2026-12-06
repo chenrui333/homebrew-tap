@@ -37,7 +37,6 @@ jobs:
     timeout-minutes: 20
     permissions:
       actions: write # dispatch publish.yml and formula-merge.yml; rerun runner-starved CI jobs
-      statuses: read # source-first live check/review readiness
       checks: read # read the runner-acquisition annotation
       contents: read
       pull-requests: read

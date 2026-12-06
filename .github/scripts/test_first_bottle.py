@@ -149,7 +149,7 @@ class SourceFirst(unittest.TestCase):
             digest=top['digest']
             block=f'  bottle do\n    root_url "{ROOT}"\n    manifest_sha256 "{digest[7:]}"\n    sha256 cellar: :any, arm64_linux: "{sha}"\n  end\n\n'
             doc=dict(path=self.file['filename'],bottles=dict(version='1.0',layers=dict(arm64_linux=sha),cellars=dict(arm64_linux='any'),
-                     install=dict(arm64_linux=dict(native=install_hash(tab,layer['size'],29,None),padded=False))))
+                     install=dict(arm64_linux=install_hash(tab,layer['size'],29,None))))
             src='class Example < Formula\n  def install\n  end\nend\n'
             rendered=src.replace('  def install',block+'  def install')
             formula=dest/'formula.rb'

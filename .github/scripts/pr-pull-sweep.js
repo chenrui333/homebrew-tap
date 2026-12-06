@@ -113,19 +113,21 @@ async function sweep(tools, { now = Date.now(), dryRun = false } = {}) {
 
   const results = []
   let dispatched = 0
-  let rechecks = 0
+  const sources = candidates.filter(({pull}) => pull.labels.some(({name}) => name === "CI-first-bottle"))
+  const offset = Math.floor(now / ROTATION_MS) * MAX_DISPATCHES
+  const recheckWindow = new Set(Array.from({length: Math.min(sources.length, MAX_DISPATCHES)},
+    (_, i) => sources[(offset + i) % sources.length].pull.number))
   for (const { pull, runs, published } of candidates) {
     // A deferred successful dispatch has no receipt. Wake it only when the controller's live
     // checks/review predicates pass, including withdrawal/dismissal or a non-test check clearing.
     let sourceRecheck = false
-    if (rechecks < MAX_DISPATCHES && pull.labels.some(({name}) => name === "CI-first-bottle") &&
+    if (recheckWindow.has(pull.number) &&
         !pull.draft && !pull.labels.some(({name}) => ["in progress", "CI-hold-published-head", "pr-pull"].includes(name))) {
       const tests = headTests(pull, runs)
       const previous = dispatches.filter(r => tests && r.created_at >= tests.created_at && r.path === MERGE &&
         r.display_title === `brew formula-merge #${pull.number}`)
       const last = newest(previous)
       if (last?.conclusion === "success" && previous.length < 3 && now - Date.parse(last.updated_at) >= GRACE_MS) {
-        rechecks++
         const {data} = await github.rest.actions.listWorkflowRunArtifacts({...repo, run_id: last.id, per_page: 1})
         if (data.total_count === 0) {
           const {execFileSync} = require("node:child_process")

@@ -25,15 +25,25 @@ def render(doc):
     ctl.require(blob == doc['blob'] and path.resolve() == path, 'tap does not match original source')
     # Render the immutable input, including on recovery after the metadata PR already merged.
     path.write_bytes(source)
-    # --dry-run generates Homebrew's own OCI layout and manifest-pinned bottle stanza.
-    # Homebrew requires nonempty package strings even in dry-run. These are not credentials.
-    subprocess.run(['brew','pr-upload','--dry-run','--no-commit','--root-url='+ROOT],check=True,
+    # Keep a platform's own install tab even for byte-identical tarballs. The normal :all
+    # optimization can select just one platform's metadata despite different dependencies.
+    subprocess.run(['brew','bottle','--merge','--write','--no-commit','--no-all-checks','--root-url='+ROOT,
+                    *sorted(p.name for p in work.glob('*.bottle.json'))],check=True)
+    # Use Homebrew's native OCI layout builder, without merging the tags again, committing,
+    # or talking to GHCR. The required nonempty package strings are not credentials.
+    subprocess.run(['brew','pr-upload','--dry-run','--upload-only','--root-url='+ROOT],check=True,
                    env={**os.environ,'HOMEBREW_GITHUB_PACKAGES_USER':'dry-run','HOMEBREW_GITHUB_PACKAGES_TOKEN':'dry-run'})
     result = Path(os.environ['RUNNER_TEMP'])/'first-bottle-layout'
     result.mkdir()
     layout = work/'chenrui333/tap'/(path.stem+'--'+doc['bottles']['version'])
     layout.rename(result/'image')
-    (result/'formula.rb').write_bytes(path.read_bytes())
+    top, = json.loads((result/'image/index.json').read_bytes())['manifests']
+    digest=top['digest']
+    ctl.require(ctl.DIGEST.fullmatch(digest), 'missing Homebrew image index')
+    root_line=f'    root_url "{ROOT}"\n'.encode()
+    rendered=path.read_bytes()
+    ctl.require(rendered.count(root_line)==1,'could not locate unique Homebrew bottle root')
+    (result/'formula.rb').write_bytes(rendered.replace(root_line,root_line+f'    manifest_sha256 "{digest[7:]}"\n'.encode()))
 
 
 def validate(doc, source, dest):
@@ -90,7 +100,7 @@ def validate(doc, source, dest):
         label = desc['annotations']['org.opencontainers.image.ref.name']
         tag = label.removeprefix(version+'.')
         filename = name+'--'+version+'.'+tag+'.bottle.tar.gz'
-        ctl.require(tag in {*expected,'all'} and label == version+'.'+tag and tag not in actual and
+        ctl.require(tag in expected and label == version+'.'+tag and tag not in actual and
                     layer['annotations']['org.opencontainers.image.title'] == filename and desc['annotations']['sh.brew.bottle.digest'] == sha, 'foreign layer')
         # Homebrew can read either the index descriptor or the individual manifest to install a
         # bottle. Both need the SAME qualified tab (including runtime dependencies), paths and sizes.
@@ -101,16 +111,12 @@ def validate(doc, source, dest):
             tab=json.loads(attrs['sh.brew.tab'],object_pairs_hook=pairs)
             fingerprint=install_hash(tab,attrs['sh.brew.bottle.size'],attrs['sh.brew.bottle.installed_size'],attrs.get('sh.brew.path_exec_files'))
             seals=doc['bottles']['install']
-            if tag=='all':
-                ctl.require(len(seals)>1 and not any(s['padded'] for s in seals.values()) and
-                            fingerprint in {s['all'] for s in seals.values()} and 'platform' not in desc,'unqualified all-bottle tab')
-            else:
-                platform=desc['platform']
-                ctl.require(fingerprint==seals[tag]['native'] and platform['os']==('linux' if tag.endswith('_linux') else 'darwin') and
-                            platform['architecture']==('amd64' if tag=='x86_64_linux' else 'arm64'),'wrong platform or install metadata')
+            platform=desc['platform']
+            ctl.require(fingerprint==seals[tag] and platform['os']==('linux' if tag.endswith('_linux') else 'darwin') and
+                        platform['architecture']==('amd64' if tag=='x86_64_linux' else 'arm64'),'wrong platform or install metadata')
         actual[tag] = sha
         subjects.append(sha+'  '+filename)
-    ctl.require(actual == expected or (set(actual)=={'all'} and set(actual.values())==set(expected.values())), 'render changed source layers')
+    ctl.require(actual == expected, 'render changed source layers')
     ctl.require(consumed==hashes, 'unreferenced OCI blobs')
     formula = (dest/'formula.rb').read_bytes().decode('utf-8')
     pattern = r'^  bottle do\n    root_url "https://ghcr\.io/v2/chenrui333/tap"\n    manifest_sha256 "([a-f0-9]{64})"\n((?:    sha256 [^\n]+\n)+)  end\n\n'
@@ -132,8 +138,8 @@ def validate(doc, source, dest):
         row = re.fullmatch(r'    sha256 +(?:cellar: :(any(?:_skip_relocation)?), +)?([a-z0-9_]+): +"([a-f0-9]{64})"',line)
         ctl.require(row and row[2] not in rows, 'unsafe or duplicate bottle DSL')
         cellars = doc['bottles']['cellars']
-        values = set(cellars.values()) if row[2]=='all' else {cellars[row[2]]}
-        ctl.require(len(values)==1 and (row[1] == next(iter(values)) or (row[1] is None and next(iter(values)).startswith('/'))), 'cellar changed')
+        cellar = cellars[row[2]]
+        ctl.require(row[1]==cellar or (row[1] is None and cellar.startswith('/')), 'cellar changed')
         rows[row[2]] = row[3]
     ctl.require(rows == actual, 'recipe differs from OCI index')
     return top['digest'],subjects
@@ -207,16 +213,20 @@ def live_target(doc,dest):
     ctl.require(p['merged'] and not {'in progress','CI-hold-published-head'}.intersection(ctl.labels(p)) and
                 (ctl.LABEL in ctl.labels(p) or os.getenv('MANUAL')=='true'), 'held or retired intake')
     base = ctl.api('git/ref/heads/main')['object']['sha']
-    if ctl.recipe(doc['path'],base)[0] == doc['blob']:
-        return base,False
-    # The only exception is the exact reviewed proposal already merged; recovery may verify it
-    # but must never upload/recreate a tag in that case. Check the ENTIRE proposal before effects.
     content=(dest/'formula.rb').read_bytes()
     blob=hashlib.sha1(f'blob {len(content)}\0'.encode()+content).hexdigest()
     existing=ctl.proposal(doc)
-    ctl.require(existing and existing['merged'],'main changed since source admission')
-    check_proposal(doc,base,blob,existing)
-    return base,True
+    if existing:
+        check_proposal(doc,base,blob,existing)
+        # Never write a tag a second time once a coherent metadata proposal exists.
+        return base,True
+    ctl.require(ctl.recipe(doc['path'],base)[0]==doc['blob'],'main changed since source admission')
+    branch=ctl.branch_for(doc)
+    refs=ctl.api('git/matching-refs/heads/'+branch)
+    if refs:
+        ctl.require(len(refs)==1 and refs[0]['ref']=='refs/heads/'+branch, 'orphan branch namespace collision')
+        check_tip(doc,base,blob,refs[0]['object']['sha'])
+    return base,bool(refs)
 
 
 def metadata(doc, dest, digest, base):
@@ -225,7 +235,7 @@ def metadata(doc, dest, digest, base):
     branch = ctl.branch_for(doc)
     # Create-only Git reference: no force/update path, even on duplicate delivery.
     content = (dest/'formula.rb').read_bytes()
-    blob = ctl.api('git/blobs','POST',dict(content=base64.b64encode(content).decode(),encoding='base64'))['sha']
+    blob = hashlib.sha1(f'blob {len(content)}\0'.encode()+content).hexdigest()
     existing = ctl.proposal(doc)
     if existing:
         check_proposal(doc,base,blob,existing)
@@ -234,6 +244,7 @@ def metadata(doc, dest, digest, base):
     ctl.require(ctl.recipe(doc['path'],base)[0]==doc['blob'], 'main changed; do not open metadata PR')
     refs = ctl.api('git/matching-refs/heads/'+branch)
     if not refs:
+        ctl.require(ctl.api('git/blobs','POST',dict(content=base64.b64encode(content).decode(),encoding='base64'))['sha']==blob,'Git object differs')
         tree = ctl.api('git/trees','POST',dict(base_tree=ctl.api('git/commits/'+base)['tree']['sha'],tree=[dict(path=doc['path'],mode='100644',type='blob',sha=blob)]))['sha']
         msg = name+': add first bottle metadata\n\nSigned-off-by: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>'
         commit = ctl.api('git/commits','POST',dict(message=msg,tree=tree,parents=[base],author=dict(name='github-actions[bot]',email='41898282+github-actions[bot]@users.noreply.github.com')))['sha']
@@ -263,7 +274,8 @@ if __name__ == '__main__':
         if cmd=='inspect':
             base,source = admission(doc)
             digest,subjects = validate(doc,source,dest)
-            live_target(doc,dest)
+            _,verify_only=live_target(doc,dest)
+            ctl.out('verify_only',str(verify_only).lower())
             plan.write_text(json.dumps(dict(receipt=doc,digest=digest,subjects=subjects,
                 recipe=hashlib.sha256((dest/'formula.rb').read_bytes()).hexdigest())))
             (dest.parent/'subjects.txt').write_text('\n'.join(subjects)+'\n')

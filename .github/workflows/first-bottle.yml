@@ -133,8 +133,10 @@ jobs:
           CLAIM: ${{ needs.claim.outputs.claim_id }}
         run: test "$CLAIM" = "$GITHUB_RUN_ID/$GITHUB_RUN_ATTEMPT"
       - name: Validate OCI graph, original layers and exact bottle-only diff
+        id: inspect
         run: python3 .github/scripts/first-bottle-oci.py inspect
-      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+      - if: steps.inspect.outputs.verify_only != 'true'
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
         with:
           subject-checksums: ${{ runner.temp }}/subjects.txt
       - name: Install OCI transport

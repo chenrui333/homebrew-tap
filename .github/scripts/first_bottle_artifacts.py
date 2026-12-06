@@ -58,8 +58,7 @@ def inspect(z, doc, tag, directory=None):
     tab=info['tab']
     check(isinstance(tab,dict) and tab and isinstance(tab.get('runtime_dependencies',[]),list), 'missing install tab')
     args=(z.getinfo(filename).file_size,info['installed_size'],','.join(info.get('path_exec_files') or []))
-    install=dict(native=install_hash(tab,*args), all=install_hash({k:v for k,v in tab.items() if k not in ('arch','built_on')},*args),
-                 padded=tab.get('padded_prefix') is True)
+    install=install_hash(tab,*args)
     return version, info['sha256'], f['tap_git_revision'], cellar, install
 
 
