@@ -10,10 +10,11 @@ class PubmedMcpServer < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "906dd6b6e9d2f0ad91545d7503af2620a070999de567a87498601e38435efb33"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "dfea0ca2b62ea879f1228b323af89cca6e67084358d5c2096827dffd75c26054"
-    sha256 cellar: :any,                 arm64_linux:   "3593ffed6f21efbca3d10ef5f7e941b3fb27cf1a63c46778abfc635378258bef"
-    sha256 cellar: :any,                 x86_64_linux:  "a68e0509660787438ccaf8c63310bca7671d2ede23ffb64641e911c344cd6799"
+    manifest_sha256 "79fd800675d6b7d38151afa73a8475d3a5030ac2e29a0bfb9d00e89a4bf9c8d1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "ca8bc7d43906ff8ad8241c3590abbbd2c3fbbbc78e6c4cf2e8890a5813c74ebf"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "f2d75ecdf5614913aa059b6ac88fefb48300bc7f5a83f32a76c760c76cbff301"
+    sha256 cellar: :any,                 arm64_linux:   "89120f0cb98f750fdb51342cd7868c807c2f2e17d726ae369beeb6e5e832843a"
+    sha256 cellar: :any,                 x86_64_linux:  "d2d754f554782233a34b7e0e37ab9ef264c54a56b992ad155967dfbe3f221cee"
   end
 
   depends_on "autoconf" => :build # for patchelf
