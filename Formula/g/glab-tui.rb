@@ -9,10 +9,11 @@ class GlabTui < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d6ad3fb1e4148fca9e773dacbee9b19f0bcd817c26786370f459dde3816af6a5"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "6584f312e73f7a790ddc91d4c6fd7bd04f9f4bdda7bf708f4d51f8f0041b3366"
-    sha256 cellar: :any,                 arm64_linux:   "cc30c94cf428127e872cf39e3d0079db4605945e1dc63a151e0d3eb7ef37d0a5"
-    sha256 cellar: :any,                 x86_64_linux:  "f9bc899f638c4cc336f200ad8b135beb26fb98766bab9a12940d44f458519eaa"
+    manifest_sha256 "c00bd87e8ca543f6f5630931dad60397530673492ff8394cc378ab386394c81a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "6f45e8389f3bf4bb82ad25eae56ad672d420a0a750abdec1fbe462c4f4f3d8f8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "d24ebb123a76a0e0fd4b957ed243b817aa08d258a8fa59d99f148b0b40fc6ea6"
+    sha256 cellar: :any,                 arm64_linux:   "01f4cd3ecf907b38bd736cd0f2495479ebe2574e9d41f2104893931cb084de0f"
+    sha256 cellar: :any,                 x86_64_linux:  "138387fa863c4cdd78bf9db9e5a9b01c66c90ecaf173d0d7030f0b62b6cc0ca4"
   end
 
   depends_on "rust" => :build
