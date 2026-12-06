@@ -26,12 +26,8 @@ class Gritql < Formula
     depends_on "zlib-ng-compat"
   end
 
-  # Use Rust bindings that support OpenSSL 4.
-  patch do
-    file "patches/gritql/0.1.0-alpha.1743007075-openssl4.patch"
-    type :unofficial
-    resolves "https://github.com/rust-openssl/rust-openssl/pull/2591"
-  end
+  # Use Rust bindings that support OpenSSL 4 (rust-openssl/rust-openssl#2591).
+  patch :DATA
 
   deny_network_access!
 
@@ -48,3 +44,37 @@ class Gritql < Formula
     system bin/"grit", "list"
   end
 end
+
+__END__
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -3081,15 +3081,14 @@
+
+ [[package]]
+ name = "openssl"
+-version = "0.10.64"
++version = "0.10.82"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "95a0481286a310808298130d22dd1fef0fa571e05a8f44ec801801e84b216b1f"
++checksum = "4de8111e94a56adca7ebfe6c365b6d42f99deb69b74b6becacd4204e2f193aa2"
+ dependencies = [
+  "bitflags 2.4.2",
+  "cfg-if",
+  "foreign-types",
+  "libc",
+- "once_cell",
+  "openssl-macros",
+  "openssl-sys",
+ ]
+@@ -3122,9 +3121,9 @@
+
+ [[package]]
+ name = "openssl-sys"
+-version = "0.9.101"
++version = "0.9.118"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "dda2b0f344e78efc2facf7d195d098df0dd72151b26ab98da807afc26c198dff"
++checksum = "19c413d6ec9ebaf5e1c829d355cb3e9f783778d700f135be0921d52fce3c60ae"
+ dependencies = [
+  "cc",
+  "libc",
