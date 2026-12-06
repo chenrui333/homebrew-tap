@@ -9,10 +9,11 @@ class Purple < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "50735c5031676690069c16143aeb3201d07a5ff45c34e1453bc3771faf60c5d3"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "72d5c9089ccdeed563d780842772eff63ae303d87d0f062bf0b55089633e596a"
-    sha256 cellar: :any,                 arm64_linux:   "3d3747302339c690b324b30b4c2affef1a4878752e3b04c527f5dea37b60942e"
-    sha256 cellar: :any,                 x86_64_linux:  "e7794bbd44cc95d35c0b41d294985679dd7c01c2f32650dc4c63bbfd161562e4"
+    manifest_sha256 "99de51bedd7cd34e57984d6f26666a65ba038a4915e8e6dc71c5eb6667908eb2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "999ba45623c73b21724a34f9e7aa11ad23a7048b0145126d1bf6bdb833eb2875"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "833b44ffd5c1d45f14e286857d2d7ade30c815515f1a253ef773572267d8a847"
+    sha256 cellar: :any,                 arm64_linux:   "c25b8fd227eb0eea208d0c51aefe6cf628fba5a9973d426cf15e4dd31ec74b46"
+    sha256 cellar: :any,                 x86_64_linux:  "d5c3237d746d3b6764f795217a7b4ffc498d0926dddd9d9a82f54e77cc579a65"
   end
 
   depends_on "pkgconf" => :build
