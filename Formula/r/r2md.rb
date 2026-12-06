@@ -4,6 +4,7 @@ class R2md < Formula
   url "https://static.crates.io/crates/r2md/r2md-0.4.4.crate"
   sha256 "a825301857fbc1d40b98910a1b71c08798ebf752ec0dec34b2e726199b448f92"
   license "Apache-2.0"
+  revision 1
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
@@ -18,12 +19,13 @@ class R2md < Formula
   depends_on "rust" => :build
 
   on_linux do
-    depends_on "openssl@3"
+    depends_on "openssl@4"
   end
 
   deny_network_access!
 
   def fetch
+    system "cargo", "update", "-p", "openssl", "--precise", "0.10.82"
     system "cargo", "fetch", *std_cargo_fetch_args
   end
 
