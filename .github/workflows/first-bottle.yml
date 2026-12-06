@@ -1,0 +1,175 @@
+name: Publish first bottle
+run-name: "First bottle: ${{ inputs.pr || github.event.pull_request.number || 'reconcile' }}"
+
+on:
+  pull_request_target:
+    types: [closed]
+    branches: [main]
+  schedule:
+    - cron: '19,49 * * * *'
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: Original merged source PR (explicit manual recovery after the automatic budget)
+        required: true
+        type: number
+
+permissions: {}
+
+# Serialize claims through terminal recording, including dispatches and reconciliation. Non-intake
+# close events never enter the worker queue. Schedule consumes ONE durable pending label per tick.
+concurrency:
+  group: ${{ (github.event_name != 'pull_request_target' || contains(github.event.pull_request.labels.*.name, 'CI-first-bottle')) && 'first-bottle-worker' || format('skip-first-{0}', github.run_id) }}
+  cancel-in-progress: false
+  queue: max
+
+env:
+  MANUAL: ${{ github.event_name == 'workflow_dispatch' && github.run_attempt == 1 }}
+
+jobs:
+  claim:
+    if: >-
+      github.repository == 'chenrui333/homebrew-tap' && github.ref == 'refs/heads/main' &&
+      (github.event_name != 'pull_request_target' ||
+       (github.event.pull_request.head.repo.full_name == github.repository &&
+        contains(github.event.pull_request.labels.*.name, 'CI-first-bottle')))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: write
+      statuses: write
+    outputs:
+      pr: ${{ steps.claim.outputs.pr }}
+      merge: ${{ steps.claim.outputs.merge }}
+      last: ${{ steps.claim.outputs.last }}
+      claim_id: ${{ steps.claim.outputs.claim_id }}
+      count: ${{ steps.claim.outputs.count }}
+      receipt: ${{ steps.qualify.outputs.receipt }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.workflow_sha }}
+          persist-credentials: false
+          sparse-checkout: .github/scripts
+      - id: claim
+        env:
+          PR: ${{ inputs.pr || github.event.pull_request.number }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/first-bottle.py claim
+      - id: qualify
+        if: steps.claim.outputs.pr != ''
+        env:
+          PR: ${{ steps.claim.outputs.pr }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/first-bottle.py qualify-claim
+
+  render:
+    needs: claim
+    if: needs.claim.outputs.receipt != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - id: brew
+        uses: Homebrew/actions/setup-homebrew@1e34f2e2acaa766b7efacb8c26352e6abbb023f9 # 2026.09.13.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.workflow_sha }}
+          path: controller
+          sparse-checkout: .github/scripts
+          persist-credentials: false
+      - name: Render original tested bottles without write credentials
+        env:
+          TAP: ${{ steps.brew.outputs.repository-path }}
+          RECEIPT: ${{ needs.claim.outputs.receipt }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          brew trust --tap chenrui333/tap
+          python3 controller/.github/scripts/first-bottle-oci.py render
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: rendered-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/first-bottle-layout
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 3
+
+  publish:
+    needs: [claim, render]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    # Serialize canonical tag writes against the tap's existing publisher.
+    concurrency:
+      group: brew-pr-pull
+      cancel-in-progress: false
+      queue: max
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: read
+      statuses: read
+      packages: write
+      attestations: write
+      id-token: write
+    env:
+      RECEIPT: ${{ needs.claim.outputs.receipt }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.workflow_sha }}
+          persist-credentials: false
+          sparse-checkout: .github/scripts
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: rendered-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/first-bottle-layout
+      - name: Require a claim for this exact worker attempt
+        env:
+          CLAIM: ${{ needs.claim.outputs.claim_id }}
+        run: test "$CLAIM" = "$GITHUB_RUN_ID/$GITHUB_RUN_ATTEMPT"
+      - name: Validate OCI graph, original layers and exact bottle-only diff
+        id: inspect
+        run: python3 .github/scripts/first-bottle-oci.py inspect
+      - if: steps.inspect.outputs.verify_only != 'true'
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-checksums: ${{ runner.temp }}/subjects.txt
+      - name: Install OCI transport
+        run: command -v skopeo || { sudo apt-get update && sudo apt-get install -y skopeo; }
+      - name: Publish and independently verify anonymous bytes
+        env:
+          PACKAGE_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/first-bottle-oci.py publish
+      - name: Propose exact verified metadata for review
+        env:
+          GH_TOKEN: ${{ secrets.HOMEBREW_GITHUB_API_TOKEN }}
+        run: python3 .github/scripts/first-bottle-oci.py metadata
+
+  record:
+    needs: [claim, render, publish]
+    if: always() && needs.claim.outputs.claim_id == format('{0}/{1}', github.run_id, github.run_attempt)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write
+      statuses: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.workflow_sha }}
+          persist-credentials: false
+          sparse-checkout: .github/scripts
+      - env:
+          PR: ${{ needs.claim.outputs.pr }}
+          MERGE: ${{ needs.claim.outputs.merge }}
+          RESULT: ${{ needs.publish.result }}
+          LAST: ${{ needs.claim.outputs.last }}
+          COUNT: ${{ needs.claim.outputs.count }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/first-bottle.py finish
