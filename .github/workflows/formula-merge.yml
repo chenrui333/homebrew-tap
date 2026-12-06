@@ -260,6 +260,7 @@ jobs:
 
           name="${file##*/}"
           name="${name%.rb}"
+          name="${name//+/x}"
           package="chenrui333/tap/${name//@//}"
           # The publisher and merge controller already use this package-capable credential.
           # Authenticate only to GHCR; never put credentials in command arguments or logs.

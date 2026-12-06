@@ -21,7 +21,7 @@ function qualify(t, options = {}, step = "Verify uploaded first-publish manifest
   writeFileSync(output, "")
   writeFileSync(join(cwd, "requests"), "")
   writeFileSync(join(cwd, "fixture.json"), JSON.stringify({
-    status: "added", filename, head, digest, manifest,
+    status: "added", filename, head, digest, manifest, package: "foo/2",
     labels: ["pr-pull", "CI-published-bottle-commits"],
     state: "open", owner: "chenrui333/homebrew-tap", published: true,
     recipe: `  bottle do\n    root_url "https://ghcr.io/v2/chenrui333/tap"\n    manifest_sha256 "${digest}"\n  end\n`,
@@ -46,10 +46,10 @@ if (basename(process.argv[1]) === "gh") {
   if (!argv.includes("--config") || argv.some(a => a.includes("ghp_fixture") || a.includes("registry-token"))) process.exit(2)
   if (endpoint === "https://ghcr.io/token") {
     // Simulate a private package: only authenticated requests can get a pull token.
-    if (!argv.includes("scope=repository:chenrui333/tap/foo/2:pull") || config !== 'user = "chenrui333:ghp_fixture"') process.exit(22)
+    if (!argv.includes("scope=repository:chenrui333/tap/" + f.package + ":pull") || config !== 'user = "chenrui333:ghp_fixture"') process.exit(22)
     if (f.denied) process.exit(22)
     console.log(JSON.stringify({ token: "registry-token" }))
-  } else if (endpoint === "https://ghcr.io/v2/chenrui333/tap/foo/2/manifests/sha256:" + f.digest &&
+  } else if (endpoint === "https://ghcr.io/v2/chenrui333/tap/" + f.package + "/manifests/sha256:" + f.digest &&
       config === 'header = "Authorization: Bearer registry-token"') {
     if (f.missing) process.exit(22)
     writeFileSync(argv[argv.indexOf("-o") + 1], f.manifest)
@@ -74,6 +74,12 @@ test("private first publication qualifies with an authenticated exact manifest, 
   assert.equal(result.output, "new_formula=true\navailable=true\n")
   assert.match(result.requests, /foo\/2\/manifests\/sha256:/)
   assert.doesNotMatch(result.log, /ghp_fixture|registry-token/)
+})
+
+test("normalizes plus signs and version suffixes in GHCR package names", (t) => {
+  const result = qualify(t, { filename: "Formula/f/foo+bar@2.rb", package: "fooxbar/2" })
+  assert.match(result.output, /available=true/)
+  assert.match(result.requests, /fooxbar\/2\/manifests\/sha256:/)
 })
 
 test("failed registry authentication, missing upload or mismatched bytes cannot qualify", (t) => {
