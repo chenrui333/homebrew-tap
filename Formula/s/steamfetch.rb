@@ -4,6 +4,7 @@ class Steamfetch < Formula
   url "https://github.com/unhappychoice/steamfetch/archive/refs/tags/v0.5.8.tar.gz"
   sha256 "891fddcbd0542c628d40d68c03f2b1e9604d73de9df91d010de6a8e195088e53"
   license "ISC"
+  revision 1
   head "https://github.com/unhappychoice/steamfetch.git", branch: "main"
 
   bottle do
@@ -18,7 +19,6 @@ class Steamfetch < Formula
 
   on_linux do
     depends_on "pkgconf" => :build
-    depends_on "openssl@3"
   end
 
   deny_network_access!
