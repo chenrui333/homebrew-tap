@@ -5,6 +5,7 @@ class Nvrs < Formula
   url "https://github.com/koibtw/nvrs/archive/refs/tags/v0.1.10.tar.gz"
   sha256 "67305ede8d833c1c7d449863c904c485ed3cf9ae32b9f976bfaee5108ad244b8"
   license "MIT"
+  revision 1
   head "https://github.com/koibtw/nvrs.git", branch: "main"
 
   bottle do
@@ -18,10 +19,6 @@ class Nvrs < Formula
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-
-  on_linux do
-    depends_on "openssl@3"
-  end
 
   deny_network_access!
 
