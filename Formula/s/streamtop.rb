@@ -1,8 +1,8 @@
 class Streamtop < Formula
   desc "Terminal monitor for HLS, DASH and IPTV streams"
   homepage "https://github.com/Jorji49/streamtop"
-  url "https://github.com/Jorji49/streamtop/archive/refs/tags/v1.8.0.tar.gz"
-  sha256 "b23414140a842a67b5c36a27e9c1ddc05d1c08dc010b0be996f5be9b08c30865"
+  url "https://github.com/Jorji49/streamtop/archive/refs/tags/v1.9.0.tar.gz"
+  sha256 "95fc2f80a06c12140220ca08853ca427f72e78ba99b215be685710b82c000845"
   license "MIT"
   head "https://github.com/Jorji49/streamtop.git", branch: "main"
 
