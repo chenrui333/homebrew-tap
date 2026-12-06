@@ -6,7 +6,7 @@ class Cccc < Formula
   url "https://files.pythonhosted.org/packages/0f/13/efb91aa70efde2c4f818240dafab1d8946629c3756cfd1089b33227d9a07/cccc_pair-0.4.35.tar.gz"
   sha256 "b99bdbc929a5b36e934162eaccadb67147c0d03bff5b66139fa115238ace233a"
   license "Apache-2.0"
-  revision 1
+  revision 2
   head "https://github.com/ChesterRa/cccc.git", branch: "main"
 
   bottle do
@@ -24,7 +24,7 @@ class Cccc < Formula
   depends_on "certifi" => :no_linkage
   depends_on "cffi" => :no_linkage
   depends_on "libyaml"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "pydantic" => :no_linkage
   depends_on "python@3.14"
 
@@ -86,6 +86,14 @@ class Cccc < Formula
   resource "cryptography" do
     url "https://files.pythonhosted.org/packages/47/93/ac8f3d5ff04d54bc814e961a43ae5b0b146154c89c61b47bb07557679b18/cryptography-46.0.7.tar.gz"
     sha256 "e4cfd68c5f3e0bfdad0d38e023239b96a2fe84146481852dffbcca442c245aa5"
+
+    # Use opaque ASN.1 string types with OpenSSL 4.
+    patch do
+      url "https://github.com/pyca/cryptography/commit/76ad3dd2c30c16cec8cbc79db3240418e5d26614.patch?full_index=1"
+      sha256 "aabf7f25050b4eccb7b86c2284143e809250e46764b44e9eefad4b7359dce217"
+      type :backport
+      resolves "https://github.com/pyca/cryptography/pull/14698"
+    end
   end
 
   # GHSA-m2h6-j472-rp4c: distinguish permitted and excluded wildcard DNS constraints.
@@ -378,9 +386,13 @@ class Cccc < Formula
 
   def fetch
     ENV.prepend_path "PATH", formula_opt_bin("rust")
-    %w[cryptography watchfiles].each do |name|
-      resource(name).stage { system "cargo", "fetch", "--locked" }
+    resource("cryptography").stage do
+      # Upstream enabled OpenSSL 4 with rust-openssl and opaque ASN.1 types (pyca/cryptography#14696, #14698).
+      system "cargo", "update", "-p", "openssl", "--precise", "0.10.82"
+      system "cargo", "fetch", "--locked"
+      cp "Cargo.lock", buildpath/".homebrew-cryptography.lock"
     end
+    resource("watchfiles").stage { system "cargo", "fetch", "--locked" }
   end
 
   def install
@@ -395,7 +407,7 @@ class Cccc < Formula
     ENV["CARGO_NET_OFFLINE"] = "true"
     ENV["NO_CYTHON_COMPILE"] = "true"
     ENV["PYYAML_FORCE_LIBYAML"] = "1"
-    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@3")
+    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@4")
     ENV["OPENSSL_NO_VENDOR"] = "1"
 
     build_python = formula_opt_bin("python@3.14")/"python3.14"
@@ -404,6 +416,7 @@ class Cccc < Formula
     build_resources.each { |name| venv.pip_install resource(name), build_isolation: false }
 
     resource("cryptography").stage do
+      cp buildpath/".homebrew-cryptography.lock", "Cargo.lock"
       %w[
         cryptography-dns-constraints-patch cryptography-signature-budget-patch
         cryptography-test-doubles-patch cryptography-test-marks-patch cryptography-pkcs7-patch
@@ -479,6 +492,8 @@ class Cccc < Formula
       assert yaml.load(yaml.dump({"route": "offline"}, Dumper=yaml.CSafeDumper),
                        Loader=yaml.CSafeLoader) == {"route": "offline"}
 
+      from cryptography.hazmat.backends.openssl.backend import backend
+      assert backend.openssl_version_text().startswith("OpenSSL 4."), backend.openssl_version_text()
       assert version("cryptography") == "46.0.7"
       key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
       name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, "Homebrew fixture")])
