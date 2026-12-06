@@ -2,14 +2,14 @@
 class DebuggAiMcp < Formula
   desc "MCP Server for Debugg AI"
   homepage "https://debugg.ai/"
-  url "https://registry.npmjs.org/@debugg-ai/debugg-ai-mcp/-/debugg-ai-mcp-6.2.19.tgz"
-  sha256 "c36edb055d9f19eb6101d6bf5bc34faa331e17770e9b2c7772fc78f1127c50e6"
+  url "https://registry.npmjs.org/@debugg-ai/debugg-ai-mcp/-/debugg-ai-mcp-6.2.20.tgz"
+  sha256 "5e7729f82fdd13dd8f45c61ff8828a6e18863fe0bff4c384bb856abab3949287"
   license "Apache-2.0" # license fix PR, https://github.com/debugg-ai/debugg-ai-mcp/pull/4
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "f28d497b2d6795f4a26c1e6416497b37dbbf5e586cb9353c72eb8b28ceaaaa25"
-    sha256 cellar: :any_skip_relocation, all: "6978ba3bbada4c94c453f2017daac265dbdf651780a9878b4901680733ab534e"
+    manifest_sha256 "fa1d5bfa27223edbfa327115131a95fa247f87f066fd24476bfb5a4bc09cf03a"
+    sha256 cellar: :any_skip_relocation, all: "e0da3c62875ec02368a5757349051571f32b28c7a42afbd4d945e69bb3beda9b"
   end
 
   depends_on "node"
