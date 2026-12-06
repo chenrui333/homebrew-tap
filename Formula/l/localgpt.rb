@@ -4,6 +4,7 @@ class Localgpt < Formula
   url "https://github.com/localgpt-app/localgpt/archive/refs/tags/v0.7.0.tar.gz"
   sha256 "5555908f6ed7b5dde1dbf2f6e57a8b3e47d1a9eafc18a701f4508adfb381fd96"
   license "Apache-2.0"
+  revision 1
   head "https://github.com/localgpt-app/localgpt.git", branch: "main"
 
   bottle do
@@ -17,7 +18,6 @@ class Localgpt < Formula
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "onnxruntime"
-  depends_on "openssl@3"
 
   on_linux do
     depends_on "libx11"
@@ -26,6 +26,7 @@ class Localgpt < Formula
     depends_on "libxkbcommon"
     depends_on "libxrandr"
     depends_on "mesa"
+    depends_on "openssl@4"
     depends_on "wayland"
   end
 
@@ -37,7 +38,6 @@ class Localgpt < Formula
 
   def install
     # Link brewed libraries instead of downloading ONNX or vendoring OpenSSL.
-    inreplace "Cargo.toml", '"native-tls-vendored"', '"native-tls"'
     ENV["OPENSSL_NO_VENDOR"] = "1"
     ENV["ORT_LIB_LOCATION"] = formula_opt_lib("onnxruntime")
     ENV["ORT_PREFER_DYNAMIC_LINK"] = "1"
