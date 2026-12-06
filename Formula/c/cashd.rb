@@ -1,8 +1,8 @@
 class Cashd < Formula
   desc "TUI for personal finance management"
   homepage "https://github.com/hzqtc/cashd"
-  url "https://github.com/hzqtc/cashd/archive/refs/tags/0.1.5.tar.gz"
-  sha256 "c996be017f6598540d5bf8cd3dfbb4d73d0398bf5e941148018d426cbce7df4d"
+  url "https://github.com/hzqtc/cashd/archive/refs/tags/0.2.0.tar.gz"
+  sha256 "74525f8874119dd5b37ddc5ce6963f0448b4f5503cc24d6ec8edb7c3e106dc43"
   license "MIT"
   head "https://github.com/hzqtc/cashd.git", branch: "main"
 
