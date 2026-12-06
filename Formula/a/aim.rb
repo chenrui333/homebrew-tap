@@ -24,12 +24,8 @@ class Aim < Formula
     depends_on "zlib-ng-compat"
   end
 
-  # Use Rust bindings that support OpenSSL 4.
-  patch do
-    file "patches/aim/1.9.0-openssl4.patch"
-    type :unofficial
-    resolves "https://github.com/rust-openssl/rust-openssl/pull/2591"
-  end
+  # Use Rust bindings that support OpenSSL 4 (rust-openssl/rust-openssl#2591).
+  patch :DATA
 
   # The test verifies folder serving over a loopback HTTP socket.
   allow_network_access! :test
@@ -54,3 +50,46 @@ class Aim < Formula
     Process.wait(pid)
   end
 end
+
+__END__
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -19,7 +19,7 @@
+
+ [[package]]
+ name = "aim"
+-version = "1.8.8"
++version = "1.9.0"
+ dependencies = [
+  "async-ssh2-lite",
+  "async-stream",
+@@ -2255,15 +2255,14 @@
+
+ [[package]]
+ name = "openssl"
+-version = "0.10.76"
++version = "0.10.82"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "951c002c75e16ea2c65b8c7e4d3d51d5530d8dfa7d060b4776828c88cfb18ecf"
++checksum = "4de8111e94a56adca7ebfe6c365b6d42f99deb69b74b6becacd4204e2f193aa2"
+ dependencies = [
+  "bitflags 2.9.0",
+  "cfg-if",
+  "foreign-types",
+  "libc",
+- "once_cell",
+  "openssl-macros",
+  "openssl-sys",
+ ]
+@@ -2296,9 +2295,9 @@
+
+ [[package]]
+ name = "openssl-sys"
+-version = "0.9.112"
++version = "0.9.118"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "57d55af3b3e226502be1526dfdba67ab0e9c96fc293004e79576b2b9edb0dbdb"
++checksum = "19c413d6ec9ebaf5e1c829d355cb3e9f783778d700f135be0921d52fce3c60ae"
+ dependencies = [
+  "cc",
+  "libc",
