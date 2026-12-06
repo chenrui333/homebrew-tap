@@ -4,6 +4,7 @@ class T3code < Formula
   url "https://github.com/pingdotgg/t3code/archive/refs/tags/v0.1.6.tar.gz"
   sha256 "3cebef4166dab372d731731c99c3f10668eb32e9829f9c495b91da59f4e6124b"
   license "MIT"
+  revision 1
   head "https://github.com/pingdotgg/t3code.git", branch: "main"
 
   bottle do
@@ -20,7 +21,6 @@ class T3code < Formula
   depends_on "python@3.14" => :build
   depends_on "rust" => :build
   depends_on "node"
-  depends_on "openssl@3"
 
   on_linux do
     depends_on "zlib-ng-compat"
