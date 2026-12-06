@@ -94,6 +94,13 @@ class Cccc < Formula
       type :backport
       resolves "https://github.com/pyca/cryptography/pull/14698"
     end
+
+    # Pin the OpenSSL 4-capable Rust bindings in the original SDK's dependency graph.
+    patch do
+      file "patches/cccc/46.0.7-rust-openssl-lock.patch"
+      type :unofficial
+      resolves "https://github.com/pyca/cryptography/pull/14696"
+    end
   end
 
   # GHSA-m2h6-j472-rp4c: distinguish permitted and excluded wildcard DNS constraints.
@@ -386,13 +393,9 @@ class Cccc < Formula
 
   def fetch
     ENV.prepend_path "PATH", formula_opt_bin("rust")
-    resource("cryptography").stage do
-      # Upstream enabled OpenSSL 4 with rust-openssl and opaque ASN.1 types (pyca/cryptography#14696, #14698).
-      system "cargo", "update", "-p", "openssl", "--precise", "0.10.82"
-      system "cargo", "fetch", "--locked"
-      cp "Cargo.lock", buildpath/".homebrew-cryptography.lock"
+    %w[cryptography watchfiles].each do |name|
+      resource(name).stage { system "cargo", "fetch", "--locked" }
     end
-    resource("watchfiles").stage { system "cargo", "fetch", "--locked" }
   end
 
   def install
@@ -416,7 +419,6 @@ class Cccc < Formula
     build_resources.each { |name| venv.pip_install resource(name), build_isolation: false }
 
     resource("cryptography").stage do
-      cp buildpath/".homebrew-cryptography.lock", "Cargo.lock"
       %w[
         cryptography-dns-constraints-patch cryptography-signature-budget-patch
         cryptography-test-doubles-patch cryptography-test-marks-patch cryptography-pkcs7-patch
