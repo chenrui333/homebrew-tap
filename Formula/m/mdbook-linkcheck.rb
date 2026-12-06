@@ -8,11 +8,11 @@ class MdbookLinkcheck < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "a9bacea62a21f3481fbf6dd5b40207292a5a05aad0c906dd3336d4cd08ed01b7"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ea1c68d1e2591ee6b657299e18ba55f970d150044f15fe716a239c2c1279708e"
-    sha256 cellar: :any,                 arm64_linux:   "11b0847a7028f446d32007e10ca412c30f095f271fe41d46521865e78d105cfa"
-    sha256 cellar: :any,                 x86_64_linux:  "b1668a42258b571f5143c3543d75de5aa8e218f99f7c852babdb07980e378c52"
+    manifest_sha256 "cdded4475634a22c8d1f17faf0d067666369600bc65c4e3021840c2a37c36c3a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "89c6c55845d70304513fc3a9f65c62b671fa2f216a5e24da8fad82e63a510d48"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "4423f9452b738857f21bb1dfd11d6124d4fed1cce5f13307d9830d5888003668"
+    sha256 cellar: :any,                 arm64_linux:   "5e3c591752049d795b0316b0cc41a1d9e54e42da211f2cb0205720584133953f"
+    sha256 cellar: :any,                 x86_64_linux:  "1ce664e4e71cf0bf62fc39a588156d6a1d7fe16f9fbccb71f2f4c8570d2b4c21"
   end
 
   depends_on "pkgconf" => :build
