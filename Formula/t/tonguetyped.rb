@@ -4,6 +4,7 @@ class Tonguetyped < Formula
   url "https://github.com/cheerfulScumbag/tonguetyped/archive/refs/tags/v0.3.2.tar.gz"
   sha256 "e7e36f482b4e2651681f2804b33d7a7906564f3d62fb4e914d8a2a5c8d5e18b3"
   license "MIT"
+  revision 1
   head "https://github.com/cheerfulScumbag/tonguetyped.git", branch: "main"
 
   bottle do
@@ -23,7 +24,7 @@ class Tonguetyped < Formula
   depends_on "libxkbcommon"
   depends_on :linux
   depends_on "onnxruntime"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "vulkan-loader"
   depends_on "wayland"
   depends_on "wl-clipboard"
