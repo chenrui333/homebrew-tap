@@ -9,11 +9,11 @@ class Huber < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 2
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "0b765d154c3a4bfd8c9fcf5ceb79407e4d4008f820c1cf5ee1b380e47019acbb"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "3ec31cffb06ad7039a938c68bb8f104c2dad98adfb9ee286d1d1f99b23fb6cfb"
-    sha256 cellar: :any,                 arm64_linux:   "a00537ea21250bd2332db678bf3dfac61aa6beeb8fca6e85f05b42ca4b28514d"
-    sha256 cellar: :any,                 x86_64_linux:  "6f6badc5c0c165e3e3ac86f55b4512d7c95eebb08405fe2da6cd7bc1b410ec79"
+    manifest_sha256 "df7836b0ce274418015c9895c6c6ed1ba67bf37e0cce91387ea4e9759fc8959d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e0bf5fa2a13261988204ef9aa3ea67d11a2ead35d7a065a3b541e487c37f88ce"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "4f0994e426cd1fc28ed2f3dce5aa95166d1b9d37f0ec01145e4341d3a720464d"
+    sha256 cellar: :any,                 arm64_linux:   "fd1d70517eed4d32a1e9d3e1c305a72639b63f0a71089ba3005c9fb6fcd3c41c"
+    sha256 cellar: :any,                 x86_64_linux:  "60bb0843ae8c79bc20c1397ccbbe33b9f09cfc99caa0ef32e93be58b78d72399"
   end
 
   depends_on "cmake" => :build
