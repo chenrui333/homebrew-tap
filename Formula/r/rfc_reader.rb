@@ -1,10 +1,21 @@
 class RfcReader < Formula
   desc "RFC viewer with TUI"
   homepage "https://github.com/ozan2003/rfc_reader"
-  url "https://github.com/ozan2003/rfc_reader/archive/refs/tags/v0.11.2.tar.gz"
-  sha256 "e58ccf29dc272bcc199c7a9d9418cc6c8aaea78cc7e8680581a5653d17e38350"
   license "MIT"
+  revision 1
   head "https://github.com/ozan2003/rfc_reader.git", branch: "master"
+
+  stable do
+    url "https://github.com/ozan2003/rfc_reader/archive/refs/tags/v0.11.2.tar.gz"
+    sha256 "e58ccf29dc272bcc199c7a9d9418cc6c8aaea78cc7e8680581a5653d17e38350"
+
+    on_linux do
+      depends_on "openssl@4"
+    end
+
+    # Build the release with Rust bindings that support OpenSSL 4.
+    patch :DATA
+  end
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
@@ -19,7 +30,6 @@ class RfcReader < Formula
 
   on_linux do
     depends_on "pkg-config" => :build
-    depends_on "openssl@3"
   end
 
   deny_network_access!
@@ -37,3 +47,40 @@ class RfcReader < Formula
     assert_match "Cache cleared", shell_output("#{bin}/rfc_reader --clear-cache")
   end
 end
+
+__END__
+diff --git a/Cargo.lock b/Cargo.lock
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -762,15 +762,14 @@
+ 
+ [[package]]
+ name = "openssl"
+-version = "0.10.75"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "08838db121398ad17ab8531ce9de97b244589089e290a384c900cb9ff7434328"
++version = "0.10.82"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "4de8111e94a56adca7ebfe6c365b6d42f99deb69b74b6becacd4204e2f193aa2"
+ dependencies = [
+  "bitflags",
+  "cfg-if",
+  "foreign-types",
+  "libc",
+- "once_cell",
+  "openssl-macros",
+  "openssl-sys",
+ ]
+@@ -794,9 +793,9 @@
+ 
+ [[package]]
+ name = "openssl-sys"
+-version = "0.9.111"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "82cab2d520aa75e3c58898289429321eb788c3106963d0dc886ec7a5f4adc321"
++version = "0.9.118"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "19c413d6ec9ebaf5e1c829d355cb3e9f783778d700f135be0921d52fce3c60ae"
+ dependencies = [
+  "cc",
+  "libc",
