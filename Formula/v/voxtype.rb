@@ -4,6 +4,7 @@ class Voxtype < Formula
   url "https://github.com/peteonrails/voxtype/archive/refs/tags/v1.3.2.tar.gz"
   sha256 "c98cd433872e30de57c3b48756ec1177404f07ebd7f65a4bd9116d7310240841"
   license "MIT"
+  revision 1
   head "https://github.com/peteonrails/voxtype.git", branch: "dev"
 
   bottle do
@@ -28,7 +29,6 @@ class Voxtype < Formula
   on_linux do
     depends_on "alsa-lib"
     depends_on "libnotify"
-    depends_on "openssl@3"
     depends_on "wl-clipboard"
     depends_on "wtype"
     depends_on "xclip"
@@ -41,8 +41,6 @@ class Voxtype < Formula
   end
 
   def install
-    # Keep openssl-sys on the declared OpenSSL 3 rather than a build dependency's OpenSSL 4.
-    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@3") if OS.linux?
     ENV["LIBCLANG_PATH"] = formula_opt_lib("llvm").to_s
     ENV["ORT_LIB_LOCATION"] = formula_opt_lib("onnxruntime").to_s
     ENV["ORT_PREFER_DYNAMIC_LINK"] = "1"
