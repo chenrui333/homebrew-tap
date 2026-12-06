@@ -4,6 +4,7 @@ class Aim < Formula
   url "https://github.com/mihaigalos/aim/archive/refs/tags/1.9.0.tar.gz"
   sha256 "66b24fe3194f9538465b47c9f303e2b787e46490582e16442ef550245dbc75d6"
   license "MIT"
+  revision 1
   head "https://github.com/mihaigalos/aim.git", branch: "main"
 
   bottle do
@@ -17,18 +18,23 @@ class Aim < Formula
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   on_linux do
     depends_on "zlib-ng-compat"
+  end
+
+  # Use Rust bindings that support OpenSSL 4.
+  patch do
+    file "patches/aim/1.9.0-openssl4.patch"
+    type :unofficial
+    resolves "https://github.com/rust-openssl/rust-openssl/pull/2591"
   end
 
   # The test verifies folder serving over a loopback HTTP socket.
   allow_network_access! :test
 
   def fetch
-    # Fix the stale package version in the upstream lockfile.
-    inreplace "Cargo.lock", 'version = "1.8.8"', "version = \"#{version}\""
     system "cargo", "fetch", *std_cargo_fetch_args
   end
 
