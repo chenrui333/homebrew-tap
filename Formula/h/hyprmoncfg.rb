@@ -1,8 +1,8 @@
 class Hyprmoncfg < Formula
   desc "Terminal-first monitor configurator and daemon for Hyprland"
   homepage "https://hyprmoncfg.dev/"
-  url "https://github.com/crmne/hyprmoncfg/archive/refs/tags/v1.30.1.tar.gz"
-  sha256 "c5c03dc5ae1496db51755d41867b318fde9b1b6f8430354a9b98cd2093bb29f4"
+  url "https://github.com/crmne/hyprmoncfg/archive/refs/tags/v1.30.3.tar.gz"
+  sha256 "d18edc2ed4334943087189e3805b816c5f90bdaa624d64c2426ec516595e541a"
   license "MIT"
   head "https://github.com/crmne/hyprmoncfg.git", branch: "main"
 
