@@ -6,15 +6,16 @@ class Owlex < Formula
   url "https://github.com/agentic-mcp-tools/owlex/archive/refs/tags/v0.1.10.tar.gz"
   sha256 "6e67d07aa3b3dafee9d7a5b271c3c94e7e507d4deb241891b755cef000ed3c20"
   license "MIT"
+  revision 1
   head "https://github.com/agentic-mcp-tools/owlex.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "60b95f468467d86a0e41d204b3b748526a9f71e1d7cd98fe6a7cfdf89bcaca3e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2f7bbc792bfa3ab4a065f786441fce14b2dc5617458cc014ea00b310f1546c50"
-    sha256 cellar: :any,                 arm64_linux:   "1fc5562586c795a8fcdc72065ce8823da041c65d3245787f1b461ed609b2d476"
-    sha256 cellar: :any,                 x86_64_linux:  "9d27f0dc22d087511da24fd4db8cf887c981b9fc01762aaadfa91ca060ccd99e"
+    manifest_sha256 "b4ec87bd38a6c513a6588cf7f43e5206e8fed038d449b2b9c3d45330c2e4790e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "9e0ed014bc190872b357db67d507ac07d43283d87c96b7c2b37dfa36005a2f10"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "688f262d02ca43dcc5551a72fc4ea3e9f5aabac65e5cd223fa1e45e05f11973a"
+    sha256 cellar: :any,                 arm64_linux:   "1d643cf24e6c2bf9c499cf2e84234844832f18177b72e9785e494a3457f0ff9c"
+    sha256 cellar: :any,                 x86_64_linux:  "4804c57df76378f95d263503d4d697b9496c00ca2c4cad1de5c82ef460714296"
   end
 
   depends_on "pkgconf" => :build
@@ -24,10 +25,6 @@ class Owlex < Formula
   depends_on "pydantic" => :no_linkage
   depends_on "python@3.14"
   depends_on "rpds-py" => :no_linkage
-
-  on_linux do
-    depends_on "openssl@3"
-  end
 
   pypi_packages exclude_packages: %w[certifi cryptography pydantic rpds-py],
                 extra_packages:   %w[
