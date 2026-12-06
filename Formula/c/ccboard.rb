@@ -5,6 +5,7 @@ class Ccboard < Formula
   version "0.25.0"
   sha256 "ffa1198e16559754048aeb5daadbb6c2eb577c7a3eee9da74aa074e98a8b552d"
   license any_of: ["Apache-2.0", "MIT"]
+  revision 1
   head "https://github.com/FlorianBruniaux/ccboard.git", branch: "main"
 
   bottle do
@@ -18,10 +19,6 @@ class Ccboard < Formula
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-
-  on_linux do
-    depends_on "openssl@3"
-  end
 
   deny_network_access!
 
