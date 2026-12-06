@@ -22,10 +22,10 @@ class R2md < Formula
     depends_on "openssl@4"
   end
 
-  deny_network_access!
-
   # Keep the native TLS bindings reproducible with OpenSSL 4.
   patch :DATA
+
+  deny_network_access!
 
   def fetch
     system "cargo", "fetch", *std_cargo_fetch_args
