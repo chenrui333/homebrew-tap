@@ -5,15 +5,16 @@ class Agentty < Formula
       tag:      "v0.9.72",
       revision: "c3a28393977f3859229b2518c3e561e97b26f217"
   license "MIT"
+  revision 1
   head "https://github.com/agentty-org/agentty.git", branch: "master"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "ffc55ab18b91578923c7236566cce6a1cab45552a1211132a45cecb038c01321"
-    sha256               arm64_tahoe:   "c55577aef1da999ca23752797b37744876ebd3e2bc4af68995080177e965b65f"
-    sha256               arm64_sequoia: "437766c3ebe7267a380d86c5654868d6f1bccf9765a405eabe42ebd6d76182e2"
-    sha256 cellar: :any, arm64_linux:   "b691dd7b2c849aabc5a2d7e1dda703bb62592dfda20f5f579e940e4733a8dd8f"
-    sha256 cellar: :any, x86_64_linux:  "c5fb88f3a09061442a80874a40b23a7069b8520c6babec1e5f25ea2075b8e658"
+    manifest_sha256 "e378afc453f2980ff55825a892373da2fa1c54c23886ee6feb2292df11e988de"
+    sha256               arm64_tahoe:   "65f9bc8acdbf1758b7d49061a4412ec7bd91377070f89ae3ca46ac09a618157a"
+    sha256               arm64_sequoia: "17615056e8df7a3bd42bce6e7422b2cba6737d3462137904200c89827f1c4bda"
+    sha256 cellar: :any, arm64_linux:   "2858277026e59ca3fa85059da23fe2ae045049d13cf827ec765c763f83570402"
+    sha256 cellar: :any, x86_64_linux:  "a5c2ba191c59449eb099262e276a7173d0411cad239b5178a06e5e18fd7822a1"
   end
 
   depends_on "cmake" => :build
@@ -21,7 +22,7 @@ class Agentty < Formula
   depends_on "pkgconf" => :build
   depends_on "libnghttp2"
   depends_on "nlohmann-json"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "simdjson"
 
   on_macos do
