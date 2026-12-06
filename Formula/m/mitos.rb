@@ -9,10 +9,11 @@ class Mitos < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any, arm64_tahoe:   "8787cf99c376a56cf4a422bacec22c2547c8ac90f9d5b0a659750eb7ddef0aec"
-    sha256 cellar: :any, arm64_sequoia: "a4f7354eb90c2d4166e74cebd924ab15ae9ea8cd662803ab185241d984c27f42"
-    sha256 cellar: :any, arm64_linux:   "c9d185ee0d7cdb0d0650d710d386874ed91113845db985a91b224911235980e2"
-    sha256 cellar: :any, x86_64_linux:  "727e1e7104cae343fca2180d476ab8f378c6a3a7fd4f3a1f1b54bbb204df6855"
+    manifest_sha256 "23606fb9de0d31710db0ebb33146e0fa0cd63e52336a8cbd696512046e6fb9a3"
+    sha256 cellar: :any, arm64_tahoe:   "12cb8bb83a87ff5a725b0c6510805e088809f24e70c4a7112ea24996592d30cf"
+    sha256 cellar: :any, arm64_sequoia: "2f8d442ea5210384c39521741d7ab653917a97c3a51ff7fcf5f0b19ad9f0d230"
+    sha256 cellar: :any, arm64_linux:   "484f1149d01ccd1e90a27f681a70e44c9e35a9b0658765653c9a94a9629782c1"
+    sha256 cellar: :any, x86_64_linux:  "5c70bb907a8ba1cd8068b9a0567c2adedd62d5de6d520536ebb0fb4cfbcdaa93"
   end
 
   depends_on "pkgconf" => :build
