@@ -5,6 +5,7 @@ class Xcpkg < Formula
   version "0.30.0"
   sha256 "69ed7002aa49d9ece103c54f7483ab010bf33aceb5e6a98ab32728b2cbd87434"
   license "Apache-2.0"
+  revision 1
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
@@ -23,7 +24,7 @@ class Xcpkg < Formula
   depends_on "libgit2"
   depends_on "libyaml"
   depends_on :macos
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   deny_network_access!
 
@@ -35,6 +36,7 @@ class Xcpkg < Formula
 
   test do
     assert_match version.to_s, shell_output("#{bin}/xcpkg --version")
+    assert_match(/^xcpkg\.build\.openssl: 4\./, shell_output("#{bin}/xcpkg about"))
     assert_match "sysinfo.ncpu", shell_output("#{bin}/xcpkg sysinfo")
   end
 end
