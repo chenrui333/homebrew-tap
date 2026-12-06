@@ -44,10 +44,13 @@ class Tonguetyped < Formula
     ENV["ORT_PREFER_DYNAMIC_LINK"] = "1"
     ENV["CMAKE_POLICY_VERSION_MINIMUM"] = "3.5"
     system "cargo", "install", *std_cargo_args, "--features", "gpu-vulkan"
-    bash_completion.install "target/release/dist/completions/tonguetyped.bash" => "tonguetyped"
-    zsh_completion.install "target/release/dist/completions/_tonguetyped"
-    fish_completion.install "target/release/dist/completions/tonguetyped.fish"
-    man1.install Dir["target/release/dist/man/*.1"]
+
+    # Cargo 1.100 adds a package directory to OUT_DIR, shifting the generated dist tree.
+    completions = buildpath.glob("target/release/**/dist/completions/tonguetyped.bash").fetch(0).dirname
+    bash_completion.install completions/"tonguetyped.bash" => "tonguetyped"
+    zsh_completion.install completions/"_tonguetyped"
+    fish_completion.install completions/"tonguetyped.fish"
+    man1.install (completions.parent/"man").glob("*.1")
     pkgshare.install "data"
   end
 
