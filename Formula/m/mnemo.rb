@@ -4,6 +4,7 @@ class Mnemo < Formula
   url "https://github.com/zaydmulani09/mnemo/archive/refs/tags/v0.1.0.tar.gz"
   sha256 "840dabaf752b5b5ebd385bb353d6eb521581d7ac7963c9bfc43601a89e4b2248"
   license "MIT"
+  revision 1
   head "https://github.com/zaydmulani09/mnemo.git", branch: "main"
 
   bottle do
@@ -17,7 +18,10 @@ class Mnemo < Formula
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  depends_on "openssl@3"
+
+  on_linux do
+    depends_on "openssl@4"
+  end
 
   deny_network_access!
 
