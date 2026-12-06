@@ -18,11 +18,11 @@ class Sprofile < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "27c5e379d8fda0dc532baa95606a34b04d6d9c3982e86da79e7d3f90f5313726"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "61d38bae7949404ac0c3860f35d78595aea660fb21e6cdcae7e644be2807391a"
-    sha256 cellar: :any,                 arm64_linux:   "8cd0cf2d2cd54b78fdc21849cb76532695ec3651516f776538c46aaaa2488824"
-    sha256 cellar: :any,                 x86_64_linux:  "4f00335720baf4f9ee97821e3f4860659b3100cde72e5118af96cd882a177610"
+    manifest_sha256 "2211e1ff0ef566b6b07a575d9f697910a7687bdcec807129e46b6aa5684c9951"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "06e591e42bb62daa1fae3820754e7c3856cfa124c9501517a9892ace90802b67"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "76c2e70afbcfbebcdd602bf45f382e05d64d3a4506fdea8902e884d577257762"
+    sha256 cellar: :any,                 arm64_linux:   "804d4efff44b1c2eff9eac5d262f63fc84d970e358749ffd83a1dd953e12f47e"
+    sha256 cellar: :any,                 x86_64_linux:  "6da32df4451acf1b3242dc14b5e7764ca65ea59457273e7deb8435eac6f42d07"
   end
 
   head do
