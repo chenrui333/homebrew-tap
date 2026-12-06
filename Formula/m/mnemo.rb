@@ -4,20 +4,24 @@ class Mnemo < Formula
   url "https://github.com/zaydmulani09/mnemo/archive/refs/tags/v0.1.0.tar.gz"
   sha256 "840dabaf752b5b5ebd385bb353d6eb521581d7ac7963c9bfc43601a89e4b2248"
   license "MIT"
+  revision 1
   head "https://github.com/zaydmulani09/mnemo.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 2
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f33e22811057be617e6272052c019d577779f151ac8d13bf5a71755f725c9138"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2d7d4918c3ac07fe474da064050fc23d2c1328dcc73546fe1b0225fa8edde83f"
-    sha256 cellar: :any,                 arm64_linux:   "1966ac9b5ffae26332c5740ab8991ef5cf2ce12adef880e8dc4956be60558cd5"
-    sha256 cellar: :any,                 x86_64_linux:  "8f7d6679a4b1ccbc6318499b781b8d6c48ec19b5791776c71102e0483a4e5128"
+    manifest_sha256 "ac5f74716253257b984ee90e04135836fc6d58e266140dfc998bd78329233b48"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "dcb16f0494ed144f5ef521aaf439b4ff2ecbc64712f2b47c69821a431e1adc2e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "bb1a60c77bdc715f453a6dfc231b015fd0bb811d5bc65e41bec1e38a99b6fa50"
+    sha256 cellar: :any,                 arm64_linux:   "34848db0a868a6a599631591a5309b62ffdc695aa4a369b0fc0bc76494b962ac"
+    sha256 cellar: :any,                 x86_64_linux:  "42703aeaa740d68d8418b39774faa812e41d4d818124711bb71e1735c31f908e"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  depends_on "openssl@3"
+
+  on_linux do
+    depends_on "openssl@4"
+  end
 
   deny_network_access!
 
