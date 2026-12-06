@@ -43,8 +43,8 @@ class Moltis < Formula
     ENV["RUSTC_BOOTSTRAP"] = "1"
     # Avoid compiling embedded WASM tools on unsupported build targets.
     inreplace "Cargo.toml",
-      'moltis-tools           = { path = "crates/tools" }',
-      'moltis-tools           = { default-features = false, path = "crates/tools" }'
+      %r{^(moltis-tools += )\{ path = "crates/tools" \}$},
+      '\1{ default-features = false, path = "crates/tools" }'
 
     if OS.linux?
       zlib = Formula["zlib-ng-compat"]
