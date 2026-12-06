@@ -1,8 +1,8 @@
 class Terradozer < Formula
   desc "Terraform destroy using state only with no *.tf files needed"
   homepage "https://github.com/chenrui333/terradozer"
-  url "https://github.com/chenrui333/terradozer/archive/refs/tags/v0.3.1.tar.gz"
-  sha256 "bac9d28a3216095b9c02c7588a3a11f939a22486a64543e0a6ce71171fa98a9d"
+  url "https://github.com/chenrui333/terradozer/archive/refs/tags/v0.3.2.tar.gz"
+  sha256 "1fc5b123776e1e2b2e411e6f71355d97bb26aa6e8abe16bfe6f3c0f3da35bc93"
   license "MIT"
   head "https://github.com/chenrui333/terradozer.git", branch: "main"
 
