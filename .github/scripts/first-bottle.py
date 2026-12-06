@@ -8,6 +8,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 REPO = 'chenrui333/homebrew-tap'
@@ -203,24 +204,56 @@ def prepare(pr):
     out('qualified','true')
 
 
+def bare_git(directory, *args, data=None):
+    # No source checkout, hooks, credential helpers, inherited Git config or PR-supplied programs.
+    return subprocess.check_output(['git', '-C', directory, '-c', 'core.hooksPath=/dev/null', *args],
+        input=data, timeout=120, env={'PATH': os.defpath, 'HOME': directory, 'GIT_CONFIG_NOSYSTEM':'1',
+            'GIT_CONFIG_GLOBAL':os.devnull, 'GIT_ATTR_NOSYSTEM':'1', 'GIT_ALLOW_PROTOCOL':'https', 'GIT_TERMINAL_PROMPT':'0'})
+
+
+def require_single_addition(directory, base, doc):
+    # No pathspec: even a second, unrelated change in the prospective integration disqualifies it.
+    tree = bare_git(directory, 'merge-tree', '--write-tree', '--no-messages', base, doc['head']).decode().strip()
+    require(SHA.fullmatch(tree), 'ambiguous merge tree')
+    diff = bare_git(directory, 'diff-tree', '-r', '--raw', '--no-abbrev', '--no-renames', '-z', base, tree)
+    expected = f":000000 100644 {'0'*40} {doc['blob']} A\0{doc['path']}\0".encode()
+    require(diff == expected, 'prospective merge is not exactly the qualified regular-file addition')
+
+
+def fetch_source_tree(directory, base, doc):
+    require(all(SHA.fullmatch(oid) for oid in (base,doc['head'],doc['blob'])) and PATH.fullmatch(doc['path']),
+            'invalid source identity')
+    # Retain the commit graph (including all merge bases), fetching trees/blobs lazily as needed.
+    bare_git(directory, 'fetch', '--quiet', '--no-tags', '--no-recurse-submodules', '--filter=tree:0',
+             'origin', base, doc['head'])
+    require_single_addition(directory, base, doc)
+
+
 def merge(pr):
     doc = json.loads((Path(os.environ['RUNNER_TEMP'])/'receipt.json').read_text())
     doc['controller'] = [int(os.environ['GITHUB_RUN_ID']),int(os.environ['GITHUB_RUN_ATTEMPT']),int(os.environ['INTENT_ID']),os.environ['INTENT_DIGEST'].removeprefix('sha256:')]
     if 'CI-no-fail-fast' not in labels(api(f'pulls/{pr}')):
         add_label(pr,'CI-no-fail-fast')
-    p = api(f'pulls/{pr}')
-    current = newest(doc['head'])
-    if not shape(p) or not {LABEL,'CI-no-fail-fast'} <= labels(p) or p['head']['sha'] != doc['head'] or not ready(pr):
-        return
-    require((current['id'],current['run_attempt'],current['conclusion']) == (doc['run'],doc['attempt'],'success'), 'source attempt changed')
-    prospective = api('commits/' + p['merge_commit_sha'])
-    require([x['sha'] for x in prospective['parents']] == [api('git/ref/heads/main')['object']['sha'],doc['head']] and
-            len(prospective['files'])==1 and
-            (prospective['files'][0]['status'],prospective['files'][0]['filename'],prospective['files'][0]['sha'])==('added',doc['path'],doc['blob']),
-            'prospective merge is not the same single addition against current main')
-    # Standard PR merge endpoint: no admin/queue bypass or deferred auto-merge whose message could change.
-    result = api(f'pulls/{pr}/merge','PUT',dict(sha=doc['head'],merge_method='merge',commit_message=PREFIX+wire(doc)))
-    require(result['merged'], 'GitHub did not merge the qualified head')
+    # GitHub may retain a perfectly clean test-merge ref against the base from PR creation.
+    # Compute the integration from immutable Git objects instead; do not rebase the tested head.
+    with tempfile.TemporaryDirectory() as directory:
+        bare_git(directory, 'init', '--bare', '--quiet', '--template=')
+        bare_git(directory, 'remote', 'add', 'origin', f'https://github.com/{REPO}.git')
+        for _ in range(3):
+            base = api('git/ref/heads/main')['object']['sha']
+            fetch_source_tree(directory,base,doc)
+            p = api(f'pulls/{pr}')
+            if not shape(p) or not {LABEL,'CI-no-fail-fast'} <= labels(p) or p['head']['sha'] != doc['head'] or not ready(pr):
+                return
+            current = newest(doc['head'])
+            require((current['id'],current['run_attempt'],current['conclusion']) == (doc['run'],doc['attempt'],'success'), 'source attempt changed')
+            if api('git/ref/heads/main')['object']['sha'] != base:
+                continue
+            # The normal endpoint has a head CAS, not a base CAS. verified() checks the actual merge.
+            result = api(f'pulls/{pr}/merge','PUT',dict(sha=doc['head'],merge_method='merge',commit_message=PREFIX+wire(doc)))
+            require(result['merged'], 'GitHub did not merge the qualified head')
+            return
+    raise ValueError('main moved during three admission checks; dispatch formula-merge for the unchanged source PR')
 
 
 def verified(pr):

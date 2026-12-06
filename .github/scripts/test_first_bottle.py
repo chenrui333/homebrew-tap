@@ -196,3 +196,35 @@ class SourceFirst(unittest.TestCase):
         same=dict(tab,built_on=dict(os='Linux',os_version='Ubuntu 24.04'))
         self.assertEqual(install_hash(tab,1,2,None),install_hash(same,1,2,None))
         self.assertNotEqual(install_hash(tab,1,2,None),install_hash(dict(same,runtime_dependencies=['foreign']),1,2,None))
+
+    def test_current_main_merge_is_exactly_the_qualified_addition(self):
+        # Real Git histories: a clean source branch can stay unchanged across unrelated main pushes.
+        with tempfile.TemporaryDirectory() as repo:
+            def git(*args, data=None):
+                return ctl.bare_git(repo,*args,data=data).decode().strip()
+            git('init','--bare','--quiet','--template=')
+            def blob(value): return git('hash-object','-w','--stdin',data=value.encode())
+            def commit(entries, parent=None):
+                tree=git('mktree',data=''.join(f'{mode} {typ} {oid}\t{name}\n' for name,mode,typ,oid in entries).encode())
+                return git('-c','user.name=fixture','-c','user.email=test@example.org','commit-tree',tree,
+                           *(['-p',parent] if parent else []),'-m','CI test')
+            original=('other','100644','blob',blob('base'))
+            advanced=('other','100644','blob',blob('unrelated advance'))
+            expected=blob('qualified source')
+            def directory(mode='100644', oid=expected):
+                tree=git('mktree',data=f'{mode} blob {oid}\texample.rb\n'.encode())
+                return ('Formula','040000','tree',tree)
+            base=commit([original])
+            head=commit([original,directory()],base)
+            main=commit([advanced],base)
+            doc=dict(path='Formula/example.rb',blob=expected,head=head)
+            ctl.require_single_addition(repo,main,doc)
+            for bad_base,bad_head in [
+                (commit([advanced,directory()],base),head),  # independently added, even identical
+                (commit([advanced,directory(oid=blob('conflict'))],base),head),
+                (main,commit([original,directory(),('extra','100644','blob',expected)],base)),
+                (main,commit([original,directory('120000')],base)),
+                (main,commit([original,directory(oid=blob('other bytes'))],base)),
+            ]:
+                with self.subTest(base=bad_base,head=bad_head), self.assertRaises((ValueError,ctl.subprocess.CalledProcessError)):
+                    ctl.require_single_addition(repo,bad_base,dict(doc,head=bad_head))
