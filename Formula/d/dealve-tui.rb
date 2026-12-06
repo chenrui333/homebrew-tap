@@ -22,12 +22,8 @@ class DealveTui < Formula
     depends_on "openssl@4"
   end
 
-  # Use Rust bindings that support OpenSSL 4.
-  patch do
-    file "patches/dealve-tui/1.0.2-openssl4.patch"
-    type :unofficial
-    resolves "https://github.com/rust-openssl/rust-openssl/pull/2591"
-  end
+  # Use Rust bindings that support OpenSSL 4 (rust-openssl/rust-openssl#2591).
+  patch :DATA
 
   deny_network_access!
 
@@ -50,3 +46,37 @@ class DealveTui < Formula
     assert_match "\e[?1049h", output
   end
 end
+
+__END__
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -1370,15 +1370,14 @@
+
+ [[package]]
+ name = "openssl"
+-version = "0.10.75"
++version = "0.10.82"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "08838db121398ad17ab8531ce9de97b244589089e290a384c900cb9ff7434328"
++checksum = "4de8111e94a56adca7ebfe6c365b6d42f99deb69b74b6becacd4204e2f193aa2"
+ dependencies = [
+  "bitflags 2.10.0",
+  "cfg-if",
+  "foreign-types",
+  "libc",
+- "once_cell",
+  "openssl-macros",
+  "openssl-sys",
+ ]
+@@ -1402,9 +1401,9 @@
+
+ [[package]]
+ name = "openssl-sys"
+-version = "0.9.111"
++version = "0.9.118"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "82cab2d520aa75e3c58898289429321eb788c3106963d0dc886ec7a5f4adc321"
++checksum = "19c413d6ec9ebaf5e1c829d355cb3e9f783778d700f135be0921d52fce3c60ae"
+ dependencies = [
+  "cc",
+  "libc",
