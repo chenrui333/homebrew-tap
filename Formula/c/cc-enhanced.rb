@@ -4,6 +4,7 @@ class CcEnhanced < Formula
   url "https://github.com/melonicecream/cc-enhanced/archive/refs/tags/v1.0.2.tar.gz"
   sha256 "07110940672bb86e2c74c1e265741b8c60d603573f8c7d851dafbeb9f71ed201"
   license "GPL-3.0-or-later"
+  revision 1
   head "https://github.com/melonicecream/cc-enhanced.git", branch: "main"
 
   bottle do
@@ -20,8 +21,15 @@ class CcEnhanced < Formula
   depends_on "rust" => :build
 
   on_linux do
-    depends_on "openssl@3"
+    depends_on "openssl@4"
     depends_on "zlib-ng-compat"
+  end
+
+  # Use Rust bindings that support OpenSSL 4.
+  patch do
+    file "patches/cc-enhanced/1.0.2-openssl4.patch"
+    type :unofficial
+    resolves "https://github.com/rust-openssl/rust-openssl/pull/2591"
   end
 
   deny_network_access!
