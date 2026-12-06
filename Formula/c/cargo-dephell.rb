@@ -4,24 +4,34 @@ class CargoDephell < Formula
   url "https://github.com/mimoo/cargo-dephell/archive/refs/tags/v0.5.1.tar.gz"
   sha256 "1daf63aa21dbdeb7658ab8712dd0826feaf11367a107ec00f17dcad17912f720"
   license any_of: ["Apache-2.0", "MIT"]
+  revision 1
   head "https://github.com/mimoo/cargo-dephell.git", branch: "master"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "d5811e592dc7ab07321185e7ebb906c2d8efb4c77d2fb7dd73ca1b65bdc41c3e"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "81b1d2bcde4c31e3cda0a1e90eaa50c3c8352cdc934464b12f1cd5af52a4ea25"
-    sha256 cellar: :any_skip_relocation, ventura:       "948a8723dc9db26c05ef5b7808bee886494d58ef1fc1fcac6fef0b208a5d69bb"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "6b39704dec26178839ba739423b7f8ba5d8950cf5859ca52ff2dd33ea446b111"
+    manifest_sha256 "433acc6fc7866b3eee9776f5c84dc89dd066aa66adcc1a1431266ecbefffd58b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "5bce9ee218c072b90ae6fa1b8055fa49f9ae46f5fa55fff48751688c08ac2857"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "cb5c7c19bc4631b0229433a88bc8b0674298b70286da45ffda9cb7e7b32d56fc"
+    sha256 cellar: :any,                 arm64_linux:   "b100b905d6d3abfd6bf1be4b5cbd5ced0dbaac41d9c877c456f415ac730cbbea"
+    sha256 cellar: :any,                 x86_64_linux:  "8489cd2dfb42e982a1e6fc500b1ed48379d9025cc591b5a59987eb0691bff09d"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => [:build, :test]
 
   depends_on "libgit2"
-  depends_on "openssl@3"
 
   uses_from_macos "curl"
 
+  on_macos do
+    depends_on "openssl@4" => :build
+  end
+
+  on_linux do
+    depends_on "openssl@4"
+  end
+
+  # Preserve the system curl fixes and use OpenSSL 4 bindings (rust-openssl/rust-openssl#2591).
   patch :DATA
 
   deny_network_access!
@@ -33,7 +43,7 @@ class CargoDephell < Formula
   def install
     ENV["LIBGIT2_NO_VENDOR"] = "1"
     # Ensure that the `openssl` crate picks up the intended library.
-    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@3")
+    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@4")
     ENV["OPENSSL_NO_VENDOR"] = "1"
 
     system "cargo", "install", *std_cargo_args
@@ -59,8 +69,6 @@ class CargoDephell < Formula
 end
 
 __END__
-diff --git a/Cargo.lock b/Cargo.lock
-index 714986f..893f4bc 100644
 --- a/Cargo.lock
 +++ b/Cargo.lock
 @@ -1,6 +1,6 @@
@@ -71,20 +79,38 @@ index 714986f..893f4bc 100644
 
  [[package]]
  name = "adler32"
-@@ -113,6 +113,12 @@ version = "1.2.1"
+@@ -57,7 +57,7 @@
+ dependencies = [
+  "askama_shared",
+  "proc-macro2",
+- "syn",
++ "syn 1.0.60",
+ ]
+
+ [[package]]
+@@ -80,7 +80,7 @@
+  "proc-macro2",
+  "quote",
+  "serde",
+- "syn",
++ "syn 1.0.60",
+  "toml",
+ ]
+
+@@ -112,6 +112,12 @@
+ version = "1.2.1"
  source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "cf1de2fe8c75bc145a2f577add951f8134889b4795d47466a54a5c846d691693"
-
++
 +[[package]]
 +name = "bitflags"
 +version = "2.9.1"
 +source = "registry+https://github.com/rust-lang/crates.io-index"
 +checksum = "1b8e56985ec62d17e9c1001dc89c88ecd7dc08e47eba5ec7c29c7b5eeecde967"
-+
+
  [[package]]
  name = "bitmaps"
- version = "2.1.0"
-@@ -273,11 +279,12 @@ dependencies = [
+@@ -273,11 +279,12 @@
 
  [[package]]
  name = "cc"
@@ -99,7 +125,7 @@ index 714986f..893f4bc 100644
  ]
 
  [[package]]
-@@ -320,7 +327,7 @@ checksum = "bdfa80d47f954d53a35a64987ca1422f495b8d6483c0fe9f7117b36c2a792129"
+@@ -320,7 +327,7 @@
  dependencies = [
   "ansi_term",
   "atty",
@@ -108,7 +134,7 @@ index 714986f..893f4bc 100644
   "strsim",
   "textwrap",
   "unicode-width",
-@@ -437,24 +444,24 @@ dependencies = [
+@@ -437,24 +444,24 @@
 
  [[package]]
  name = "curl"
@@ -139,7 +165,7 @@ index 714986f..893f4bc 100644
  dependencies = [
   "cc",
   "libc",
-@@ -463,7 +470,7 @@ dependencies = [
+@@ -463,7 +470,7 @@
   "openssl-sys",
   "pkg-config",
   "vcpkg",
@@ -148,7 +174,7 @@ index 714986f..893f4bc 100644
  ]
 
  [[package]]
-@@ -580,7 +587,7 @@ version = "0.3.3"
+@@ -580,7 +587,7 @@
  source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "2e9763c69ebaae630ba35f74888db465e49e259ba1bc0eda7d06f4a067615d82"
  dependencies = [
@@ -157,7 +183,7 @@ index 714986f..893f4bc 100644
   "fuchsia-zircon-sys",
  ]
 
-@@ -670,7 +677,7 @@ version = "0.13.17"
+@@ -670,7 +677,7 @@
  source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "1d250f5f82326884bd39c2853577e70a121775db76818ffa452ed1e80de12986"
  dependencies = [
@@ -166,7 +192,7 @@ index 714986f..893f4bc 100644
   "libc",
   "libgit2-sys",
   "log",
-@@ -850,7 +857,7 @@ dependencies = [
+@@ -850,7 +857,7 @@
   "httpdate",
   "itoa",
   "pin-project",
@@ -175,7 +201,7 @@ index 714986f..893f4bc 100644
   "tokio",
   "tower-service",
   "tracing",
-@@ -1000,7 +1007,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -1000,7 +1007,7 @@
  checksum = "21f866863575d0e1d654fbeeabdc927292fdf862873dc3c96c6f753357e13374"
  dependencies = [
   "arrayvec",
@@ -184,7 +210,7 @@ index 714986f..893f4bc 100644
   "cfg-if 1.0.0",
   "ryu",
   "static_assertions",
-@@ -1008,9 +1015,9 @@ dependencies = [
+@@ -1008,9 +1015,9 @@
 
  [[package]]
  name = "libc"
@@ -196,7 +222,7 @@ index 714986f..893f4bc 100644
 
  [[package]]
  name = "libgit2-sys"
-@@ -1167,7 +1174,7 @@ version = "0.3.6"
+@@ -1167,7 +1174,7 @@
  source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "5a33c1b55807fbed163481b5ba66db4b2fa6cde694a5027be10fb724206c5897"
  dependencies = [
@@ -205,15 +231,15 @@ index 714986f..893f4bc 100644
   "winapi 0.3.8",
  ]
 
-@@ -1265,18 +1272,30 @@ dependencies = [
+@@ -1265,16 +1272,27 @@
 
  [[package]]
  name = "openssl"
 -version = "0.10.29"
-+version = "0.10.68"
++version = "0.10.82"
  source = "registry+https://github.com/rust-lang/crates.io-index"
 -checksum = "cee6d85f4cb4c4f59a6a85d5b68a233d280c82e29e822913b9c8b129fbf20bdd"
-+checksum = "6174bc48f102d208783c2c84bf931bb75927a617866870de8a4ea85597f871f5"
++checksum = "4de8111e94a56adca7ebfe6c365b6d42f99deb69b74b6becacd4204e2f193aa2"
  dependencies = [
 - "bitflags",
 - "cfg-if 0.1.10",
@@ -222,40 +248,70 @@ index 714986f..893f4bc 100644
   "foreign-types",
 - "lazy_static",
   "libc",
-+ "once_cell",
 + "openssl-macros",
   "openssl-sys",
- ]
-
++]
++
 +[[package]]
 +name = "openssl-macros"
-+version = "0.1.0"
++version = "0.1.1"
 +source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "b501e44f11665960c7e7fcf062c7d96a14ade4aa98116c004b2e37b5be7d736c"
++checksum = "a948666b637a0f465e8564c73e89d4dde00d72d4d473cc972f390fc3dcee7d9c"
 +dependencies = [
 + "proc-macro2",
 + "quote",
-+ "syn",
-+]
-+
++ "syn 2.0.119",
+ ]
+
  [[package]]
- name = "openssl-probe"
- version = "0.1.2"
-@@ -1285,11 +1304,10 @@ checksum = "77af24da69f9d9341038eba93a073b1fdaaa1b788221b00a69bce9e762cb32de"
+@@ -1285,11 +1303,10 @@
 
  [[package]]
  name = "openssl-sys"
 -version = "0.9.55"
-+version = "0.9.109"
++version = "0.9.118"
  source = "registry+https://github.com/rust-lang/crates.io-index"
 -checksum = "7717097d810a0f2e2323f9e5d11e71608355e24828410b55b9d4f18aa5f9a5d8"
-+checksum = "90096e2e47630d78b7d1c20952dc621f957103f8bc2c8359ec81290d75238571"
++checksum = "19c413d6ec9ebaf5e1c829d355cb3e9f783778d700f135be0921d52fce3c60ae"
  dependencies = [
 - "autocfg",
   "cc",
   "libc",
   "pkg-config",
-@@ -1606,7 +1624,7 @@ version = "0.4.3"
+@@ -1344,7 +1361,7 @@
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn",
++ "syn 1.0.60",
+ ]
+
+ [[package]]
+@@ -1379,18 +1396,18 @@
+
+ [[package]]
+ name = "proc-macro2"
+-version = "1.0.24"
++version = "1.0.107"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1e0704ee1a7e00d7bb417d0770ea303c1bccbabf0ef1667dae92b5967f5f8a71"
++checksum = "985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9"
+ dependencies = [
+- "unicode-xid",
++ "unicode-ident",
+ ]
+
+ [[package]]
+ name = "quote"
+-version = "1.0.3"
++version = "1.0.47"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "2bdc6c187c65bca4260c9011c9e3132efe4909da44726bad24cf7572ae338d7f"
++checksum = "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001"
+ dependencies = [
+  "proc-macro2",
+ ]
+@@ -1606,7 +1623,7 @@
  source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "3f331b9025654145cd425b9ded0caf8f5ae0df80d418b326e2dc1c3dc5eb0620"
  dependencies = [
@@ -264,11 +320,19 @@ index 714986f..893f4bc 100644
   "core-foundation 0.7.0",
   "core-foundation-sys 0.7.0",
   "libc",
-@@ -1758,6 +1776,16 @@ dependencies = [
-  "winapi 0.3.8",
+@@ -1675,7 +1692,7 @@
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn",
++ "syn 1.0.60",
  ]
 
-+[[package]]
+ [[package]]
+@@ -1759,6 +1776,16 @@
+ ]
+
+ [[package]]
 +name = "socket2"
 +version = "0.5.10"
 +source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -278,14 +342,63 @@ index 714986f..893f4bc 100644
 + "windows-sys 0.52.0",
 +]
 +
- [[package]]
++[[package]]
  name = "static_assertions"
  version = "1.1.0"
-@@ -2221,6 +2249,88 @@ version = "0.4.0"
  source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -1794,6 +1821,17 @@
+  "proc-macro2",
+  "quote",
+  "unicode-xid",
++]
++
++[[package]]
++name = "syn"
++version = "2.0.119"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "872831b642d1a07999a962a351ed35b955ea2cfc8f3862091e2a240a84f17297"
++dependencies = [
++ "proc-macro2",
++ "quote",
++ "unicode-ident",
+ ]
+
+ [[package]]
+@@ -2008,6 +2046,12 @@
+ ]
+
+ [[package]]
++name = "unicode-ident"
++version = "1.0.27"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563"
++
++[[package]]
+ name = "unicode-normalization"
+ version = "0.1.12"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -2123,7 +2167,7 @@
+  "log",
+  "proc-macro2",
+  "quote",
+- "syn",
++ "syn 1.0.60",
+  "wasm-bindgen-shared",
+ ]
+
+@@ -2157,7 +2201,7 @@
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn",
++ "syn 1.0.60",
+  "wasm-bindgen-backend",
+  "wasm-bindgen-shared",
+ ]
+@@ -2222,6 +2266,88 @@
  checksum = "712e227841d057c1ee1cd2fb22fa7e5a5461ae8e48fa2ca79ec42cfc1931183f"
 
-+[[package]]
+ [[package]]
 +name = "windows-sys"
 +version = "0.52.0"
 +source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -367,6 +480,7 @@ index 714986f..893f4bc 100644
 +source = "registry+https://github.com/rust-lang/crates.io-index"
 +checksum = "589f6da84c646204747d1270a2a5661ea66ed1cced2631d546fdfb155959f9ec"
 +
- [[package]]
++[[package]]
  name = "winreg"
  version = "0.7.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
