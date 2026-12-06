@@ -1,8 +1,8 @@
 class Gloomberb < Formula
   desc "Extensive financial terminal, in your terminal"
   homepage "https://github.com/gloom-sh/gloomberb"
-  url "https://github.com/gloom-sh/gloomberb/archive/refs/tags/v0.20.26.tar.gz"
-  sha256 "099a8b51bb9c96fceef18b6839ae27cee85824e70e918c723fc067e4095b3626"
+  url "https://github.com/gloom-sh/gloomberb/archive/refs/tags/v0.20.28.tar.gz"
+  sha256 "f1888edd01baef77fff9ed49be498afdb05dd8dbb518f7f9c3b6a4f37b0763ca"
   license "MIT"
 
   livecheck do
@@ -12,11 +12,11 @@ class Gloomberb < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "df292eff779165f4af31319b2c59e79d264001301bb7c268ff78c2746a3aa73f"
-    sha256 arm64_tahoe:   "4a78f55cf5b59bc4cc0f4bcdaeaec327a9ad5c8e5c91c1fef53a641c6b7c5b04"
-    sha256 arm64_sequoia: "8c34374b4c7616c632a36f392faef41bd7a3e31d9057b6ba2f2977dd6dd8c514"
-    sha256 arm64_linux:   "261c1dd1fd3c84551176907defe020381e7eb8ceb76f0bc7dd17c3b0c88589ce"
-    sha256 x86_64_linux:  "8131e23c7cd968775833daf96d20b3fd714c291a61f21147b526bcbb7c7766cb"
+    manifest_sha256 "c6caf45e3b0747bc8e38b7be09d3043b4fd4b75b74a9d053953da2c6eac7414f"
+    sha256 arm64_tahoe:   "fba0a74d9f3e2a7ee4d25b43137901c9e0d9bb828488f0ee5fa1ab0ce56c9330"
+    sha256 arm64_sequoia: "c39b405813099e90e25a99db6eca3008ce54221af7fc6f1cd7143de84a217505"
+    sha256 arm64_linux:   "638fe8188bcb9d1d73dd054861a6c4e995fd97138000e89ede1c3dd3f48f1406"
+    sha256 x86_64_linux:  "d1fda20c6363f3364583db1855db242a2b84e8e39eae47e7185fc14058cc8258"
   end
 
   depends_on "bun" => :build
