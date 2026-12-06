@@ -9,7 +9,21 @@ class Blindfold < Formula
     url "https://github.com/Eoin-McMahon/blindfold/archive/refs/tags/v1.2.0.tar.gz"
     sha256 "526ca5d4361a24ea6cb3422515c04519d2b738bab86de52358099ec37a61d59d"
 
-    patch :DATA
+    # Use the tagged package version.
+    patch do
+      url "https://github.com/Eoin-McMahon/blindfold/commit/cbbe27bc18dd73e37342cb360b3d610c4a7373f9.patch?full_index=1"
+      sha256 "a8287cc9764f67ed998caaead601928c6c2a7e66b81277fba0f2639d0e3ed9b0"
+      type :backport
+      resolves "https://github.com/Eoin-McMahon/blindfold/pull/34"
+    end
+
+    # Use the package version for the CLI and lockfile.
+    patch do
+      url "https://github.com/Eoin-McMahon/blindfold/commit/31e6066997def6a0d7f6822001652f2e0730f1a4.patch?full_index=1"
+      sha256 "f51bfab7881ee2471b25f42222d1a655959a38485efc45ee3c8aff70b5492756"
+      type :backport
+      resolves "https://github.com/Eoin-McMahon/blindfold/pull/35"
+    end
   end
 
   bottle do
@@ -27,12 +41,8 @@ class Blindfold < Formula
     depends_on "openssl@4"
   end
 
-  # Use Rust bindings that support OpenSSL 4.
-  patch do
-    file "patches/blindfold/1.2.0-openssl4.patch"
-    type :unofficial
-    resolves "https://github.com/rust-openssl/rust-openssl/pull/2591"
-  end
+  # Use Rust bindings that support OpenSSL 4 (rust-openssl/rust-openssl#2591).
+  patch :DATA
 
   deny_network_access!
 
@@ -53,40 +63,35 @@ class Blindfold < Formula
 end
 
 __END__
-diff --git a/Cargo.toml b/Cargo.toml
-index 5d0c964..32b693e 100644
---- a/Cargo.toml
-+++ b/Cargo.toml
-@@ -1,6 +1,6 @@
- [package]
- name = "blindfold"
--version = "1.1.0"
-+version = "1.2.0"
- authors = ["Eóin McMahon <eoin.mcmahon.dev@gmail.com>"]
- edition = "2018"
- description ="gitignore file generator written in rust"
-diff --git a/Cargo.lock b/Cargo.lock
-index 0c3aedf..1c1f42d 100644
 --- a/Cargo.lock
 +++ b/Cargo.lock
-@@ -352,6 +352,6 @@ dependencies = [
+@@ -1341,15 +1341,14 @@
+
  [[package]]
- name = "blindfold"
--version = "1.1.0"
-+version = "1.2.0"
+ name = "openssl"
+-version = "0.10.73"
++version = "0.10.82"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "8505734d46c8ab1e19a1dce3aef597ad87dcb4c37e7188231769bd6bd51cebf8"
++checksum = "4de8111e94a56adca7ebfe6c365b6d42f99deb69b74b6becacd4204e2f193aa2"
  dependencies = [
-  "async-trait",
-  "clap",
-diff --git a/src/cli.rs b/src/cli.rs
-index 8205fb4..fd54e5f 100644
---- a/src/cli.rs
-+++ b/src/cli.rs
-@@ -4,7 +4,7 @@ use clap::{Parser, Subcommand, ValueEnum};
- #[derive(Parser)]
- #[command(
-     name = "Blindfold",
--    version = "1.0",
-+    version = env!("CARGO_PKG_VERSION"),
-     author = "Eoin McMahon",
-     about = "Generator of .gitignore files using gitignore.io"
- )]
+  "bitflags",
+  "cfg-if",
+  "foreign-types",
+  "libc",
+- "once_cell",
+  "openssl-macros",
+  "openssl-sys",
+ ]
+@@ -1373,9 +1372,9 @@
+
+ [[package]]
+ name = "openssl-sys"
+-version = "0.9.109"
++version = "0.9.118"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "90096e2e47630d78b7d1c20952dc621f957103f8bc2c8359ec81290d75238571"
++checksum = "19c413d6ec9ebaf5e1c829d355cb3e9f783778d700f135be0921d52fce3c60ae"
+ dependencies = [
+  "cc",
+  "libc",
