@@ -4,6 +4,7 @@ class Myx < Formula
   url "https://github.com/HaseebKhalid1507/Myx/archive/refs/tags/v0.6.0.tar.gz"
   sha256 "6b4b6263d27097c84c0659d21c40b6d7f842d3c39cd722a7f3d2633c3139938f"
   license "MIT"
+  revision 1
   head "https://github.com/HaseebKhalid1507/Myx.git", branch: "main"
 
   bottle do
@@ -19,7 +20,7 @@ class Myx < Formula
 
   on_linux do
     depends_on "alsa-lib"
-    depends_on "openssl@3"
+    depends_on "openssl@4"
   end
 
   deny_network_access!
