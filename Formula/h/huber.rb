@@ -25,12 +25,8 @@ class Huber < Formula
     depends_on "zlib-ng-compat"
   end
 
-  # Use Rust bindings that support OpenSSL 4.
-  patch do
-    file "patches/huber/1.0.11-openssl4.patch"
-    type :unofficial
-    resolves "https://github.com/rust-openssl/rust-openssl/pull/2591"
-  end
+  # Use Rust bindings that support OpenSSL 4 (rust-openssl/rust-openssl#2591).
+  patch :DATA
 
   deny_network_access!
 
@@ -63,3 +59,37 @@ class Huber < Formula
     end
   end
 end
+
+__END__
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -1571,15 +1571,14 @@
+
+ [[package]]
+ name = "openssl"
+-version = "0.10.70"
++version = "0.10.82"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "61cfb4e166a8bb8c9b55c500bc2308550148ece889be90f609377e58140f42c6"
++checksum = "4de8111e94a56adca7ebfe6c365b6d42f99deb69b74b6becacd4204e2f193aa2"
+ dependencies = [
+  "bitflags",
+  "cfg-if",
+  "foreign-types",
+  "libc",
+- "once_cell",
+  "openssl-macros",
+  "openssl-sys",
+ ]
+@@ -1612,9 +1611,9 @@
+
+ [[package]]
+ name = "openssl-sys"
+-version = "0.9.105"
++version = "0.9.118"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "8b22d5b84be05a8d6947c7cb71f7c849aa0f112acd4bf51c2a7c1c988ac0a9dc"
++checksum = "19c413d6ec9ebaf5e1c829d355cb3e9f783778d700f135be0921d52fce3c60ae"
+ dependencies = [
+  "cc",
+  "libc",
