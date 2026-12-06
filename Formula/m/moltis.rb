@@ -15,11 +15,11 @@ class Moltis < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "a4de1626e91feba5642eee224e049746a87d6cdbb7eb50b05beee6f0b8962453"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "971347e3ff1b5da27aef6f4ffff3458302b762b86954421da3da80f0657cea89"
-    sha256 cellar: :any,                 arm64_linux:   "157ab473fd9169a8ab6a1ae453a0adc58dd2555511b61d531d0e7a022ee25e3e"
-    sha256 cellar: :any,                 x86_64_linux:  "cb1523725011ca3693e813bb0c8053a8247ad3d7ae3886a97a5366fa24becf75"
+    manifest_sha256 "a1d17215ffd9766bcd5b3b449be1cc3dbd4f8370b5716910fb5dfba795c47ab5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "9f2ae87dfd196b3dc23ecda7c7fee5eefc4f366ba7ae884a43f98546efe0248a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ca9a59d701dcdb67564070091fbb940bd93ae64ea4718d77215522b77a46ae21"
+    sha256 cellar: :any,                 arm64_linux:   "da131f0abce48bae80b4c29513c623406c7149de7a02efe765d3d929c9fc06e6"
+    sha256 cellar: :any,                 x86_64_linux:  "3c95a556ed962c6fb71f41dc1edc97c043a0100ab2151ce33b7de8e6205436c0"
   end
 
   depends_on "cmake" => :build
