@@ -4,6 +4,7 @@ class Eilmeldung < Formula
   url "https://github.com/christo-auer/eilmeldung/archive/refs/tags/1.10.1.tar.gz"
   sha256 "aa62a74eabb7f8cecf38faac1485ea6a712dc4b618d97c92ef8571703d74f0ee"
   license "GPL-3.0-or-later"
+  revision 1
   head "https://github.com/christo-auer/eilmeldung.git", branch: "main"
 
   bottle do
@@ -17,7 +18,6 @@ class Eilmeldung < Formula
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "libxml2"
-  depends_on "openssl@3"
   depends_on "sqlite"
 
   on_linux do
