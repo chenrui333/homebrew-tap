@@ -10,11 +10,11 @@ class Auox < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "7a2af2e567e11f896c3c1ba7ed57954c01e40106f8a0f5271a32d60015bddefc"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "5699bbd5efed65615743f352c2047fbb783428f2c6acb327e397cde872d112ae"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "45378be52ca031bb6dd4e21f7562e89d7a18009237419b9dae15e9b1b2a41271"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "9e5a2d85f92ce2d8a0b398e85383c443e96aab77ebaedb6212247c3001be632f"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "e7742a74c053e5554fb247dc2d5b02ef740b57e79325ffd24733ad7099d0590b"
+    manifest_sha256 "1ac409e7d042112280d3c3838f3d30a88e85f77d85df7f8c9e9f69efeb17e839"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "0349eca9a6ecf379f953d507e62fe8c8b568dd8ebd86e02e2320df63f39bf359"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "09ac0682b745d8862cf84cf5a2e9473058d11c65191c4f617eb09a4f8ab890cd"
+    sha256 cellar: :any,                 arm64_linux:   "88667cb4c0cceff14f37a7076969227fe1b940fddbce0404ae84c2e64d23ddeb"
+    sha256 cellar: :any,                 x86_64_linux:  "c5397a1268c2b6290c5bd624f4b19ca6777e943023c586795fa5a5674604f534"
   end
 
   depends_on "pkgconf" => :build
