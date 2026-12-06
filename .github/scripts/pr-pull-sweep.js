@@ -31,7 +31,8 @@ const attention = reason => ({ action: "attention", reason })
 // the dispatch itself becomes the attempt the next sweep sees.
 function classify({ pull, repository, published, runs, dispatches, now }) {
   const labels = new Set(pull.labels.map(label => label.name))
-  if (!labels.has("pr-pull") || labels.has("in progress") || pull.draft || pull.base.ref !== "main" ||
+  const sourceFirst = labels.has("CI-first-bottle") && !labels.has("pr-pull")
+  if ((!labels.has("pr-pull") && !sourceFirst) || labels.has("in progress") || pull.draft || pull.base.ref !== "main" ||
       pull.head.repo?.full_name !== repository || pull.user?.type === "Bot") {
     return none("not eligible for publication")
   }
@@ -50,7 +51,7 @@ function classify({ pull, repository, published, runs, dispatches, now }) {
   }
   if (now - Date.parse(tests.updated_at) < GRACE_MS) return none("CI finished recently")
 
-  const workflow = bottled || labels.has("CI-no-bottles") ? MERGE : PUBLISH
+  const workflow = sourceFirst || bottled || labels.has("CI-no-bottles") ? MERGE : PUBLISH
   const retries = dispatches.filter(run => run.path === workflow &&
     run.display_title === `${DISPATCH_TITLE[workflow]} #${pull.number}` && run.created_at >= tests.created_at)
   // formula-merge runs on every PR event and succeeds when it declines, so only a live one is evidence.
@@ -90,7 +91,7 @@ async function sweep(tools, { now = Date.now(), dryRun = false } = {}) {
     .sort((a, b) => a.number - b.number)
 
   const candidates = []
-  for (const pull of pulls.filter(pull => pull.labels.some(label => label.name === "pr-pull"))) {
+  for (const pull of pulls.filter(pull => pull.labels.some(label => ["pr-pull", "CI-first-bottle"].includes(label.name)))) {
     const runs = await github.paginate(github.rest.actions.listWorkflowRunsForRepo, {
       ...repo, head_sha: pull.head.sha, per_page: 100,
     })

@@ -71,6 +71,14 @@ jobs:
           labels="$(jq -r '[.labels[].name] | join("\n")' <<< "$pr_data")"
           author_type="$(jq -r '.user.type // empty' <<< "$pr_data")"
 
+          if [[ "$head_branch" == automation/first-bottle/* ]] ||
+             { grep -Fxq CI-first-bottle <<< "$labels" && ! grep -Fxq pr-pull <<< "$labels"; }; then
+            echo 'Source-first intake or reviewed metadata PR: legacy publisher does not own this head.'
+            echo 'publish=false' >> "$GITHUB_OUTPUT"
+            echo 'held=true' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
           if [[ "$title" =~ [\$\`\;] ]]; then
             reject "PR title contains a character rejected for shell safety (\$, backtick or ;): rename the PR and re-dispatch publish"
           fi

@@ -102,6 +102,7 @@ jobs:
           draft="$(jq -r '.draft' <<< "$pr_data")"
           base_branch="$(jq -r '.base.ref' <<< "$pr_data")"
           head_repo="$(jq -r '.head.repo.full_name // empty' <<< "$pr_data")"
+          head_branch="$(jq -r '.head.ref' <<< "$pr_data")"
           head_sha="$(jq -r '.head.sha' <<< "$pr_data")"
 
           if [[ "$state" != open || "$draft" != false || "$base_branch" != main ||
@@ -116,6 +117,16 @@ jobs:
           fi
 
           labels="$(jq -r '[.labels[].name] | join("\n")' <<< "$pr_data")"
+          if [[ "$head_branch" == automation/first-bottle/* ]]; then
+            echo 'Generated metadata is for independent review, not automatic merge.'
+            exit 0
+          fi
+          if grep -Fxq CI-first-bottle <<< "$labels" && ! grep -Fxq pr-pull <<< "$labels"; then
+            echo "first_bottle=true" >> "$GITHUB_OUTPUT"
+            echo "pr_number=$PR_NUMBER" >> "$GITHUB_OUTPUT"
+            echo "head_sha=$head_sha" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           no_bottles=false
           if grep -Fxq 'CI-no-bottles' <<< "$labels"; then
             no_bottles=true
@@ -167,6 +178,40 @@ jobs:
             echo "pr_number=$PR_NUMBER"
             echo "no_bottles=$no_bottles"
           } >> "$GITHUB_OUTPUT"
+
+      - name: Read trusted source merge policy
+        if: steps.validate.outputs.first_bottle == 'true' && github.ref == 'refs/heads/main'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.workflow_sha }}
+          persist-credentials: false
+          sparse-checkout: .github/scripts
+
+      - name: Qualify exact source and prepare immutable publication intent
+        id: intake
+        if: steps.validate.outputs.first_bottle == 'true' && github.ref == 'refs/heads/main'
+        env:
+          PR: ${{ steps.validate.outputs.pr_number }}
+          HEAD: ${{ steps.validate.outputs.head_sha }}
+        run: python3 .github/scripts/first-bottle.py prepare
+
+      - name: Seal controller receipt for this source PR
+        id: receipt
+        if: steps.intake.outputs.qualified == 'true'
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: first-bottle-intent-${{ github.run_id }}-${{ github.run_attempt }}-${{ steps.validate.outputs.pr_number }}
+          path: ${{ runner.temp }}/receipt.json
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Recheck the source head and request its normal merge
+        if: steps.intake.outputs.qualified == 'true'
+        env:
+          PR: ${{ steps.validate.outputs.pr_number }}
+          INTENT_ID: ${{ steps.receipt.outputs.artifact-id }}
+          INTENT_DIGEST: ${{ steps.receipt.outputs.artifact-digest }}
+        run: python3 .github/scripts/first-bottle.py merge
 
       - name: Wait for successful checks on the published head
         if: steps.validate.outputs.eligible == 'true'

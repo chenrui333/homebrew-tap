@@ -37,7 +37,9 @@ jobs:
         run: mise exec -- actionlint
 
       - name: Test workflow guardrails
-        run: node --test .github/scripts/*.test.js
+        run: |
+          node --test .github/scripts/*.test.js
+          python3 -m unittest discover -s .github/scripts -p 'test_first_bottle.py'
 
   merge-ready:
     if: github.event_name == 'merge_group'
