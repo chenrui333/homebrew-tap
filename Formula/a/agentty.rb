@@ -5,6 +5,7 @@ class Agentty < Formula
       tag:      "v0.9.72",
       revision: "c3a28393977f3859229b2518c3e561e97b26f217"
   license "MIT"
+  revision 1
   head "https://github.com/agentty-org/agentty.git", branch: "master"
 
   bottle do
@@ -21,7 +22,7 @@ class Agentty < Formula
   depends_on "pkgconf" => :build
   depends_on "libnghttp2"
   depends_on "nlohmann-json"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "simdjson"
 
   on_macos do
