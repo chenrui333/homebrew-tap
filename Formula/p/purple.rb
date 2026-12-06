@@ -4,6 +4,7 @@ class Purple < Formula
   url "https://github.com/erickochen/purple/archive/refs/tags/v3.34.2.tar.gz"
   sha256 "c954d5093cdce0bb9725d25600f414da10f1f75bb5abfee9a47811484588d225"
   license "MIT"
+  revision 1
   head "https://github.com/erickochen/purple.git", branch: "master"
 
   bottle do
@@ -16,7 +17,10 @@ class Purple < Formula
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  depends_on "openssl@3"
+
+  on_linux do
+    depends_on "openssl@4"
+  end
 
   deny_network_access!
 
@@ -25,7 +29,7 @@ class Purple < Formula
   end
 
   def install
-    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@3")
+    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@4") if OS.linux?
     system "cargo", "install", *std_cargo_args
   end
 
