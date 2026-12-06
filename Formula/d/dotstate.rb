@@ -9,10 +9,11 @@ class Dotstate < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c464c560f1f5c2302200d7fa29f95308fe3edba71b7d968fa36b0bef5e82b7ea"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "cbd70edc2c7f8cf0c85dd634e239326fde90e8baf509e306a72be6d0eb04e0d8"
-    sha256 cellar: :any,                 arm64_linux:   "a0f490d927e14b21e64471aa89b35419ddb59bd96a384c0da1e5b79c1e09ac4e"
-    sha256 cellar: :any,                 x86_64_linux:  "569840954cd753d9427ff957ef17c08ae10a1066cc7b4eb905d497a55df34824"
+    manifest_sha256 "04d176e6a64e1f5be425b30b55256f6004365e345cd5fb3325baafa99e0b7328"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b8b1027e866c54e08d842eb8894eb2549730047ede2ff2de1eabdaa92c550051"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "1db01e22b8c12ee38472d6679791c863f34fed21169ce22d64360f2159029551"
+    sha256 cellar: :any,                 arm64_linux:   "ef29dd5107dbd420f4809f280cdc72fd6e1179271a559c94df78bb4a91d59a89"
+    sha256 cellar: :any,                 x86_64_linux:  "1c55d371d711a16155d8d5a696cb3a642ff9429ee9092b75d1a8d42db0d165d2"
   end
 
   depends_on "pkgconf" => :build
