@@ -8,11 +8,11 @@ class DealveTui < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "917519a7fa63532d426624fe4154380fe6abf79187f1617fe5ff0936114db224"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2350e5546000070d6ef25a97bda5bc9c6922820c603aaa98fc3939e2b8a85dfb"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "5caace23e7966575906929118684b34bd5ac6778387ebe6c5453cfd56125eae4"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "7eb31523e97a8d89fea0a357a6a597a3f58ec8267d83abb35229a8ebd6226cc8"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "63175a7ce7094b8f5d9cd525800008ed0253a0b95e8ca2e304642caa135762ad"
+    manifest_sha256 "245a7406a130d9f501fae94e84516394816a57fd05087b1b99a67a8a6fa2e41f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "58fb4544b2937e3cf194e2de8151961a8f8a690c0e9d8cfa8156c56c8ee8b4df"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "30c2ad1883f607f35250e5d672f0b2247fd4f2c44affd5a4599ed7eb4e4f7eb0"
+    sha256 cellar: :any,                 arm64_linux:   "cb0be25a35b7e0a69b823d164b8308ef4504bb641e4a88ba33bd1f7c0ddcf298"
+    sha256 cellar: :any,                 x86_64_linux:  "0302e138855daa30735370d2291c7499ae9ca5c90e83985b4c11192ac3005873"
   end
 
   depends_on "pkgconf" => :build
