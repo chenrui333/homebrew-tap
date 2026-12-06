@@ -84,7 +84,13 @@ async function publishedHead(github, repo, ref) {
     status.creator?.login === "github-actions[bot]")?.state === "success"
 }
 
-async function sweep(tools, { now = Date.now(), dryRun = false } = {}) {
+function sourceWindow(numbers, cursor) {
+  if (numbers.length <= MAX_DISPATCHES) return numbers
+  const start = numbers.findIndex(n => n > cursor)
+  return Array.from({length: MAX_DISPATCHES}, (_, i) => numbers[(Math.max(0,start) + i) % numbers.length])
+}
+
+async function sweep(tools, { now = Date.now(), dryRun = false, cursor = 0, advance } = {}) {
   const { github, context, core } = tools
   const repo = context.repo
   const repository = `${repo.owner}/${repo.repo}`
@@ -114,9 +120,8 @@ async function sweep(tools, { now = Date.now(), dryRun = false } = {}) {
   const results = []
   let dispatched = 0
   const sources = candidates.filter(({pull}) => pull.labels.some(({name}) => name === "CI-first-bottle"))
-  const offset = Math.floor(now / ROTATION_MS) * MAX_DISPATCHES
-  const recheckWindow = new Set(Array.from({length: Math.min(sources.length, MAX_DISPATCHES)},
-    (_, i) => sources[(offset + i) % sources.length].pull.number))
+  const window = sourceWindow(sources.map(({pull}) => pull.number), cursor)
+  const recheckWindow = new Set(window)
   for (const { pull, runs, published } of candidates) {
     // A deferred successful dispatch has no receipt. Wake it only when the controller's live
     // checks/review predicates pass, including withdrawal/dismissal or a non-test check clearing.
@@ -178,7 +183,8 @@ async function sweep(tools, { now = Date.now(), dryRun = false } = {}) {
       reason: `attempt ${tests.run_attempt} of CI run ${tests.id} never acquired a runner for: ${decision.starved.join(", ")}`,
     })
   }
+  if (!dryRun && sources.length > MAX_DISPATCHES && advance) advance(window.at(-1))
   return results
 }
 
-module.exports = { DISPATCH_TITLE, GRACE_MS, classify, sweep }
+module.exports = { DISPATCH_TITLE, GRACE_MS, classify, sourceWindow, sweep }

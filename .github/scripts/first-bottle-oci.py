@@ -112,8 +112,9 @@ def validate(doc, source, dest):
             fingerprint=install_hash(tab,attrs['sh.brew.bottle.size'],attrs['sh.brew.bottle.installed_size'],attrs.get('sh.brew.path_exec_files'))
             seals=doc['bottles']['install']
             platform=desc['platform']
-            ctl.require(fingerprint==seals[tag] and platform['os']==('linux' if tag.endswith('_linux') else 'darwin') and
-                        platform['architecture']==('amd64' if tag=='x86_64_linux' else 'arm64'),'wrong platform or install metadata')
+            ctl.require(fingerprint==seals[tag], 'install tab, sizes or executable paths differ for '+tag)
+            ctl.require(platform['os']==('linux' if tag.endswith('_linux') else 'darwin') and
+                        platform['architecture']==('amd64' if tag=='x86_64_linux' else 'arm64'),'wrong OCI platform for '+tag)
         actual[tag] = sha
         subjects.append(sha+'  '+filename)
     ctl.require(actual == expected, 'render changed source layers')
@@ -219,17 +220,19 @@ def live_target(doc,dest):
     if existing:
         check_proposal(doc,base,blob,existing)
         # Never write a tag a second time once a coherent metadata proposal exists.
-        return base,True
+        kind='merged' if existing['merged'] else 'draft'
+        return base,f"{kind}:{existing['number']}:{existing['head']['sha']}"
     ctl.require(ctl.recipe(doc['path'],base)[0]==doc['blob'],'main changed since source admission')
     branch=ctl.branch_for(doc)
     refs=ctl.api('git/matching-refs/heads/'+branch)
     if refs:
         ctl.require(len(refs)==1 and refs[0]['ref']=='refs/heads/'+branch, 'orphan branch namespace collision')
         check_tip(doc,base,blob,refs[0]['object']['sha'])
-    return base,bool(refs)
+        return base,'orphan:'+refs[0]['object']['sha']
+    return base,'fresh'
 
 
-def metadata(doc, dest, digest, base):
+def metadata(doc, dest, digest, base, mode):
     pr = doc['pr']
     name = Path(doc['path']).stem
     branch = ctl.branch_for(doc)
@@ -238,12 +241,15 @@ def metadata(doc, dest, digest, base):
     blob = hashlib.sha1(f'blob {len(content)}\0'.encode()+content).hexdigest()
     existing = ctl.proposal(doc)
     if existing:
+        kind='merged' if existing['merged'] else 'draft'
+        ctl.require(mode==f"{kind}:{existing['number']}:{existing['head']['sha']}",'metadata proposal changed during verification')
         check_proposal(doc,base,blob,existing)
         print('Review:',existing['html_url'])
         return
     ctl.require(ctl.recipe(doc['path'],base)[0]==doc['blob'], 'main changed; do not open metadata PR')
     refs = ctl.api('git/matching-refs/heads/'+branch)
     if not refs:
+        ctl.require(mode=='fresh','verified metadata branch was removed')
         ctl.require(ctl.api('git/blobs','POST',dict(content=base64.b64encode(content).decode(),encoding='base64'))['sha']==blob,'Git object differs')
         tree = ctl.api('git/trees','POST',dict(base_tree=ctl.api('git/commits/'+base)['tree']['sha'],tree=[dict(path=doc['path'],mode='100644',type='blob',sha=blob)]))['sha']
         msg = name+': add first bottle metadata\n\nSigned-off-by: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>'
@@ -252,6 +258,7 @@ def metadata(doc, dest, digest, base):
     else:
         ctl.require(len(refs)==1 and refs[0]['ref']=='refs/heads/'+branch, 'branch namespace collision')
         commit=refs[0]['object']['sha']
+        ctl.require(mode=='orphan:'+commit,'metadata branch changed during verification')
         check_tip(doc,base,blob,commit)
     body = (f"Source #{pr}, blob {doc['blob']}, [tested run](https://github.com/{ctl.REPO}/actions/runs/{doc['run']}/attempts/{doc['attempt']}).\n\n"
             f'Anonymous OCI index and layer bytes verified: {digest}. Compare the current main recipe blob with the source above before review/merge. '
@@ -274,9 +281,9 @@ if __name__ == '__main__':
         if cmd=='inspect':
             base,source = admission(doc)
             digest,subjects = validate(doc,source,dest)
-            _,verify_only=live_target(doc,dest)
-            ctl.out('verify_only',str(verify_only).lower())
-            plan.write_text(json.dumps(dict(receipt=doc,digest=digest,subjects=subjects,
+            _,mode=live_target(doc,dest)
+            ctl.out('verify_only',str(mode!='fresh').lower())
+            plan.write_text(json.dumps(dict(receipt=doc,digest=digest,subjects=subjects,mode=mode,
                 recipe=hashlib.sha256((dest/'formula.rb').read_bytes()).hexdigest())))
             (dest.parent/'subjects.txt').write_text('\n'.join(subjects)+'\n')
         else:
@@ -285,10 +292,11 @@ if __name__ == '__main__':
             ctl.require(verified['receipt']==doc and verified['recipe']==hashlib.sha256((dest/'formula.rb').read_bytes()).hexdigest(), 'render plan changed')
             # Recheck archive availability/receipt and the live target at both external write boundaries.
             admission(doc)
-            base,verify_only=live_target(doc,dest)
+            base,mode=live_target(doc,dest)
+            ctl.require(mode==verified['mode'],'proposal or branch changed since inspection; refuse to switch write modes')
             if cmd=='publish':
-                registry(doc,dest,verified['digest'],verified['subjects'],verify_only)
+                registry(doc,dest,verified['digest'],verified['subjects'],mode!='fresh')
             elif cmd=='metadata':
-                metadata(doc,dest,verified['digest'],base)
+                metadata(doc,dest,verified['digest'],base,mode)
             else:
                 raise ValueError('unknown operation')

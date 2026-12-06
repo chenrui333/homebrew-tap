@@ -190,3 +190,9 @@ class SourceFirst(unittest.TestCase):
             with patch.object(ctl,'api',side_effect=[p,dict(object=dict(sha='d'*40)),tip]),\
                  patch.object(ctl,'recipe',return_value=('c'*40,b'changed')),patch.object(ctl,'proposal',return_value=existing):
                 with self.assertRaisesRegex(ValueError,'metadata tip differs'): oci.live_target(doc,dest)
+
+    def test_linux_os_release_spelling_does_not_hide_other_tab_differences(self):
+        tab=dict(built_on=dict(os='Linux',os_version='Ubuntu 24.04 LTS'),runtime_dependencies=[])
+        same=dict(tab,built_on=dict(os='Linux',os_version='Ubuntu 24.04'))
+        self.assertEqual(install_hash(tab,1,2,None),install_hash(same,1,2,None))
+        self.assertNotEqual(install_hash(tab,1,2,None),install_hash(dict(same,runtime_dependencies=['foreign']),1,2,None))

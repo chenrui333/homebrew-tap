@@ -19,6 +19,12 @@ def check(ok, reason):
 
 
 def install_hash(tab,size,installed,paths):
+    # Homebrew's GitHubPackages builder takes this Linux OS version from the tab and
+    # removes its trailing " LTS" in place before serializing sh.brew.tab. Compare that
+    # one documented representation difference, not an unchecked subset of the tab.
+    built=tab.get('built_on') or {}
+    if built.get('os')=='Linux' and str(built.get('os_version','')).endswith(' LTS'):
+        tab={**tab,'built_on':{**built,'os_version':built['os_version'].removesuffix(' LTS')}}
     payload=json.dumps([tab,str(size),str(installed),paths or ''],sort_keys=True,separators=(',',':'))
     return hashlib.sha256(payload.encode()).hexdigest()
 
