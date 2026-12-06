@@ -4,6 +4,7 @@ class Dvm < Formula
   url "https://github.com/justjavac/dvm/archive/refs/tags/v1.11.7.tar.gz"
   sha256 "c3e3954f4fb6053c9ff411bb6a76491e0505ca89ade98a7f49b314830b471300"
   license "MIT"
+  revision 1
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
@@ -15,10 +16,6 @@ class Dvm < Formula
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-
-  on_linux do
-    depends_on "openssl@3"
-  end
 
   deny_network_access!
 
