@@ -17,12 +17,8 @@ class Countryfetch < Formula
       depends_on "openssl@4"
     end
 
-    # Use Rust bindings that support OpenSSL 4.
-    patch do
-      file "patches/countryfetch/0.2.0-openssl4.patch"
-      type :unofficial
-      resolves "https://github.com/rust-openssl/rust-openssl/pull/2591"
-    end
+    # Use Rust bindings that support OpenSSL 4 (rust-openssl/rust-openssl#2591).
+    patch :DATA
   end
 
   bottle do
@@ -63,3 +59,37 @@ class Countryfetch < Formula
     assert_match "ISO Codes: JP / JPN", output
   end
 end
+
+__END__
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -1368,15 +1368,14 @@
+
+ [[package]]
+ name = "openssl"
+-version = "0.10.71"
++version = "0.10.82"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "5e14130c6a98cd258fdcb0fb6d744152343ff729cbfcb28c656a9d12b999fbcd"
++checksum = "4de8111e94a56adca7ebfe6c365b6d42f99deb69b74b6becacd4204e2f193aa2"
+ dependencies = [
+  "bitflags 2.9.0",
+  "cfg-if",
+  "foreign-types",
+  "libc",
+- "once_cell",
+  "openssl-macros",
+  "openssl-sys",
+ ]
+@@ -1409,9 +1408,9 @@
+
+ [[package]]
+ name = "openssl-sys"
+-version = "0.9.106"
++version = "0.9.118"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "8bb61ea9811cc39e3c2069f40b8b8e2e70d8569b361f879786cc7ed48b777cdd"
++checksum = "19c413d6ec9ebaf5e1c829d355cb3e9f783778d700f135be0921d52fce3c60ae"
+ dependencies = [
+  "cc",
+  "libc",
