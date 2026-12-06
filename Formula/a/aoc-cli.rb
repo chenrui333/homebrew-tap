@@ -1,10 +1,20 @@
 class AocCli < Formula
   desc "Advent of Code command-line tool"
   homepage "https://github.com/scarvalhojr/aoc-cli"
-  url "https://github.com/scarvalhojr/aoc-cli/archive/refs/tags/0.12.0.tar.gz"
-  sha256 "5bd2eef8a310564c122be34ea9116967fe887ea549146adf38f4fbb0cddc0539"
   license "MIT"
-  head "https://github.com/scarvalhojr/aoc-cli.git", branch: "main"
+  revision 1
+
+  stable do
+    url "https://github.com/scarvalhojr/aoc-cli/archive/refs/tags/0.12.0.tar.gz"
+    sha256 "5bd2eef8a310564c122be34ea9116967fe887ea549146adf38f4fbb0cddc0539"
+
+    # Use Rust bindings that support OpenSSL 4.
+    patch do
+      file "patches/aoc-cli/0.12.0-openssl4.patch"
+      type :unofficial
+      resolves "https://github.com/rust-openssl/rust-openssl/pull/2591"
+    end
+  end
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
@@ -14,11 +24,22 @@ class AocCli < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:  "80c9cc39374bc6d3947584111683f697223909b16d12551a069df53fc8b3517f"
   end
 
+  head do
+    url "https://github.com/scarvalhojr/aoc-cli.git", branch: "main"
+
+    # Use Rust bindings that support OpenSSL 4.
+    patch do
+      file "patches/aoc-cli/head-openssl4.patch"
+      type :unofficial
+      resolves "https://github.com/rust-openssl/rust-openssl/pull/2591"
+    end
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
   on_linux do
-    depends_on "openssl@3"
+    depends_on "openssl@4"
   end
 
   deny_network_access!
