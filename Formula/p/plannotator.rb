@@ -13,11 +13,11 @@ class Plannotator < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "43d01d04ce3bd68a223162e9837e4f0337bf73cb355d5f009e569b0728975d34"
-    sha256 arm64_tahoe:   "86c3765142e12563c7044b93d58c53a7a0d453f0ff863848c1e28631c97ee906"
-    sha256 arm64_sequoia: "7a6b0e370ef8ed0b37f2718a15b53750757c012703a94d649d0739c8cf4c8243"
-    sha256 arm64_linux:   "e524e997bba17e08b0e9108e9a943ef12f671ec6a8e9bf9788283818b38a5adc"
-    sha256 x86_64_linux:  "774c0e75de180fb1fa43ec75480621b6b1feff00e444fe2d1a327d6c9bfc7d60"
+    manifest_sha256 "9bc280f4bf4a5359e9169927fcf9269b90910fa85c4f5521f6fc26013922e140"
+    sha256 arm64_tahoe:   "cbab34d282fdcbc067dd11aecee5ab126eb74d142fe9f3b07de5664acd02f4d3"
+    sha256 arm64_sequoia: "49bdade684eda8491a8ae26b8241eb67b4c191cf5b070ce9e308c05f7b72a873"
+    sha256 arm64_linux:   "eb43d3a4f566911c4b4d38e18137608786d0c9cf7ae95e0cfc6a603d72388d1a"
+    sha256 x86_64_linux:  "91dc5f9616611b9266d83958680eba54d04c12a0c1fbe3bd197ef357d346c1e6"
   end
 
   depends_on "bun" => :build
