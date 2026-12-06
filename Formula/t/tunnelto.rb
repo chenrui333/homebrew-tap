@@ -1,10 +1,11 @@
 class Tunnelto < Formula
   desc "Expose your local web server to the internet with a public URL"
   homepage "https://github.com/agrinman/tunnelto"
-  url "https://github.com/agrinman/tunnelto/archive/refs/tags/0.1.18.tar.gz"
-  sha256 "100a8364d8fa4ac66e20f34b781c7b3fcee852eaa1e2ee29a05d40e4178269d2"
+  url "https://github.com/agrinman/tunnelto/archive/d497594d8541655d69c6bab441285712c436ec4b.tar.gz"
+  version "0.1.18"
+  sha256 "b18603bc49129fdf3d7d64d0e832a932a7e1775ab374d6efbac9379e30268a5c"
   license "MIT"
-  head "https://github.com/agrinman/tunnelto.git", branch: "master"
+  revision 1
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
@@ -17,13 +18,15 @@ class Tunnelto < Formula
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  depends_on "openssl@3"
+
+  on_linux do
+    depends_on "openssl@4"
+  end
 
   deny_network_access!
 
   def fetch
-    system "cargo", "update", "-p", "openssl", "--precise", "0.10.68"
-    system "cargo", "update", "-p", "openssl-sys", "--precise", "0.9.116"
+    system "cargo", "update", "-p", "openssl", "--precise", "0.10.82"
     system "cargo", "fetch", *std_cargo_fetch_args
   end
 
