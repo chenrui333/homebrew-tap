@@ -1,10 +1,18 @@
 class Seastar < Formula
   desc "MCP server for Swagger/OpenAPI endpoints"
   homepage "https://github.com/nonscalar/Seastar"
-  url "https://github.com/nonscalar/Seastar/archive/refs/tags/v0.1.0-alpha.1.tar.gz"
-  sha256 "15973e69b828236deddeae7be853ae9aefd9311480ae6dee1ef351d54c1af3c1"
   license "GPL-3.0-or-later"
-  head "https://github.com/nonscalar/Seastar.git", branch: "main"
+  revision 1
+
+  stable do
+    url "https://github.com/nonscalar/Seastar/archive/refs/tags/v0.1.0-alpha.1.tar.gz"
+    sha256 "15973e69b828236deddeae7be853ae9aefd9311480ae6dee1ef351d54c1af3c1"
+
+    depends_on "openssl@4"
+
+    # Build the release with Rust bindings that support OpenSSL 4.
+    patch :DATA
+  end
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
@@ -15,11 +23,18 @@ class Seastar < Formula
     sha256 cellar: :any,                 x86_64_linux:  "0c26f69e6263fb52fce41641aa4627e2c2ffbd9ae8f5b12540fa4034b68ff05b"
   end
 
+  head do
+    url "https://github.com/nonscalar/Seastar.git", branch: "main"
+
+    # HEAD locks openssl-sys 0.9.109, which rejects OpenSSL 4.
+    # TODO: Use OpenSSL 4 when HEAD updates to compatible bindings: https://github.com/rust-openssl/rust-openssl/pull/2591
+    depends_on "openssl@3"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
   depends_on "libgit2"
-  depends_on "openssl@3"
 
   # `seastar new` clones templates into ~/.seastar/templates at runtime; stage a pinned copy instead.
   resource "seastar-templates", :test do
@@ -36,7 +51,7 @@ class Seastar < Formula
   def install
     ENV["LIBGIT2_NO_VENDOR"] = "1"
     # Ensure that the `openssl` crate picks up the intended library.
-    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@3")
+    ENV["OPENSSL_DIR"] = formula_opt_prefix(build.head? ? "openssl@3" : "openssl@4")
     ENV["OPENSSL_NO_VENDOR"] = "1"
 
     system "cargo", "install", *std_cargo_args
@@ -49,3 +64,21 @@ class Seastar < Formula
     assert_match "Initialized binary package 'test_project'", output
   end
 end
+
+__END__
+diff --git a/Cargo.lock b/Cargo.lock
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -505,9 +505,9 @@
+ 
+ [[package]]
+ name = "openssl-sys"
+-version = "0.9.109"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "90096e2e47630d78b7d1c20952dc621f957103f8bc2c8359ec81290d75238571"
++version = "0.9.118"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "19c413d6ec9ebaf5e1c829d355cb3e9f783778d700f135be0921d52fce3c60ae"
+ dependencies = [
+  "cc",
+  "libc",
