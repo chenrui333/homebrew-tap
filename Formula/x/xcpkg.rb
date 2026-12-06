@@ -9,9 +9,9 @@ class Xcpkg < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f6683a6e94a930d460d6c83df7998b5a227aab3d285c2f475f4ebf0db44a385b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "5c250fb02777622c6f241cd0991fe5e7acdc64388847e44bc1267c3a80996de2"
+    manifest_sha256 "8ca23a180a0d76384dd5f94103397a361677327b67648cf4e6dfc07f573d91d4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "fcce18066710fa66dacb5bebce2f8a9a6fe5847e148cc9622a370cdfbc0d48ec"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "0aad3e023dbdcdaaf9d171c88a99243a4db291056e0bdb172efb52ea4d404617"
   end
 
   depends_on "cmake" => :build
