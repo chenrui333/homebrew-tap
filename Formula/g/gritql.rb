@@ -5,6 +5,7 @@ class Gritql < Formula
       tag:      "v0.1.0-alpha.1743007075",
       revision: "fe3643396dab7b5cfa62ccd76d23cb0f03cf93e0"
   license "MIT"
+  revision 1
   head "https://github.com/getgrit/gritql.git", branch: "main"
 
   bottle do
@@ -19,10 +20,17 @@ class Gritql < Formula
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   on_linux do
     depends_on "zlib-ng-compat"
+  end
+
+  # Use Rust bindings that support OpenSSL 4.
+  patch do
+    file "patches/gritql/0.1.0-alpha.1743007075-openssl4.patch"
+    type :unofficial
+    resolves "https://github.com/rust-openssl/rust-openssl/pull/2591"
   end
 
   deny_network_access!
