@@ -4,6 +4,7 @@ class Dotstate < Formula
   url "https://github.com/serkanyersen/dotstate/archive/refs/tags/v0.4.1.tar.gz"
   sha256 "935f68e71f21acfabc46f569ae7f1dd2175bb333c556cd0de9b744eb30f5ae63"
   license "MIT"
+  revision 1
   head "https://github.com/serkanyersen/dotstate.git", branch: "main"
 
   bottle do
@@ -16,7 +17,7 @@ class Dotstate < Formula
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   on_linux do
     depends_on "zlib-ng-compat"
