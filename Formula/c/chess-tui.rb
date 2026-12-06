@@ -4,6 +4,7 @@ class ChessTui < Formula
   url "https://github.com/thomas-mauran/chess-tui/archive/refs/tags/2.9.0.tar.gz"
   sha256 "6ffe4c1b7177ed3a546c0b1b82f22f595c16de3989404e49041aacf7624a7584"
   license "MIT"
+  revision 1
   head "https://github.com/thomas-mauran/chess-tui.git", branch: "main"
 
   bottle do
@@ -19,7 +20,6 @@ class ChessTui < Formula
 
   on_linux do
     depends_on "alsa-lib"
-    depends_on "openssl@3"
   end
 
   deny_network_access!
