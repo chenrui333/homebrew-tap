@@ -5,6 +5,7 @@ class Clin < Formula
   version "0.13.0-testing.2"
   sha256 "1130d0f753faf2f21a57bda578f4686fffce5694484b790398c46a4c0981ca25"
   license "GPL-3.0-only"
+  revision 1
   head "https://github.com/reekta92/clin-rs.git", branch: "main"
 
   bottle do
@@ -19,7 +20,7 @@ class Clin < Formula
   depends_on "rust" => :build
   depends_on "libgit2"
   depends_on "libssh2"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
 
   deny_network_access!
 
