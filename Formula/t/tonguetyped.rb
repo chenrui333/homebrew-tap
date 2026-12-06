@@ -9,8 +9,9 @@ class Tonguetyped < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any, arm64_linux:  "1412ff1503d849fd0c952f49b6f80853cdbfa11fef4d4af8b78595ab9842becf"
-    sha256 cellar: :any, x86_64_linux: "0d86239ce866f68ff783194471d2d3ee709f938b6a827b2b5b4cc9e227c22a53"
+    manifest_sha256 "0286297d90a154e54bbf626f26302adfc26edb96d09393e03c3732a44855d715"
+    sha256 cellar: :any, arm64_linux:  "4fe2902a03693f5cf24eda2851745941d3552ffa852992d5c612dad7a09a119b"
+    sha256 cellar: :any, x86_64_linux: "cf035ad80c15f1b4e8bb5933873ecf456a74634add213eb8c2f89c80cd36541f"
   end
 
   depends_on "cmake" => :build
