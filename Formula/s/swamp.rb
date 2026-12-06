@@ -2,9 +2,9 @@ class Swamp < Formula
   desc "Deterministic automation framework for AI agents"
   homepage "https://swamp-club.com"
   url "https://git.swamp-club.com/swamp-club/swamp.git",
-      tag:      "v20261205.205039.0-sha.a3b92973",
-      revision: "a3b92973224baaac82b0dd44ebd9c7f941e907de"
-  version "20261205.205039.0-sha.a3b92973"
+      tag:      "v20261206.125725.0-sha.037252a7",
+      revision: "037252a7862675f8d3ed5d5edf325675eeec274a"
+  version "20261206.125725.0-sha.037252a7"
   # Upstream also grants the additional permissions in COPYING-EXCEPTION.
   license "AGPL-3.0-only"
   head "https://git.swamp-club.com/swamp-club/swamp.git", branch: "main"
