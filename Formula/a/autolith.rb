@@ -323,7 +323,7 @@ class Autolith < Formula
 
     system formula_opt_bin("openssl@4")/"openssl", "req", "-x509", "-newkey", "ec",
            "-pkeyopt", "ec_paramgen_curve:P-256", "-noenc", "-keyout", File::NULL,
-           "-out", "cert.pem", "-subj", "/CN=example.test"
+           "-outform", "DER", "-out", "cert.der", "-subj", "/CN=example.test"
     (testpath/"crypto.lisp").write <<~LISP
       (load "#{pkgshare}/.qlot/setup.lisp")
       (ql:quickload :cl+ssl :silent t)
@@ -332,7 +332,7 @@ class Autolith < Formula
         (assert (equal (truename (cffi:foreign-library-pathname (car library))) (truename (cdr library)))))
       (assert (= 4 (ldb (byte 4 28) (cl+ssl::openssl-version-num))))
       (cl+ssl:ssl-ctx-free (cl+ssl:make-context))
-      (let ((cert (cl+ssl:decode-certificate-from-file #P"cert.pem")))
+      (let ((cert (cl+ssl:decode-certificate-from-file #P"cert.der")))
         (unwind-protect (assert (cl+ssl:verify-hostname cert "example.test"))
           (cl+ssl:x509-free cert)))
     LISP
