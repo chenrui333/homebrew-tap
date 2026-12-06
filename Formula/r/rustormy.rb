@@ -9,10 +9,11 @@ class Rustormy < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e256e9cb44f3e90fecf9da75fcfe34bdf3d9c7547652e33bce6ef4dbab3b9edb"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2e99903715f1cc365a74c4b57b7f09d1a98c4aeca005558938a362625b923cc0"
-    sha256 cellar: :any,                 arm64_linux:   "9acdd0cfc55bf797024792bd2f15267c3a1de58c62b83a212f63b639bd002217"
-    sha256 cellar: :any,                 x86_64_linux:  "661ecf45abc8f12048f06e30a559c7f976650207427c2073d20fe9811b91732c"
+    manifest_sha256 "cabef7bd41d810d964c627ce407a162c48b229cb5040bb8ed6a2bd57500f7ee7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "dbc2a0642ee52bb218877d97e20c8a487675dfaca2744e661b43b187e3e702cf"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "10651f58d9e7b05e2cf2cde5f26f85e364e6f867e0a4c6e25429664dd2e2d3b5"
+    sha256 cellar: :any,                 arm64_linux:   "c0e1b3324ba7c246a752b423ebfb716f98131c90030ec3349b21a1a15f5c5008"
+    sha256 cellar: :any,                 x86_64_linux:  "45ddbe8175dccbc2a1b684f8d477e99a49bfd777f48fe2e36ef378508de9c838"
   end
 
   depends_on "pkgconf" => :build
