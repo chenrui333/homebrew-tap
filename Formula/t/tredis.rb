@@ -8,11 +8,11 @@ class Tredis < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "fe838741552f5c6b56ec35de25640f6c7600c6097e3a53b72e897bb8030f8e4d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "fa3ef92ab51c844f3511b9224be3ed94fb8e3da8375981165bae9b4cb3a7ebef"
-    sha256 cellar: :any,                 arm64_linux:   "829bb1cff0502ce17ca0e3d6a3a9c5c3d2b04417167f50170e8e9ffe34a9bcc5"
-    sha256 cellar: :any,                 x86_64_linux:  "ea7aa29c7366b28b83fafce606271845127b7f6e69caeadf59912903b5e0b908"
+    manifest_sha256 "b2c22cccb9dc10c5eba34936451b7def0467bf1a2ca14fdff3bd7e277166827c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b7de13d7e3ccf01d4db5ebe653493b21d43c0f36250f95ae71976b854105a269"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "93c3e48dfaa39f1d72a98805f293ff957f5e39c4efa5c352775b51085e6af4b0"
+    sha256 cellar: :any,                 arm64_linux:   "2080b75b39694528f97f72d96a1b34168050cbe19e3f112ecac0569fdaa4d235"
+    sha256 cellar: :any,                 x86_64_linux:  "677dd553c34d3a950b63f42ac4f1d054b7994245cd69d09c04579835fac1a352"
   end
 
   depends_on "pkgconf" => :build
