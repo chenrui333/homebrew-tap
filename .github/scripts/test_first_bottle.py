@@ -68,25 +68,25 @@ class SourceFirst(unittest.TestCase):
                                         (tar,'../other.tar.gz',False,False),(tar,stem+'.tar.gz',True,False)]:
             archive=io.BytesIO()
             with zipfile.ZipFile(archive,'w') as z:
-                z.writestr(stem+'.json',json.dumps({'chenrui333/tap/example':dict(formula=f,bottle=dict(root_url=ROOT,rebuild=0,
+                z.writestr(stem+'.json',json.dumps({'chenrui333/tap/example':dict(formula=f,bottle=dict(root_url=ROOT,rebuild=0,cellar='any',
                            tags={tag:dict(local_filename=local,sha256=sha)}))}))
                 z.writestr(stem+'.tar.gz',tarbytes)
                 if extra: z.writestr('../foreign','outside')
             with zipfile.ZipFile(archive) as z:
-                if ok: self.assertEqual(inspect(z,doc,tag),('1.0',sha,'c'*40))
+                if ok: self.assertEqual(inspect(z,doc,tag),('1.0',sha,'c'*40,'any'))
                 else:
                     with self.assertRaises(ValueError): inspect(z,doc,tag)
 
     def test_worker_cannot_attach_metadata_after_later_recipe_edit(self):
         doc=dict(pr=37,path=self.file['filename'],blob=self.file['sha'])
         with patch.object(ctl,'verified',return_value=(dict(labels=[dict(name=ctl.LABEL)]),doc)), \
-             patch.object(ctl,'api',return_value=dict(object=dict(sha='d'*40))),patch.object(ctl,'recipe',return_value=('x'*40,b'new')):
+             patch.object(ctl,'api',return_value=dict(object=dict(sha='d'*40))),patch.object(ctl,'recipe',return_value=('x'*40,b'new')),patch.object(ctl,'proposal',return_value=None):
             with self.assertRaisesRegex(ValueError,'main recipe changed'): oci.admission(doc)
 
     def test_retry_budget_survives_a_new_run_and_never_claims_a_fourth(self):
         pr=dict(merged=True,labels=[dict(name=ctl.LABEL)],merge_commit_sha='d'*40)
-        pending=dict(context=ctl.WORK,creator=dict(login='github-actions[bot]'),state='pending')
-        with patch.dict(os.environ,{'MANUAL':'false'}), patch.object(ctl,'api',side_effect=[pr,[pending]*3]), \
+        pending=dict(description='Attempt 3: validating',creator=dict(login='github-actions[bot]'),state='PENDING')
+        with patch.dict(os.environ,{'MANUAL':'false'}), patch.object(ctl,'api',return_value=pr), patch.object(ctl,'work_status',return_value=pending), \
              patch.object(ctl,'status') as status,patch.object(ctl,'add_label') as terminal,patch.object(ctl,'retire') as retire:
             with self.assertRaisesRegex(ValueError,'attempts exhausted'): ctl.claim(37)
             status.assert_not_called()
@@ -100,3 +100,61 @@ class SourceFirst(unittest.TestCase):
         untrusted=dict(repository=dict(full_name=ctl.REPO),path='.github/workflows/tests.yml',event='pull_request')
         with patch.object(ctl,'api',side_effect=[p,m,[self.file],untrusted]):
             with self.assertRaisesRegex(ValueError,'not a default-branch merge controller'): ctl.verified(37)
+
+    def test_uploader_and_registry_do_not_gate_source_checks(self):
+        checks=[dict(name=n,bucket='pass',workflow='Build and Test Formulae') for n in ('tap-syntax','formula-conclusion')]
+        review=dict(reviewDecision='',reviewRequests=[],latestReviews=[])
+        for bucket,rc in [('pending',8),('fail',1)]:
+            rows=checks+[dict(name='pr-pull',bucket=bucket,workflow='brew pr-pull')]
+            error=ctl.subprocess.CalledProcessError(rc,'gh',json.dumps(rows).encode())
+            with patch.object(ctl,'gh',side_effect=[error,json.dumps(review)]): self.assertTrue(ctl.ready(37))
+        for blocked in [dict(review,reviewRequests=['team']),dict(review,latestReviews=[dict(state='CHANGES_REQUESTED')])]:
+            with patch.object(ctl,'gh',side_effect=[json.dumps(checks),json.dumps(blocked)]): self.assertFalse(ctl.ready(37))
+        with patch.object(ctl,'gh',side_effect=ctl.subprocess.CalledProcessError(1,'gh')):
+            with self.assertRaises(ctl.subprocess.CalledProcessError): ctl.ready(37)
+
+    def test_duplicate_delivery_and_explicit_holds_do_not_consume_budget(self):
+        for names,state in [([ctl.LABEL,'in progress'],None),([ctl.LABEL,'CI-hold-published-head'],None),
+                            ([],dict(creator=dict(login='github-actions[bot]'),description='Attempt 2: complete',state='SUCCESS'))]:
+            p=dict(self.p,merged=True,merge_commit_sha='d'*40,labels=[dict(name=n) for n in names])
+            with patch.object(ctl,'api',return_value=p),patch.object(ctl,'work_status',return_value=state),\
+                 patch.object(ctl,'status') as status,patch.object(ctl,'retire'):
+                ctl.claim(37)
+                status.assert_not_called()
+
+    def test_rendered_oci_is_bound_to_source_bytes_cellar_and_dsl_scope(self):
+        with tempfile.TemporaryDirectory() as folder:
+            dest=Path(folder)
+            image=dest/'image'
+            blobs=image/'blobs/sha256'
+            blobs.mkdir(parents=True)
+            def descriptor(data,typ):
+                if not isinstance(data,bytes): data=json.dumps(data).encode()
+                sha=hashlib.sha256(data).hexdigest()
+                (blobs/sha).write_bytes(data)
+                return dict(mediaType='application/vnd.oci.image.'+typ,digest='sha256:'+sha,size=len(data))
+            layer=descriptor(b'tested bottle bytes','layer.v1.tar+gzip')
+            sha=layer['digest'][7:]
+            filename='example--1.0.arm64_linux.bottle.tar.gz'
+            layer['annotations']={'org.opencontainers.image.title':filename}
+            manifest=descriptor(dict(schemaVersion=2,config=descriptor({},'config.v1+json'),layers=[layer]),'manifest.v1+json')
+            manifest['annotations']={'org.opencontainers.image.ref.name':'1.0.arm64_linux','sh.brew.bottle.digest':sha}
+            top=descriptor(dict(schemaVersion=2,annotations={'org.opencontainers.image.title':'chenrui333/tap/example'},manifests=[manifest]),'index.v1+json')
+            root=dict(schemaVersion=2,manifests=[top])
+            (image/'oci-layout').write_text('{"imageLayoutVersion":"1.0.0"}')
+            (image/'index.json').write_text(json.dumps(root))
+            digest=top['digest']
+            block=f'  bottle do\n    root_url "{ROOT}"\n    manifest_sha256 "{digest[7:]}"\n    sha256 cellar: :any, arm64_linux: "{sha}"\n  end\n\n'
+            doc=dict(path=self.file['filename'],bottles=dict(version='1.0',layers=dict(arm64_linux=sha),cellars=dict(arm64_linux='any')))
+            src='class Example < Formula\n  def install\n  end\nend\n'
+            rendered=src.replace('  def install',block+'  def install')
+            formula=dest/'formula.rb'
+            formula.write_text(rendered)
+            self.assertEqual(oci.validate(doc,src.encode(),dest),(digest,[sha+'  '+filename]))
+            for invalid in [rendered.replace(':any,',':any_skip_relocation,'),rendered.replace('\n','\r\n'),
+                            src.replace('  def install\n','  def install\n'+block)]:
+                formula.write_bytes(invalid.encode())
+                with self.assertRaises((ValueError,ctl.subprocess.CalledProcessError)): oci.validate(doc,src.encode(),dest)
+            formula.write_text(rendered)
+            (image/'index.json').write_text(json.dumps(root).replace('"mediaType":','"MEDIATYPE":"unrelated", "mediaType":'))
+            with self.assertRaisesRegex(ValueError,'ambiguous OCI JSON'): oci.validate(doc,src.encode(),dest)

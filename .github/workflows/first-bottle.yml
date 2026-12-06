@@ -24,7 +24,7 @@ concurrency:
   queue: max
 
 env:
-  MANUAL: ${{ github.event_name == 'workflow_dispatch' }}
+  MANUAL: ${{ github.event_name == 'workflow_dispatch' && github.run_attempt == 1 }}
 
 jobs:
   claim:
@@ -44,7 +44,9 @@ jobs:
       pr: ${{ steps.claim.outputs.pr }}
       merge: ${{ steps.claim.outputs.merge }}
       last: ${{ steps.claim.outputs.last }}
-      receipt: ${{ steps.claim.outputs.receipt }}
+      claim_id: ${{ steps.claim.outputs.claim_id }}
+      count: ${{ steps.claim.outputs.count }}
+      receipt: ${{ steps.qualify.outputs.receipt }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -56,6 +58,12 @@ jobs:
           PR: ${{ inputs.pr || github.event.pull_request.number }}
           GH_TOKEN: ${{ github.token }}
         run: python3 .github/scripts/first-bottle.py claim
+      - id: qualify
+        if: steps.claim.outputs.pr != ''
+        env:
+          PR: ${{ steps.claim.outputs.pr }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/first-bottle.py qualify-claim
 
   render:
     needs: claim
@@ -120,6 +128,10 @@ jobs:
         with:
           name: rendered-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/first-bottle-layout
+      - name: Require a claim for this exact worker attempt
+        env:
+          CLAIM: ${{ needs.claim.outputs.claim_id }}
+        run: test "$CLAIM" = "$GITHUB_RUN_ID/$GITHUB_RUN_ATTEMPT"
       - name: Validate OCI graph, original layers and exact bottle-only diff
         run: python3 .github/scripts/first-bottle-oci.py inspect
       - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
@@ -138,7 +150,7 @@ jobs:
 
   record:
     needs: [claim, render, publish]
-    if: always() && needs.claim.outputs.merge != ''
+    if: always() && needs.claim.outputs.claim_id == format('{0}/{1}', github.run_id, github.run_attempt)
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -156,5 +168,6 @@ jobs:
           MERGE: ${{ needs.claim.outputs.merge }}
           RESULT: ${{ needs.publish.result }}
           LAST: ${{ needs.claim.outputs.last }}
+          COUNT: ${{ needs.claim.outputs.count }}
           GH_TOKEN: ${{ github.token }}
         run: python3 .github/scripts/first-bottle.py finish

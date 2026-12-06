@@ -84,7 +84,8 @@ def files_for(p):
 
 
 def add_label(pr, label):
-    api(f'issues/{pr}/labels', 'POST', {'labels': [label]})
+    applied = api(f'issues/{pr}/labels', 'POST', {'labels': [label]})
+    require(any(x['name']==label for x in applied), 'GitHub did not apply queue/recovery label')
 
 
 def route(pr):
@@ -95,7 +96,8 @@ def route(pr):
             api(f'issues/{pr}/labels/{LABEL}', 'DELETE')
         return
     # Provision only the new queue label. Never rewrite an existing label.
-    if LABEL not in labels(p):
+    query = '{repository(owner:"chenrui333",name:"homebrew-tap"){label(name:"CI-first-bottle"){name}}}'
+    if json.loads(gh('api','graphql','-f','query='+query))['data']['repository']['label'] is None:
         r = subprocess.run(['gh', 'label', 'create', LABEL, '--repo', REPO, '--color', '1d76db',
                             '--description', 'Qualified source-first intake or pending first publication'], capture_output=True)
         if r.returncode:
@@ -159,11 +161,21 @@ def status(sha, context, state, desc):
 
 
 def ready(pr):
-    checks = json.loads(gh('pr', 'checks', str(pr), '--repo', REPO, '--json', 'name,bucket,workflow'))
+    try:
+        checks = json.loads(gh('pr', 'checks', str(pr), '--repo', REPO, '--json', 'name,bucket,workflow'))
+    except subprocess.CalledProcessError as error:
+        # gh can exit 1/8 for failed/pending checks even when the JSON query succeeded.
+        # Classify the actual records so queued/failed legacy uploads cannot gate source.
+        if error.returncode not in (1,8) or not error.output:
+            raise
+        checks = json.loads(error.output)
+        require(isinstance(checks,list), 'invalid checks response')
+    reviews = json.loads(gh('pr','view',str(pr),'--repo',REPO,'--json','reviewDecision,reviewRequests,latestReviews'))
     checks = [c for c in checks if c['workflow'] not in ('brew formula-merge', 'brew pr-pull') and c['name'] != 'merge-ready']
     return ({'tap-syntax','formula-conclusion'} <= {c['name'] for c in checks if c['bucket'] == 'pass'} and
             all(c['bucket'] in ('pass', 'skipping') for c in checks) and
-            json.loads(gh('pr','view',str(pr),'--repo',REPO,'--json','reviewDecision'))['reviewDecision'] not in ('CHANGES_REQUESTED','REVIEW_REQUIRED'))
+            not reviews['reviewRequests'] and reviews['reviewDecision'] not in ('CHANGES_REQUESTED','REVIEW_REQUIRED') and
+            not any(r['state']=='CHANGES_REQUESTED' for r in reviews['latestReviews']))
 
 
 def prepare(pr):
@@ -177,6 +189,13 @@ def prepare(pr):
         print('Waiting for current source checks/review; no merge.')
         return
     doc = collect(p,f,r)
+    source = recipe(doc['path'],doc['head'])[1]
+    wanted = set(PLATFORMS.values())
+    if re.search(rb'^\s*depends_on\s+:linux\b',source,re.M):
+        wanted = {t for t in wanted if t.endswith('_linux')}
+    elif re.search(rb'^\s*depends_on\s+:macos\b',source,re.M):
+        wanted = {t for t in wanted if not t.endswith('_linux')}
+    require(set(doc['bundles'])==wanted,'tested platforms do not match the recipe')
     # Inspect the exact archives, not just a green test-bot exit or a bottles_* name.
     from first_bottle_artifacts import unpack
     doc['bottles'] = unpack(doc, api, gh, materialize=False)
@@ -194,7 +213,14 @@ def merge(pr):
     if not shape(p) or not {LABEL,'CI-no-fail-fast'} <= labels(p) or p['head']['sha'] != doc['head'] or not ready(pr):
         return
     require((current['id'],current['run_attempt'],current['conclusion']) == (doc['run'],doc['attempt'],'success'), 'source attempt changed')
-    gh('pr','merge',str(pr),'--repo',REPO,'--merge','--match-head-commit',doc['head'],'--body', PREFIX + wire(doc))
+    prospective = api('commits/' + p['merge_commit_sha'])
+    require([x['sha'] for x in prospective['parents']] == [api('git/ref/heads/main')['object']['sha'],doc['head']] and
+            len(prospective['files'])==1 and
+            (prospective['files'][0]['status'],prospective['files'][0]['filename'],prospective['files'][0]['sha'])==('added',doc['path'],doc['blob']),
+            'prospective merge is not the same single addition against current main')
+    # Standard PR merge endpoint: no admin/queue bypass or deferred auto-merge whose message could change.
+    result = api(f'pulls/{pr}/merge','PUT',dict(sha=doc['head'],merge_method='merge',commit_message=PREFIX+wire(doc)))
+    require(result['merged'], 'GitHub did not merge the qualified head')
 
 
 def verified(pr):
@@ -233,13 +259,22 @@ def select():
     if os.getenv('PR'):
         return int(os.environ['PR'])
     # Oldest first. A closed, unmerged PR is retired, not dispatched indefinitely.
-    issues = api(f'issues?state=closed&labels={LABEL}&sort=created&direction=asc&per_page=1')
-    return issues[0]['number'] if issues else None
+    items = json.loads(gh('api','-X','GET','search/issues','-f',
+        f'q=repo:{REPO} is:pr is:closed label:{LABEL} -label:"in progress" -label:CI-hold-published-head sort:created-asc','-F','per_page=1'))
+    require(not items['incomplete_results'], 'incomplete queue search')
+    return items['items'][0]['number'] if items['items'] else None
 
 
 def retire(pr):
     if LABEL in labels(api(f'pulls/{pr}')):
         api(f'issues/{pr}/labels/{LABEL}', 'DELETE')
+
+
+def work_status(sha):
+    query = '''query($oid:GitObjectID!, $context:String!) {repository(owner:"chenrui333",name:"homebrew-tap") {
+      object(oid:$oid) {... on Commit {status {context(name:$context) {state creator {login} description}}}}}}'''
+    result = json.loads(gh('api','graphql','-f','query='+query,'-f','oid='+sha,'-f','context='+WORK))
+    return (result['data']['repository']['object']['status'] or {}).get('context')
 
 
 def claim(pr):
@@ -248,35 +283,73 @@ def claim(pr):
         if p['state'] == 'closed':
             retire(pr)
         return
-    require(LABEL in labels(p) or os.getenv('MANUAL') == 'true', 'not a pending intake')
     sha = p['merge_commit_sha']
     # This is a per-merge budget, not per workflow run. Claim BEFORE touching archives or GHCR.
-    history = api(f'commits/{sha}/statuses?per_page=100')
-    require(len(history) < 100, 'status history truncated; inspect manually')
-    records = [s for s in history if s['context'] == WORK and s['creator']['login'] == 'github-actions[bot]']
-    if records and records[0]['state'] == 'success':
-        retire(pr)
+    state = work_status(sha)
+    count = 0
+    if state:
+        require(state['creator']['login']=='github-actions[bot]', 'unexpected worker status creator')
+        prefix = re.match(r'^Attempt (\d+): ',state['description'])
+        require(prefix, 'unrecognized worker status')
+        count = int(prefix[1])
+        if state['state']=='SUCCESS':
+            retire(pr)
+            return
+    if LABEL not in labels(p) and os.getenv('MANUAL') != 'true':
+        print('No longer pending; duplicate delivery.')
         return
-    count = sum(s['state'] == 'pending' for s in records)
+    if {'in progress','CI-hold-published-head'}.intersection(labels(p)):
+        print('Held; no publication attempt consumed.')
+        return
     if count >= 3 and os.getenv('MANUAL') != 'true':
         add_label(pr, ISSUE)
         retire(pr)
         raise ValueError('automatic attempts exhausted; inspect original PR and dispatch explicitly')
-    status(sha, WORK, 'pending', 'Validating original receipt and publishing attempt ' + str(count+1))
+    status(sha, WORK, 'pending', f'Attempt {count+1}: validating original receipt and publication')
     out('pr',pr)
     out('merge',sha)
     out('last',str(count+1 >= 3).lower())
+    out('claim_id',os.environ['GITHUB_RUN_ID']+'/'+os.environ['GITHUB_RUN_ATTEMPT'])
+    out('count',count+1)
+
+
+def qualify_claim(pr):
     p,doc = verified(pr)
     main = api('git/ref/heads/main')['object']['sha']
-    require(recipe(doc['path'],main)[0] == doc['blob'], 'recipe changed since intake; do not attach stale bottles')
+    current_source(doc, main)
     out('receipt',wire(doc))
+
+
+def branch_for(doc):
+    return f"automation/first-bottle/{doc['pr']}-{doc['head']}"
+
+
+def proposal(doc):
+    branch = branch_for(doc)
+    candidates = api(f'pulls?state=all&base=main&head=chenrui333:{branch}&per_page=2')
+    require(len(candidates)<=1, 'ambiguous metadata PR history')
+    if not candidates:
+        return None
+    p = api(f"pulls/{candidates[0]['number']}")
+    require(same(p) and p['head']['ref']==branch and p['changed_files']==1, 'metadata PR changed scope')
+    return p
+
+
+def current_source(doc,main):
+    blob, data = recipe(doc['path'],main)
+    if blob==doc['blob']:
+        return data
+    p = proposal(doc)
+    require(p and p['merged'] and recipe(doc['path'],p['merge_commit_sha'])[0]==blob,
+            'main recipe changed; refuse stale metadata')
+    return recipe(doc['path'],doc['head'])[1]
 
 
 def finish(pr):
     ok = os.environ['RESULT'] == 'success'
     sha = os.environ['MERGE']
     require(SHA.fullmatch(sha) and api(f'pulls/{pr}')['merge_commit_sha'] == sha, 'merge changed')
-    status(sha,WORK,'success' if ok else 'failure','Verified public bytes and opened review PR' if ok else 'Not published for install: inspect job log and recovery policy')
+    status(sha,WORK,'success' if ok else 'failure','Attempt '+os.environ['COUNT']+(': verified public bytes and review PR' if ok else ': publication incomplete; see run and recovery policy'))
     if ok or os.environ.get('LAST') == 'true':
         if not ok:
             add_label(pr, ISSUE)
@@ -288,4 +361,4 @@ if __name__ == '__main__':
     command = sys.argv[1]
     pr = select() if command == 'claim' else int(os.environ['PR'])
     if pr:
-        {'route': route, 'prepare': prepare, 'merge': merge, 'claim': claim, 'finish': finish}[command](pr)
+        {'route': route, 'prepare': prepare, 'merge': merge, 'claim': claim, 'qualify-claim': qualify_claim, 'finish': finish}[command](pr)

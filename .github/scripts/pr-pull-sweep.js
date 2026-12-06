@@ -29,7 +29,7 @@ const attention = reason => ({ action: "attention", reason })
 // Decides what a pr-pull PR needs from the runs on its head and the manual dispatches already made for it.
 // A dropped event leaves no run behind, so only a head no attempt has judged is re-dispatched, and only once:
 // the dispatch itself becomes the attempt the next sweep sees.
-function classify({ pull, repository, published, runs, dispatches, now }) {
+function classify({ pull, repository, published, runs, dispatches, now, reviewAt }) {
   const labels = new Set(pull.labels.map(label => label.name))
   const sourceFirst = labels.has("CI-first-bottle") && !labels.has("pr-pull")
   if ((!labels.has("pr-pull") && !sourceFirst) || labels.has("in progress") || pull.draft || pull.base.ref !== "main" ||
@@ -61,7 +61,8 @@ function classify({ pull, repository, published, runs, dispatches, now }) {
   // Neither workflow acts on a head whose CI has not finished: publish rejects it before changing
   // anything. An attempt that ended before then is not evidence about the green head.
   const premature = started.filter(run => !active(run) && run.updated_at < tests.updated_at)
-  const attempts = started.filter(run => !premature.includes(run))
+  const attempts = started.filter(run => !premature.includes(run) &&
+    !(sourceFirst && reviewAt && !active(run) && run.updated_at < reviewAt && retries.length < 3))
   if (attempts.some(active)) return none(`${DISPATCH_TITLE[workflow]} is queued or running`)
   if (!attempts.length) {
     if (workflow === MERGE) {
@@ -113,7 +114,17 @@ async function sweep(tools, { now = Date.now(), dryRun = false } = {}) {
   const results = []
   let dispatched = 0
   for (const { pull, runs, published } of candidates) {
-    const result = classify({ pull, repository, published, runs, dispatches, now })
+    // Review completion itself is not a trusted write trigger. Allow a fresh bounded decision after
+    // a real review changed since the last dispatch, not after every comment or label edit.
+    let reviewAt
+    if (pull.labels.some(label => label.name === "CI-first-bottle")) {
+      const last = newest(dispatches.filter(r => r.path === MERGE && r.display_title === `brew formula-merge #${pull.number}`))
+      if (last && !active(last) && pull.updated_at > last.updated_at) {
+        const {data: reviews} = await github.rest.pulls.listReviews({...repo, pull_number: pull.number, per_page: 100})
+        if (reviews.length < 100) reviewAt = reviews.map(r => r.submitted_at).filter(Boolean).sort().at(-1)
+      }
+    }
+    const result = classify({ pull, repository, published, runs, dispatches, now, reviewAt })
     results.push({ number: pull.number, ...result })
     const line = `#${pull.number}: ${result.reason}`
     if (result.action === "attention") core.warning(line)

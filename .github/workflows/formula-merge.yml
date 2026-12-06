@@ -122,9 +122,11 @@ jobs:
             exit 0
           fi
           if grep -Fxq CI-first-bottle <<< "$labels" && ! grep -Fxq pr-pull <<< "$labels"; then
-            echo "first_bottle=true" >> "$GITHUB_OUTPUT"
-            echo "pr_number=$PR_NUMBER" >> "$GITHUB_OUTPUT"
-            echo "head_sha=$head_sha" >> "$GITHUB_OUTPUT"
+            {
+              echo "first_bottle=true"
+              echo "pr_number=$PR_NUMBER"
+              echo "head_sha=$head_sha"
+            } >> "$GITHUB_OUTPUT"
             exit 0
           fi
           no_bottles=false
