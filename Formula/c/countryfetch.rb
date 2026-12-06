@@ -23,11 +23,11 @@ class Countryfetch < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "fea5146281684a5469b1603522e8c8dfa6aae6617304fc2bb2c44b90294216fe"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "0e6cd4af5d1433176d308dc209633a4f97e78e68ad3b993ea8fd2c972a24ba76"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "086e90f5d2278ae2d859db5e672faf7f02035beccac0a9e8900d94084d480feb"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "130fce00abf6f369ed4263543dbcd1bf6f074151c9ae68a8cb1279f8585b699d"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "3019df9e023de4f31d4273bb1c2133479e65fe94403456204e680c13b12aa38a"
+    manifest_sha256 "1dd4798cad71da7b57224370446e30764e0ed694e423aa78c1d8cbaef049b599"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "bc4e6adaf4634354bac70a0d29c58ebf31e29ef7ccc052a0badfc462dafb7c12"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "717714ca1c97f5ec56810d11945bf8ea56725dc750fe9be57a56062c61bf3003"
+    sha256 cellar: :any,                 arm64_linux:   "6ce27c8cf13645bcfb2cbecf8ce4e9de44f6d53421f3a62f43271626e8304803"
+    sha256 cellar: :any,                 x86_64_linux:  "fd9957c6d2bfd5ecc732d3e6c4300c9c818ad3e82c15c8029e6201af50213416"
   end
 
   depends_on "pkgconf" => :build
