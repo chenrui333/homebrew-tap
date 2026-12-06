@@ -18,11 +18,11 @@ class Rustlens < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "9bd0554d57b05f1db756b6ccdc784a27e5eb8df8912984e05bd18080ffd22f8c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ca12fc64877c8f8c6604c103a8c75b846556df8b5231e8cd98c6763f453be2ed"
-    sha256 cellar: :any,                 arm64_linux:   "a9b4fd333a38d8ce6194cafe2e4d6da22c2066b0bbc1880501928485c463259c"
-    sha256 cellar: :any,                 x86_64_linux:  "27d93c26f41a4acd53dfd071043fcfcc9a8ee13f32c77a71d43a0dde2d7bd72e"
+    manifest_sha256 "d118d417e238e1b26dc040c566178651db575abd548336b6e7018cc9c330a8e5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "4e7a5715039112a61a63eb4172782d3d058e728e994aee9ef4940a5e0239e000"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "d5b960bce3d59c28365a9b04740b02f43252faa4032d1cf5a43e805e9ef80a64"
+    sha256 cellar: :any,                 arm64_linux:   "4eb6db2f91bd1d439d3ac9de2bab1109fd433f844f7853f07329bd7f550ba637"
+    sha256 cellar: :any,                 x86_64_linux:  "4d44c8200d5f19626525785bb94b4df71e8d1da078b96cc76d319e60898a5712"
   end
 
   head do
