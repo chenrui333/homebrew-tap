@@ -4,15 +4,16 @@ class Voxtype < Formula
   url "https://github.com/peteonrails/voxtype/archive/refs/tags/v1.3.2.tar.gz"
   sha256 "c98cd433872e30de57c3b48756ec1177404f07ebd7f65a4bd9116d7310240841"
   license "MIT"
+  revision 1
   head "https://github.com/peteonrails/voxtype.git", branch: "dev"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "38d205e7bd4a2f74ad3b32d4b45a91b4a37fd070d58fc261d7d0fe7759a4ff56"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "704989185f7753c9237348a8bf746c5ebf929d04af0739fc861bfda1fea6e001"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "60680af966a117ffb5f8b035401e23753b26067d0025975ca73a8735106419a6"
-    sha256 cellar: :any,                 arm64_linux:   "3e1c71a6c6b5068efca84cfc474d35fb9ccc82def4778f82eaafea0701d9ce8c"
-    sha256 cellar: :any,                 x86_64_linux:  "b99780207a83b72e9056a20db8b82a17b2dca5c7eea7c620ea2a984542dbe9cc"
+    manifest_sha256 "59d982510483370b2ae00d896e297d9d3bd2ca89795f2639738a47daf25c2c3f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "091dd30de1de98d8bc5362cc3350189ceb06e5568986bb1c8a79d938a5fa55d5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "8846db655fdebdc6654254173d65b157024c8adcf58d7e5748189ac8fd4f016d"
+    sha256 cellar: :any,                 arm64_linux:   "bf49c70c735c96e9fcc7a73b37b914e506736a2bbfd0c9eca5b4117c10690988"
+    sha256 cellar: :any,                 x86_64_linux:  "644b6d713621d74f472fd14fb18aa810c7dce70230e4038036d910d74fdc4e17"
   end
 
   depends_on "cmake" => :build
@@ -28,7 +29,6 @@ class Voxtype < Formula
   on_linux do
     depends_on "alsa-lib"
     depends_on "libnotify"
-    depends_on "openssl@3"
     depends_on "wl-clipboard"
     depends_on "wtype"
     depends_on "xclip"
@@ -41,8 +41,6 @@ class Voxtype < Formula
   end
 
   def install
-    # Keep openssl-sys on the declared OpenSSL 3 rather than a build dependency's OpenSSL 4.
-    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@3") if OS.linux?
     ENV["LIBCLANG_PATH"] = formula_opt_lib("llvm").to_s
     ENV["ORT_LIB_LOCATION"] = formula_opt_lib("onnxruntime").to_s
     ENV["ORT_PREFER_DYNAMIC_LINK"] = "1"
