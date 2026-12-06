@@ -24,6 +24,8 @@ class Cashd < Formula
   end
 
   def install
+    # The 0.2.0 release embeds an outdated version file.
+    (buildpath/".version").atomic_write "#{version}\n" unless build.head?
     system "go", "build", *std_go_args
   end
 
