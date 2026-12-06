@@ -4,6 +4,7 @@ class GitAi < Formula
   url "https://github.com/git-ai-project/git-ai/archive/refs/tags/v1.7.7.tar.gz"
   sha256 "cde5895fc91cf8cc9f3e8fd90aa7c93ccb84cf76b1e6d529c8e488eb92c74608"
   license "Apache-2.0"
+  revision 1
   head "https://github.com/git-ai-project/git-ai.git", branch: "main"
 
   livecheck do
@@ -24,7 +25,7 @@ class GitAi < Formula
   depends_on "rust" => :build
 
   on_linux do
-    depends_on "openssl@3"
+    depends_on "openssl@4"
   end
 
   deny_network_access!
