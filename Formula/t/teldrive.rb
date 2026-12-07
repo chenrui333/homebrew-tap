@@ -1,18 +1,18 @@
 class Teldrive < Formula
   desc "Utility to organize, manage, and sync Telegram files locally"
   homepage "https://teldrive-docs.pages.dev/"
-  url "https://github.com/tgdrive/teldrive/archive/refs/tags/2.0.16.tar.gz"
-  sha256 "032b3ababd1276f7ef81622176671e8c729c90ff74459f67abbbddefc336fb8b"
+  url "https://github.com/tgdrive/teldrive/archive/refs/tags/2.0.17.tar.gz"
+  sha256 "6aacb8247305e1d120a92e652c581920c6b5f4b69d07401f7afe13116d648178"
   license "MIT"
   head "https://github.com/tgdrive/teldrive.git", branch: "master"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "1e4b41385d735d8c8362e53c05dc7c48ecf67d0433bc22331e368f43b8cf0929"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "4401e22b83163923fc29ee6a37c4743d03ab0b89123c13c7e009520f66ce8064"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "4401e22b83163923fc29ee6a37c4743d03ab0b89123c13c7e009520f66ce8064"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "77fb08405852af6990f268186e17112600a3127959b0acdd1d06224f0dc7e27b"
-    sha256 cellar: :any,                 x86_64_linux:  "cebc335fcd71324cbab760b93f943acc7875e5f815315167475af87b423bb085"
+    manifest_sha256 "c9340d59f6e3e452947b1223be326d3c732367d354b1d7a468d8ebaa4e6988f9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b90d9d26bf57d9f03dafe570890be094beb090939d5f8fb351e07752f1d59dd3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "b90d9d26bf57d9f03dafe570890be094beb090939d5f8fb351e07752f1d59dd3"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "ff411f9da8401cb98b152df4b52d82b7f1a964487cb57bee101f0328b797f5d6"
+    sha256 cellar: :any,                 x86_64_linux:  "319cce6b0f6f2ba709c3649230cf5937c62e223f800b7100095c35e31bf0a29f"
   end
 
   depends_on "bun" => :build
