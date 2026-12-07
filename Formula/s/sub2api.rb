@@ -1,8 +1,8 @@
 class Sub2api < Formula
   desc "AI subscription API gateway with an embedded management frontend"
   homepage "https://github.com/Wei-Shaw/sub2api"
-  url "https://github.com/Wei-Shaw/sub2api/archive/refs/tags/v0.2.27.tar.gz"
-  sha256 "4f491378695ed00d370efdced21691223173f3394b0073ae73f2065cd887bafb"
+  url "https://github.com/Wei-Shaw/sub2api/archive/refs/tags/v0.2.28.tar.gz"
+  sha256 "5dbf3595edd0b3c3792231e4cdb9b4c76bf528c012314cfa2966f901ccd1a9e7"
   license "LGPL-3.0-or-later"
   head "https://github.com/Wei-Shaw/sub2api.git", branch: "main"
 
