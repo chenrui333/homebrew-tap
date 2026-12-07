@@ -7,11 +7,11 @@ class Testronaut < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "81dee2bdabd463f523dba59a9dd32fe18c9253d1cc43eb72c0672bf39909537c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "80721458fb1e980fcbf6e7d342e771fdcd3f51e98ef97aa40f7c9ffbd4c48276"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "80721458fb1e980fcbf6e7d342e771fdcd3f51e98ef97aa40f7c9ffbd4c48276"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "415fc6d2044c38243983af6be803a6fec7f0e3486cca3974939d8a647c0a9d65"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "415fc6d2044c38243983af6be803a6fec7f0e3486cca3974939d8a647c0a9d65"
+    manifest_sha256 "262740f9dd3f6c78f6f91f6287d1e776efa37d18d1c87c8a729be0ca6703012d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "53b1cfaa62b128307176560777f7197b724d9a31b3c7a3413683ce8b00d2aee6"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "53b1cfaa62b128307176560777f7197b724d9a31b3c7a3413683ce8b00d2aee6"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "8d540d92165ed6cc9c57989400e1c4fa8086c03999cb1aa538323fbaa330c2d0"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "8d540d92165ed6cc9c57989400e1c4fa8086c03999cb1aa538323fbaa330c2d0"
   end
 
   depends_on "node"
