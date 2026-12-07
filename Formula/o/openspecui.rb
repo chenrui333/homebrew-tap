@@ -1,17 +1,18 @@
 class Openspecui < Formula
   desc "Visual interface for OpenSpec spec-driven development"
   homepage "https://github.com/jixoai/openspecui"
-  url "https://github.com/jixoai/openspecui/archive/refs/tags/openspecui%4017.0.0.tar.gz"
-  sha256 "4bee42c263c6f0583328427b6fcc6a9c520618ffe4a8434bc616e2a638bf92ed"
+  url "https://github.com/jixoai/openspecui/archive/refs/tags/openspecui%4023.0.0.tar.gz"
+  sha256 "baed02e8c3758d5a59be902e82219c65a98671768575cb9b1aa7a22677836046"
   license "MIT"
   head "https://github.com/jixoai/openspecui.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any, arm64_tahoe:   "8ee9198ec4c867062e04ce70728c02834cb63f0426618ccfcf6eea77a63f4cb4"
-    sha256 cellar: :any, arm64_sequoia: "543ce5ac42f035fc0a76d0c87b239ea7d911a2edb5c57b56478efc2832c58bf4"
-    sha256 cellar: :any, arm64_linux:   "e5d4f5b717a4b820b1de1ac9417e12b10afae3e446ea0128371f92b7a9c0a62b"
-    sha256 cellar: :any, x86_64_linux:  "80775598e04244d71243d015b9540508dedb6d01b1bdca1f11123a0a73492588"
+    manifest_sha256 "ee89dad193a8e8eba9d2718f5b8d4727f2ace919122d6e9013afcf7781e20d3f"
+    sha256 cellar: :any, arm64_tahoe:   "192a020a24b695fced4b1f441ddcd1f334ca3e5f36867a872971916b81d13491"
+    sha256 cellar: :any, arm64_sequoia: "31de2ddcc8f5ff808c715709818b5d0ac5862ee13b931cefe16e58efb31f0d84"
+    sha256 cellar: :any, arm64_linux:   "52765c21eec9cc2862b907b5e1a213ff3c48fdb8a530e522d031d670b2c31280"
+    sha256 cellar: :any, x86_64_linux:  "1123eb4a9216c53e454cb39217321219c652687388d7348d14e2a46e9f68576b"
   end
 
   depends_on "bun" => :build
