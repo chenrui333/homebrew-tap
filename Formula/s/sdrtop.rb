@@ -1,21 +1,26 @@
 class Sdrtop < Formula
   desc "Terminal spectrum monitor for software-defined radios"
   homepage "https://github.com/musithang/sdrtop"
-  url "https://github.com/musithang/sdrtop/archive/refs/tags/v0.8.2.tar.gz"
-  sha256 "fe2b00ca09452c230d8fa1d0c81dcfefef78bcc193c6542378c611402864e1e9"
+  url "https://github.com/musithang/sdrtop/archive/refs/tags/v0.8.3.tar.gz"
+  sha256 "ddb948a80086094931c49d0f4ab7981d3aa324eaf656cb0e9fe63b2ee591ebe4"
   license "GPL-3.0-or-later"
   head "https://github.com/musithang/sdrtop.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "bd5828a561c9b56bae9a681af19b05debc7fc49fd564e5531965522927a4bf23"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "738b39b552d3d0a5439cf6513c0b86df30fd504d2e6c2800db97fed02b461373"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "103ea97d628ec552e8233df53bbbbb00b0f1f51e16261a231ed16f95430363ac"
-    sha256 cellar: :any,                 arm64_linux:   "d57600b7b853db1eb895c893c7b91de8c5080c9ac3a699b702287cfc2368f126"
-    sha256 cellar: :any,                 x86_64_linux:  "5c67921f63415bff202773cc06da717158fea0677de73298a7ed82d5d077fb2e"
+    manifest_sha256 "3e56f46ed052f3394df9ffe31d71da48636335f1b8b5460386aa1bb998288c77"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "384c7bb8107817596b16a2e45d7477115ff40c10565dec4744be84921c13d238"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2182df67df80396d27dd82e576f369d51de4da4a6b800420a2a3dad21987dafa"
+    sha256 cellar: :any,                 arm64_linux:   "9ec6386b0c03dfa89afd2ab4d4743135bb43c6b9c141bce336c3c2490718b1cf"
+    sha256 cellar: :any,                 x86_64_linux:  "e06317307a94153643250e030d9c4837cf9adef34a0c00099c5158b17bafe1eb"
   end
 
+  depends_on "pkgconf" => :build
   depends_on "rust" => :build
+
+  on_linux do
+    depends_on "alsa-lib"
+  end
 
   deny_network_access!
 
