@@ -8,11 +8,11 @@ class PlannotatorTui < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "aa9c8589ad45dac123ca060843166d0a9e9d6701bbe51c51cc6964834b058295"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d552b37048310925e814eb680a2df16cef77a31a01d86da74664197dee653a77"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "d78af4ea5a09116904173dac3b70fbca53009abc87ba7759445b240de5626832"
-    sha256 cellar: :any,                 arm64_linux:   "a31b784dd622b2bb40d7aeeaf6a8d8bd76e368c7dc88cd39af94852e618892aa"
-    sha256 cellar: :any,                 x86_64_linux:  "3ca794cb9ef3f72a5716c4f959053def12970fcd6a4aedcd1c30f8d9930bf9c7"
+    manifest_sha256 "968d12c08c9755301cbd8f6f98d0e7bb5387db07e7c0b24c589bdf8e108a7cb4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "7da18ab05816d30f5fe6ba239ace0bdf6d904012467f43d22b1ab9de641876f0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "46619ce86c635a352c623af52b484a65cbba8796e13c35b93976a5c1f4a48294"
+    sha256 cellar: :any,                 arm64_linux:   "72fb9975eeed37336d48b1206b00f9bbecb2fa21d2685882d0eb1e252384d852"
+    sha256 cellar: :any,                 x86_64_linux:  "18c20f1d195f718bed10e9754e9bea172d1afd784f076de21c7213d7a0c5cd19"
   end
 
   depends_on "pkgconf" => :build
