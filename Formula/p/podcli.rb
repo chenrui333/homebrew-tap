@@ -1,8 +1,8 @@
 class Podcli < Formula
   desc "CLI for podinfo"
   homepage "https://github.com/stefanprodan/podinfo"
-  url "https://github.com/stefanprodan/podinfo/archive/refs/tags/6.17.0.tar.gz"
-  sha256 "60aff6f065b4ca17131392d7b3d1d6fc3466fa6fa8140b2b6636a86cc9ed24e1"
+  url "https://github.com/stefanprodan/podinfo/archive/refs/tags/7.0.0.tar.gz"
+  sha256 "6c00d0151691a894698d018707ccd7e6324773c394ce052037ea637409efdbea"
   license "Apache-2.0"
   head "https://github.com/stefanprodan/podinfo.git", branch: "dev"
 
