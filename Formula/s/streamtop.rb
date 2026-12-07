@@ -1,17 +1,18 @@
 class Streamtop < Formula
   desc "Terminal monitor for HLS, DASH and IPTV streams"
   homepage "https://github.com/Jorji49/streamtop"
-  url "https://github.com/Jorji49/streamtop/archive/refs/tags/v1.8.0.tar.gz"
-  sha256 "b23414140a842a67b5c36a27e9c1ddc05d1c08dc010b0be996f5be9b08c30865"
+  url "https://github.com/Jorji49/streamtop/archive/refs/tags/v1.9.0.tar.gz"
+  sha256 "95fc2f80a06c12140220ca08853ca427f72e78ba99b215be685710b82c000845"
   license "MIT"
   head "https://github.com/Jorji49/streamtop.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "1f4133149bd4998ea55ff67e24b0642b3ace1ddb130378b68eaf7676bf7049b5"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "451f5ebed47fe47813adb5bad6e1499155f94f9e4233a7a6a6ee34d25090a4be"
-    sha256 cellar: :any,                 arm64_linux:   "f364abf923b0d84ec16a368346c973a8a15e17cb876fcf28f0a91ffe816f79a3"
-    sha256 cellar: :any,                 x86_64_linux:  "617e9302692a09855bfb435183ca370e62b893ac0af9f6ec88933e2db7ad8e38"
+    manifest_sha256 "be0adcdb358e2d559ee38c865f2a69402336be155270290eb8f37fbf5e723345"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "32cefc2dab0d6f90501b45804f15982fb1c8fc2d751f49a5bde85109b140ad77"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a78a3d51322156b44d4aaebe90df6eb10dcd6482325a73ac25ed7c1e1ec31a5d"
+    sha256 cellar: :any,                 arm64_linux:   "59570727494e36820e4ce7a8ae11b1f1c3a56c3a0068d8e028b391a9be6999d8"
+    sha256 cellar: :any,                 x86_64_linux:  "611a51dde369a419f3846dd756f32109173456c6629d26d23fb8d06d2264cd37"
   end
 
   depends_on "rust" => :build
