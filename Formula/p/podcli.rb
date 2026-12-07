@@ -1,17 +1,18 @@
 class Podcli < Formula
   desc "CLI for podinfo"
   homepage "https://github.com/stefanprodan/podinfo"
-  url "https://github.com/stefanprodan/podinfo/archive/refs/tags/6.17.0.tar.gz"
-  sha256 "60aff6f065b4ca17131392d7b3d1d6fc3466fa6fa8140b2b6636a86cc9ed24e1"
+  url "https://github.com/stefanprodan/podinfo/archive/refs/tags/7.0.0.tar.gz"
+  sha256 "6c00d0151691a894698d018707ccd7e6324773c394ce052037ea637409efdbea"
   license "Apache-2.0"
   head "https://github.com/stefanprodan/podinfo.git", branch: "dev"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "9ec0300d709f358568e922b3c259a0c4718e92bd335ba6bda1887b21efa6c9a7"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "9ec0300d709f358568e922b3c259a0c4718e92bd335ba6bda1887b21efa6c9a7"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "3f5593456400f982319a89183fd0117d76c4c2b9dade7b4e1adbad99b25e293b"
-    sha256 cellar: :any,                 x86_64_linux:  "11eb24a0c70a9162904f4e0ca1bb0da4d2e4a1baba244c896023bf7770ee0d61"
+    manifest_sha256 "796b36b2db5a4061bd056a1303fc8b49a2bda66fab0dff59ea7f267c5e3267c5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "05b0999445cf406fdcadf914ddc0d2d0c2774d40861c4da734ccb7b949560a20"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "05b0999445cf406fdcadf914ddc0d2d0c2774d40861c4da734ccb7b949560a20"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "d5d2a05c77a94a76309bae65bcec311b9fa022b5d9b84a946746bef5f10b48b5"
+    sha256 cellar: :any,                 x86_64_linux:  "020631d3b3b6c604fda2835bdfc1d5077dee56eb93fa540b425ff30a171f6b74"
   end
 
   depends_on "go" => :build
