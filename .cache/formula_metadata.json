@@ -2945,6 +2945,12 @@
     "last_release": "2026-06-03",
     "stars": 78
   },
+  "github:dyokto/y509": {
+    "forks": 4,
+    "last_commit": "2026-12-07",
+    "last_release": "2026-12-03",
+    "stars": 43
+  },
   "github:dzfrias/projectable": {
     "forks": 15,
     "last_commit": "2025-05-28",
@@ -4271,6 +4277,12 @@
     "last_release": "2025-11-18",
     "stars": 12
   },
+  "github:kkinnear/zprint": {
+    "forks": 54,
+    "last_commit": "2025-05-14",
+    "last_release": "2025-05-14",
+    "stars": 625
+  },
   "github:klauspost/asmfmt": {
     "forks": 19,
     "last_commit": "2022-04-04",
@@ -4438,6 +4450,12 @@
     "last_commit": "2026-02-15",
     "last_release": "2026-02-12",
     "stars": 269
+  },
+  "github:langchain-ai/openwiki": {
+    "forks": 1341,
+    "last_commit": "2026-12-07",
+    "last_release": "2026-11-05",
+    "stars": 18285
   },
   "github:las7/TakoVM": {
     "forks": 4,
@@ -5440,6 +5458,12 @@
     "last_commit": "2026-11-08",
     "last_release": "2026-11-08",
     "stars": 747
+  },
+  "github:openai/mcpfs": {
+    "forks": 161,
+    "last_commit": "2026-12-01",
+    "last_release": null,
+    "stars": 2965
   },
   "github:openclaw/clawhub": {
     "forks": 798,
@@ -7300,6 +7324,12 @@
     "last_commit": "2025-11-17",
     "last_release": "2024-10-25",
     "stars": 333
+  },
+  "github:withered-magic/starpls": {
+    "forks": 35,
+    "last_commit": "2025-12-03",
+    "last_release": "2025-08-30",
+    "stars": 221
   },
   "github:workdone0/twig": {
     "forks": 4,
