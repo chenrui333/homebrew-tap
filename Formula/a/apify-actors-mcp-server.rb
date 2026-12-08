@@ -1,14 +1,17 @@
 class ApifyActorsMcpServer < Formula
   desc "MCP server for Apify"
   homepage "https://docs.apify.com/platform/integrations/mcp"
-  url "https://registry.npmjs.org/@apify/actors-mcp-server/-/actors-mcp-server-0.23.3.tgz"
-  sha256 "7761339958bdd3fedcac9e659d13bf5cbcfbad6d8ccfebcc314459b89a6eab9b"
+  url "https://registry.npmjs.org/@apify/actors-mcp-server/-/actors-mcp-server-0.23.5.tgz"
+  sha256 "433090606e3e34d04c4f88ab6d3196046aa8fcf63ed869fb6d3373d99921476f"
   license "MIT"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "b5f8e95ab955e46565905b87ce520221addd2b01a20d0d56f571d20a0b693234"
-    sha256 cellar: :any_skip_relocation, all: "26a1b5a80e1817cb4affe1bc8b239b0c21c4358200893ebc9b971ab6d1ed048d"
+    manifest_sha256 "f8de3f20ac88440f98124a9f2c14c2c93df94ff8e76c797dacf310cd0eaf7394"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "38bc1d4e259ff36aaba054614e0b884557002e4bfa19f03ee5c52dd2855c5f74"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "32a0a53af0681647d7a1bd7626d64b046a8a91062b3b6fd5a7cb50f1a582e521"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "32a0a53af0681647d7a1bd7626d64b046a8a91062b3b6fd5a7cb50f1a582e521"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "32a0a53af0681647d7a1bd7626d64b046a8a91062b3b6fd5a7cb50f1a582e521"
   end
 
   depends_on "node"
