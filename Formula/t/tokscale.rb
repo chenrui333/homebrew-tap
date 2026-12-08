@@ -2,11 +2,10 @@ class Tokscale < Formula
   desc "CLI and TUI for AI token usage analytics"
   homepage "https://github.com/junhoyeo/tokscale"
   license "MIT"
-  revision 1
 
   stable do
-    url "https://github.com/junhoyeo/tokscale/archive/refs/tags/v4.24.0.tar.gz"
-    sha256 "2b9aea554f5a15c314d6db633727d3901f3e8b0c43ac93e4ed453adf97ce79e1"
+    url "https://github.com/junhoyeo/tokscale/archive/refs/tags/v4.25.0.tar.gz"
+    sha256 "83c1b263f43bee1854c2f863a1d2dee983546353385224963f8981702f884405"
 
     on_linux do
       depends_on "openssl@4"
