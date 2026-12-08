@@ -1,8 +1,8 @@
 class Scope < Formula
   desc "Serial monitor with scripting support"
   homepage "https://github.com/matheuswhite/scope-rs"
-  url "https://github.com/matheuswhite/scope-rs/archive/refs/tags/v0.6.1.tar.gz"
-  sha256 "7f4b4ff43ac211c21b3bd8beda23d1a7dc5286c6b6629797490900b792bd6a03"
+  url "https://github.com/matheuswhite/scope-rs/archive/refs/tags/v0.7.0.tar.gz"
+  sha256 "d90d502c431dea541789a9a0da720bec7c3280d132fe350d0ebc94c182a24344"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/matheuswhite/scope-rs.git", branch: "main"
 
