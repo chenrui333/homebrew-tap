@@ -11,11 +11,11 @@ class Swamp < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "dbcd2bc489935eec5bbeadac021b2ae75ffcf12bc7ee3ce5104f0ddc3674e79e"
-    sha256 cellar: :any,                 arm64_tahoe:   "36e5e15f3c73f693d2749b05a3fc3a7b576e3ef566e13ae65dd18f0e62031b5c"
-    sha256 cellar: :any,                 arm64_sequoia: "57cb44df05f14c08f41d66e252227e45224edb715668e02c2b5e9d44f803e9ad"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "847fcd51200dd1d9466357a215189cf73a724a16d09aeb7061404dcad36aa43b"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "2109b8b62b543048c4d1befae6bd2775f10c02ab93522fdd3474001407b62c83"
+    manifest_sha256 "7f3ff113b4e92d3d19fe5b90adb30326d04f1d24c6f49d6963b31084ea330a69"
+    sha256 cellar: :any,                 arm64_tahoe:   "76f3a6f69b64b287980aa99e930680ed5a9201c0d5af9063cd4c2099d0378de4"
+    sha256 cellar: :any,                 arm64_sequoia: "3645c300d26fbee7e2099cb94281285d86ae8147d406be10f7393a15d07acf28"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "94228a90d399ce41cbb51a7771a8dcdf7d7a38829ce557d79f099c4dd921ccc9"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "f8a98649fae382ea848ff3f321b41cbe008c5aac0d3e907e07076b014f7d493a"
   end
 
   depends_on "node" => :build
