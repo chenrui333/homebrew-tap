@@ -1,17 +1,18 @@
 class Scope < Formula
   desc "Serial monitor with scripting support"
   homepage "https://github.com/matheuswhite/scope-rs"
-  url "https://github.com/matheuswhite/scope-rs/archive/refs/tags/v0.6.1.tar.gz"
-  sha256 "7f4b4ff43ac211c21b3bd8beda23d1a7dc5286c6b6629797490900b792bd6a03"
+  url "https://github.com/matheuswhite/scope-rs/archive/refs/tags/v0.7.0.tar.gz"
+  sha256 "d90d502c431dea541789a9a0da720bec7c3280d132fe350d0ebc94c182a24344"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/matheuswhite/scope-rs.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "7adaf37f31ae3d69e410a6b8b266162e3a6494f939e944b42b2ecfecdd56eb7d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "08d9f91977e1cf002b580f06aa78754aade55f398a13ee5a288980522b3c9024"
-    sha256 cellar: :any,                 arm64_linux:   "5b34fd1f982ef3d8b963ee3ae8ce9c6fb4c4cb6f85bf82e7c20b046c086e0302"
-    sha256 cellar: :any,                 x86_64_linux:  "d26d6d9ee58d3e0980679fce1d2b6badb7f704d6e6e2e92d354fe84584b49f84"
+    manifest_sha256 "1ca2fd75257954d5f72ca372ce533316646807eddc3c1f6c9bdd757770fa8aba"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "20c701dbf6704f427779933dc5269c47a94f767d634b3219ecb106be861af7a4"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "30e7d30c3cfeb4d4c0cad3119fb15836a68a6cef3631b8253d6f5415f7d0b500"
+    sha256 cellar: :any,                 arm64_linux:   "5f741339cddfa6e10ee2ab969f9e4745ae1d3e6364af91bd5af9d3b81dab1d09"
+    sha256 cellar: :any,                 x86_64_linux:  "33dfd26f7895dafe9b88edd0b6dba05f6cdddb603ba13d8995c2dc10f07a785c"
   end
 
   depends_on "pkgconf" => :build
