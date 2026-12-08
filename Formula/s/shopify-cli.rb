@@ -1,17 +1,17 @@
 class ShopifyCli < Formula
   desc "CLI which helps you build against the Shopify platform faster"
   homepage "https://shopify.dev/"
-  url "https://registry.npmjs.org/@shopify/cli/-/cli-5.2.1.tgz"
-  sha256 "4a79f816c6cd6236b3e12acd4141ab1aab91c27380cf0a425be874516f4e232d"
+  url "https://registry.npmjs.org/@shopify/cli/-/cli-5.2.2.tgz"
+  sha256 "1ac3a2fd3ba6c1c1ff24888d6c429e4f899c9ac35a218fc4d7381527a5151d5e"
   license "MIT"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "fce794785251261bc3da1d06512efa36b3828ecb12052139f0f37ffb8d7fea4a"
-    sha256 cellar: :any,                 arm64_tahoe:   "5fe8b80f62dc7789d6ca087f0d5de790e8b94cf86e0ebe508610cb323e668ba8"
-    sha256 cellar: :any,                 arm64_sequoia: "5fe8b80f62dc7789d6ca087f0d5de790e8b94cf86e0ebe508610cb323e668ba8"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "92a56a44dcc0f43c3f05a6cae6fa2c5df5195a6ec8941afcdf3608dedcab1e2b"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "cbc6546092664d61d9f82b49cbc32fece1e59992034690540391913562f6f02d"
+    manifest_sha256 "2f4ccf4d08b3c73938dca1708b3a456a11ce063d5bf1b143cc3a09802b62c67d"
+    sha256 cellar: :any,                 arm64_tahoe:   "0acfe69b9d7793b4663cbd35bb0735a9b90b0632d0fc1f793dec336d2b29814a"
+    sha256 cellar: :any,                 arm64_sequoia: "0acfe69b9d7793b4663cbd35bb0735a9b90b0632d0fc1f793dec336d2b29814a"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "259b4501abec673ebec0b717f0c9ae90d8386ede7b7815e91a77adcec3df44ca"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "6f795302664d56b42d010113c1ccba6bde63e125283a7ad4eea0c047c6426e97"
   end
 
   depends_on "node"
