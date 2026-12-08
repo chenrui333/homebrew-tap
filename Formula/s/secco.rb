@@ -1,17 +1,17 @@
 class Secco < Formula
   desc "Local package testing made easy"
   homepage "https://secco.lekoarts.de/"
-  url "https://registry.npmjs.org/secco/-/secco-4.0.1.tgz"
-  sha256 "ee35ef438aedd47207203f64e3ee89997c4b78b2a8a0e0f4ace09649c0238ce3"
+  url "https://registry.npmjs.org/secco/-/secco-4.0.2.tgz"
+  sha256 "a49dc105f462e36990623b2ef1144522b87597808c3c02de3a374e1cf6ca8b37"
   license "MIT"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "5ed69717fca1f27975ae95a2e423d4cf42d8016abaa4ae59f0a8fe736e572ba1"
-    sha256 cellar: :any, arm64_tahoe:   "cad25932654374f87603ed592e58c3d274f7792e0fae72896062c7034114f086"
-    sha256 cellar: :any, arm64_sequoia: "cad25932654374f87603ed592e58c3d274f7792e0fae72896062c7034114f086"
-    sha256 cellar: :any, arm64_linux:   "4c61977bfa25c1ced5c87b5e75fb79cbc119452e8449700843f3ef109c2306ec"
-    sha256 cellar: :any, x86_64_linux:  "1cd724cbaf82306f77c8d58a6bf11b495d64df28399a99f44cf26c55baf51d0a"
+    manifest_sha256 "35ed731601810554083616cf1bf4ce6f984163a1603707434db2493c7f86822d"
+    sha256 cellar: :any, arm64_tahoe:   "1485386b66aaa9531aee9888f18fc69c5da19a71f89f42c952ff32f89dd7ddbe"
+    sha256 cellar: :any, arm64_sequoia: "1485386b66aaa9531aee9888f18fc69c5da19a71f89f42c952ff32f89dd7ddbe"
+    sha256 cellar: :any, arm64_linux:   "93c18b611aff780c6e04d4b5f85bc6063394db5765b86f280043b9ae9139d920"
+    sha256 cellar: :any, x86_64_linux:  "89b869a61cf208c2786d4624ce6dd6f37a27a2a7c9b9a3c3b15da4dd24badf76"
   end
 
   depends_on "node"
