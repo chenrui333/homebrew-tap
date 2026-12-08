@@ -1,8 +1,8 @@
 class ApifyActorsMcpServer < Formula
   desc "MCP server for Apify"
   homepage "https://docs.apify.com/platform/integrations/mcp"
-  url "https://registry.npmjs.org/@apify/actors-mcp-server/-/actors-mcp-server-0.23.3.tgz"
-  sha256 "7761339958bdd3fedcac9e659d13bf5cbcfbad6d8ccfebcc314459b89a6eab9b"
+  url "https://registry.npmjs.org/@apify/actors-mcp-server/-/actors-mcp-server-0.23.5.tgz"
+  sha256 "433090606e3e34d04c4f88ab6d3196046aa8fcf63ed869fb6d3373d99921476f"
   license "MIT"
 
   bottle do
