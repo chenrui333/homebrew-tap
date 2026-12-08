@@ -8,11 +8,11 @@ class Tfjournal < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 2
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "3e1aeedb6ac0b766d2d8263dfc357ea7231e43feda613532b9ecb4fd66f1b9f0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "3e1aeedb6ac0b766d2d8263dfc357ea7231e43feda613532b9ecb4fd66f1b9f0"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "8c1a1f91c714bc764a315dd8ce81a590588bc795a237852ef6d25e5db221258b"
-    sha256 cellar: :any,                 x86_64_linux:  "65aec61c9421fed2bfc7b4741dbc6dde2179fd3ded23fb7e826f0a22342cba69"
+    manifest_sha256 "3011a5273a667e06944fde75b3a9698ac7b5bdffa3e95631a36c5b42ad9b3da7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "babea11516a45a9f11e5718d66024cef1812bda69794212eba2408b5c96128fc"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "babea11516a45a9f11e5718d66024cef1812bda69794212eba2408b5c96128fc"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "aa5e7754d1a75a7a367f1237fb0192a8c898cc2e9d997132cf82aa9517be5abe"
+    sha256 cellar: :any,                 x86_64_linux:  "c085a0f9666e5371fbad34af7e23fdc8adab2226d99e0ca4e4aad35ec45dbbe5"
   end
 
   depends_on "go" => :build
