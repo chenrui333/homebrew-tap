@@ -1,8 +1,8 @@
 class MqttCli < Formula
   desc "CLI for connecting various MQTT clients supporting MQTT 5.0 and 3.1.1"
   homepage "https://hivemq.github.io/mqtt-cli/"
-  url "https://github.com/hivemq/mqtt-cli/archive/refs/tags/v4.57.0.tar.gz"
-  sha256 "01ba2422f9682d1410ed6a2d134943cf5342a25d5e1a10d13604609d5c829b98"
+  url "https://github.com/hivemq/mqtt-cli/archive/refs/tags/v4.58.0.tar.gz"
+  sha256 "f338663b6e1826b34e8075989891b055414df7aae867f2fd4ec24fd55817bd4a"
   license "Apache-2.0"
   head "https://github.com/hivemq/mqtt-cli.git", branch: "master"
 
