@@ -1,8 +1,8 @@
 class Happy < Formula
   desc "Mobile and Web client for Claude Code and Codex"
   homepage "https://happy.engineering"
-  url "https://registry.npmjs.org/happy/-/happy-1.2.7.tgz"
-  sha256 "128be95a55308867001021ddf80d833e13509cede0ae37218e9c0300c93acbbd"
+  url "https://registry.npmjs.org/happy/-/happy-1.2.8.tgz"
+  sha256 "2e5177802c363c49d43db0045adff21f4120e366325a17b465d4c4da20ea22ef"
   license "MIT"
 
   bottle do
