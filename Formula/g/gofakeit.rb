@@ -1,18 +1,18 @@
 class Gofakeit < Formula
   desc "Random fake data generator written in go"
   homepage "https://github.com/brianvoe/gofakeit"
-  url "https://github.com/brianvoe/gofakeit/archive/refs/tags/v7.18.11.tar.gz"
-  sha256 "241aa603ed057c6f50310099f986440793042bfda7b9af93c8689f5daae4c2df"
+  url "https://github.com/brianvoe/gofakeit/archive/refs/tags/v7.18.12.tar.gz"
+  sha256 "831cff4a1a92394d5c8906ac75dc17a88b010c487f124ae923bddb88b20d45e9"
   license "MIT"
   head "https://github.com/brianvoe/gofakeit.git", branch: "master"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "a422a0989a08202b2fbe5c6c6e5d0be8396a5b88661eeed9c561d24badc959ce"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "fc23238e6674b62a7096a4bc63f4b8844b932fc225b180717a7718ecf210e218"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "fc23238e6674b62a7096a4bc63f4b8844b932fc225b180717a7718ecf210e218"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "a3643f552bc921427a633b0abe5a46202bcbd6cd5139a168c53bc608836ecbfd"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "4868dd22381f8e9de17b8a8a5c2f7abf1705b5f13d6d43693df635f28e220e27"
+    manifest_sha256 "e730a9cecc7d6055b2495422767e5186d7241e166adfd93689fca9b9423fb776"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e32ddfac9582eb04afaa23ce6659272ea49cf10bd54749f53c40d3265c55299c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e32ddfac9582eb04afaa23ce6659272ea49cf10bd54749f53c40d3265c55299c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "ea3b73f93e727c863a393aa2a1325f1bec4431cdb9162c7822733be4b4656fb9"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "d006fcb38fb38cb88e37dd190cd6debcf60303c1b7ffcf0b5507a32c390744a2"
   end
 
   depends_on "go" => :build
