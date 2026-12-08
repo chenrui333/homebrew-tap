@@ -1,10 +1,9 @@
 class Tfjournal < Formula
   desc "Record Terraform runs with git context and timing"
   homepage "https://github.com/Owloops/tfjournal"
-  url "https://github.com/Owloops/tfjournal/archive/refs/tags/v0.1.5.tar.gz"
-  sha256 "11648cf5e910890592da30ff028aa172c3eebc0e73a1a3eb11d206196df43dbc"
+  url "https://github.com/Owloops/tfjournal/archive/refs/tags/v0.2.0.tar.gz"
+  sha256 "3c3e145141d1cd960bc28f80353c37ad39b8b7bcc39037b7cdb788ca01bef4d7"
   license "MIT"
-  revision 1
   head "https://github.com/Owloops/tfjournal.git", branch: "main"
 
   bottle do
