@@ -1,18 +1,18 @@
 class Graphjin < Formula
   desc "Build NodeJS / GO APIs in 5 minutes not weeks"
   homepage "https://graphjin.com/"
-  url "https://github.com/dosco/graphjin/archive/refs/tags/v3.28.12.tar.gz"
-  sha256 "69b07da416f27443bfb063b6db3fc9c14859dbaf4bb4d14008e4ff2ad7044449"
+  url "https://github.com/dosco/graphjin/archive/refs/tags/v3.28.14.tar.gz"
+  sha256 "3a6d80dbafc37c2e13bdd25ac50aa1109248a5f4ec9cdd78c5163f48b885a10c"
   license "Apache-2.0"
   head "https://github.com/dosco/graphjin.git", branch: "master"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "47f96bf028b3977fe15d35d99cb2d770c8c9680857504334e44c8786cf0e9a4b"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b44380a0ba05a126791197444c681374019f2d4b5afaf16a082ea81674d4cce7"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "15692b600268ff23e3710f5b8cacf5f89ab290633794051a69c966980712a606"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "58e82aea559c8f9ea96e8a4d090fe3fd9108d5b6c79d9aa66d1afbb307daa45e"
-    sha256 cellar: :any,                 x86_64_linux:  "fbe2703a003e2ec8e308a56e4f43bf635c43442a3e4135afc7afd4b98fd36e55"
+    manifest_sha256 "9a991d2beb10339b1957e1511f94651f67c4e4e650817a7ccc07cde19521e09c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f159873ca669c15f05aa908bc57870a6bd657e86247b54c7aee877c32ab6e98e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "0ac424c265bc44fd4599672cd0038c9e86c0a75582be6f9477642dbae1fa9d50"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "23b8e84e6454e34d48de76d49e5bc73da68f1366ffd7e7612e0fdedcc96657cd"
+    sha256 cellar: :any,                 x86_64_linux:  "ae8932892430e14e089ab37aeb87537bae1cd37f3a948a94afcfdc9802bbcd67"
   end
 
   depends_on "go" => :build
