@@ -8,10 +8,11 @@ class Sauva < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e9585a507f95759afacf717ccec8deaf4be32662d6280ae5b0f608b26376698a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "934b015b7d71a0725710e6b1418f06f93c04f0dbaefb4d5e3e77aa7337e2f0d8"
-    sha256 cellar: :any,                 arm64_linux:   "ba587981b7b4d8d0c3ae66c75dc10977e8141f3e3586e5df58f9fe17d003ac32"
-    sha256 cellar: :any,                 x86_64_linux:  "0efdc9e161249305867430f0b765b49b0d933f5f99ebb3d73a056012fbe068a6"
+    manifest_sha256 "24cdad700f89416c80933b5c2108ad156a1a2be28bca4b2d258840e3fcf02105"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "53c6010bcdabb8b37c8bc16c4b175694acdd5f0f2879be2d902fd013e60f74ec"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "0294eb5636f7a9dfb28d3e1f5729e8c04b4d5ae43bfecf3f954712bae29785e8"
+    sha256 cellar: :any,                 arm64_linux:   "7ad14f53811a8d13b447788b7a2140651cae9cf3531caad62ea350cbd6abe86d"
+    sha256 cellar: :any,                 x86_64_linux:  "81a8b503e249439b7fb684b925a06b32212cb92edc85f0636d9a45db79b8edf0"
   end
 
   depends_on "rust" => :build
