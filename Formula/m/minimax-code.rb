@@ -1,17 +1,18 @@
 class MinimaxCode < Formula
   desc "Terminal coding agent with MiniMax and bring-your-own-key models"
   homepage "https://github.com/MiniMax-AI/minimax-code"
-  url "https://github.com/MiniMax-AI/minimax-code/archive/refs/tags/v0.7.2.tar.gz"
-  sha256 "abea95f30499016b5e60d499fae15a8a56e203f2453b0d49ac960b0fb9346ea8"
+  url "https://github.com/MiniMax-AI/minimax-code/archive/refs/tags/v0.8.5.tar.gz"
+  sha256 "4e24f0edb224e1004b349c01ac019de07cde566871bf4cd4d05d0837ee37e3ff"
   license "MIT"
   head "https://github.com/MiniMax-AI/minimax-code.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any, arm64_tahoe:   "95864e4541dd0b506e18e382b2d73addd1c24b836ba487b0916ee32b45fc5bb6"
-    sha256 cellar: :any, arm64_sequoia: "556b792a4907021f72d100e83d36cae36a1e5188a39b2d4c4cc1b3e091d924df"
-    sha256 cellar: :any, arm64_linux:   "2624d635ac5c0b520ded7910070a0ed93ec8ec95a588567f56b7970c610a2c5a"
-    sha256 cellar: :any, x86_64_linux:  "132eab044c5ddd55bcef012389f86b632da3dbd5ce0134b842cfa8e1aeddc323"
+    manifest_sha256 "0034bcf415f833f96c285314b8d2fb9b74ce15ff3d75fd8f7e067939e4e1b69f"
+    sha256 cellar: :any, arm64_tahoe:   "3ac832970238350c671fba5872628a55e5a80e5cc0de4d12e3bfd9b73079f9d3"
+    sha256 cellar: :any, arm64_sequoia: "422faf6edad89936a1bcb5117539acbe68f5e559455019c53dfdcea302abbd73"
+    sha256 cellar: :any, arm64_linux:   "76d9a1697018e956774288977ee1618664a01fe1d6aaddf6046dc0b46501eaad"
+    sha256 cellar: :any, x86_64_linux:  "1216aafb82d63472dd8157b470a122560bdbb3972e6fd63b93a1cfc18d71435d"
   end
 
   depends_on "bun" => :build
