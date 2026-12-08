@@ -1,8 +1,8 @@
 class TerminalUse < Formula
   desc "Headless virtual terminal for AI agents"
   homepage "https://github.com/flipbit03/terminal-use"
-  url "https://github.com/flipbit03/terminal-use/archive/refs/tags/v1.4.1.tar.gz"
-  sha256 "c6011385a746ab6f3cdc208237159398b0a29ed0bf1c873235305e6c8738952a"
+  url "https://github.com/flipbit03/terminal-use/archive/refs/tags/v1.5.0.tar.gz"
+  sha256 "9bfd9fe7c7ded500164f9ed4de5b83b494c2cb68bcfa31989dfcb5e7120e7bc0"
   license "MIT"
   head "https://github.com/flipbit03/terminal-use.git", branch: "main"
 
