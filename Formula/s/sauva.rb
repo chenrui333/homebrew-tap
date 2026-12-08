@@ -1,8 +1,8 @@
 class Sauva < Formula
   desc "Terminal Unicode explorer"
   homepage "https://lusingander.github.io/sauva/"
-  url "https://github.com/lusingander/sauva/archive/refs/tags/v0.7.0.tar.gz"
-  sha256 "163a74d4139c43603722678fda7036931e883ab7ef4e57dcb3d52ce90e05325f"
+  url "https://github.com/lusingander/sauva/archive/refs/tags/v0.8.0.tar.gz"
+  sha256 "8636a82e8a90e25624f122d67d6b2a34ac29350a066786ebb722dc3aef202a6d"
   license all_of: ["MIT", "Unicode-3.0"]
   head "https://github.com/lusingander/sauva.git", branch: "master"
 
