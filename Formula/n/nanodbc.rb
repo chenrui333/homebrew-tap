@@ -1,16 +1,17 @@
 class Nanodbc < Formula
   desc "Small C++ wrapper for the native C ODBC API"
   homepage "https://nanodbc.github.io/nanodbc/"
-  url "https://github.com/nanodbc/nanodbc/archive/refs/tags/v3.0.8.tar.gz"
-  sha256 "bbb8ec400f0f84a7f6d61d4a4360e4c90eece6add3735e6b0b451ab90ca76f3e"
+  url "https://github.com/nanodbc/nanodbc/archive/refs/tags/v3.0.9.tar.gz"
+  sha256 "8002d1252ab853b75e5c05f6b7f8167684aa507460733f763df0fc0ee51079c6"
   license "MIT"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any, arm64_tahoe:   "46bb0ff28a96ff221deb572ec353ee5cf18a3b92b08e6cbd5be683a4ebdbaf6e"
-    sha256 cellar: :any, arm64_sequoia: "ba20c2b205211ea971e57d0701ebd1c70539f6bfcaec6c8b8e9b823281fc4a4d"
-    sha256 cellar: :any, arm64_linux:   "a640f7b9b96960dcfc4ff7ca64cec904661964284b09c820bcc079a71bafd93a"
-    sha256 cellar: :any, x86_64_linux:  "af4b4e7733bf8d5df904d0c0d0358bd176d3fdf7533798701490b4c8d287ae19"
+    manifest_sha256 "54bbe13ebc559defddaef0475e7b04d2521a6e2e107b2431c80b66ad1b98807f"
+    sha256 cellar: :any, arm64_tahoe:   "e1f83f626e4063d5bee5c499d2cb6e273138b78d15a03e0e3c4897f97e074c23"
+    sha256 cellar: :any, arm64_sequoia: "02ab75e494571cd809db302fb06923d1a50a8e107972668a76a031c40be76d2e"
+    sha256 cellar: :any, arm64_linux:   "01a9b1a7559620bff0c0018af108437f98bbc85831050bd7d73e17abb2a2bc4f"
+    sha256 cellar: :any, x86_64_linux:  "e8d307c38dbdf7bebc8f24692ce80f08fd3372e47842a55235afdb63a5a27363"
   end
 
   depends_on "cmake" => :build
