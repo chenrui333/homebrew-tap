@@ -1,8 +1,8 @@
 class Secco < Formula
   desc "Local package testing made easy"
   homepage "https://secco.lekoarts.de/"
-  url "https://registry.npmjs.org/secco/-/secco-4.0.1.tgz"
-  sha256 "ee35ef438aedd47207203f64e3ee89997c4b78b2a8a0e0f4ace09649c0238ce3"
+  url "https://registry.npmjs.org/secco/-/secco-4.0.2.tgz"
+  sha256 "a49dc105f462e36990623b2ef1144522b87597808c3c02de3a374e1cf6ca8b37"
   license "MIT"
 
   bottle do
