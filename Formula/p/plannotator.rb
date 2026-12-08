@@ -1,8 +1,8 @@
 class Plannotator < Formula
   desc "Browser-based plan annotation and code review for coding agents"
   homepage "https://plannotator.ai"
-  url "https://github.com/backnotprop/plannotator/archive/refs/tags/v0.29.22.tar.gz"
-  sha256 "633c936954b5be1d4949d7799721385887634e1802fb76323fc81db69a6fe9c3"
+  url "https://github.com/backnotprop/plannotator/archive/refs/tags/v0.29.24.tar.gz"
+  sha256 "f2e63d14b07e83dc58e37d3ada36539e3604253169fbbd599418ed7200a3cf7d"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/backnotprop/plannotator.git", branch: "main"
 
