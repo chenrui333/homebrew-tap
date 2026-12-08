@@ -1,8 +1,8 @@
 class Summon < Formula
   desc "Provides on-demand secrets access for common DevOps tools"
   homepage "https://cyberark.github.io/summon/"
-  url "https://github.com/cyberark/summon/archive/refs/tags/v0.14.0.tar.gz"
-  sha256 "c552c633320d805fa21c6794feb5edd60bd877a93193c81f0c32888255ed4957"
+  url "https://github.com/cyberark/summon/archive/refs/tags/v0.14.1.tar.gz"
+  sha256 "23d97b5a02fbf7d50cbb11af457589d251cddea78303fb2c253e7ac36fd369c1"
   license "MIT"
   head "https://github.com/cyberark/summon.git", branch: "main"
 
