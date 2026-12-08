@@ -1,17 +1,18 @@
 class TerminalUse < Formula
   desc "Headless virtual terminal for AI agents"
   homepage "https://github.com/flipbit03/terminal-use"
-  url "https://github.com/flipbit03/terminal-use/archive/refs/tags/v1.4.1.tar.gz"
-  sha256 "c6011385a746ab6f3cdc208237159398b0a29ed0bf1c873235305e6c8738952a"
+  url "https://github.com/flipbit03/terminal-use/archive/refs/tags/v1.5.0.tar.gz"
+  sha256 "9bfd9fe7c7ded500164f9ed4de5b83b494c2cb68bcfa31989dfcb5e7120e7bc0"
   license "MIT"
   head "https://github.com/flipbit03/terminal-use.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "eab68acf8f66054e31ed4c418538b589104547ae81e5f1d77d87739ed6d881f3"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "52c5f1a19097cdc5f17ea7186a5561eb3eab71f477e33013909c7a0c4b02e570"
-    sha256 cellar: :any,                 arm64_linux:   "2463a8c2e556e260ec74f52397906f2fd20adcbf3c245fb06b6448b764b356de"
-    sha256 cellar: :any,                 x86_64_linux:  "4be34e9065bf9b1b66fc602b837a807702265ebad8882ad6aee9666d1bd3ac9e"
+    manifest_sha256 "737bc11344f24c92d98b4961127fa71ce3bbdad17f8b97d6d59dee287e8c88b1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "26fd0815fd2bb453cca33bdd2c7ca6997e5b024da13c98c1c41e010b0e8b6de6"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "5c54c76271d8b903d5afadc45d5979b95018d2e096ae827da6f72a29189e68b4"
+    sha256 cellar: :any,                 arm64_linux:   "3d5c4883025725f0504c5d417fbd229e237f103d8b533b85b3344432bd7d1940"
+    sha256 cellar: :any,                 x86_64_linux:  "bb111a51ef671da9759ce47736176fe578b297e8652fcd5d17192b6d93eb0478"
   end
 
   depends_on "rust" => :build
