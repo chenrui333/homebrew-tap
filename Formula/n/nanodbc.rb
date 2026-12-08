@@ -1,8 +1,8 @@
 class Nanodbc < Formula
   desc "Small C++ wrapper for the native C ODBC API"
   homepage "https://nanodbc.github.io/nanodbc/"
-  url "https://github.com/nanodbc/nanodbc/archive/refs/tags/v3.0.8.tar.gz"
-  sha256 "bbb8ec400f0f84a7f6d61d4a4360e4c90eece6add3735e6b0b451ab90ca76f3e"
+  url "https://github.com/nanodbc/nanodbc/archive/refs/tags/v3.0.9.tar.gz"
+  sha256 "8002d1252ab853b75e5c05f6b7f8167684aa507460733f763df0fc0ee51079c6"
   license "MIT"
 
   bottle do
