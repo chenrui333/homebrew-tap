@@ -1,18 +1,18 @@
 class Comchan < Formula
   desc "Minimal serial monitor and plotter for embedded applications"
   homepage "https://github.com/Vaishnav-Sabari-Girish/ComChan"
-  url "https://github.com/Vaishnav-Sabari-Girish/ComChan/archive/refs/tags/v0.15.0.tar.gz"
-  sha256 "72a68ee05b61cee6678b5ba87b7d8cca1290381b0a7bbe90bf4401fcb63db63c"
+  url "https://github.com/Vaishnav-Sabari-Girish/ComChan/archive/refs/tags/v0.16.0.tar.gz"
+  sha256 "b9c42eb8b1e31b5741dd968401e994ce21b58199d1c9b2864b7393235a66bb20"
   license "MIT"
   head "https://github.com/Vaishnav-Sabari-Girish/ComChan.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "378abeb228cdb06117eaf496b46ffd1f862d5e9cb9e4212d6010092c31365dcc"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ce18a1fef1dcf913c29664e6751ee1862254e424f7c95785180f84bba3e3331d"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "de77258576a61f7b13b000dd758f005ea2c2774b7077eb1c4187e8ac54f932dc"
-    sha256 cellar: :any,                 arm64_linux:   "a7287c4358f462b9dc2f2d6ce897dd31dd811c4cc05e18878038449519875c0c"
-    sha256 cellar: :any,                 x86_64_linux:  "50b1ca096c8c7e96ae48c73241343bd87f8eef891835152215e02dd156654096"
+    manifest_sha256 "6735af28d6c31682eeaaf001319d7a853dd2834c9e4683f0c6c8df929ef1ad40"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "90e9127ad97c905d7cf6e3ae730d21249222a84ebe7ced7758555f272721c9d4"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "58b8fb27cf375678ee6c22e283f69e736e024c74eb8db71bd13ab36adf7a1c11"
+    sha256 cellar: :any,                 arm64_linux:   "5f501d85dd91da4875e8c9984fb5b6b75bde73fc399faf6b8bce6e916e5361be"
+    sha256 cellar: :any,                 x86_64_linux:  "0850cf47c13be270d8f2e00c96058c77304c0babde80cb7bc1c11b672d0091ea"
   end
 
   depends_on "pkgconf" => :build
