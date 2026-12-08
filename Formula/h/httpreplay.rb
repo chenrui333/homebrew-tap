@@ -1,8 +1,8 @@
 class Httpreplay < Formula
   desc "Replay HTTP requests from a tape file"
   homepage "https://github.com/roy2220/httpreplay"
-  url "https://github.com/roy2220/httpreplay/archive/refs/tags/v0.13.0.tar.gz"
-  sha256 "00e7a8bcfb0c4216e269bb1521713ce0bf48a8a36067c3782fd591e8e31ddace"
+  url "https://github.com/roy2220/httpreplay/archive/refs/tags/v0.13.1.tar.gz"
+  sha256 "04494599a33d3db3b7f843cd72ddb9a6081a55d2561eb485251f7c24f9d3a80c"
   license "MIT"
 
   bottle do
