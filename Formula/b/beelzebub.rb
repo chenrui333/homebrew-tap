@@ -1,17 +1,18 @@
 class Beelzebub < Formula
   desc "Secure low code honeypot framework, leveraging AI for System Virtualization"
   homepage "https://beelzebub-honeypot.com/"
-  url "https://github.com/mariocandela/beelzebub/archive/refs/tags/v3.10.0.tar.gz"
-  sha256 "7f04e3b2f02d04c72cc347af2cf543cebc3d6f3efc5be0786c7e5444abe04022"
+  url "https://github.com/mariocandela/beelzebub/archive/refs/tags/v3.10.1.tar.gz"
+  sha256 "a7e7680385b91c70262e6e61a0c39311ceeb87472c8059541d9b2b12a4681341"
   license "GPL-3.0-only"
   head "https://github.com/mariocandela/beelzebub.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "0b347d8367ea3fc2f64e8b3dd34a325c2d03255b6e6a2b757cc6b755768059c8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ac92a36d3446fe2d04c41cc537ddbe49d4c3987194f4d270d04729d50de6f514"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "7f2eaebb5bf40b1d27f10dd0f900e1c1d5595793ac057fa682a8db7182060188"
-    sha256 cellar: :any,                 x86_64_linux:  "3c5e72c5b3b53484a23033ea22ef793c21248e09b68c4d5a08760c135615c797"
+    manifest_sha256 "1cf1abadff835c26d17a374fb9d29712523b3b38451f452399f0a2057c039d4d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d293ec221dde383148f6270832166a59a7cd86c1a50f1ec7f689968ed3521c68"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "728d19ffd248d19597889b54ea3465317576f7006b47132220f6de6ee6216f4b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "26da8c082c46d3e3071a858f894f546b623e16d4a86c24e04bb0812127a423fe"
+    sha256 cellar: :any,                 x86_64_linux:  "bb411c1be889022e276cba84a38c8af0b81fa722015b69e901b920c35578426e"
   end
 
   depends_on "go" => :build
