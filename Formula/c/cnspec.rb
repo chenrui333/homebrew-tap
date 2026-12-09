@@ -1,8 +1,8 @@
 class Cnspec < Formula
   desc "Open source, cloud-native security and policy project"
   homepage "https://github.com/mondoohq/cnspec"
-  url "https://github.com/mondoohq/cnspec/archive/refs/tags/v14.19.0.tar.gz"
-  sha256 "d73eabbbd74a1b645e1a3b490cce53ea0bc58a7f4c5cddcfe8e9d3622fc3c97f"
+  url "https://github.com/mondoohq/cnspec/archive/refs/tags/v14.20.0.tar.gz"
+  sha256 "dfdf9abdfad9cb59a6842a3958194d44cbacf59294c9984a766f2980caaf8fa6"
   license "BUSL-1.1"
   head "https://github.com/mondoohq/cnspec.git", branch: "main"
 
