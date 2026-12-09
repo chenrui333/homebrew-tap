@@ -1,8 +1,8 @@
 class TdCli < Formula
   desc "Task management for AI-assisted development"
   homepage "https://github.com/marcus/td"
-  url "https://github.com/marcus/td/archive/refs/tags/v0.69.0.tar.gz"
-  sha256 "fc33c534963f9de9c2730cb4731ac638f444e7a7875c120475545c5922becbb3"
+  url "https://github.com/marcus/td/archive/refs/tags/v0.71.0.tar.gz"
+  sha256 "99abe64bfdeae2ba76c8b3304e4c393525234ba006da6a5d7b1b0e6f9c29da28"
   license "MIT"
   head "https://github.com/marcus/td.git", branch: "main"
 
