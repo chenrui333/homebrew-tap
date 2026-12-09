@@ -1,8 +1,8 @@
 class NucleusContainer < Formula
   desc "Lightweight OCI container runtime for NixOS"
   homepage "https://github.com/sig-id/nucleus"
-  url "https://github.com/sig-id/nucleus/archive/refs/tags/v0.7.0.tar.gz"
-  sha256 "d39f6a7a6bf3e827da429e04ed43869e17e945ff5807d26b875afd4ce90d685a"
+  url "https://github.com/sig-id/nucleus/archive/refs/tags/v0.8.0.tar.gz"
+  sha256 "78766200516a1ced6e64c82df2d5d098d215f1a9cca3938beac93c3c8c70654c"
   license "Apache-2.0"
   head "https://github.com/sig-id/nucleus.git", branch: "main"
 
