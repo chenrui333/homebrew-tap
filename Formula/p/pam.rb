@@ -1,8 +1,8 @@
 class Pam < Formula
   desc "Minimal CLI tool for managing and executing SQL queries with a TUI"
   homepage "https://github.com/eduardofuncao/squix"
-  url "https://github.com/eduardofuncao/squix/archive/refs/tags/v0.5.4-beta.tar.gz"
-  sha256 "c6ab6840b3bc6c0ef3c6f50142e9e369ef1abae876107abfdc959fc1cb31e148"
+  url "https://github.com/eduardofuncao/squix/archive/refs/tags/v0.6.0-beta.tar.gz"
+  sha256 "99beae92c03e61c8d1b21f966f6b3f724f566be53aef54ded185c2011938d9c4"
   license "MIT"
   head "https://github.com/eduardofuncao/squix.git", branch: "main"
 
