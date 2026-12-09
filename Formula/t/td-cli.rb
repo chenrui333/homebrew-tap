@@ -1,17 +1,18 @@
 class TdCli < Formula
   desc "Task management for AI-assisted development"
   homepage "https://github.com/marcus/td"
-  url "https://github.com/marcus/td/archive/refs/tags/v0.69.0.tar.gz"
-  sha256 "fc33c534963f9de9c2730cb4731ac638f444e7a7875c120475545c5922becbb3"
+  url "https://github.com/marcus/td/archive/refs/tags/v0.71.0.tar.gz"
+  sha256 "99abe64bfdeae2ba76c8b3304e4c393525234ba006da6a5d7b1b0e6f9c29da28"
   license "MIT"
   head "https://github.com/marcus/td.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "0601cbdca2c553bed3471503e11f5296b1c42da8a1c77d8779f9eedc2d7a633d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "0601cbdca2c553bed3471503e11f5296b1c42da8a1c77d8779f9eedc2d7a633d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "27aa856ba239f028f9cda910456abf1361e4dc929c3f7ab47abb7be0f32c5e67"
-    sha256 cellar: :any,                 x86_64_linux:  "7249a23fe22722893a87f00022d7db718332c533c1f14cd8b88c158d1bb551b4"
+    manifest_sha256 "1495521a1d6610c06c3cb26ce421e2cb80fe2556f41d732eadb0b54a216648e1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "7d62f065b8907d8d3b0f63e7707e71bb8699e212d19d6d91599d666c24d4de53"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "7d62f065b8907d8d3b0f63e7707e71bb8699e212d19d6d91599d666c24d4de53"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "de3308180fa07647e440964c3c86d321659c52260426151b3a5dde0a249bb850"
+    sha256 cellar: :any,                 x86_64_linux:  "0b23c492ca2abbe12ea912f84fe4f66a55293346913937350193becf0d0c6862"
   end
 
   depends_on "go" => :build
