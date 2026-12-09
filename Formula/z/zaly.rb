@@ -1,18 +1,18 @@
 class Zaly < Formula
   desc "Hackable terminal coding agent"
   homepage "https://zaly.dev"
-  url "https://github.com/folke/zaly/archive/refs/tags/v0.5.0.tar.gz"
-  sha256 "649cd3d8870bed90ad583a2ac6ea8ea15f6055227a0347571570e2170a0f4f03"
+  url "https://github.com/folke/zaly/archive/refs/tags/v0.6.0.tar.gz"
+  sha256 "f5b144d0bac5b011d759740fa58ed8de1af8a6cbe2b7d3f6dedb4582c6a0978d"
   license "MIT"
   head "https://github.com/folke/zaly.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "ed0e649813de4a1cf6bcee157c6f153f0299c696b2b5fb5acf35767c6b3d77fb"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "0b812aa6cbb68edac9fc311da9ab2a1700e8e2835caec21f40bc295ebfbf0bf8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "88836a5c14b1ace248990bfb4f3a722a886736c2e0540039276b37e1fdabd012"
-    sha256 cellar: :any,                 arm64_linux:   "c931d3d8bdbb391aa56579d9b49b42e7cea5292708c333cac88e387218e7ffeb"
-    sha256 cellar: :any,                 x86_64_linux:  "811a63da692683e27e2cba940fdcc208eef024e5409e7f33444d53c00c7e1279"
+    manifest_sha256 "8e1522d68e0af044e3f28c0a85b706bb4f977efb969faa5a4de8a6701dd1bf9b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "0cc731b0ab9f87c2d16bba9030b731c76fba01ade9b259b07d83a252cb4b42bc"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "fcc6e0906887c4e35e11f011dd7d0f3b78b0c63be42a2f4b48b4448b6944ac2a"
+    sha256 cellar: :any,                 arm64_linux:   "a4447466ecaa79cbfc997d61d8210c1a4a3e9367723f9639dac4a5f2d3259266"
+    sha256 cellar: :any,                 x86_64_linux:  "7b0e80631c2ac15c64792c88886dbcb90df96f6237230d6e8d17834a6fc9d5fb"
   end
 
   depends_on "bun" => :build
