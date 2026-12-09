@@ -7,10 +7,11 @@ class Wolfpack < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256                               arm64_tahoe:   "0911d6f2d43ee06967e7ce71e3b0f4bbc40dd8ac3527d000c4c5f5e3702a8113"
-    sha256                               arm64_sequoia: "0911d6f2d43ee06967e7ce71e3b0f4bbc40dd8ac3527d000c4c5f5e3702a8113"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "ad0ea0657b8206f78448900e0f33f9e3e647c3e2883a9bbc13339059c7aaa757"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "a4b52cb3bff18d0e7b8dc63c4eb7ecc598041589389c28f96c2aa075cf45f30d"
+    manifest_sha256 "cfb204bd76e60ebd3815571ed0d3c7d81d31470b249a4a2f5eccc4997e99a6c0"
+    sha256                               arm64_tahoe:   "4ee8f8ea0c3917eff78fdd4ecf895ae045461475afe8b73be86fd04c1f2019ea"
+    sha256                               arm64_sequoia: "4ee8f8ea0c3917eff78fdd4ecf895ae045461475afe8b73be86fd04c1f2019ea"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "34c9086df551ea040e24217755fc381b8c365d9e70b083fa73173f2a5564b7fa"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "c5314083b2449fb40174580b757848e5435dc35960c43808823effb32bc2d71d"
   end
 
   depends_on "node"
