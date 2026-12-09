@@ -8,11 +8,11 @@ class Autolith < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "78f14f26308518e96af1052271289c05003df75831044a987532398ddd1850c8"
-    sha256 cellar: :any, arm64_tahoe:   "41b8b9220b35cb8ef7f55770c995f2efcd9cf5fd05ad522d7abc84b59cdc733e"
-    sha256 cellar: :any, arm64_sequoia: "3fd2f267280c57a023c95b15660f3e70d18163a5b138d466eac76a854e6cb3d7"
-    sha256 cellar: :any, arm64_linux:   "75df353fe389d884052cce9ea04be1b8e194d7d91983fcf842b65a3370218d20"
-    sha256 cellar: :any, x86_64_linux:  "166db1e0fb4d09767f119bb56077433951de76cbadf35fb6ded18b6f56282868"
+    manifest_sha256 "c67f5c8622e7595ce6f5ae47ad58e3beeea49a328864f1948e221f0d68d35322"
+    sha256 cellar: :any, arm64_tahoe:   "34530f437d17bc39df505add675f28c0789845590e89980c51bd703d9854e6a5"
+    sha256 cellar: :any, arm64_sequoia: "4533d1c520ed6e32b41d0dfc09c3566620388e37730812ca822da018c6ee0af5"
+    sha256 cellar: :any, arm64_linux:   "4d16c47706d91c4e26fe0044fedc6b81af769c86c82d4fa253bbc2f3fc28753f"
+    sha256 cellar: :any, x86_64_linux:  "d3e9626febbec018afec6859dba96db6b0b0c78ee5f52d7fabdb78f3c8bcf1f7"
   end
 
   depends_on "cmake" => :build
