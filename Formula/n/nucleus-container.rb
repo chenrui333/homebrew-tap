@@ -1,16 +1,16 @@
 class NucleusContainer < Formula
   desc "Lightweight OCI container runtime for NixOS"
   homepage "https://github.com/sig-id/nucleus"
-  url "https://github.com/sig-id/nucleus/archive/refs/tags/v0.7.0.tar.gz"
-  sha256 "d39f6a7a6bf3e827da429e04ed43869e17e945ff5807d26b875afd4ce90d685a"
+  url "https://github.com/sig-id/nucleus/archive/refs/tags/v0.8.0.tar.gz"
+  sha256 "78766200516a1ced6e64c82df2d5d098d215f1a9cca3938beac93c3c8c70654c"
   license "Apache-2.0"
   head "https://github.com/sig-id/nucleus.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "b55dd0699347a1068944155b56295bc072877726f8c566f63b51cf5fb83d3188"
-    sha256 cellar: :any, arm64_linux:  "89e7492b596e9101ebeb9c6d41e1041d6ddc866d8bfd6fa9ec8e882ef3ebad07"
-    sha256 cellar: :any, x86_64_linux: "9639570cacd98c13937b79787b41afe1da1990da16c846be0029d38e8e87c564"
+    manifest_sha256 "690ea61ea21017e48abb8e5755b02684717e8d15ee3582c0f8065783121900ba"
+    sha256 cellar: :any, arm64_linux:  "2a309997acd01366bfe827ac38e0d161e3014392852fc86b641003e540160fb6"
+    sha256 cellar: :any, x86_64_linux: "92237392f32f90c9923292e9ad830b64b2994b0082ab36ab1c21e52e1ecfed9e"
   end
 
   depends_on "rust" => :build
