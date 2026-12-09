@@ -1,8 +1,8 @@
 class Ktx < Formula
   desc "Executable context layer for data and analytics agents"
   homepage "https://github.com/Kaelio/ktx"
-  url "https://registry.npmjs.org/@kaelio/ktx/-/ktx-0.17.0.tgz"
-  sha256 "508e6f2aa9312767f1e5c029b776cb18031c1a742aa656a611a0b8696d5982b0"
+  url "https://registry.npmjs.org/@kaelio/ktx/-/ktx-0.17.1.tgz"
+  sha256 "c4a995937ee556584d04fee47b4bf1883987586c70492f8f1c75df18e547720f"
   license "Apache-2.0"
 
   bottle do
