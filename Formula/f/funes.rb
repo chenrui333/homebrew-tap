@@ -1,10 +1,9 @@
 class Funes < Formula
   desc "Searchable memory of past AI agent sessions, exposed over MCP"
   homepage "https://github.com/huggingface/funes"
-  url "https://github.com/huggingface/funes/archive/refs/tags/v1.14.0.tar.gz"
-  sha256 "6f4f57b27a1d44c72fb2458cf4c65c6bcf351bacb72c4838adb774768919ea74"
+  url "https://github.com/huggingface/funes/archive/refs/tags/v1.15.0.tar.gz"
+  sha256 "aba413e142950602dd32bbb745dcb9744def5bf1b972733925940fdbdf4d6354"
   license "Apache-2.0"
-  revision 1
   head "https://github.com/huggingface/funes.git", branch: "main"
 
   bottle do
