@@ -1,8 +1,8 @@
 class Marchat < Formula
   desc "Terminal chat with WebSockets, E2E encryption, plugins, and file sharing"
   homepage "https://github.com/Cod-e-Codes/marchat"
-  url "https://github.com/Cod-e-Codes/marchat/archive/refs/tags/v1.3.8.tar.gz"
-  sha256 "0eed729ce60d1ed31f43a0f237bfd908c4ce4396e8ab46b2a355686893edd6b4"
+  url "https://github.com/Cod-e-Codes/marchat/archive/refs/tags/v1.3.11.tar.gz"
+  sha256 "1c674f1feb8a203d0d8c9b3ff83f4c469175d3b8b4b60b703b629202004b2eda"
   license "MIT"
 
   bottle do
