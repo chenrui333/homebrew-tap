@@ -1,8 +1,8 @@
 class Mitex < Formula
   desc "Minimal TeX Equations Support"
   homepage "https://github.com/mitex-rs/mitex"
-  url "https://github.com/mitex-rs/mitex/archive/refs/tags/0.2.7.tar.gz"
-  sha256 "6e63aa314adb8963a89c80bf891884d49ad4ae489a1979b5e1bb7b61a874cfd8"
+  url "https://github.com/mitex-rs/mitex/archive/refs/tags/0.2.8.tar.gz"
+  sha256 "bb3cf2c2c7a3f692f4c6bda8b8e37f3591cbb69adabf627067db02aa6ef42794"
   license "Apache-2.0"
 
   livecheck do
