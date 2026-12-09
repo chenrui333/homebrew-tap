@@ -1,9 +1,9 @@
 cask "opencode-rune" do
   arch arm: "arm64", intel: "x64"
 
-  version "0.0.0-dev-550"
-  sha256 arm:   "5103068ae0efa9b8df007b8f30044532828aa3ccc133a508701bd3e653a318be",
-         intel: "289ef97cd4af919a71349246ce2a59e9bc4fede9dea44db3486b5cf2bc709f1e"
+  version "0.0.0-dev-560"
+  sha256 arm:   "17474a47c57d958f647c3ea8a276a7d9f999688d1f7ebb5926999021f8080102",
+         intel: "1916e97d015a3fb34d281c50f4f0454f73563e94d3a46f292193e7cc2850cda3"
 
   url "https://github.com/anomalyco/opencode-rune/releases/download/v#{version}/OpenCode-Rune-#{version}-macos-#{arch}.dmg"
   name "OpenCode (Rune)"
