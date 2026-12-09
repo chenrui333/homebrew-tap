@@ -7,8 +7,8 @@ class McpServerAirbnb < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, all: "f12580678ee217dbbb8b7208edcbacb3cae0721518e7e00d402dac2809b10493"
+    manifest_sha256 "0735e1bfa461b5e84a84802da6182f9cddf52e2f57cf1e999d749231d6d0dff6"
+    sha256 cellar: :any_skip_relocation, all: "6911c5ee7b7a3bfdfcc3b81ba817ca9661242356956038f216a8fb1762261ee7"
   end
 
   depends_on "node"
