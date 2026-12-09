@@ -1,8 +1,8 @@
 class TerminalUse < Formula
   desc "Headless virtual terminal for AI agents"
   homepage "https://github.com/flipbit03/terminal-use"
-  url "https://github.com/flipbit03/terminal-use/archive/refs/tags/v1.5.1.tar.gz"
-  sha256 "581f880e3a5377c28bb2f4e8f1efc73dd14ab6db3d6779b2d72710b012e7936a"
+  url "https://github.com/flipbit03/terminal-use/archive/refs/tags/v1.6.1.tar.gz"
+  sha256 "a8e856e61d7dff0b01d4c06c0d8f3e9553c3448be84f02e85c2ca17ed766d3af"
   license "MIT"
   head "https://github.com/flipbit03/terminal-use.git", branch: "main"
 
@@ -48,20 +48,24 @@ class TerminalUse < Formula
     assert_match version.to_s, shell_output("#{bin}/tu --version")
 
     ENV["XDG_RUNTIME_DIR"] = testpath.to_s
-    daemon_pid = spawn bin/"tu", "daemon", "start", [:out, :err] => (testpath/"daemon.log").to_s
-    100.times do
-      break if (testpath/"tu.sock").exist?
+    socket = testpath/"tu.sock"
+    with_test_process bin/"tu", "daemon", "start", [:out, :err] => (testpath/"daemon.log").to_s do |pid|
+      100.times do
+        break if socket.exist?
 
-      sleep 0.1
-    end
-    assert_path_exists testpath/"tu.sock"
-    system bin/"tu", "run", "--name", "homebrew", "--", "/bin/sh", "-c", "printf homebrew-terminal-fixture"
-    system bin/"tu", "wait", "--name", "homebrew", "--text", "homebrew-terminal-fixture"
-    assert_match "homebrew-terminal-fixture", shell_output("#{bin}/tu screenshot --name homebrew")
-  ensure
-    if daemon_pid
-      system bin/"tu", "daemon", "stop"
-      Process.wait(daemon_pid)
+        sleep 0.1
+      end
+      assert_path_exists socket
+      system bin/"tu", "run", "--name", "homebrew", "--", "/bin/sh", "-c", "printf homebrew-terminal-fixture"
+      system bin/"tu", "wait", "--name", "homebrew", "--text", "homebrew-terminal-fixture"
+      assert_match "homebrew-terminal-fixture", shell_output("#{bin}/tu screenshot --name homebrew")
+
+      # `tu daemon stop` waits for the PID to disappear, so reap the daemon concurrently.
+      waiter = Process.detach(pid)
+      assert_match "Daemon stopped.", shell_output("#{bin}/tu daemon stop")
+      assert waiter.join(5), "Daemon did not exit after shutdown"
+      assert_predicate waiter.value, :success?
+      refute_path_exists socket
     end
   end
 end
