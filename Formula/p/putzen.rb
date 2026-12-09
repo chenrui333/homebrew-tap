@@ -1,8 +1,8 @@
 class Putzen < Formula
   desc "Clean build and dependency artifacts"
   homepage "https://github.com/sassman/putzen-rs"
-  url "https://github.com/sassman/putzen-rs/archive/refs/tags/v3.3.3.tar.gz"
-  sha256 "7c402d8e3f33e38ea58986639e55fa1f2968c98365456d087c92599540eb11ee"
+  url "https://github.com/sassman/putzen-rs/archive/refs/tags/v3.3.4.tar.gz"
+  sha256 "144a056594ba1fb6b22f45d8dd7f2adb03a1394d74df57a0e45168a7b49d2b72"
   license "GPL-3.0-only"
   head "https://github.com/sassman/putzen-rs.git", branch: "main"
 
