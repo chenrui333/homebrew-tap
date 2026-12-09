@@ -1,8 +1,8 @@
 class Wolfpack < Formula
   desc "Mobile and desktop command center for controlling AI coding agents"
   homepage "https://github.com/almogdepaz/wolfpack"
-  url "https://registry.npmjs.org/wolfpack-bridge/-/wolfpack-bridge-1.6.28.tgz"
-  sha256 "6c83745f9e4733f3c28e9806a20b39b6a1ab9f5f5bb6d6d4b23afb0ba8715c2b"
+  url "https://registry.npmjs.org/wolfpack-bridge/-/wolfpack-bridge-1.6.29.tgz"
+  sha256 "ab15689c0a180033348a896695d91cd0bbcb3220cf83647647d794674ef8387b"
   license "MIT"
 
   bottle do
