@@ -2,10 +2,9 @@ class Termide < Formula
   desc "Cross-platform terminal-based IDE, file manager, and virtual terminal"
   homepage "https://termide.github.io"
   url "https://github.com/termide/termide.git",
-      tag:      "0.51.0",
-      revision: "3a176eadf408b7fbfd71fe61fc42918cb2cc1b0b"
+      tag:      "0.52.0",
+      revision: "20d976d09d43421a2130c0e2d1d751aae9f238d3"
   license "MIT"
-  revision 1
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
