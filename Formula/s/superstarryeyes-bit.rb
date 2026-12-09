@@ -1,8 +1,8 @@
 class SuperstarryeyesBit < Formula
   desc "CLI/TUI logo designer with ANSI fonts, gradients, shadows, and exports"
   homepage "https://github.com/superstarryeyes/bit"
-  url "https://github.com/superstarryeyes/bit/archive/refs/tags/v0.4.0.tar.gz"
-  sha256 "2aa41585332d53685a3bd644d8d086f3ae999750b9e2f19ee8832ba9cec9737c"
+  url "https://github.com/superstarryeyes/bit/archive/refs/tags/v0.5.0.tar.gz"
+  sha256 "7994db0bc23133fa8a47fde6145bf9063983d0735e891b7e108d1a544ad3925a"
   license "MIT"
   head "https://github.com/superstarryeyes/bit.git", branch: "main"
 
