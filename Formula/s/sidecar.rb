@@ -1,8 +1,8 @@
 class Sidecar < Formula
   desc "Terminal UI for diffs, file trees, conversation history, and tasks"
   homepage "https://github.com/marcus/sidecar"
-  url "https://github.com/marcus/sidecar/archive/refs/tags/v1.17.1.tar.gz"
-  sha256 "fc121253ce61699138a0b3d1654fa07884a9999ae1d2a4a6876d9b1cb037bdd3"
+  url "https://github.com/marcus/sidecar/archive/refs/tags/v1.18.0.tar.gz"
+  sha256 "aa66fb601e3b31db9db4af900e249713cc37fe9e6e132dbe78de2637fbd04267"
   license "MIT"
   head "https://github.com/marcus/sidecar.git", branch: "main"
 
