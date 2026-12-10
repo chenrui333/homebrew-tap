@@ -1,18 +1,18 @@
 class Multica < Formula
   desc "Open-source managed agents platform for AI coding agents"
   homepage "https://github.com/multica-ai/multica"
-  url "https://github.com/multica-ai/multica/archive/refs/tags/v0.14.2.tar.gz"
-  sha256 "e435111bad066a636c8d9f7492208195efbcf0785943e392cd875a56207cf135"
+  url "https://github.com/multica-ai/multica/archive/refs/tags/v0.14.3.tar.gz"
+  sha256 "d8b94d71f11d7d9b8ef2e01a84c8821719d264efc0ad58e06013811dff73de10"
   license :cannot_represent
   head "https://github.com/multica-ai/multica.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "fb79b6561999de0b8f332c0613c418554c662521f42192d6883172f903ab6b55"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "1744746eeedd8f01b17bd043b70fcac4a015ead6c7e96909b65593f7d1e41513"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "1744746eeedd8f01b17bd043b70fcac4a015ead6c7e96909b65593f7d1e41513"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "c33f3e83b18cb7c83a4dafeb9969943090c8761e19e6411da60b63c64f671ece"
-    sha256 cellar: :any,                 x86_64_linux:  "0c48cc60798735a0a0afc78e6c178c7731c5fc78677c46ab7ccc23be994ee696"
+    manifest_sha256 "2d22297124378c547e86df4ad980249f0ff30bc64005eb9c0ebeb3ba531358ec"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "9b3d2b9bcd52e342bacf8f021bdfb7c7b126a827a8361901f4a75ad35c294b3a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "9b3d2b9bcd52e342bacf8f021bdfb7c7b126a827a8361901f4a75ad35c294b3a"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "45bb983eaa102981f91a26b9bea81b679b43ba558dab9ac07063268d142875b8"
+    sha256 cellar: :any,                 x86_64_linux:  "6588dd3c838a11f4dd256679ef1dcafb4f51f13f51eedab5d8a5596671556183"
   end
 
   depends_on "go" => :build
