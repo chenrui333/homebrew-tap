@@ -8,10 +8,11 @@ class Clawpatrol < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e2597e206b61e167076f3bcf4646a4c7bd6bc33f82d14aba90b87e8ca46fbf82"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e2597e206b61e167076f3bcf4646a4c7bd6bc33f82d14aba90b87e8ca46fbf82"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "8729bbaa0812cc626c9ed76cb35bb248b1c8ea0d86128f0e547688c578594497"
-    sha256 cellar: :any,                 x86_64_linux:  "28e8218d674d634acbffe47de50e680c073e76ff3cbd77234698ffda4e630a30"
+    manifest_sha256 "b6d3b812d81bf818bba94f8dbd583e3ccae4247f2a779daeba2f57badcfa3979"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d983008127dac114b5433cdc56aaa8fa7caa9fb122035204531b52fbb647a706"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "d983008127dac114b5433cdc56aaa8fa7caa9fb122035204531b52fbb647a706"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "0574725a67b673257a58ffbf8a7350ee0ed37c06dcec61aabb0d24707e6386c4"
+    sha256 cellar: :any,                 x86_64_linux:  "8af12408f431e3ab693f7d65a55c56f1cfb4e29a1c5c0334cbbf8b0da3794d79"
   end
 
   depends_on "deno" => :build
