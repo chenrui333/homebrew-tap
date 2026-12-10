@@ -1,17 +1,18 @@
 class Sidecar < Formula
   desc "Terminal UI for diffs, file trees, conversation history, and tasks"
   homepage "https://github.com/marcus/sidecar"
-  url "https://github.com/marcus/sidecar/archive/refs/tags/v1.17.1.tar.gz"
-  sha256 "fc121253ce61699138a0b3d1654fa07884a9999ae1d2a4a6876d9b1cb037bdd3"
+  url "https://github.com/marcus/sidecar/archive/refs/tags/v1.18.0.tar.gz"
+  sha256 "aa66fb601e3b31db9db4af900e249713cc37fe9e6e132dbe78de2637fbd04267"
   license "MIT"
   head "https://github.com/marcus/sidecar.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "5268366b67de80b2b70c6b216ebcdbfea6f82a8b144889f026c661488d7a9245"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "c2a7fa700912ef1ef5ed9db32884fdbeff8ec5c3a1fe5b82eda7e8121be9ac29"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "ad2ec00dc676edca922b43123c5e08cc6d75b7fdc27ddf92f727a6b1dc809066"
-    sha256 cellar: :any,                 x86_64_linux:  "e58c5665a9674ff0b30e0cf4cde4ebe2da4674691c7f6ba6b9555526c48e2fd1"
+    manifest_sha256 "0c8da7153ce6f15ccb1b51e656197e10761d2d2564416b4f1d8de2af558e4072"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "863cdd9a281a874606e6704c5d910621ca220f926fafbe7d7018ce809d0cd6e7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "bd8068503122bccf91853c48c3bbffd7ca0c92d6bfd0baa661cb9619df6de347"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "55fbd11e15a15d21cae1c778617ab2e65794296af2e0262bc6bfb71c9472c002"
+    sha256 cellar: :any,                 x86_64_linux:  "62faf8c86e8cfb7f0cef63d02ea8192f9f1b2147bab6cee16a50fbbb91dbb016"
   end
 
   depends_on "go" => :build
