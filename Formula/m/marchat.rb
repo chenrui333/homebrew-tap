@@ -1,17 +1,17 @@
 class Marchat < Formula
   desc "Terminal chat with WebSockets, E2E encryption, plugins, and file sharing"
   homepage "https://github.com/Cod-e-Codes/marchat"
-  url "https://github.com/Cod-e-Codes/marchat/archive/refs/tags/v1.3.8.tar.gz"
-  sha256 "0eed729ce60d1ed31f43a0f237bfd908c4ce4396e8ab46b2a355686893edd6b4"
+  url "https://github.com/Cod-e-Codes/marchat/archive/refs/tags/v1.3.11.tar.gz"
+  sha256 "1c674f1feb8a203d0d8c9b3ff83f4c469175d3b8b4b60b703b629202004b2eda"
   license "MIT"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "9e8d62d12752a77c5f7a11303e1cca1b4753b0a46c4f01ae37eeca1cafd5a2e5"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "9e8d62d12752a77c5f7a11303e1cca1b4753b0a46c4f01ae37eeca1cafd5a2e5"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "b95b75b99df582626ef99b99ef60cd8b05280e5455187d4ea711e20bca3d86b3"
-    sha256 cellar: :any,                 x86_64_linux:  "7e917bc7b3a65060c43e19309be6674b5ac9850026d0a6c51757bf647e20d47b"
+    manifest_sha256 "1e847fab42a39e10a210bc590020f4fcd9e0b8773fa58f7f40b1848520d845d5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "940dbd55bc2d6e1c64469e27673ab33ea46a3ec21ef04d1f4d9c7b3553b10953"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "940dbd55bc2d6e1c64469e27673ab33ea46a3ec21ef04d1f4d9c7b3553b10953"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "8df50e46de90335842d665927f64f541ed5be7e8f301d9966858c3a48f860dc4"
+    sha256 cellar: :any,                 x86_64_linux:  "f139d01aff3653e293e6166be42f24740fc004d8c5a34d82d1f434aaa5d83f93"
   end
 
   depends_on "go" => :build
