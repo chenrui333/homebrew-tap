@@ -8,11 +8,11 @@ class TdCli < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "1495521a1d6610c06c3cb26ce421e2cb80fe2556f41d732eadb0b54a216648e1"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "7d62f065b8907d8d3b0f63e7707e71bb8699e212d19d6d91599d666c24d4de53"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "7d62f065b8907d8d3b0f63e7707e71bb8699e212d19d6d91599d666c24d4de53"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "de3308180fa07647e440964c3c86d321659c52260426151b3a5dde0a249bb850"
-    sha256 cellar: :any,                 x86_64_linux:  "0b23c492ca2abbe12ea912f84fe4f66a55293346913937350193becf0d0c6862"
+    manifest_sha256 "03138ffcc59152bfff30b7b648206a32336f3625f743e92dc0ba57b5d632c16d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "ba306d5eba23b1e48661a292cbb6b5ef8af5eb986f275ee4d2d8df27e8458d22"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ba306d5eba23b1e48661a292cbb6b5ef8af5eb986f275ee4d2d8df27e8458d22"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "b1af5bb5f4046951aff59f7e011e3453f6fad4aa3e260908833f2b0787028184"
+    sha256 cellar: :any,                 x86_64_linux:  "cf9fc34d38b19502a1e0db884935e2af35eb2b2fbc36e35e123fc02d8415bd4d"
   end
 
   depends_on "go" => :build
