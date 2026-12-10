@@ -1,8 +1,8 @@
 class Gitpane < Formula
   desc "Multi repo Git workspace dashboard for the terminal"
   homepage "https://github.com/affromero/gitpane"
-  url "https://github.com/affromero/gitpane/archive/refs/tags/v0.20.5.tar.gz"
-  sha256 "ed5feaa651331978a98c763d15e4308f1d0aa5928f89dd89f283f03dbfe287b6"
+  url "https://github.com/affromero/gitpane/archive/refs/tags/v0.21.0.tar.gz"
+  sha256 "a11a4697f6af57b5963f96c389f4320818d2961cfbd9118ab1a5b385d6eaccfd"
   license "MIT"
   head "https://github.com/affromero/gitpane.git", branch: "main"
 
