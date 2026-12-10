@@ -1,17 +1,17 @@
 class Knip < Formula
   desc "Declutter your JavaScript & TypeScript projects"
   homepage "https://knip.dev/"
-  url "https://registry.npmjs.org/knip/-/knip-6.53.0.tgz"
-  sha256 "bca2d3ed0ab9b2819b814cd6f91587239b10b9d30cd6ddcb3bb8f0ce5dac5178"
+  url "https://registry.npmjs.org/knip/-/knip-6.54.0.tgz"
+  sha256 "f87a085bcd7b8948a963df1e987ca6ab16f178f6cd823e232da4f03cfe7da56c"
   license "ISC"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "e5a953ad04db00a1e10a8a3ca0f2e16877aac7c3e1f71b9d8bb59744142f2f14"
-    sha256 cellar: :any,                 arm64_tahoe:   "2be516f9c635710b155e39169f19b92d4be920f936904c0a3ae50b11d590dd49"
-    sha256 cellar: :any,                 arm64_sequoia: "2be516f9c635710b155e39169f19b92d4be920f936904c0a3ae50b11d590dd49"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "d7bbf05b5ed7cc8c706e66f61b5a85d43a5b0d8224755564018b31433d93a432"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "952f6726648e25848940c2432f95b8db5ff8724b046aba96175834a2e3c6a578"
+    manifest_sha256 "dca5ad771adc16c66cbec5ec3e350825113e7f221a7436c4f64aac3d9cfa670e"
+    sha256 cellar: :any,                 arm64_tahoe:   "965ee4786ad1ecabe0aa5f9f9aba0c036c8bfcf82c31471f25fdc5aa37138c84"
+    sha256 cellar: :any,                 arm64_sequoia: "965ee4786ad1ecabe0aa5f9f9aba0c036c8bfcf82c31471f25fdc5aa37138c84"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "9175342c9d85424dcdcff416a646d28663bb9df821647e7b9dd8d6b448fb277f"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "5117e76d4a5a75785a439a51d86f97614b61f3756d5d1ebc403f092ad3f0ad1b"
   end
 
   depends_on "node"
