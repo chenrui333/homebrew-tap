@@ -8,11 +8,11 @@ class Mcpd < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "56d142d0fd6b35f58693e6a42f6c7e16606e3f5ff99441d9bdbefc1bb3bd1c0f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "2499825f5ca5d93ee74414db9305266ef3123dbcf102515b51f331ef234ac415"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2499825f5ca5d93ee74414db9305266ef3123dbcf102515b51f331ef234ac415"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "e5198fe4d967ea4a6555f5f24f649564e66644778e30cc8b101391824f5a7d32"
-    sha256 cellar: :any,                 x86_64_linux:  "555c8a7e8a08e588964be3c59f8956916877ba68df3c3d6de86760d7fd1ed74f"
+    manifest_sha256 "536982b1b40e1101e3eff367962f6bf8e1c1902cd463fa4ce07018463843b311"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "7e07fb1123ed782d6ebbf28a0a99580b53e6714f529f196e9a3ba084ea2640e7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "7e07fb1123ed782d6ebbf28a0a99580b53e6714f529f196e9a3ba084ea2640e7"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "4fed71106ba6ed606fab1cc6574d832e8ec6aca776d75e199df188f5e66c09da"
+    sha256 cellar: :any,                 x86_64_linux:  "a715848a5645e36223f8b176b9abd46d1d72fe54ade067be3c135efda906f179"
   end
 
   depends_on "go" => :build
