@@ -1,8 +1,8 @@
 class Clawpatrol < Formula
   desc "Security firewall for agents"
   homepage "https://clawpatrol.dev"
-  url "https://github.com/denoland/clawpatrol/archive/refs/tags/v0.5.15.tar.gz"
-  sha256 "82b0dde2aa20d9af8dcb6fbefcc5e82e4df7614488e53ed887961bbece111594"
+  url "https://github.com/denoland/clawpatrol/archive/refs/tags/v0.5.16.tar.gz"
+  sha256 "30528f56a42df374f920289613712980a76b234c43ff646070196240ae8b1ecb"
   license "MIT"
   head "https://github.com/denoland/clawpatrol.git", branch: "main"
 
