@@ -1,8 +1,8 @@
 class Mitex < Formula
   desc "Minimal TeX Equations Support"
   homepage "https://github.com/mitex-rs/mitex"
-  url "https://github.com/mitex-rs/mitex/archive/refs/tags/0.2.7.tar.gz"
-  sha256 "6e63aa314adb8963a89c80bf891884d49ad4ae489a1979b5e1bb7b61a874cfd8"
+  url "https://github.com/mitex-rs/mitex/archive/refs/tags/0.2.8.tar.gz"
+  sha256 "bb3cf2c2c7a3f692f4c6bda8b8e37f3591cbb69adabf627067db02aa6ef42794"
   license "Apache-2.0"
 
   livecheck do
@@ -12,11 +12,11 @@ class Mitex < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "3a19c33a0189a1a55ca44c329f93f15ad078dc6e7bcd75ff821ad84fe1275adb"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "5adb0288dadc98b7a5da7f4bfaf52840dd84a7c11c2fc65097afe50f9063571c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "67667b07c455e75114dab635e2c2158f14a497db3c51d9532e7f4670b5391c9b"
-    sha256 cellar: :any,                 arm64_linux:   "0894a4ab3b06fcf82da0d05f57001509e4b274144915d9183329d9334d1743b9"
-    sha256 cellar: :any,                 x86_64_linux:  "8474b5ae772320c2fec6d606816b7c04d657ae8a064cd08bfdee2afef83d7dd9"
+    manifest_sha256 "d62794190238c88f59f64f8e44500efc40111e249fc9ba2490fb80b086cda54d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "74adc3eda1e8a183c42c7cf1b4b40d5624869212c3137a0e9b8c6ad2eb0f65ad"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "d2675c9c69c0750baefb740477ba90db11cdfe862504d40fa3067c405fc53c26"
+    sha256 cellar: :any,                 arm64_linux:   "eea478e08999e8e846483271267455a30112c7f9d7510b27b430e3c28f0c3544"
+    sha256 cellar: :any,                 x86_64_linux:  "ed2a4f00c96397b32efe48e70f6f50eb248739e8bb0c2a52411dae374007633a"
   end
 
   depends_on "rust" => :build
