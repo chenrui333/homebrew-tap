@@ -1,18 +1,18 @@
 class Fresh < Formula
   desc "Modern terminal-based text editor with plugin support"
   homepage "https://getfresh.dev/"
-  url "https://github.com/sinelaw/fresh/archive/refs/tags/v0.5.10.tar.gz"
-  sha256 "00b3d9e9c46c90585c325d49e15251eb27d75cf21d435abb8b46c99882efb956"
+  url "https://github.com/sinelaw/fresh/archive/refs/tags/v0.5.11.tar.gz"
+  sha256 "b4cdf4fa892cff195991c53c80a04ee22f1b705959a9cbcbee6ea21446d7b173"
   license "GPL-2.0-only"
   head "https://github.com/sinelaw/fresh.git", branch: "master"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "3cfaf19bffa4cbebf71af40a6f0fcabb5b5b7647739e0e6e207daab80526e861"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f88138150e00aca3da2be9e20abc9459232254ee365e2447d9fc9a743e791cbf"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e311fbe0cfe2f83c93fabde72d6fdbb3c2f6301970044a8d051968fce2f2204c"
-    sha256 cellar: :any,                 arm64_linux:   "1ad8c049616be38b7f66bddcee3eda176270d507388c528789a5fbe61d4ee76b"
-    sha256 cellar: :any,                 x86_64_linux:  "86eb17a0cda1c83199d9c5f725a1b261bece6ec77e2f781a9fd01c1132dd332e"
+    manifest_sha256 "ed8654fc0a4ac2f68c2d57aba860f6898097b3a6ab14c3d315de79dbc8729d9a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "eb126841502be77e23bd43aaf0089b4f437a714c001be26c601b9bd335c884d2"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "1fc259393fda3ed2045b8cc52be1fa84233f16c32b3ba470a17eb819d61a1668"
+    sha256 cellar: :any,                 arm64_linux:   "fdf9e593332457e547e0d7f63bec56f05f2b081e79158321a79262bdf32f9fc1"
+    sha256 cellar: :any,                 x86_64_linux:  "92d675e4653e4fd8cb273249e7b6ab94b4b0ef19a97ebf1df21e7557b4cace07"
   end
 
   depends_on "pkgconf" => :build
