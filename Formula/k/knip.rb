@@ -1,8 +1,8 @@
 class Knip < Formula
   desc "Declutter your JavaScript & TypeScript projects"
   homepage "https://knip.dev/"
-  url "https://registry.npmjs.org/knip/-/knip-6.54.0.tgz"
-  sha256 "f87a085bcd7b8948a963df1e987ca6ab16f178f6cd823e232da4f03cfe7da56c"
+  url "https://registry.npmjs.org/knip/-/knip-6.55.0.tgz"
+  sha256 "11c7deed0e70063386ed14c1a3bd5e29f4101d86290eee25e9d63f0b9adfac57"
   license "ISC"
 
   bottle do
