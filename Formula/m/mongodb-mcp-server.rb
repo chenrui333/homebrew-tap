@@ -1,8 +1,8 @@
 class MongodbMcpServer < Formula
   desc "MCP Server to connect to MongoDB databases and MongoDB Atlas Clusters"
   homepage "https://github.com/mongodb-js/mongodb-mcp-server"
-  url "https://registry.npmjs.org/mongodb-mcp-server/-/mongodb-mcp-server-3.4.0.tgz"
-  sha256 "55962cd955415513d5a7ed6d140fef1c7b45ac080deda2db10b1fac5623b23ac"
+  url "https://registry.npmjs.org/mongodb-mcp-server/-/mongodb-mcp-server-3.5.0.tgz"
+  sha256 "9b94d9d6a33d289c1eb1e76c17aa652f8c4add65ea245a53d67d3d17c3604d0c"
   license "Apache-2.0"
 
   bottle do
