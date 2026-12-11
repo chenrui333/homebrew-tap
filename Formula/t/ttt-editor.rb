@@ -1,8 +1,8 @@
 class TttEditor < Formula
   desc "Terminal editor with LSP and Git integration"
   homepage "https://github.com/eugenioenko/ttt"
-  url "https://github.com/eugenioenko/ttt/archive/refs/tags/v1.14.0.tar.gz"
-  sha256 "f7af3bdf057a6e872071e9687ffe139fbdfb0ec17dd1d328ede7da559ce42470"
+  url "https://github.com/eugenioenko/ttt/archive/refs/tags/v2.0.0.tar.gz"
+  sha256 "7e26497e95be03a8753edf9dfb49a3c93fbe3a910d3d6ac3c8220a2a3eb1bd13"
   license "MIT"
   head "https://github.com/eugenioenko/ttt.git", branch: "main"
 
