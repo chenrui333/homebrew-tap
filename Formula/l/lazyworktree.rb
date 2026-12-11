@@ -1,8 +1,8 @@
 class Lazyworktree < Formula
   desc "TUI for managing Git worktrees"
   homepage "https://github.com/chmouel/lazyworktree"
-  url "https://github.com/chmouel/lazyworktree/archive/refs/tags/v1.52.0.tar.gz"
-  sha256 "7b07fabb14605e5e75428fc30c9b61e85def9149fd745134d7b1c3c9fe94d91b"
+  url "https://github.com/chmouel/lazyworktree/archive/refs/tags/v1.53.0.tar.gz"
+  sha256 "c6c0bb0b0fef627bb93bdd5726a4f835f3f60bf032da693075cc26130b61e34d"
   license "Apache-2.0"
   head "https://github.com/chmouel/lazyworktree.git", branch: "main"
 
