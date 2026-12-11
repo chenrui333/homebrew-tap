@@ -2,8 +2,8 @@
 class Meteor < Formula
   desc "Highly configurable CLI tool for writing conventional commits"
   homepage "https://github.com/stefanlogue/meteor"
-  url "https://github.com/stefanlogue/meteor/archive/refs/tags/v0.31.0.tar.gz"
-  sha256 "8c6b5e56ebb31a1ffa94adfa226c970415bae61352699d8849e34773f7e42f91"
+  url "https://github.com/stefanlogue/meteor/archive/refs/tags/v0.33.0.tar.gz"
+  sha256 "b216b04a3dbc2281f77ebbec09bdf47e084de8f12e1814b70cb6221c4d74fee9"
   license "MIT"
   head "https://github.com/stefanlogue/meteor.git", branch: "main"
 
@@ -29,27 +29,13 @@ class Meteor < Formula
   end
 
   test do
-    # Fails in Linux CI with `/dev/tty: no such device or address`
-    return if OS.linux? && ENV["HOMEBREW_GITHUB_ACTIONS"]
+    assert_match version.to_s, shell_output("#{bin}/meteor --version")
 
-    begin
-      system "git", "init"
-      system "git", "config", "user.name", "BrewTestBot"
-      system "git", "config", "user.email", "test@brew.sh"
-      system "git", "commit", "--allow-empty", "-m", "test"
+    system "git", "init"
+    system "git", "config", "user.name", "BrewTestBot"
+    system "git", "config", "user.email", "test@brew.sh"
 
-      test_config = testpath/".meteor.json"
-      test_config.write <<~JSON
-        {
-          "showIntro": false
-        }
-      JSON
-
-      logfile = testpath/"meteor.log"
-      pid = spawn bin/"meteor", out: logfile.to_s, err: logfile.to_s
-      sleep 1
-      Process.kill("TERM", pid)
-      assert_match "Select the type of change that you're committing", logfile.read
-    end
+    system bin/"meteor", "--type", "feat", "--scope", "cli", "--message", "add login", "--", "--allow-empty"
+    assert_equal "feat(cli): add login", shell_output("git log -1 --format=%s").chomp
   end
 end
