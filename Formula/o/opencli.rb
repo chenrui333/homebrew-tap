@@ -1,8 +1,8 @@
 class Opencli < Formula
   desc "Make any website your CLI, AI-powered"
   homepage "https://github.com/jackwener/opencli"
-  url "https://registry.npmjs.org/@jackwener/opencli/-/opencli-2.0.3.tgz"
-  sha256 "5e8d28837d87f44cb272acc0c0707aec0469cae579cadf71fe0091c984979918"
+  url "https://registry.npmjs.org/@jackwener/opencli/-/opencli-2.1.0.tgz"
+  sha256 "41091e7403b180a1ab5acb5590a0386c719e5565b76e98a38c3913074597ceb6"
   license "Apache-2.0"
   head "https://github.com/jackwener/opencli.git", branch: "main"
 
