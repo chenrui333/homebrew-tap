@@ -8,11 +8,11 @@ class Adbtop < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "71f9420ed198d3277cc36ea2f98d9f8ed08559920d9c0574f98734277ba51fe4"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "1cbd00432d0c4731129a962b4d9d40709c693e7bfe9d1e4d25793a66514c15a7"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "f4ee7f25922b59c61b30ad315bbed4d41c8e4b727e3ef59922bff3caecece91b"
-    sha256 cellar: :any,                 arm64_linux:   "6aff4ee2285fc780a13b9502afd3d9d924830d52cfaede80fd99fd69e734ce77"
-    sha256 cellar: :any,                 x86_64_linux:  "cc6208f8ad32b8f9b1ce582194ed369212f25c019ee4f616ac7073ee69ac6a48"
+    manifest_sha256 "46efd68a202a22191964fca0fed0bafde26c0b5692f9687f5be0ab10ea724bd6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f53c33e3f63cc1e29cf3a84a4964aaa0fc0712eafb6cb9d0fa54fa6ece7371ad"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2edd5a7c4124ab211479c249f6c87852987f80312dc8886aaeedc2596e4d3839"
+    sha256 cellar: :any,                 arm64_linux:   "2308003e5fde3c2b29eabce0a16acfb7b98b2e3ebc4f53ae76015f32a7869b04"
+    sha256 cellar: :any,                 x86_64_linux:  "292a185d4fa84effd929690629f8d6bb8dc4a00c4b50bf079180a3f9573dac0a"
   end
 
   depends_on "rust" => :build
