@@ -1,14 +1,14 @@
 class CopilotCli < Formula
   desc "Copilot coding agent directly to your terminal"
   homepage "https://github.com/github/copilot-cli"
-  url "https://registry.npmjs.org/@github/copilot/-/copilot-1.0.123.tgz"
-  sha256 "7e7f2563a116e1fc13a6862638204672af96df0f38b3777edd1fcdd10d79b250"
+  url "https://registry.npmjs.org/@github/copilot/-/copilot-1.0.124.tgz"
+  sha256 "b400eddab0ba059460536276ce01f85f175bd7b11b5341455f5d5b4e87378d0b"
   # license :unfree
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "9257503d47d3e688705462f0f4779e619cd35ee9642c3b48d9ae0dd7211f3ec1"
-    sha256 cellar: :any_skip_relocation, all: "2cd5917c7eb1a4897fc607d2b58a7b522262ce12e733fc20f8747d282ca396bd"
+    manifest_sha256 "1e61cf9eec342231f348ed32eeb52b3e0870bf26c85962363dce930b30f4fe8c"
+    sha256 cellar: :any_skip_relocation, all: "0b508ed2a5968dad1b1f10d38d28e73478c34816dc9cbbb1c2b97031a1054499"
   end
 
   depends_on :macos # TODO: add linux support
