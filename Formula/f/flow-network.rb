@@ -1,8 +1,9 @@
 class FlowNetwork < Formula
   desc "Real-time network throughput dashboard"
   homepage "https://github.com/programmersd21/flow"
-  url "https://github.com/programmersd21/flow/archive/refs/tags/v1.1.0.tar.gz"
-  sha256 "3673aef1d3bb28e0a8c28dfe5d3f09ea47b247f75cffa61c942e36baa0b35df8"
+  url "https://github.com/programmersd21/flow.git",
+      tag:      "v1.2.0",
+      revision: "ce3fd47e5b07d965184ae59840673c23626d253b"
   license "MIT"
   head "https://github.com/programmersd21/flow.git", branch: "main"
 
