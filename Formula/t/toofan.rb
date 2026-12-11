@@ -1,8 +1,8 @@
 class Toofan < Formula
   desc "Minimal, lightning-fast typing tester TUI"
   homepage "https://github.com/vyrx-dev/toofan"
-  url "https://github.com/vyrx-dev/toofan/archive/refs/tags/v2.4.3.tar.gz"
-  sha256 "058741268cb43b1fe6c3896606f8bc03fb49043e644347d8f014d3ceed8573cc"
+  url "https://github.com/vyrx-dev/toofan/archive/refs/tags/v2.5.1.tar.gz"
+  sha256 "0254c8ca51398ee6fd27e9b6660b942553ce22737f0680be7fc98e63635a0aa1"
   license "MIT"
   head "https://github.com/vyrx-dev/toofan.git", branch: "master"
 
