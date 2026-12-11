@@ -7,11 +7,11 @@ class Budgetclaw < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "3c9ca11de135ebd3a4d2177d38180a7439494e829480fbc62e85fb5dde5e822e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "271a7db1b015eac8528fe249f0a3325e1ee606fb59693c3a04ba0f3662b72236"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "0a56f08cff16911ab096254e6e28e007b31eef6aa22ce735f7e822b6bc7a8840"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "1e60157f489898ce26a50c564711d810832ac20d4f1260e33deefe09286c2621"
-    sha256 cellar: :any,                 x86_64_linux:  "ecea43bd215e99e611043d929cf09ed53856ca1ac4704b467639f19d2b7f2007"
+    manifest_sha256 "02238785810fb357f4c0193943366827eb7f1215cf64dd109cd6ee44e304bf8b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "df3b6aaac509591edacb84b355ad376217d6a44f0e911f899e268ec9636f2520"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "df8ab19f4355ef6ce42b4632e133ce9cbc461524315e5dba62fa5c43863b9bf9"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "8f57c431eda4c99a04908db6ca6c75a9ae4c36fd56202901fc5ba10c32686a33"
+    sha256 cellar: :any,                 x86_64_linux:  "bfb1ef22713f31ca28c6cf247ab4179c5a2e966974fd3a4b4168f20c1c92232c"
   end
 
   depends_on "go" => :build
