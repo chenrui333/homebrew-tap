@@ -1,8 +1,8 @@
 class Pgdog < Formula
   desc "Automatic sharding for PostgreSQL"
   homepage "https://pgdog.dev/"
-  url "https://github.com/pgdogdev/pgdog/archive/refs/tags/v0.1.67.tar.gz"
-  sha256 "28f925d9def38c34360818dbde0990cb65bf9e81accb07d359735a57f3ec237d"
+  url "https://github.com/pgdogdev/pgdog/archive/refs/tags/v0.1.68.tar.gz"
+  sha256 "5a5e09c5bcf45551676dfbb163fcbd267f381b90fc13e257d07088fdfd995673"
   license "AGPL-3.0-only"
   head "https://github.com/pgdogdev/pgdog.git", branch: "main"
 
