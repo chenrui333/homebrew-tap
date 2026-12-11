@@ -1,18 +1,18 @@
 class Mamediff < Formula
   desc "TUI editor for managing unstaged and staged Git diffs"
   homepage "https://github.com/sile/mamediff"
-  url "https://github.com/sile/mamediff/archive/refs/tags/v0.6.0.tar.gz"
-  sha256 "b0ae84dce3fc8b60adf29cdfa4ca488f99785b410e3a9b715dfd0d6b4abc6950"
+  url "https://github.com/sile/mamediff/archive/refs/tags/v0.6.1.tar.gz"
+  sha256 "ecf36659ed600c3a79c59c37725c2d4fa3beefd93c7c0eb4ce4c365a8716a2f8"
   license "MIT"
   head "https://github.com/sile/mamediff.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "557fff29b3872a78658f64d8a359a5e8bb28edcc5883b0f518c8fdb9da2c4221"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "0848a2af4bd7e9b9c72f0eb0a02dac52a1dc36c2e3b3d6369d1a36cccdaafa26"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a31a5e940e62c1eb3aab21958b2ecbedb8e4c3edb0bc5c14f9afa9cd1ddeff18"
-    sha256 cellar: :any,                 arm64_linux:   "10f829e8faa3a7de7b08dc46d7b2b3d15d7db607c5d1859a0b6a48690278cddd"
-    sha256 cellar: :any,                 x86_64_linux:  "e3e0277ab038f47714d415b3a8cd5c6bc7ad5bf6a927101c65fe7c8c62d79cfe"
+    manifest_sha256 "dd523c53b0a38b32d9207698096eedc131c156af212df2f302bd5fd0c69fae3c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "ff987ddf8fbbeb2a6c642c78bf98c8af082ad00eba817b879b8a25122a24da8f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "1bc48d384cbd6cdf659338e9d7d06e22db291e864e04c021e83662c59ef4b6ef"
+    sha256 cellar: :any,                 arm64_linux:   "b61ad2716a4b74d3b53e86676fdf12727a0b176a54411fde33665ac184e3872b"
+    sha256 cellar: :any,                 x86_64_linux:  "afcd07bd0cb1f327c83358c52892c65ff1a2e91399ca053ad22d466e9ff9e6a1"
   end
 
   depends_on "rust" => :build
