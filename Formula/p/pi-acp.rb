@@ -1,8 +1,8 @@
 class PiAcp < Formula
   desc "Agent Client Protocol adapter for the Pi coding agent"
   homepage "https://github.com/svkozak/pi-acp"
-  url "https://registry.npmjs.org/pi-acp/-/pi-acp-0.0.35.tgz"
-  sha256 "c80baacb62975ab906a92063246eddfcfaa15d7b6bf7fe235a1ec40c8f3f709e"
+  url "https://registry.npmjs.org/pi-acp/-/pi-acp-0.0.36.tgz"
+  sha256 "e8502c0172fdfc925a6ecf452fa4a007f32c329491e8192d150e4e755f580de5"
   license "MIT"
   head "https://github.com/svkozak/pi-acp.git", branch: "main"
 
