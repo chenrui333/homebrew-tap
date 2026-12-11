@@ -1,8 +1,8 @@
 class Mcporter < Formula
   desc "TypeScript runtime and command-line toolkit for the Model Context Protocol"
   homepage "https://github.com/openclaw/mcporter"
-  url "https://registry.npmjs.org/mcporter/-/mcporter-0.17.2.tgz"
-  sha256 "1f8da542934cfbfc4ca2e29a409a5a3a16cb9ddb573d8f445db4448fcf52f721"
+  url "https://registry.npmjs.org/mcporter/-/mcporter-0.18.0.tgz"
+  sha256 "271428633ea1d06caa4ae51845ac95cf00b21ca4a2aacfe1315ae0ea501b729c"
   license "MIT"
   head "https://github.com/openclaw/mcporter.git", branch: "main"
 
