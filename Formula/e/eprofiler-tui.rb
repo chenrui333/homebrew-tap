@@ -2,8 +2,8 @@ class EprofilerTui < Formula
   desc "Terminal-based flamegraph viewer for OpenTelemetry eBPF profiler data"
   homepage "https://github.com/rogercoll/eprofiler-tui"
   url "https://github.com/rogercoll/eprofiler-tui.git",
-      tag:      "v0.3.0",
-      revision: "d4f38d9ffae421f2322b082ce6841f61f72f6248"
+      tag:      "v0.4.0",
+      revision: "6b5377ddda88c963a289baa8f12660cd64d478ce"
   license "Apache-2.0"
   head "https://github.com/rogercoll/eprofiler-tui.git", branch: "main"
 
