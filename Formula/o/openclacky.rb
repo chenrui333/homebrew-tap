@@ -1,8 +1,8 @@
 class Openclacky < Formula
   desc "Token-efficient open-source AI Agent with skill system and IM integrations"
   homepage "https://github.com/clacky-ai/openclacky"
-  url "https://github.com/clacky-ai/openclacky/archive/refs/tags/v1.5.29.tar.gz"
-  sha256 "12fb737605f934cc3a83dc082183366fa556770649ee51a591082ea4acf1ebd8"
+  url "https://github.com/clacky-ai/openclacky/archive/refs/tags/v1.5.30.tar.gz"
+  sha256 "b6be0f5a866e11a1b602e340b1a76de5cba30af808fa9293c9901799b0eda355"
   license "MIT"
   head "https://github.com/clacky-ai/openclacky.git", branch: "main"
 
