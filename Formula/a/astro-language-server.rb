@@ -1,8 +1,8 @@
 class AstroLanguageServer < Formula
   desc "Language tools for Astro"
   homepage "https://github.com/withastro/language-tools"
-  url "https://registry.npmjs.org/@astrojs/language-server/-/language-server-2.17.3.tgz"
-  sha256 "4b8e4a98e6aeec0ee72e4db4cdf0723da28994efc6cb371ac868ea777f019f88"
+  url "https://registry.npmjs.org/@astrojs/language-server/-/language-server-2.17.4.tgz"
+  sha256 "f1dce0802f97c27cb102647bfb05bdf7fab7d58dea662c0bceb20b8eae096d42"
   license "MIT"
 
   bottle do
