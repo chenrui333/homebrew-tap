@@ -1,8 +1,8 @@
 class Bootvine < Formula
   desc "Live tree of systemd boot and shutdown jobs on the console"
   homepage "https://codeberg.org/wvhulle/bootvine"
-  url "https://codeberg.org/wvhulle/bootvine/archive/v0.2.0.tar.gz"
-  sha256 "d9e2981ec7fb8bf3ef39727604fb148905b57a2403902a7d5a85d1c729ccf9e7"
+  url "https://codeberg.org/wvhulle/bootvine/archive/v0.4.0.tar.gz"
+  sha256 "9f213fd030af1a89c953338f836d6f045de01c217fdbd79759ee5574af93dca1"
   license "GPL-3.0-or-later"
   head "https://codeberg.org/wvhulle/bootvine.git", branch: "main"
 
@@ -27,8 +27,8 @@ class Bootvine < Formula
 
   def install
     system "cargo", "install", *std_cargo_args(path: "bootvine")
-    pkgshare.install "bootvine/system-files"
-    doc.install "docs/install.md", "docs/configuration.md", "docs/guide.md"
+    pkgshare.install "bootvine-systemd-link/system-files"
+    doc.install "docs/install.md", "docs/install", "docs/configuration.md", "docs/guide.md", "docs/kmscon.md"
   end
 
   def caveats
