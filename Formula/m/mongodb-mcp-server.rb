@@ -7,11 +7,11 @@ class MongodbMcpServer < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "92b0a1493e01d0f84ffb598c3e23ca34cf416f01279ff2095f2fc4bce4c7734b"
-    sha256                               arm64_tahoe:   "cbca9c4cb40b6c905c78aa0f57669c4a606189c3825347172f2fb36f202a19b6"
-    sha256                               arm64_sequoia: "cbca9c4cb40b6c905c78aa0f57669c4a606189c3825347172f2fb36f202a19b6"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "9fc7e058a13686ca6b45eda78254c4545069a00c623d529c0d52a8194119197d"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "06c4f20a84a31159bef9555d1b656c169b7d87a3b6738a0af130fe8f418b8401"
+    manifest_sha256 "6d9955c4299ba176239300a2840035e45f2d9dba3a99e1a26f0522e2705919c7"
+    sha256                               arm64_tahoe:   "d94056afa8d9fdce7b43aeddeb354300b441193268a9a9eddcc83ebfa2a6622b"
+    sha256                               arm64_sequoia: "d94056afa8d9fdce7b43aeddeb354300b441193268a9a9eddcc83ebfa2a6622b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "b346976f2b09b8913ad89897bee70e014c356195999232504661ac9c590ce0fb"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "8edfdf8cd830216ea3d75bee6d92e2b50d4ac3efea4d29eb989f40238fa7e233"
   end
 
   depends_on "node"
