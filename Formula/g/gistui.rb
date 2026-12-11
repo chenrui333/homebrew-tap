@@ -1,8 +1,8 @@
 class Gistui < Formula
   desc "Terminal interface for GitHub Gists"
   homepage "https://github.com/akunzai/gistui"
-  url "https://github.com/akunzai/gistui/archive/refs/tags/v0.25.1.tar.gz"
-  sha256 "2abc2572b43812a9b8a7f9a7186bf288fb47ad15a095ba6f133a78116f0778ac"
+  url "https://github.com/akunzai/gistui/archive/refs/tags/v0.25.2.tar.gz"
+  sha256 "5c7e42664bdd1f0eea6f56623b4d510443cc2cf50f68c12544867fca8f59fa87"
   license "MIT"
   head "https://github.com/akunzai/gistui.git", branch: "main"
 
