@@ -1,8 +1,8 @@
 class TuiTest < Formula
   desc "Control, inspect, test, and record applications in a headless terminal"
   homepage "https://github.com/microsoft/tui-test"
-  url "https://github.com/microsoft/tui-test/archive/refs/tags/0.1.1.tar.gz"
-  sha256 "ad584f027d387950ffcc18d6039a6a2093871ebfdfe01b4ff3fc76b6048d23af"
+  url "https://github.com/microsoft/tui-test/archive/refs/tags/0.1.2.tar.gz"
+  sha256 "deb4196cea605fd526d178c571247d07e0a8d87a600fb96ce258a3e25da793d9"
   license all_of: ["MIT", "OFL-1.1"]
   head "https://github.com/microsoft/tui-test.git", branch: "main"
 
