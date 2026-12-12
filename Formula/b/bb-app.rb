@@ -7,11 +7,11 @@ class BbApp < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "30c69fdd572e719133cb23a075c02de5c4ec958f719cc720de3fe1be2e35cafb"
-    sha256               arm64_tahoe:   "1c595f118169e73452cb462c680fd7f4c7ebb5ed066d171c9fac33f48c3c0420"
-    sha256               arm64_sequoia: "8a67a36d7c93670f3a7cac65889e0539d142cadf12782c3e2bab7af3bc03a06a"
-    sha256 cellar: :any, arm64_linux:   "0d8269795d4ac21802582431862908e4c8839a0b1d5aa8d72bafee6623681547"
-    sha256 cellar: :any, x86_64_linux:  "103f1a456c81e04e01a265b03491cdc19bd19fa74c9e44d52597bded7591f302"
+    manifest_sha256 "382e0dc36c6ccf8a7382acf3c75b084cfdec3bf2661725a8ca8b75d793a159c7"
+    sha256               arm64_tahoe:   "cb16996d1632de268bb0c94da09fa49d08c8f18694a3a471cdd87b49376402da"
+    sha256               arm64_sequoia: "27c822ae6d107244e0548c0295d8de575f33a47558781938fb0e2034f2bc9119"
+    sha256 cellar: :any, arm64_linux:   "346b78c5f5611824b79f15b503725019dab429a0a470e9ab8c7d170fc4429bda"
+    sha256 cellar: :any, x86_64_linux:  "7b5a5703c3e0b5cdc0922816d4783b8696086c2d62a26eb400d2ddcf5ac4ec87"
   end
 
   head do
