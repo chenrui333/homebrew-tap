@@ -8,11 +8,11 @@ class Gitpane < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "647fa95f320aa002ca6ccbf7c258f2a19c280947c8563a314538e4f1f2e50c24"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "23676f9ce5887906417239f7c592031c6c3061b307d1c0aa747cc1e16719b42f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "c892571acc0469e44b8fee6947781ae1863e3e1da15dddf7d843b62e41ee2000"
-    sha256 cellar: :any,                 arm64_linux:   "0a2c6b5a807a6c9393e86dfc0383e05b267156284adc578c66f63fc7a6772f43"
-    sha256 cellar: :any,                 x86_64_linux:  "29ed123fb92076615630a88c00fa499369c553c9972953c3bece5940726cef6c"
+    manifest_sha256 "f10a9021999ca1341c1ebba3deddb463431cfa687181d707e206899c51ec16b9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "12bef75ea69d19fbb36e04a8d4b086c39532f2bac2394b39397eafcfce0f2add"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "9eb8edc3e6e42fe97233f5cd502df698a2a41365fc2298fc197a3735caa66196"
+    sha256 cellar: :any,                 arm64_linux:   "9e900a07d7216424902ce8c1f4e224156c06bb8ab118b6dda99c3ce532dc468e"
+    sha256 cellar: :any,                 x86_64_linux:  "57fe5916aa3101a2088e056c97df877e9719ca19d7e03fa40491fb6808798206"
   end
 
   depends_on "openssl@4" => :build
