@@ -1,18 +1,18 @@
 class Gistui < Formula
   desc "Terminal interface for GitHub Gists"
   homepage "https://github.com/akunzai/gistui"
-  url "https://github.com/akunzai/gistui/archive/refs/tags/v0.25.1.tar.gz"
-  sha256 "2abc2572b43812a9b8a7f9a7186bf288fb47ad15a095ba6f133a78116f0778ac"
+  url "https://github.com/akunzai/gistui/archive/refs/tags/v0.25.2.tar.gz"
+  sha256 "5c7e42664bdd1f0eea6f56623b4d510443cc2cf50f68c12544867fca8f59fa87"
   license "MIT"
   head "https://github.com/akunzai/gistui.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "cd6ccc2c19ccca59583addca00845c6073ee2b0c22efa7b684a07eaacb1a6580"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "180765b03ea56ca9cfacfec86f21e3004a231c1b9a23e3396045d47b5d618f6b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "c0c19807d02e4946dfba849d8660172a589f238c529e99d58793852c91f4e515"
-    sha256 cellar: :any,                 arm64_linux:   "e90e432e4e8796d97f8521b037a8e01d011044731cee854d12fb44581a1839af"
-    sha256 cellar: :any,                 x86_64_linux:  "e21cc0c54e4b1c64546c3fa8a3ebdaf7369f8abacdfecaebd5fe2fe6129982d0"
+    manifest_sha256 "e09d076cbd6b48f600a57e2392f5d03ea9b256896847a514242c9e44b9e054a6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "49419b6cea61ffa805b0f90dd28b77d50e8ba854177a0a34da4ca2fa8d393d89"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "cc7050e00ecae543fd632422e8dc796d8bf23fe92a093ed80ed69721a614a637"
+    sha256 cellar: :any,                 arm64_linux:   "6d9dae2bb8b1e81fe2e2c7daa2924194080a0c2cd0243d9e881496d8233e8937"
+    sha256 cellar: :any,                 x86_64_linux:  "73545a425a63f1a6cb1aff0cf3a58a7244f1bbe7b52c86250045b959c0da871e"
   end
 
   depends_on "rust" => :build
