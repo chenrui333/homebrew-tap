@@ -8,11 +8,11 @@ class Mcporter < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "d0a06a2f40afcd52244aa7d35367a3e48e85125f18d63b24c17fd25e1f37e01e"
-    sha256 cellar: :any,                 arm64_tahoe:   "b0d20e4daff5f1b5fdae7394e6ee59c0460dae78e00e0c7257b4b9b063a09266"
-    sha256 cellar: :any,                 arm64_sequoia: "b0d20e4daff5f1b5fdae7394e6ee59c0460dae78e00e0c7257b4b9b063a09266"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "103bc29629b0b9e5105b191210d40f9ac931d961c12782c716e40c1afde4d04f"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "9d992025fb2437a761fdfde44a196e422b8c4156c7b222550ef8d8842a4e022f"
+    manifest_sha256 "267f8da0eb40211d386539d4ce7da7e3b5e3649c58ceb2ed17c2422cd851b3ef"
+    sha256 cellar: :any,                 arm64_tahoe:   "b85234c81b0ddb34233b00bd9a8175e319db89f03da187a1a3f3476844757f24"
+    sha256 cellar: :any,                 arm64_sequoia: "b85234c81b0ddb34233b00bd9a8175e319db89f03da187a1a3f3476844757f24"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "a07fb1ef06ab4fa944d7bb4aae1af20e34ecb01fcbf85b0f6b6b02e7dbd78eac"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "bc72adc9a44373ef3b2fd54a20394c704ad75e63e4f5fc26f47ad2de1d9a32b4"
   end
 
   depends_on "node"
