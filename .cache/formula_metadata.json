@@ -5465,6 +5465,12 @@
     "last_release": null,
     "stars": 2965
   },
+  "github:openbnb-org/mcp-server-airbnb": {
+    "forks": 139,
+    "last_commit": "2026-12-08",
+    "last_release": "2026-12-08",
+    "stars": 574
+  },
   "github:openclaw/clawhub": {
     "forks": 798,
     "last_commit": "2026-03-09",
@@ -7582,6 +7588,9 @@
   },
   "npm:@nestjs/cli": {
     "repo": "github:nestjs/nest-cli"
+  },
+  "npm:@openbnb/mcp-server-airbnb": {
+    "repo": "github:openbnb-org/mcp-server-airbnb"
   },
   "npm:@shopify/cli": {
     "repo": "github:Shopify/cli"
