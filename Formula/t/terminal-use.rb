@@ -1,18 +1,18 @@
 class TerminalUse < Formula
   desc "Headless virtual terminal for AI agents"
   homepage "https://github.com/flipbit03/terminal-use"
-  url "https://github.com/flipbit03/terminal-use/archive/refs/tags/v1.5.1.tar.gz"
-  sha256 "581f880e3a5377c28bb2f4e8f1efc73dd14ab6db3d6779b2d72710b012e7936a"
+  url "https://github.com/flipbit03/terminal-use/archive/refs/tags/v1.6.1.tar.gz"
+  sha256 "a8e856e61d7dff0b01d4c06c0d8f3e9553c3448be84f02e85c2ca17ed766d3af"
   license "MIT"
   head "https://github.com/flipbit03/terminal-use.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "6f9de579c01c032d2cec2f068d97b5c7822e8fde05a4ae8dd83a42aa04377080"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "927e1a0b10e564d10605550de33e893ea5575c5bc9a059fa8bc63d213e59d0b6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "06075afa0d9ab2738f6561b4a827ebe97349402817fb3b34f9905faea5ee9445"
-    sha256 cellar: :any,                 arm64_linux:   "b0723d2e919d74a9f48dde8b3d1d2c62547eda0bfb129899da8715e074579edb"
-    sha256 cellar: :any,                 x86_64_linux:  "2ac9410d88ba9dd0ef777d52182e1b16606b91b74fb0c6e01d9f74690f1008de"
+    manifest_sha256 "f7fddcd41c6481fe90618f9350c52c6a632c664421d4a2aa4f569b6279146682"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c3c6757dbc9c29d40431561ebcf08acd1d446dc966d1454be62bf0fbde131fc3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ee3fa7a8a9b6455a9577f390c696a4fe92649570accda12b163f793e50205189"
+    sha256 cellar: :any,                 arm64_linux:   "222a29ea24302f4d499dee3cd85b184288986b3812da5fb8b1b0e64f51e80472"
+    sha256 cellar: :any,                 x86_64_linux:  "68b0de3c95323951d6d79d8283c4716c030cd5f7b5d8766e4f99078fea66d34b"
   end
 
   depends_on "rust" => :build
@@ -48,20 +48,24 @@ class TerminalUse < Formula
     assert_match version.to_s, shell_output("#{bin}/tu --version")
 
     ENV["XDG_RUNTIME_DIR"] = testpath.to_s
-    daemon_pid = spawn bin/"tu", "daemon", "start", [:out, :err] => (testpath/"daemon.log").to_s
-    100.times do
-      break if (testpath/"tu.sock").exist?
+    socket = testpath/"tu.sock"
+    with_test_process bin/"tu", "daemon", "start", [:out, :err] => (testpath/"daemon.log").to_s do |pid|
+      100.times do
+        break if socket.exist?
 
-      sleep 0.1
-    end
-    assert_path_exists testpath/"tu.sock"
-    system bin/"tu", "run", "--name", "homebrew", "--", "/bin/sh", "-c", "printf homebrew-terminal-fixture"
-    system bin/"tu", "wait", "--name", "homebrew", "--text", "homebrew-terminal-fixture"
-    assert_match "homebrew-terminal-fixture", shell_output("#{bin}/tu screenshot --name homebrew")
-  ensure
-    if daemon_pid
-      system bin/"tu", "daemon", "stop"
-      Process.wait(daemon_pid)
+        sleep 0.1
+      end
+      assert_path_exists socket
+      system bin/"tu", "run", "--name", "homebrew", "--", "/bin/sh", "-c", "printf homebrew-terminal-fixture"
+      system bin/"tu", "wait", "--name", "homebrew", "--text", "homebrew-terminal-fixture"
+      assert_match "homebrew-terminal-fixture", shell_output("#{bin}/tu screenshot --name homebrew")
+
+      # `tu daemon stop` waits for the PID to disappear, so reap the daemon concurrently.
+      waiter = Process.detach(pid)
+      assert_match "Daemon stopped.", shell_output("#{bin}/tu daemon stop")
+      assert waiter.join(5), "Daemon did not exit after shutdown"
+      assert_predicate waiter.value, :success?
+      refute_path_exists socket
     end
   end
 end
