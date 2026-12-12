@@ -1,9 +1,9 @@
 class Xerj < Formula
   desc "Local search engine and MCP server for code and documents"
   homepage "https://xerj.org/"
-  url "https://github.com/xerj-org/xerj/archive/refs/tags/v1.0.0-rc.105.tar.gz"
-  version "1.0.0-rc.105"
-  sha256 "2e8c5ca54adcc8a9369b1c657a5f490c125aa76b122fb09ccb8436fe69b4999f"
+  url "https://github.com/xerj-org/xerj/archive/refs/tags/v1.0.0-rc.106.tar.gz"
+  version "1.0.0-rc.106"
+  sha256 "550b088b95760b00be94f2621c0c0c12c6984f9054490f2aa327133945511763"
   license "Apache-2.0"
   head "https://github.com/xerj-org/xerj.git", branch: "main"
 
