@@ -1,8 +1,8 @@
 class Ponytail < Formula
   desc "YAGNI and minimal-implementation plugin for AI coding agents"
   homepage "https://github.com/DietrichGebert/ponytail"
-  url "https://github.com/DietrichGebert/ponytail/archive/refs/tags/v5.3.3.tar.gz"
-  sha256 "a1409db9ef8ba2556aed6aa3766c381cd633c9f2f9d1c4515fec44df5bb446a3"
+  url "https://github.com/DietrichGebert/ponytail/archive/refs/tags/v5.4.0.tar.gz"
+  sha256 "d3652e668653f9afe4ef7659fb392629c2863a8ead9efe69d77eaaadb4952c20"
   license "MIT"
 
   bottle do
