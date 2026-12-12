@@ -1,18 +1,18 @@
 class Sub2api < Formula
   desc "AI subscription API gateway with an embedded management frontend"
   homepage "https://github.com/Wei-Shaw/sub2api"
-  url "https://github.com/Wei-Shaw/sub2api/archive/refs/tags/v0.2.28.tar.gz"
-  sha256 "5dbf3595edd0b3c3792231e4cdb9b4c76bf528c012314cfa2966f901ccd1a9e7"
+  url "https://github.com/Wei-Shaw/sub2api/archive/refs/tags/v0.2.29.tar.gz"
+  sha256 "c2cc164047c51848bfa2c0dd6733f4e2a73b8ce26d82b3cf20d5d393d72fa055"
   license "LGPL-3.0-or-later"
   head "https://github.com/Wei-Shaw/sub2api.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "07c9270c0d9aee2a310e28dcbaf68837dafaaaf61b732c98feb51a9fd7091b0e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "22eef6b265d39c391e480c5792c85eb8c4252a112da89ee76386f8af97047590"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "22eef6b265d39c391e480c5792c85eb8c4252a112da89ee76386f8af97047590"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "ea5f38f90b9d488eb0313f35693bc84a08a9d93697817f0c6fc97a8251da2dc3"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "4c228d699bb3eb4840b3d43d0d6dd79fff018aad65ac865f16d77dd0742f6837"
+    manifest_sha256 "c867765ac85ee6afeafbb81440e64d2c630a8d5e234073255b6a5ee511ba9b2b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "5700555f288abf2a7f73e19cd6f31f57bb94bb2f38bd35da42bf565e9c5e716b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "5700555f288abf2a7f73e19cd6f31f57bb94bb2f38bd35da42bf565e9c5e716b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "a321e0bc9bd9dd45b614a2fd82d8102eea96ab55750e42e731b10a606a5e63d6"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "75ea1f283eaa224378923250becb58c052098317dd886ca45918bf9a611e0191"
   end
 
   depends_on "go" => :build
