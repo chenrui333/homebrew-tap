@@ -1238,6 +1238,7 @@ brew install --cask <tool>
 
 - `accomplish`
 - `agent-sessions`
+- `atlassian-cli`
 - `cc-hdrm`
 - `claude-control`
 - `cleanboard`
