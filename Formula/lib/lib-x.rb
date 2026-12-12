@@ -7,8 +7,8 @@ class LibX < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, all: "f99528ccd0f1c6500e9abd0e7ffb8459a07d85b50855e06e35235c8367745dec"
+    manifest_sha256 "675d97da3dc8878ebf97ea98a4a8cbe180007af4ec108a1a394b902100951c43"
+    sha256 cellar: :any_skip_relocation, all: "55ce11ad21a82fdd8f098391ceb4e014a50e7e81ed0f900f58ce90e7dec41f98"
   end
 
   deny_network_access!
