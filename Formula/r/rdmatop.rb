@@ -9,8 +9,9 @@ class Rdmatop < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any, arm64_linux:  "2baf5f0863820774a0821c1354233015f1abc50ec51042d7f7d3060c63388d79"
-    sha256 cellar: :any, x86_64_linux: "7c19cb1db0bdbc5ff2cd1424882dd06913453a49c952a0dc0a464ca335137ea3"
+    manifest_sha256 "12146227e339037c784ae2acfb34474a66c969b05811be8406388714f4943f67"
+    sha256 cellar: :any, arm64_linux:  "3d1513a2a0f167f337ffe1b322af2d87eda30dfcdf798441a4c673708e4d7620"
+    sha256 cellar: :any, x86_64_linux: "c6821587d19b205d580afd3e55b5996348398fb1d54b534aa006e706d8c12ffc"
   end
 
   depends_on "rust" => :build
