@@ -9,10 +9,11 @@ class EprofilerTui < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e8a8b74b959537d219bb3d50ae4195905b9f75f9496298b7eb7825161f96cf55"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "9a6865867447bd92d8061d70384a6c9c6620bf4efa675a3fc2cfa9865c51e73b"
-    sha256 cellar: :any,                 arm64_linux:   "eac450133da40c13b01a9f7ba42ef70c6f9898ac3230c8a846fdd247050a235f"
-    sha256 cellar: :any,                 x86_64_linux:  "8766372d9e0307e1f0117322a1921eeec7c1cfb31994ab0e5745783126e42385"
+    manifest_sha256 "e60fe0ed014fbd3ab0be5b266a42936c97a8fc09188f7f2ed79592a0b0fd4895"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "68860884d150a22c66cd4455855333fe63222ef704f56703cda48d159a278332"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "926d4c0e9e04df1b9b7fa6366ac31b9b510aed00fac4d6a44996ad64207b5259"
+    sha256 cellar: :any,                 arm64_linux:   "d3a3325bf2d0bebe9def9ce11798064563879e38a33b3c69d58ca2fa48a0585a"
+    sha256 cellar: :any,                 x86_64_linux:  "249e0a52ab5260591d568cd8e2c6e3799a6dd83e62bd803731824a60775415fb"
   end
 
   depends_on "cmake" => :build
