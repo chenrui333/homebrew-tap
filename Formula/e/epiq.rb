@@ -1,14 +1,14 @@
 class Epiq < Formula
   desc "Distributed terminal-native issue tracker backed by Git"
   homepage "https://github.com/ljtn/epiq"
-  url "https://registry.npmjs.org/epiq/-/epiq-1.19.1.tgz"
-  sha256 "736a1d2b5864342fec89e00a8b77802230f4d67cc0261468e569a95c9c5a107f"
+  url "https://registry.npmjs.org/epiq/-/epiq-1.19.3.tgz"
+  sha256 "818c30b665c1164979fa9220c3669c7b050cb8bcbd0cff14f18e15fbd1b811c7"
   license "MIT"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "dc3146b4091dadb327e02aa9be741b69119ec5a12f76914aea810ce733f34c81"
-    sha256 cellar: :any_skip_relocation, all: "e8a5aefa70c92d3a51183d5e676239bb3a9a61840e72632cd3c933facad45050"
+    manifest_sha256 "3d2753337a187deb5bd4e670cc4f6d6f2e348affb253beac66ba06b682587bd5"
+    sha256 cellar: :any_skip_relocation, all: "660b8df53bde10a6d33c8eb7fa0f308e3756831cd270c95f8aea5bd26f6bf5ef"
   end
 
   depends_on "node"
