@@ -8,10 +8,11 @@ class TuiTest < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f34aeb89134e217b165d28fd11a4c5f2ec93b02896b1ea59f164bbf976533d8f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "5bac4d005d28a5daca8fc3d5f6ff40366b875dcf3b736deaaba9cf655461a544"
-    sha256 cellar: :any,                 arm64_linux:   "95d1e5b0478d881633b9859c8a9e97867094a721e7af964f87f90d802bdb8edf"
-    sha256 cellar: :any,                 x86_64_linux:  "25fbd1c2c2d42291d47c14c94e493d61d03217232c928a69f79f2a0aee9a7929"
+    manifest_sha256 "9da84a5920614bfe917f492801d5f2c5923176910e80ce7909311944222b8d65"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "1c14ea3e1b78f12c30f8bb88f2eeb9a0586726b1540e6d2751b9f921f5a8cf61"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2e38ef8bda7ea45b6465b6a1a78d10bfd9efbe87f6510058ef868d75dcb4acda"
+    sha256 cellar: :any,                 arm64_linux:   "5d8d15f1387aecac671ea245ddf095028a8db5ac5e1e5cc87f4e3da716136aa9"
+    sha256 cellar: :any,                 x86_64_linux:  "2fb035ad9b79d234bd453d54e874daef5116356fb1396c57d02c72ff31a730a7"
   end
 
   depends_on "rust" => :build
