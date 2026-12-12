@@ -1,6 +1,6 @@
 class Heyagent < Formula
   desc "Claude Code notifications"
-  homepage "https://github.com/gergomiklos/heyagent"
+  homepage "https://www.npmjs.com/package/heyagent"
   url "https://registry.npmjs.org/heyagent/-/heyagent-2.0.0.tgz"
   sha256 "5bf3f3db28e218a835ee6b22bd22ab2b118f36324a40a4d5839c3dd7cd2b9e79"
   license "MIT"
