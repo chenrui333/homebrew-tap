@@ -1,17 +1,18 @@
 class MqttCli < Formula
   desc "CLI for connecting various MQTT clients supporting MQTT 5.0 and 3.1.1"
   homepage "https://hivemq.github.io/mqtt-cli/"
-  url "https://github.com/hivemq/mqtt-cli/archive/refs/tags/v4.57.0.tar.gz"
-  sha256 "01ba2422f9682d1410ed6a2d134943cf5342a25d5e1a10d13604609d5c829b98"
+  url "https://github.com/hivemq/mqtt-cli/archive/refs/tags/v4.58.0.tar.gz"
+  sha256 "f338663b6e1826b34e8075989891b055414df7aae867f2fd4ec24fd55817bd4a"
   license "Apache-2.0"
   head "https://github.com/hivemq/mqtt-cli.git", branch: "master"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "60e798d6c8527b21c39ee89c56037f622ef22c7ce23fb38ad1536a02858f6010"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "60e798d6c8527b21c39ee89c56037f622ef22c7ce23fb38ad1536a02858f6010"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "19842bea5910e5f51ee13e6694e1be316f68584767eb6af53f564e7bc1dcd337"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "19842bea5910e5f51ee13e6694e1be316f68584767eb6af53f564e7bc1dcd337"
+    manifest_sha256 "1439dcc4ad658e31049188b634e1716fe2186892fc119e1d085a2bc6160e4d87"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "37164405fa0c09fbe56c19f749ed156b47372361e63368e76c46fa7fb17c0c89"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "37164405fa0c09fbe56c19f749ed156b47372361e63368e76c46fa7fb17c0c89"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "9cf89fd942a8e110d79524073ce0468e03a1666d7bfe6830889d6e3775505986"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "6a2d4c370abd4c40a78a11a0e0b740ff4e36401376b0ae840c626c9870d9a37e"
   end
 
   depends_on "openjdk@25"
