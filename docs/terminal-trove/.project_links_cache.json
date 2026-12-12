@@ -972,5 +972,11 @@
   "https://terminaltrove.com/tinhorn/": "https://github.com/puradox/tinhorn",
   "https://terminaltrove.com/lean-tui/": "https://codeberg.org/wvhulle/lean-tui",
   "https://terminaltrove.com/stax/": "https://github.com/cesarferreira/stax",
-  "https://terminaltrove.com/texo/": "https://github.com/hexaquarks/texo"
+  "https://terminaltrove.com/texo/": "https://github.com/hexaquarks/texo",
+  "https://terminaltrove.com/runyte/": "https://github.com/runyte/runyte",
+  "https://terminaltrove.com/cfait/": "https://codeberg.org/trougnouf/cfait",
+  "https://terminaltrove.com/terrahour/": "https://github.com/ACoci86/terrahour",
+  "https://terminaltrove.com/hostkeep/": "https://github.com/volodymyr-malishevskyi/hostkeep",
+  "https://terminaltrove.com/gitframe/": "https://github.com/hiroaqii/gitframe",
+  "https://terminaltrove.com/bore/": "https://github.com/ekzhang/bore"
 }
