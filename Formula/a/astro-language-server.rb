@@ -7,10 +7,8 @@ class AstroLanguageServer < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "8376433d5e235a20f11b6efc8714e87f75788bb319196a4ae74fbc8ebbfbd01d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "8376433d5e235a20f11b6efc8714e87f75788bb319196a4ae74fbc8ebbfbd01d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "dab865c5ae3c6d1c6b494fcc8cc96e690e02e8f8471f016e13bddd341f16ad0e"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "8fb5dd0ee8d01b7dd6d047479642bd79d36d2f752ba895df3c5ebf9c7ce62d37"
+    manifest_sha256 "66ac6b58b696692d4a689cd828f4073050f90d00415789ba4895158ed481badc"
+    sha256 cellar: :any_skip_relocation, all: "88e45e8945f94aa389901943ab5b2b482a381ce42369e122be335f025fce989f"
   end
 
   depends_on "node"
