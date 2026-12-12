@@ -7,10 +7,11 @@ class Zigfetch < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256               arm64_tahoe:   "cc58b5972ddba97d1e1c9a3d5fad8d5a8315a1d6df5b4e7522665f20a3f9c74c"
-    sha256               arm64_sequoia: "efc0294f00d2c25456513853977b1db89e6341b0d861db4a848b6906345a233d"
-    sha256 cellar: :any, arm64_linux:   "c9cd751263f89c420f4433d7fda40b3a8759fc7409a6adbd4d9f84f2fd82f668"
-    sha256 cellar: :any, x86_64_linux:  "1eb7e52ee00a367de581ccd6740ad49c284db1fd1fa6c46b21270e33112e6e1c"
+    manifest_sha256 "016ac0a4e05f8562b495a22c76a6f07ac95928538e958495525a3f8c4de8056f"
+    sha256               arm64_tahoe:   "8d2fbc8381059515bfab012c0fdc2239d2a39e98b513f13b108c6304d4cd9b48"
+    sha256               arm64_sequoia: "ae4d4d1393eb3cb3ee927355e60e04c08edce0bd6066e5cf7a1dc1b9b51345cc"
+    sha256 cellar: :any, arm64_linux:   "f91f5c3a3c97df1034c24dc379f188d961dee9147b6e65ef3aa2ceb902243845"
+    sha256 cellar: :any, x86_64_linux:  "c1247c652b79882dc1392f095283c09a4cd96644890faba5ee686ac59f0ad805"
   end
 
   depends_on "pkgconf" => :build
