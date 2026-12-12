@@ -1,18 +1,18 @@
 class CpaUsageKeeper < Formula
   desc "CliProxyAPI usage tracker with SQLite storage and a web dashboard"
   homepage "https://github.com/Willxup/cpa-usage-keeper"
-  url "https://github.com/Willxup/cpa-usage-keeper/archive/refs/tags/v2.2.1.tar.gz"
-  sha256 "1aebaff31f9668feb6f80569df4fd86a4c73d1ad9b3cf1ab1551814b92e2dd6f"
+  url "https://github.com/Willxup/cpa-usage-keeper/archive/refs/tags/v2.2.2.tar.gz"
+  sha256 "ee6989a76ead90da233576af6dadbc4753a57d2f7c8acba9ee42836039614ca9"
   license "MIT"
   head "https://github.com/Willxup/cpa-usage-keeper.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "53699ba82c60b4d5294c5319645d468d06b34a8d2b730963388a0312d241a2ab"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "892ae6151184b8f40c36c97d4bc2b6d1dd88d707a4b097e2c673af66026d9d3c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a83e42e090a485f4c14dbc75e24c6d86258234fc09b6a2551e76218c5efd3835"
-    sha256 cellar: :any,                 arm64_linux:   "bedb30521e7047f789cbd4b3dd41fc535f5fd9a2b2f072ea801390283d5a7063"
-    sha256 cellar: :any,                 x86_64_linux:  "300c2c8e8ead8ee3ca24dcf082efd346c60161d0002ba0378fa908a0e3eca2db"
+    manifest_sha256 "20e0baf0515f13c1e61b0d4108af1c8d96743d90f2c5f72f3e1402130856d5c7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "4bd850cbbb87270798924b72362525da7b00c63536eca7bba2b35aca1c601a08"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "233410acd572916c2b8924076cf910c521d8650a3d8b5f3d0875713560310e6b"
+    sha256 cellar: :any,                 arm64_linux:   "25ccf152721520b589c61666922cbbf9ee0940067a9bc4ede78a673aa0e285ec"
+    sha256 cellar: :any,                 x86_64_linux:  "751801506e530fde23ca5a07c060cd683db3c72a11045dc923d6ec45eddf1e62"
   end
 
   depends_on "go" => :build
