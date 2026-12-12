@@ -7,7 +7,8 @@ class Ponytail < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, all: "8b68f9e517aaedb54bcf1fb0b97e5d7a7880fde5e2e8fcccc04c7e685bdf8721"
+    manifest_sha256 "4bed05219803be122f467bcd433f6d01d99923e0f8523e7d9a161211b172481d"
+    sha256 cellar: :any_skip_relocation, all: "cde822c1b968f0712a8ee53359ad979cec1d9d99ca39764e03255ffd4a470e17"
   end
 
   depends_on "node"
