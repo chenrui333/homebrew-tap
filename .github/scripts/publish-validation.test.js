@@ -249,7 +249,7 @@ function publicationFixture(overrides, options, execute) {
           EXPECTED_HEAD: details.expected_head || data.pr.head.sha,
           HEAD_BRANCH: details.head_branch || data.pr.head.ref,
           HEAD_REPO: details.head_repo || data.pr.head.repo?.full_name || "",
-          EVENT_HEAD_SHA: options.eventHeadSha ?? data.pr.head.sha,
+          REVIEWED_SHA: options.eventName === "workflow_dispatch" ? options.reviewedSha ?? "" : options.eventHeadSha ?? data.pr.head.sha,
           QUALIFIED_RUN_ID: details.qualified_run_id || "",
           QUALIFIED_RUN_ATTEMPT: details.qualified_run_attempt || "",
           PUBLISHED_HEAD: outputs["pr-upload"]?.published_head_sha || "",
@@ -979,7 +979,7 @@ const forkRun = (overrides = {}) => sourceRun({run_attempt: 2, head_repository: 
 
 for (const [name, options] of [
   ["a pr-pull label event", {}],
-  ["a manual dispatch", {eventName: "workflow_dispatch", eventHeadSha: ""}],
+  ["a manual dispatch", {eventName: "workflow_dispatch", reviewedSha: headSha}],
 ]) {
   test(`${name} publishes a fork PR head qualified by its completed successful fork run`, () => {
     const result = publish(forkPr(), {sourceRuns: [forkRun()], ...options})
@@ -1018,6 +1018,12 @@ for (const [name, pr, options] of [
   ["a fork run for a same-repository PR", bottlePr, {sourceRuns: [forkRun()]}],
   ["a failed fork run", forkPr(), {sourceRuns: [forkRun({conclusion: "failure"})]}],
   ["a fork head pushed after the pr-pull label event", forkPr(), {sourceRuns: [forkRun()], eventHeadSha: sourceSha}],
+  ["an unpinned fork dispatch", forkPr(), {sourceRuns: [forkRun()], eventName: "workflow_dispatch"}],
+  ["a stale fork dispatch", forkPr(), {sourceRuns: [forkRun()], eventName: "workflow_dispatch", reviewedSha: sourceSha}],
+  ["fork-authored bottle metadata without trusted publication evidence", forkPr(), {
+    commits: {[headSha]: bottleCommit(sourceSha), [sourceSha]: sourceCommit},
+    runs: [testedRun({head_repository: {full_name: forkRepo}})], sourceRuns: [],
+  }],
 ]) {
   test(`${name} cannot qualify publication`, () => {
     assertNotPublished(publish(pr, options))

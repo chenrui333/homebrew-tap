@@ -13,6 +13,9 @@ on:
         description: Open formula PR number to publish or reconcile
         required: true
         type: number
+      reviewed_sha:
+        description: Exact reviewed commit SHA (required for fork PRs)
+        type: string
       repair:
         description: Tolerate bottles an earlier failed attempt already uploaded (turn off for a head's first publication)
         type: boolean
@@ -53,7 +56,7 @@ jobs:
         if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'pr-pull'
         env:
           GH_TOKEN: ${{ secrets.HOMEBREW_GITHUB_API_TOKEN }}
-          EVENT_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          REVIEWED_SHA: ${{ github.event.pull_request.head.sha || inputs.reviewed_sha }}
         run: |
           set -euo pipefail
           # A bare `jq -e` guard exits without output; name the guard that rejected the publication.
@@ -80,7 +83,7 @@ jobs:
                 -z "$head_repo" || "$head_branch" == "main" ||
                 -z "$head_branch" || -z "$expected_head" || "$author_type" == "Bot" ]]; then
             echo "state=$state draft=$draft base=$base_branch head_repo=$head_repo branch=$head_branch"
-            reject "PR must be an open, non-draft, same-repository PR targeting main"
+            reject "PR must be an open, non-draft PR from a non-main branch targeting main"
           fi
 
           if [[ "$state" != "open" ]]; then
@@ -118,10 +121,8 @@ jobs:
           if [[ "$head_repo" != "$GITHUB_REPOSITORY" ]]; then
             [[ "$(jq -r '.maintainer_can_modify' <<< "$pr_data")" == true ]] ||
               reject "Fork PR branch $head_repo:$head_branch does not allow maintainer edits, so its bottle commit cannot be pushed."
-            # A queued label event must publish the head the maintainer labeled, never a later fork push.
-            if [[ "$GITHUB_EVENT_NAME" == pull_request_target && "${EVENT_HEAD_SHA:-}" != "$expected_head" ]]; then
-              reject "Fork PR head moved from ${EVENT_HEAD_SHA:-an unknown head} to $expected_head after pr-pull was added; review it, then dispatch publish.yml."
-            fi
+            [[ "${REVIEWED_SHA:-}" == "$expected_head" ]] ||
+              reject "Fork publication requires the exact reviewed head. Review the current commit and dispatch with reviewed_sha."
           fi
 
           {
@@ -156,7 +157,8 @@ jobs:
           # A previous attempt can push bottle commits and then fail before recording the status. Recover only an
           # exact chain of BrewTestBot bottle commits on top of a source head that passed tests on this PR branch.
           recovered_bottle_commit=false
-          if [[ "$published_status" != true && -z "$legacy_marker_author" ]]; then
+          # Fork authors control commit metadata; it cannot prove a trusted upload.
+          if [[ "$head_repo" == "$GITHUB_REPOSITORY" && "$published_status" != true && -z "$legacy_marker_author" ]]; then
             candidate="$expected_head"
             bottle_commits=0
             reached_source_head=false
@@ -178,8 +180,8 @@ jobs:
 
             if [[ "$reached_source_head" == true ]] && (( bottle_commits > 0 )); then
               source_tested="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/tests.yml/runs?head_sha=$candidate&event=pull_request&status=success" | \
-                jq -r --arg sha "$candidate" --arg head_repo "$head_repo" --arg branch "$head_branch" '
-                  [.workflow_runs[] | select(.head_sha == $sha and .head_repository.full_name == $head_repo and .head_branch == $branch)] |
+                jq -r --arg sha "$candidate" --arg repo "$GITHUB_REPOSITORY" --arg branch "$head_branch" '
+                  [.workflow_runs[] | select(.head_sha == $sha and .head_repository.full_name == $repo and .head_branch == $branch)] |
                   length > 0')"
               if [[ "$source_tested" == true ]]; then
                 echo "::warning::PR head $expected_head is $bottle_commits BrewTestBot bottle commit(s) on tested source head $candidate without a published-bottle status; reconciling."
