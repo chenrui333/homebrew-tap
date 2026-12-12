@@ -8,8 +8,8 @@ class PiAcp < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "5fefdb2409eaaf4664fc16688f956a9deeba3b3b4e19a1290c4ccfe5f3a7b3d9"
-    sha256 cellar: :any_skip_relocation, all: "2ec60fc981ca0311bfc9f2834313d085fbb4ab271bd663055f34c1d60a0dbf12"
+    manifest_sha256 "945f8d8839e5564324eff802e541b49ae65dcff673d4da04398b50b7b73030b7"
+    sha256 cellar: :any_skip_relocation, all: "3cf10e890d5b24e55aabdd67f7fd85db354222bf8da4518009ea3d510fa13875"
   end
 
   depends_on "node"
