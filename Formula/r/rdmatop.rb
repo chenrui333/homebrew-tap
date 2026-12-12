@@ -2,15 +2,16 @@ class Rdmatop < Formula
   desc "Real-time terminal monitor for RDMA network interfaces"
   homepage "https://github.com/uccl-project/rdmatop"
   # The published Cargo source package includes the release's lockfile.
-  url "https://static.crates.io/crates/rdmatop/rdmatop-0.1.33.crate"
-  sha256 "7cbc1dfe0071ee05b84cf78815d0060c6e75f6a6b09f6e109d6d392ce6e9c0e0"
+  url "https://static.crates.io/crates/rdmatop/rdmatop-0.1.34.crate"
+  sha256 "0055c8d50a3e1a058eb08aab61f03417612747336112c5ac558e8a64103cb117"
   license "Apache-2.0"
   head "https://github.com/uccl-project/rdmatop.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any, arm64_linux:  "2baf5f0863820774a0821c1354233015f1abc50ec51042d7f7d3060c63388d79"
-    sha256 cellar: :any, x86_64_linux: "7c19cb1db0bdbc5ff2cd1424882dd06913453a49c952a0dc0a464ca335137ea3"
+    manifest_sha256 "12146227e339037c784ae2acfb34474a66c969b05811be8406388714f4943f67"
+    sha256 cellar: :any, arm64_linux:  "3d1513a2a0f167f337ffe1b322af2d87eda30dfcdf798441a4c673708e4d7620"
+    sha256 cellar: :any, x86_64_linux: "c6821587d19b205d580afd3e55b5996348398fb1d54b534aa006e706d8c12ffc"
   end
 
   depends_on "rust" => :build
