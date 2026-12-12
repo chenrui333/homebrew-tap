@@ -1,17 +1,18 @@
 class Lazyworktree < Formula
   desc "TUI for managing Git worktrees"
   homepage "https://github.com/chmouel/lazyworktree"
-  url "https://github.com/chmouel/lazyworktree/archive/refs/tags/v1.52.0.tar.gz"
-  sha256 "7b07fabb14605e5e75428fc30c9b61e85def9149fd745134d7b1c3c9fe94d91b"
+  url "https://github.com/chmouel/lazyworktree/archive/refs/tags/v1.53.0.tar.gz"
+  sha256 "c6c0bb0b0fef627bb93bdd5726a4f835f3f60bf032da693075cc26130b61e34d"
   license "Apache-2.0"
   head "https://github.com/chmouel/lazyworktree.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "4b1c736cb4b708b4abfccba6f98975f97944d6099f8119c1482925c74b46e713"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "4b1c736cb4b708b4abfccba6f98975f97944d6099f8119c1482925c74b46e713"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "1d5837e64ece39a343694f314b0ed9737eb6ce116d1302988579ea208a73d436"
-    sha256 cellar: :any,                 x86_64_linux:  "53eed137a790ee167e7aa1a938824b3e47868c802529f17e4527ef55755dedcf"
+    manifest_sha256 "3b544411f21834e424d2717f190c2f104833ec2cd575931e4a2e8ed558936d30"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d12df98237ba545ab6996af713b1ce3ea92d53d8a4ea6c5d838611f2c8db3cee"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "d12df98237ba545ab6996af713b1ce3ea92d53d8a4ea6c5d838611f2c8db3cee"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "85f1653bf3cf924c995fffb01f1f975f40900fc04967d6811b197846152d2049"
+    sha256 cellar: :any,                 x86_64_linux:  "369d2c133d1f312f78acec4eb3d212266b0d53765253f774f56cb33d4049436f"
   end
 
   depends_on "go" => :build
