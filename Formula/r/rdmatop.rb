@@ -2,8 +2,8 @@ class Rdmatop < Formula
   desc "Real-time terminal monitor for RDMA network interfaces"
   homepage "https://github.com/uccl-project/rdmatop"
   # The published Cargo source package includes the release's lockfile.
-  url "https://static.crates.io/crates/rdmatop/rdmatop-0.1.33.crate"
-  sha256 "7cbc1dfe0071ee05b84cf78815d0060c6e75f6a6b09f6e109d6d392ce6e9c0e0"
+  url "https://static.crates.io/crates/rdmatop/rdmatop-0.1.34.crate"
+  sha256 "0055c8d50a3e1a058eb08aab61f03417612747336112c5ac558e8a64103cb117"
   license "Apache-2.0"
   head "https://github.com/uccl-project/rdmatop.git", branch: "main"
 
