@@ -9,11 +9,11 @@ class Meteor < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "fe88d84c10af2bb8ff381ef9a5cd502ed27fbf44fd0f895ea966d3ddcc26a73b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "fe88d84c10af2bb8ff381ef9a5cd502ed27fbf44fd0f895ea966d3ddcc26a73b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "9cced4504d3d734d3c4ae629c9c5cf73cdcf038a72f13b4d4560931185f70347"
-    sha256 cellar: :any,                 x86_64_linux:  "8a75953d3bdfaf1bdc849d4802858369b070fd078add82d254239ff593dfb34b"
+    manifest_sha256 "6eba1d580366699cc09b0308b4e458371f97aaf59d4e0e00605d79672e2a9e78"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "87ada842f33d3b1d30ae7a065bf0c0e6a994a0124ce947c094ea99a81e4e5d58"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "87ada842f33d3b1d30ae7a065bf0c0e6a994a0124ce947c094ea99a81e4e5d58"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "fd0c75e06c2aba37af707342158f024981ce2e3ff0a913b48f606087f8083425"
+    sha256 cellar: :any,                 x86_64_linux:  "0ecea75284acd20ace18507ee72230c62228411f195e5c83af2fb5c061c2e1ca"
   end
 
   depends_on "go" => :build
