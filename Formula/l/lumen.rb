@@ -6,6 +6,15 @@ class Lumen < Formula
   license "MIT"
   head "https://github.com/jnsahaj/lumen.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "9a4cd6cef4b602213c123c01a6257936e9cc4ab75b8d4c4c1c6b0f8d35ec8c00"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "da08dbe49900eed9c4f00becbe52ab76ef884a0eea1a353ba3081ca589a2284b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "165386b043b6d9f2297c3be80aa9442055e7a62f8d3c4ed192426160fabfc91e"
+    sha256 cellar: :any,                 arm64_linux:   "b62883673fe237cd9bf7da9b00bf4c37799681b4a11887eb708972c9e937fcf6"
+    sha256 cellar: :any,                 x86_64_linux:  "495f347628f08eabfac51b75b1d9cd8e7f6752612b9f7ea2e8dc3a9b9f87b7b5"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "libgit2"
