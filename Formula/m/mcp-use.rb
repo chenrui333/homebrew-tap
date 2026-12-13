@@ -1,17 +1,17 @@
 class McpUse < Formula
   desc "CLI for mcp-use"
   homepage "https://mcp-use.com/"
-  url "https://registry.npmjs.org/@mcp-use/cli/-/cli-5.6.2.tgz"
-  sha256 "c47f4478259d11a5d1aeb848d8407c37171c104d367c9ce11ad0f0a045ad06d2"
+  url "https://registry.npmjs.org/@mcp-use/cli/-/cli-5.6.3.tgz"
+  sha256 "681b58193e15fb86e863e8c27cf6c444370728fae8dfb55bdceaf35d3c69bca6"
   license "MIT"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "78fe513488c391e84d3017e2d3544bcd38bcaaca33e3e305c1c96e722b61610f"
-    sha256 cellar: :any,                 arm64_tahoe:   "5ce6a1038e7ded3a22296651b4bb9deadec1ee5bbb946eb677d3426841745bed"
-    sha256 cellar: :any,                 arm64_sequoia: "5ce6a1038e7ded3a22296651b4bb9deadec1ee5bbb946eb677d3426841745bed"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "c6ed146b6dd87328e316dfe3100dccdefa71efe799d3839165ee9a99b12343f1"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "d4d0553b539a3ad7badcd3012cb0d5d0dc709facc166ee72fe657e49c0dc51e2"
+    manifest_sha256 "9a32235d9270e0cc323ebc832412a8a4a120b7d457286029cc1d0ec20b9617b3"
+    sha256 cellar: :any,                 arm64_tahoe:   "04ac228f4b70d219a7b744380016d9b54e42989905d9e8afc89562b35243d915"
+    sha256 cellar: :any,                 arm64_sequoia: "04ac228f4b70d219a7b744380016d9b54e42989905d9e8afc89562b35243d915"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "ce3b83eacd957f254f7c5d74ca0cbc9545b7352c8485f02a700ce6e74acb7758"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "7e954c992137db9ab11b24519da367453f73cacdbfa7ca2f6cbef9ac7bfa90e6"
   end
 
   depends_on "node"
