@@ -1,8 +1,8 @@
 class Justray < Formula
   desc "Terminal VPN client"
   homepage "https://github.com/luynrs/justray"
-  url "https://github.com/luynrs/justray/archive/refs/tags/v1.9.6.tar.gz"
-  sha256 "6bf7819fb04ebe2ba50500076d63522c055d9b72fdb77873aeb6445746528626"
+  url "https://github.com/luynrs/justray/archive/refs/tags/v1.9.7.tar.gz"
+  sha256 "03047ce6338e0a4f332e0e870e040be9828f7241cdb63627ee75bf94af15ab73"
   license "GPL-3.0-only"
   head "https://github.com/luynrs/justray.git", branch: "main"
 
@@ -25,7 +25,7 @@ class Justray < Formula
   end
 
   def install
-    ldflags = "-X github.com/luynrs/justray/internal/version.Version=#{version}"
+    ldflags = "-X github.com/luynrs/justray/internal/version.Current=#{version}"
     tags = "with_quic,with_utls,with_gvisor,with_grpc,with_xhttp"
     %w[justray justrayd].each do |name|
       system "go", "build", *std_go_args(output: bin/name, ldflags:), "-tags=#{tags}", "./cmd/#{name}"
