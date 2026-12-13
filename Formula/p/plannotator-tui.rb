@@ -1,8 +1,8 @@
 class PlannotatorTui < Formula
   desc "Annotate Markdown in the terminal and send feedback to coding agents"
   homepage "https://github.com/plannotator/plannotator-tui"
-  url "https://github.com/plannotator/plannotator-tui/archive/refs/tags/v0.21.1.tar.gz"
-  sha256 "3771f04e5598e2fba69fa14eb04e85709304d1f64d6f61998bba09320da2bd53"
+  url "https://github.com/plannotator/plannotator-tui/archive/refs/tags/v0.23.0.tar.gz"
+  sha256 "37d84f0e0aff1d1e9161353a83cffb6a8787f8ac6135a9bbbe7f3ae3b3cf44fc"
   license "MIT"
   head "https://github.com/plannotator/plannotator-tui.git", branch: "main"
 
