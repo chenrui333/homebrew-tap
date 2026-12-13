@@ -1,8 +1,8 @@
 class CreateMcpUseApp < Formula
   desc "Project scaffolding tool for mcp-use applications"
   homepage "https://github.com/mcp-use/mcp-use"
-  url "https://registry.npmjs.org/create-mcp-use-app/-/create-mcp-use-app-2.1.2.tgz"
-  sha256 "3ea348a59eb715f5b75986297333f0805350588f5c50f7cd656224d8f40a0295"
+  url "https://registry.npmjs.org/create-mcp-use-app/-/create-mcp-use-app-2.2.0.tgz"
+  sha256 "ae10c11688fb3dbeca66f026154739c67aa6e7cc16e54e9f6b8f5e21e26cf44d"
   license "MIT"
 
   bottle do
