@@ -7,7 +7,8 @@ class CreateMcpUseApp < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, all: "5fda2770844602eced536569a851972f19c9f1e9ee517ecd1cb6d9a6b0b65a78"
+    manifest_sha256 "abdd6c314ad8322c09477d6e7f2ff2e1e8239348db21834f9097461ffe0cb00b"
+    sha256 cellar: :any_skip_relocation, all: "ec99c5f83fa638838a27a5daa2308ce38017f6c9a7e35bbbac01de97086acb0d"
   end
 
   depends_on "node"
