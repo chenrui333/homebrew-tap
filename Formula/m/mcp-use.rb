@@ -1,8 +1,8 @@
 class McpUse < Formula
   desc "CLI for mcp-use"
   homepage "https://mcp-use.com/"
-  url "https://registry.npmjs.org/@mcp-use/cli/-/cli-5.6.2.tgz"
-  sha256 "c47f4478259d11a5d1aeb848d8407c37171c104d367c9ce11ad0f0a045ad06d2"
+  url "https://registry.npmjs.org/@mcp-use/cli/-/cli-5.6.3.tgz"
+  sha256 "681b58193e15fb86e863e8c27cf6c444370728fae8dfb55bdceaf35d3c69bca6"
   license "MIT"
 
   bottle do
