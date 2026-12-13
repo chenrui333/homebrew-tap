@@ -18,24 +18,17 @@ class Openwiki < Formula
   depends_on "pnpm@11" => :build
   depends_on "node"
 
-  deny_network_access!
-
-  def fetch
-    ENV.prepend_path "PATH", formula_opt_bin("pnpm@11")
-    # Nested pnpm commands must reuse the verified package manager and dependency store offline.
-    Pathname("pnpm-workspace.yaml").open("a") { |file| file.puts "\nstoreDir: ./pnpm-store" }
-    system "pnpm", "fetch", "--frozen-lockfile", "--ignore-scripts"
-    rm_r "node_modules" if (buildpath/"node_modules").exist?
-  end
+  # pnpm downloads locked build and production dependencies during installation.
+  allow_network_access! :build
 
   def install
     ENV.prepend_path "PATH", formula_opt_bin("pnpm@11")
     ENV["npm_config_build_from_source"] = "true"
     ENV["npm_config_nodedir"] = formula_opt_prefix("node")
-    system "pnpm", "install", "--offline", "--frozen-lockfile"
+    system "pnpm", "install", "--frozen-lockfile"
     system "pnpm", "run", "build"
     rm_r "node_modules"
-    system "pnpm", "install", "--prod", "--offline", "--frozen-lockfile"
+    system "pnpm", "install", "--prod", "--frozen-lockfile"
 
     libexec.install "dist", "integrations", "skills", "node_modules", "package.json"
     bin.install_symlink libexec/"dist/cli/cli.js" => "openwiki"
