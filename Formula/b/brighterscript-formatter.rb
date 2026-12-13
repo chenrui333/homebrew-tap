@@ -1,16 +1,17 @@
 class BrighterscriptFormatter < Formula
   desc "Code formatter for BrighterScript (and BrightScript)"
   homepage "https://github.com/rokucommunity/brighterscript-formatter"
-  url "https://registry.npmjs.org/brighterscript-formatter/-/brighterscript-formatter-1.8.4.tgz"
-  sha256 "fc5dc338d3ab0a8c991844594d9aa6a74dc8005de33b21147fc6c3c4fa854697"
+  url "https://registry.npmjs.org/brighterscript-formatter/-/brighterscript-formatter-1.8.5.tgz"
+  sha256 "a8759d32a811958ee16b57a836e3f477565b6de5e744dd52fcbff06f1323dd29"
   license "MIT"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "a9ea8fbbd83de0f343f5336d4f19cd9fe59097693213b19f1438ce3cdb936cd0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a9ea8fbbd83de0f343f5336d4f19cd9fe59097693213b19f1438ce3cdb936cd0"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "f31d163acbe90cc14b93c2063ed9a72ffdb9172b203ba15037c1b5ed043b4222"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "f31d163acbe90cc14b93c2063ed9a72ffdb9172b203ba15037c1b5ed043b4222"
+    manifest_sha256 "191115eb366ce4a286db60c767db391b4bec06bd5934d934e3b3890498e6ee86"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d4d1343acb2a43793a4104c6021e0a58aa3df6d1a6409ba872f4737aea557e64"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "d4d1343acb2a43793a4104c6021e0a58aa3df6d1a6409ba872f4737aea557e64"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "feadc9abe2b3bd8307a6164ad3ebe969a498fac1ae1ac5e721643daf9aac771f"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "feadc9abe2b3bd8307a6164ad3ebe969a498fac1ae1ac5e721643daf9aac771f"
   end
 
   depends_on "node"
