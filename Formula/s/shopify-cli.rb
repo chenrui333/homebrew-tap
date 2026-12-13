@@ -7,11 +7,11 @@ class ShopifyCli < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "c1239898a8d808afe712fe26c01c705b6594f024068ee28392e6cfaa0c4d3f83"
-    sha256 cellar: :any,                 arm64_tahoe:   "3ba14b0eb76a449fb2aa460f358dd018ed7cf18520f91eb2b8f4e01aee9e9bad"
-    sha256 cellar: :any,                 arm64_sequoia: "3ba14b0eb76a449fb2aa460f358dd018ed7cf18520f91eb2b8f4e01aee9e9bad"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "d2ef2c5b3d84e5bbe20e598bd0cfdd93d79dd15ea5f2f492125776e8ccccacfa"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "7238667d1740bb08ef70f3eba116b3e0530d16830406ba51f111d5ea11a5e255"
+    manifest_sha256 "d2a922cf859c9dbc3163667ca4a169385521fd9e376b21fd35e8dd5d15039366"
+    sha256 cellar: :any,                 arm64_tahoe:   "cd32161fba95f6bd804ec95f677ac534565a36edc303722358fd5dcba1c0c134"
+    sha256 cellar: :any,                 arm64_sequoia: "cd32161fba95f6bd804ec95f677ac534565a36edc303722358fd5dcba1c0c134"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "1a8e16955c8ab9aa169bce1fda4d8069011597433d8daa4b4bf7afe8b9dad430"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "2273812229842a24d65668d57769039954e520a3aeb9ad90477711b6fa15873e"
   end
 
   depends_on "node"
