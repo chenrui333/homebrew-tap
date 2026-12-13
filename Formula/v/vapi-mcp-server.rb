@@ -7,8 +7,8 @@ class VapiMcpServer < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "939ba63f96e0759b05119a097debca7ee1ae61c523505d1a34e2d407b5d06a48"
-    sha256 cellar: :any_skip_relocation, all: "1b0c8fbc138788498f1e692e8d200b29e5020a9a2aff9407850e852bb9ecfca3"
+    manifest_sha256 "d716952a9cf90b7a4f26750b9852b81eeba667e2477b7240767204c5e8c18827"
+    sha256 cellar: :any_skip_relocation, all: "4b5112f4decc676a9d3af14884fc648af31b3b56f85129fc7888667d5dc5ae4c"
   end
 
   depends_on "node"
