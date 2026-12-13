@@ -1,18 +1,18 @@
 class Spotatui < Formula
   desc "Terminal music player for Spotify and local media"
   homepage "https://github.com/LargeModGames/spotatui"
-  url "https://github.com/LargeModGames/spotatui/archive/refs/tags/v0.49.0.tar.gz"
-  sha256 "39b73bbd9c098aa9a0d050a2b8ebc157908861fceb9684b719963383179fc6ed"
+  url "https://github.com/LargeModGames/spotatui/archive/refs/tags/v0.50.0.tar.gz"
+  sha256 "c982c156998106a2df6f578bcc0c241e289855dc6524a1f13f880c43fb466b18"
   license "MIT"
   head "https://github.com/LargeModGames/spotatui.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "bc8319ce692887b6485db4186722e60ee62b6f186ffa04b15e714e2625fdd05b"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e3a1367cfb0e7eb768918b08180af58c938439d8ba81247f924d6911bc2d9949"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a1271da3b7b7e69eba450f9c0fc08d5579b4385159d51d8c0864434446d42b30"
-    sha256 cellar: :any,                 arm64_linux:   "eea9300a0a8591c3b239271768bca97030f8bffe6f08199c568678d5af56a680"
-    sha256 cellar: :any,                 x86_64_linux:  "679c5d0235d90a2efa9a043c950316034d86e3d6665943b1d475f095f331e0a6"
+    manifest_sha256 "015b64a3efc003916258979194d4260522b5aa5f8f198d7e0174c6f4a263cde7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "be43c2c29656c9a0587d9d5972f6f7fbf8884bffd17627bd2acced74eff9e535"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "c32978fcdea3e6247c37969115d595ae3c038e7085e25d0878d7893c3773200a"
+    sha256 cellar: :any,                 arm64_linux:   "5860cd22cef668cfa48936a62ee089f0d55624329a33d8fa57f78121507708f3"
+    sha256 cellar: :any,                 x86_64_linux:  "508f514576853dd6c4d93ef2932609d113bd7aea4bd7d18d8424c28f12794aac"
   end
 
   depends_on "pkgconf" => :build
