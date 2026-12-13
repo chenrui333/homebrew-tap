@@ -648,6 +648,7 @@ brew install --cask <tool>
 - `lstags`
 - `lsv`
 - `luaformatter`
+- `lumen`
 - `luvus`
 - `macfan`
 - `macime`
