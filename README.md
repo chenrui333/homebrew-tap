@@ -153,7 +153,6 @@ brew install --cask <tool>
 - `bytebox`
 - `c3x`
 - `c4go`
-- `cadcraft-cli`
 - `captan`
 - `carbon-now-cli`
 - `cargo-aoc`
@@ -300,7 +299,6 @@ brew install --cask <tool>
 - `deadbranch`
 - `dealve-tui`
 - `debugg-ai-mcp` <!-- spellchecker:disable-line -->
-- `deckcraft-cli`
 - `decktape`
 - `deepteam`
 - `deface`
@@ -343,7 +341,6 @@ brew install --cask <tool>
 - `edamame`
 - `editly`
 - `edma`
-- `effectcraft-cli`
 - `eilmeldung`
 - `elastop`
 - `emoj`
@@ -376,7 +373,6 @@ brew install --cask <tool>
 - `fex`
 - `ffdash`
 - `fftext`
-- `figcraft-cli`
 - `filessh`
 - `firectl`
 - `firm`
@@ -996,7 +992,6 @@ brew install --cask <tool>
 - `sonarqube-lts`
 - `sonarqube`
 - `sot`
-- `soundcraft-cli`
 - `soundscope`
 - `sourcerer-mcp`
 - `spacelift-intent`
