@@ -8,34 +8,28 @@ class Openwiki < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "62a6fcf33644167a8b331791c6d5f61e3caffc91f15ad6489d7e5cc224519541"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "2a6c679c43689c1c893e5ad52ab39a48413ae52fc9a0f02c8958a97bba0473ae"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "1096cd7f7194f0b9a319cdbbb803658fb2f4b45f67539afdf2d720df14867e05"
-    sha256 cellar: :any,                 arm64_linux:   "dd8111aba2cad7fd04f49ffe0fbe04b7b0950e4ed2f857157b65741babf513eb"
-    sha256 cellar: :any,                 x86_64_linux:  "534eb5f67752737189b062ac549e6d39149542e3c205941ee3d0c25891ec4b1f"
+    rebuild 1
+    manifest_sha256 "fc4dcb02b5b3b3c5e20b9dab6b4f4aaf2c61605422fa3515ddaca612b3539b0b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f3fb5c0b572283b7729bef200c6622c2a077c17c6e7647fcc459ffa1c45d831a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "340fa7865bb1c0c9daf4a43380304916d8866172f6ea01ed339e8c457d6fed0f"
+    sha256 cellar: :any,                 arm64_linux:   "6cb05ad2cf4ed5889182b494b228bf11a3146fb529aeb393675f99033f0ebf3c"
+    sha256 cellar: :any,                 x86_64_linux:  "049a4828843885eb871a13f26e61aee385b128e7b3d8792b8e2837cc11cb9163"
   end
 
   depends_on "pnpm@11" => :build
   depends_on "node"
 
-  deny_network_access!
-
-  def fetch
-    ENV.prepend_path "PATH", formula_opt_bin("pnpm@11")
-    # Nested pnpm commands must reuse the verified package manager and dependency store offline.
-    Pathname("pnpm-workspace.yaml").open("a") { |file| file.puts "\nstoreDir: ./pnpm-store" }
-    system "pnpm", "fetch", "--frozen-lockfile", "--ignore-scripts"
-    rm_r "node_modules" if (buildpath/"node_modules").exist?
-  end
+  # pnpm downloads locked build and production dependencies during installation.
+  allow_network_access! :build
 
   def install
     ENV.prepend_path "PATH", formula_opt_bin("pnpm@11")
     ENV["npm_config_build_from_source"] = "true"
     ENV["npm_config_nodedir"] = formula_opt_prefix("node")
-    system "pnpm", "install", "--offline", "--frozen-lockfile"
+    system "pnpm", "install", "--frozen-lockfile"
     system "pnpm", "run", "build"
     rm_r "node_modules"
-    system "pnpm", "install", "--prod", "--offline", "--frozen-lockfile"
+    system "pnpm", "install", "--prod", "--frozen-lockfile"
 
     libexec.install "dist", "integrations", "skills", "node_modules", "package.json"
     bin.install_symlink libexec/"dist/cli/cli.js" => "openwiki"
