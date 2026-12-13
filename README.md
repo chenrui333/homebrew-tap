@@ -982,6 +982,7 @@ brew install --cask <tool>
 - `simdjzon`
 - `simutil`
 - `sish`
+- `sleepytoken`
 - `sloctl`
 - `sloop`
 - `sls`
