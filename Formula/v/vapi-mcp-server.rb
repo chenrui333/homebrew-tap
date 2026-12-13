@@ -1,14 +1,14 @@
 class VapiMcpServer < Formula
   desc "MCP server for Vapi AI"
   homepage "https://github.com/vapiai/mcp-server"
-  url "https://registry.npmjs.org/@vapi-ai/mcp-server/-/mcp-server-0.4.0.tgz"
-  sha256 "b1b4f7300ac5c4a935726e204058a1b3a6f7befc029b2f793cd79afb6b70fe81"
+  url "https://registry.npmjs.org/@vapi-ai/mcp-server/-/mcp-server-0.5.0.tgz"
+  sha256 "4f096cce7ad2f79adb7df8e657873c558758a428a1703b09713c3940be6b20f0"
   license "MIT"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "939ba63f96e0759b05119a097debca7ee1ae61c523505d1a34e2d407b5d06a48"
-    sha256 cellar: :any_skip_relocation, all: "1b0c8fbc138788498f1e692e8d200b29e5020a9a2aff9407850e852bb9ecfca3"
+    manifest_sha256 "d716952a9cf90b7a4f26750b9852b81eeba667e2477b7240767204c5e8c18827"
+    sha256 cellar: :any_skip_relocation, all: "4b5112f4decc676a9d3af14884fc648af31b3b56f85129fc7888667d5dc5ae4c"
   end
 
   depends_on "node"
