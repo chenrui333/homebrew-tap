@@ -14,11 +14,11 @@ class Xerj < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "345f4279aca59df2209bdec6efe32d93b772a57cdf10cd12dc3746e65fc090ba"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c06ffa9b985def0aceba2fa5ae096c8e4f491e37132657f64425a2ab60376853"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "21317f1ef11688b5b4b811cf7055158e1b0048e469d92bf06f2683b992b2f6a3"
-    sha256 cellar: :any,                 arm64_linux:   "f064488031055fcc1f7b6f540d43bcae561da45b777611aa5932dbe2244ca228"
-    sha256 cellar: :any,                 x86_64_linux:  "27ec608d6ced0fdadc1034e3a4acd1d9ec3903544eca26f1487679d77c0ace0c"
+    manifest_sha256 "fd622385581509dc114d56cfcd32233b4126f5ff438e4af5003187f87b6cc0b2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "bbe6411a43be30db1a3f57919bb98294e6b10f4f6fbfd1549ae2f4f4315c436f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "1bb24b423c9f7ed7048f1c169e7e780c17bf35a2ba30979eb2dbbaf1c441319e"
+    sha256 cellar: :any,                 arm64_linux:   "8c9cab6e7ddeba0043960662a972478b52caf4682e20b6d1f5f078f9189bb5f3"
+    sha256 cellar: :any,                 x86_64_linux:  "de8e6a826f0cedfd6f8decca9cf57693465b1c39f72898c9623a3165c0868be0"
   end
 
   depends_on "pkgconf" => :build
