@@ -1,8 +1,8 @@
 class Spotatui < Formula
   desc "Terminal music player for Spotify and local media"
   homepage "https://github.com/LargeModGames/spotatui"
-  url "https://github.com/LargeModGames/spotatui/archive/refs/tags/v0.49.0.tar.gz"
-  sha256 "39b73bbd9c098aa9a0d050a2b8ebc157908861fceb9684b719963383179fc6ed"
+  url "https://github.com/LargeModGames/spotatui/archive/refs/tags/v0.50.0.tar.gz"
+  sha256 "c982c156998106a2df6f578bcc0c241e289855dc6524a1f13f880c43fb466b18"
   license "MIT"
   head "https://github.com/LargeModGames/spotatui.git", branch: "main"
 
