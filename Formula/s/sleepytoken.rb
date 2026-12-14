@@ -1,18 +1,18 @@
 class Sleepytoken < Formula
   desc "Schedule overnight tasks for AI coding agents"
   homepage "https://github.com/erkamyaman/sleepytoken"
-  url "https://github.com/erkamyaman/sleepytoken/archive/refs/tags/v1.0.4.tar.gz"
-  sha256 "40e7d894f898202a9d5b17a0b7989c7339f063ebf58450450489a12e28cafb7e"
+  url "https://github.com/erkamyaman/sleepytoken/archive/refs/tags/v1.1.0.tar.gz"
+  sha256 "89ba9e43ec1df7c8c1db6a8f6fd54d25204723c62125e08ce08e9fa3a83f840d"
   license "MIT"
   head "https://github.com/erkamyaman/sleepytoken.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "58bc00d8f1f04144ad0dd8f58ba6e69edf79f3b5333237a9506e22f14ef803aa"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "dc545baaa69764f391218daae1edc4a6e225b931241ac4ee83eb411c2af87f03"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "3ee94c07ed0979a677eca31424dcc887229792b4b783c0b2acb826d46e9fec1f"
-    sha256 cellar: :any,                 arm64_linux:   "1e883d58ded1589cfae398531e4298f577842939cac3106aa3ad7d8eb2b8de10"
-    sha256 cellar: :any,                 x86_64_linux:  "9beb0162d265f7147c505f0bc7fbf98f95e62059e32e68d3bc8404a55340f50c"
+    manifest_sha256 "cebbebf1bf9e607b40cfc39f5e3582d031b59562a6eb3ca1904c8d281780f1f7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "979605cb4e7e3fcab28df159c23031807bac4b55ff51b9600fd113777e2f0827"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "93488fd53368275752c0216e9da07e347e5f58ad338225ebc024bac11b0dd269"
+    sha256 cellar: :any,                 arm64_linux:   "7d85dd725563467192dd923e90adbc84932eb6816560595bc1c8635d90141a08"
+    sha256 cellar: :any,                 x86_64_linux:  "218fe7220b6ab222b5df240091d438aeebb22c62e50ce6577ab694f468f14207"
   end
 
   depends_on "rust" => :build
