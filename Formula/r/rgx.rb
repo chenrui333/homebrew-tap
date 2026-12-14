@@ -8,10 +8,11 @@ class Rgx < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f3325146bc8344ae1d15f5e5384a191edc48b48af3b07c8f24ffdfeaa32d2731"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a139d39f73052e3a12b354f9e399d84e24eca4a702274e425e565882d1fc7e85"
-    sha256 cellar: :any,                 arm64_linux:   "e5985467c2620284b7583b1c3e1846acd281dda939bd4440d3d8df68aeaf87a7"
-    sha256 cellar: :any,                 x86_64_linux:  "6d13a7b9634df451f91da38bd195f583148f194ebcfd393ddfa110aa5d87a1fe"
+    manifest_sha256 "e92a66be185a9272061d1d1b6afcc59f9a0af8d0c2a7a20da1eb9a0cab801ac7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "27814b852b575d192873e11a5dc9f7d486eb640d02c647c41d09cc5d89a75e98"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "7561cbb1ea2bdc790e0fcec5daa75a716bd81b6139ed47c9bdc30b59cce6760e"
+    sha256 cellar: :any,                 arm64_linux:   "13802d291ff8bd38dce97bef919d28b72c73ff10a36543d4263371ea0bc93fcd"
+    sha256 cellar: :any,                 x86_64_linux:  "5263733ff797a2e82ca1bce65b4fab83f7dd1d38925be5a2ee2d161cdff2e65c"
   end
 
   depends_on "rust" => :build
