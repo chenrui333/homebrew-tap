@@ -30,7 +30,7 @@ jobs:
   style:
     runs-on: ubuntu-24.04
     container:
-      image: ghcr.io/homebrew/ubuntu24.04:main@sha256:1d8159d74a3468b685c27280bb7394727d32f6e1a8e5dcbcc4114257002b3d13
+      image: ghcr.io/homebrew/ubuntu24.04:main@sha256:6aa99fd8ff98b919c14a01a2ac98516b3803498fd6192ec154204626f8e39030
     timeout-minutes: 30
     # Keep this setup identical to the tap-syntax job in tests.yml, which styles changed recipes.
     env:
