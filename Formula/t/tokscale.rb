@@ -4,8 +4,8 @@ class Tokscale < Formula
   license "MIT"
 
   stable do
-    url "https://github.com/junhoyeo/tokscale/archive/refs/tags/v4.25.0.tar.gz"
-    sha256 "83c1b263f43bee1854c2f863a1d2dee983546353385224963f8981702f884405"
+    url "https://github.com/junhoyeo/tokscale/archive/refs/tags/v4.26.0.tar.gz"
+    sha256 "e6a0cc5d1b2b59775ad77de73ffb932a2af0c6bdba784023a74961257c1055b9"
 
     on_linux do
       depends_on "openssl@4"
