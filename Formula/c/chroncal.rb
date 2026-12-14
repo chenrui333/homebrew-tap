@@ -1,18 +1,18 @@
 class Chroncal < Formula
   desc "Terminal-first calendar, todo, and journal manager"
   homepage "https://github.com/DouglasdeMoura/chroncal"
-  url "https://github.com/DouglasdeMoura/chroncal/archive/refs/tags/v0.17.7.tar.gz"
-  sha256 "28b7d29b33c1ec7a594778d68a858c84e4f38a0a7969639468b718534744967d"
+  url "https://github.com/DouglasdeMoura/chroncal/archive/refs/tags/v0.17.8.tar.gz"
+  sha256 "39a09bc7eaedd28e211a066330ede5c6bbf739bc6ee24887de6b8d11fca649e0"
   license "MIT"
   head "https://github.com/DouglasdeMoura/chroncal.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "d8fea194ff4d99a0524d29db277f882560d1dc5eb06cbb943f4c69d98185440e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "46b17d909a07ae4f3b96dea856b2a8c5b5d8d374eafd373cd3cc1acdb743b9f2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "46b17d909a07ae4f3b96dea856b2a8c5b5d8d374eafd373cd3cc1acdb743b9f2"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "21932bc8c4dac7e281f0b707a3b278472fa681d38cf3dd79f0d14c915d1a9c9f"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "20c69d79ba6004829b82786ba0ca1c77de9b31fae4d4d695e1e980aa565a699a"
+    manifest_sha256 "33574815e37d68f855b56a400658b1262703c79cc1637aab6a00ef961e371698"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "a7a919f0ac727fd1c4f7c3529ee9153b0ad51ab61ac949ad036fd42a3c7c616f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a7a919f0ac727fd1c4f7c3529ee9153b0ad51ab61ac949ad036fd42a3c7c616f"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "b543a189b87b00a0d7dc04eb5d6d6c3e920ffb1ebf845fd1dab834d7c4dbb599"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "aa3a9efc7595cf90b2bc85a2bd2ac52144f3c323081dc5839197a0dfc38efaba"
   end
 
   depends_on "go" => :build
