@@ -1,8 +1,8 @@
 class Unrar < Formula
   desc "Extract, view, and test RAR archives"
   homepage "https://www.rarlab.com/"
-  url "https://www.rarlab.com/rar/unrarsrc-7.3.2.tar.gz"
-  sha256 "f61a1160d6e2ebbda2ad353c8e82f62ab4312f97fde23c6c2c982d25e0014f99"
+  url "https://www.rarlab.com/rar/unrarsrc-7.3.3.tar.gz"
+  sha256 "d4221a218c58be33154e0aba4249b6f5eb022e9f72fa7ba3d61906f63be8c970"
   license "UnRAR"
 
   livecheck do
@@ -12,10 +12,11 @@ class Unrar < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any, arm64_tahoe:   "257715d84582ef10b6b1e547a21044b03fcf6fcb5b439e95fabaaa37187ea36f"
-    sha256 cellar: :any, arm64_sequoia: "51e444b6f88714f1bcaf1cb49edcd7050d844e3ebdc4b6348892ec669b0dcefe"
-    sha256 cellar: :any, arm64_linux:   "b6de4e762117d5eae652a43dcd6622c3d47904b655a61700cffa7ca6207eff94"
-    sha256 cellar: :any, x86_64_linux:  "4dee5d9bfe9023161e85a5c4dad1440c0db30f1166b6a6e25e094a3712260c86"
+    manifest_sha256 "3cff1fd26dd9e8ec4c983aa77f459672187e831c02d53b00f9f47f143b3ffe3c"
+    sha256 cellar: :any, arm64_tahoe:   "8721fac94d92bde6450bfe1864aa63e563aaef716a824777699d5cca647c7d1f"
+    sha256 cellar: :any, arm64_sequoia: "dfb9dcda72e949e4dc46eedcec56bc6b8982f603e29aab1b625a405f00b553bc"
+    sha256 cellar: :any, arm64_linux:   "1a5a1fed866a8bf5b89c6431a0b326ee244795be3412b21b11d7faa20f59e08b"
+    sha256 cellar: :any, x86_64_linux:  "bc63499924f4f610c38d7af3f824e9b64abdb580407c6f6c6a46f8be462afab8"
   end
 
   deny_network_access!
