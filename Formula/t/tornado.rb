@@ -1,8 +1,8 @@
 class Tornado < Formula
   desc "SQLite explorer with Vim key bindings"
   homepage "https://codeberg.org/ozeye/tornado"
-  url "https://codeberg.org/ozeye/tornado/archive/v0.5.0.tar.gz"
-  sha256 "9f7741f41e439bca5065ff044b188390e4039e81e55e0ace13798baff10aac27"
+  url "https://codeberg.org/ozeye/tornado/archive/v0.6.0.tar.gz"
+  sha256 "faa383efa53eaeb56349f8b55d77626ed453b804705ffed1851ac741f0683eb6"
   license "MIT"
   head "https://codeberg.org/ozeye/tornado.git", branch: "main"
 
