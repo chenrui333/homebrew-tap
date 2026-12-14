@@ -1,18 +1,18 @@
 class Octoscope < Formula
   desc "Terminal dashboard for your GitHub account"
   homepage "https://github.com/gfazioli/octoscope"
-  url "https://github.com/gfazioli/octoscope/archive/refs/tags/v0.42.0.tar.gz"
-  sha256 "21018d31b521aefb3ab9082da3e2d03022cbc91739b6ca45399d69fb59aee505"
+  url "https://github.com/gfazioli/octoscope/archive/refs/tags/v0.42.1.tar.gz"
+  sha256 "cd5b644ef5b852fe2aebff1171f9f13369d8038694f275018b053d28a7210bd4"
   license "MIT"
   head "https://github.com/gfazioli/octoscope.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "13742bf5ccc90061120b8df81dee6bdd268d15beacfdb3d222190e132b1ce02f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "1393c02da76e8315cc6522f2f17bcd03d5f591cd3c85c22a0c0337ebbe119d3c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "1393c02da76e8315cc6522f2f17bcd03d5f591cd3c85c22a0c0337ebbe119d3c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "aa6f256bd6bac157bf85103bdb40fd82b95eda1984905bc018e258b84abc59f5"
-    sha256 cellar: :any,                 x86_64_linux:  "229b036dd8bfe944dcc5dda797ead9126eded25dba1ad59caea1e773b406473d"
+    manifest_sha256 "5607e59b2d6a7dd971df578af43a01215e8929eb1420ce708b4bdd78e06dc2ba"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "0673b596bd917732d40d5943021e42b24b4d97bd272ffa72f141efc79b3d929b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "0673b596bd917732d40d5943021e42b24b4d97bd272ffa72f141efc79b3d929b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "93c04712b2517ab4a3116d02a6953d86407fcd6d01d1409b0719fca2f5f013e2"
+    sha256 cellar: :any,                 x86_64_linux:  "fe64dcd3866a5a25a0f4e092a84c6924d2a860870668569f5c4a3c633405832d"
   end
 
   depends_on "go" => :build
