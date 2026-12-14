@@ -1,19 +1,19 @@
 class OmoAi < Formula
   desc "Standalone Oh My OpenAgent coding agent, Senpi edition"
   homepage "https://github.com/code-yeongyu/oh-my-openagent"
-  url "https://github.com/code-yeongyu/oh-my-openagent/archive/refs/tags/v5.1.109.tar.gz"
-  sha256 "dac08480e00bf1a55c393c398b9fa59993f27a65249311f922e635f502e08074"
+  url "https://github.com/code-yeongyu/oh-my-openagent/archive/refs/tags/v5.1.111.tar.gz"
+  sha256 "1ab634fd08c450e005aac863a22bed369dd522b6a84b00c6a791e9140c2c6edd"
   # The launcher/engine are MIT; the bundled OpenAgent plugin is SUL-1.0.
   license :cannot_represent
   head "https://github.com/code-yeongyu/oh-my-openagent.git", branch: "dev"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "2f9fc906e4f9d34f03aff87a3de0b73b961aeaf6f1a4ed99da70876f63c08db5"
-    sha256 cellar: :any, arm64_tahoe:   "75fcdea2053be6e1109da93b9098da48cb370dd412b11da417e437b262e46ba2"
-    sha256 cellar: :any, arm64_sequoia: "1c07373716f13cff2ab1421d3e26a11238d155c450ab76cd1ae7854e674fa8b9"
-    sha256 cellar: :any, arm64_linux:   "f22bab4f10e294e1b9f7431392f69b1bbe0e401ea2faf75d30f560b8a0c41b95"
-    sha256 cellar: :any, x86_64_linux:  "395c56fee3d0fe2ac32efb2a95f7becc9495167398f3417a7cc5892a830d26e2"
+    manifest_sha256 "8b8bfc022bcfc8cceefabd2c766f440185dda5a5fad0cf110ca7772dc2c1fbae"
+    sha256 cellar: :any, arm64_tahoe:   "1d2eaa8530f23ffced9d2a52d6ea7a44b3599d1e9d2187594082fcbb3997f40d"
+    sha256 cellar: :any, arm64_sequoia: "c26501c7ffeac5b3120fa10c8b48267173324a12770be22a9e8e6db85c7c6511"
+    sha256 cellar: :any, arm64_linux:   "699dc54cfcf531e0226ae49a71d9ff7a5c190bd8c350a0490934ea1a65532ee7"
+    sha256 cellar: :any, x86_64_linux:  "95577787b88ae4301425fa747f4a54d7c6d015e94000d9673ae830b4b3c09571"
   end
 
   depends_on "pkgconf" => :build
@@ -40,8 +40,8 @@ class OmoAi < Formula
   # Upstream builds each @code-yeongyu/senpi npm release from its v<version> tag.
   # `brew bump` re-pins this resource to the release the new launcher locks.
   resource "senpi" do
-    url "https://github.com/code-yeongyu/senpi/archive/refs/tags/v2026.12.12.tar.gz"
-    sha256 "1ad960932b3ad60882c09303169336ba63fd99ddafc02ce5f5d11532494685ae"
+    url "https://github.com/code-yeongyu/senpi/archive/refs/tags/v2026.12.13.tar.gz"
+    sha256 "e57677e2ffa44511db1f533fb6b74bd191fd349942f7a7620901370297d85628"
 
     livecheck do
       url "https://raw.githubusercontent.com/code-yeongyu/oh-my-openagent/refs/tags/v#{LATEST_VERSION}/packages/omo-native/package.json"
