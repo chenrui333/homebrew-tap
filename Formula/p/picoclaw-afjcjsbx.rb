@@ -2,8 +2,8 @@ class PicoclawAfjcjsbx < Formula
   desc "Actively maintained PicoClaw fork with local and cloud AI agents"
   homepage "https://github.com/afjcjsbx/picoclaw"
   url "https://github.com/afjcjsbx/picoclaw.git",
-      tag:      "v0.5.8",
-      revision: "69a7d9013103430d02b8014ed42428f90920e441"
+      tag:      "v0.5.9",
+      revision: "eaa1da5b833eb2a35956eb3c2617e32bacaf0570"
   license "MIT"
   head "https://github.com/afjcjsbx/picoclaw.git", branch: "main"
 
