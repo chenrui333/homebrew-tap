@@ -1,18 +1,18 @@
 class Tilia < Formula
   desc "Formatter for Haskell source code"
   homepage "https://github.com/mrkkrp/tilia"
-  url "https://hackage.haskell.org/package/tilia-0.2.0.1/tilia-0.2.0.1.tar.gz"
-  sha256 "f958e2bad7945e5761e68bf6a6ede9f6ea874f5e217558d0be0f200cf6624d1e"
+  url "https://hackage.haskell.org/package/tilia-0.3.0.0/tilia-0.3.0.0.tar.gz"
+  sha256 "30d67e81fa6ed329d62b2909b5df6773b76a8abe0e291686de7f2c3fc819cdff"
   license "BSD-3-Clause"
   head "https://github.com/mrkkrp/tilia.git", branch: "master"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "a0fafe9b8b6f7fd7b477afecbf8e64a38bbbdd1e6ee81f19969e106075100482"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "15b8ded7bc1c7632b1ac81699c56add71ec9830bee8621ebb8a71fdbaa04b00d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "d8a5f0535a6b68e0281bfa6ec087647cb1aef9b598154a7c198497ebd81cce45"
-    sha256 cellar: :any,                 arm64_linux:   "57bf49e97e03203003ed17e025ca303c98767ea026dfc073b1c6d7badedf307b"
-    sha256 cellar: :any,                 x86_64_linux:  "38d01cd5a564a20141fa8ddd6eddafa9a6b8cc99128eee2671ca42d6f83813ad"
+    manifest_sha256 "25f60b0c427777aa175828c830f03bbcfa93c96558a98ddb864199eb4ffa989f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "0a435e1fd13e946627d985ca31e24ee5b872065990bf7706fe7e49b6df7de79a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "6b526c92149528cf70484af0f8d4c55c8dafba1b5caeda1e2321a222b95767bc"
+    sha256 cellar: :any,                 arm64_linux:   "26a459cb60aaae879099332d59783e446f3776aee0e6c49b9454ec0cc184079c"
+    sha256 cellar: :any,                 x86_64_linux:  "795e693be8ffabd0c8cea1bb089fcff47679b0b84b440f6b15d170e0e3032dd4"
   end
 
   # Tilia consults Cabal build plans and GHC's package database at runtime.
