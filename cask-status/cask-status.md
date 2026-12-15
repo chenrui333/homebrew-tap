@@ -7,7 +7,8 @@ Versions and lifecycle status reflect Homebrew metadata on the report runner.
 | Cask | Version | Homepage | Lifecycle |
 | --- | --- | --- | --- |
 | `accomplish` | 0.4.14 | [https://www.accomplish.ai/](<https://www.accomplish.ai/>) | Deprecated: 2026-11-08, discontinued |
-| `agent-sessions` | 8.0 | [https://github.com/jazzyalex/agent-sessions](<https://github.com/jazzyalex/agent-sessions>) | Active |
+| `agent-sessions` | 8.0.1 | [https://github.com/jazzyalex/agent-sessions](<https://github.com/jazzyalex/agent-sessions>) | Active |
+| `atlassian-cli` | 1.3.42 | [https://developer.atlassian.com/cloud/acli/guides/introduction/](<https://developer.atlassian.com/cloud/acli/guides/introduction/>) | Active |
 | `cc-hdrm` | 1.6.0 | [https://github.com/rajish/cc-hdrm](<https://github.com/rajish/cc-hdrm>) | Disabled: 2026-09-01, fails&#95;gatekeeper&#95;check |
 | `claude-control` | 0.19.0 | [https://github.com/sverrirsig/claude-control](<https://github.com/sverrirsig/claude-control>) | Active |
 | `cleanboard` | 2.5.7 | [https://cleanboard.app/](<https://cleanboard.app/>) | Active |
@@ -18,10 +19,10 @@ Versions and lifecycle status reflect Homebrew metadata on the report runner.
 | `focus-editor` | 0.3.9 | [https://focus-editor.dev/](<https://focus-editor.dev/>) | Active |
 | `guildly` | 0.1.94 | [https://www.tryguildly.com/](<https://www.tryguildly.com/>) | Active |
 | `holaclaw` | 1.7.1 | [https://holaclaw.ai/](<https://holaclaw.ai/>) | Active |
-| `lanes` | 0.50.2 | [https://lanes.sh/](<https://lanes.sh/>) | Active |
+| `lanes` | 0.50.3 | [https://lanes.sh/](<https://lanes.sh/>) | Active |
 | `mightygrep` | 0.14.0 | [https://ksylvestre.itch.io/mightygrep](<https://ksylvestre.itch.io/mightygrep>) | Active |
-| `multica-app` | 0.14.1 | [https://github.com/multica-ai/multica](<https://github.com/multica-ai/multica>) | Active |
-| `opencode-rune` | 0.0.0-dev-520 | [https://github.com/anomalyco/opencode-rune](<https://github.com/anomalyco/opencode-rune>) | Active |
+| `multica-app` | 0.15.0 | [https://github.com/multica-ai/multica](<https://github.com/multica-ai/multica>) | Active |
+| `opencode-rune` | 0.0.0-dev-610 | [https://github.com/anomalyco/opencode-rune](<https://github.com/anomalyco/opencode-rune>) | Active |
 | `piebald` | 0.9.0 | [https://piebald.ai/](<https://piebald.ai/>) | Active |
 | `proton-pass-cli` | 2.8.1 | [https://protonpass.github.io/pass-cli/](<https://protonpass.github.io/pass-cli/>) | Active |
 | `speaktype` | 2.0.0 | [https://tryspeaktype.com/](<https://tryspeaktype.com/>) | Active |
