@@ -8,11 +8,11 @@ class Gno < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "73c4cccf0cf1cd90da8c2a93c1372e3693d6f40f9963c004664e3efd07fe41b6"
-    sha256 arm64_tahoe:   "b4841da8b4f6e7fd8e49eb0ab266f39a17baad1d18bbff8863c2d65086e363e9"
-    sha256 arm64_sequoia: "c197a4f07457b5f6d7f099e4839b26af4f05ad125420fde82973d29c45e22524"
-    sha256 arm64_linux:   "1ec89e63d6c3d73568645f5a7cdb3aada31c8307f2f9cbad454534233e5aed34"
-    sha256 x86_64_linux:  "8979a2644b7cfba43bc98582fa4358e8fcd06d562f474b4ed7043ae3a8863eb8"
+    manifest_sha256 "c481f977b7ce3bc1fc9c31095a4d4a052948d523178b216e0f869feeaedfca43"
+    sha256 arm64_tahoe:   "7a3e183070300617e922633e003b7452dfb63887b86c640ed80437316933c1ff"
+    sha256 arm64_sequoia: "528e117dc51f17d31fdf707040044a7becfb502b627298961d60a3aed0ffcd62"
+    sha256 arm64_linux:   "4d537c662abbb8d51b27e7f9a65c8e73256e436df28845ff4017844027fb1ce6"
+    sha256 x86_64_linux:  "34daba32ea4525105239d7626d345a882efd1fc10bea748f081db9d191d511df"
   end
 
   depends_on "cmake" => :build
