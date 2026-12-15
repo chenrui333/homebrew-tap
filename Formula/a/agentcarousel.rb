@@ -1,18 +1,18 @@
 class Agentcarousel < Formula
   desc "Unit tests for AI agents with LLM judge scoring and signed evidence"
   homepage "https://github.com/agentcarousel/agentcarousel"
-  url "https://github.com/agentcarousel/agentcarousel/archive/refs/tags/v0.14.3.tar.gz"
-  sha256 "8088d51b51dea1f47f5211b23e5b83db7d2a01c2fd5f2b56221d016db91b9c25"
+  url "https://github.com/agentcarousel/agentcarousel/archive/refs/tags/v0.15.0.tar.gz"
+  sha256 "cf86021aab562aeb28c3713918ff0cb03f5bf4d481a7fabd4b3b2d2b5dead9a0"
   license "MIT"
   head "https://github.com/agentcarousel/agentcarousel.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "e8afad5710c95794dc94acffbb4a3756e6579b302f8ea72a479e85bb073a7e3b"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e565fec899a8185d837ac0f9a5cace7b13bd2f5999393644161d0e41ea7b34e3"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "4113e8e86930a0c72efba2bc2464ea3e97264021116b0fa7e98b6ca1edcf5e2a"
-    sha256 cellar: :any,                 arm64_linux:   "1ffbcf4abdb4fa6584506629a9beddb6ab480d8a211c636ac755328b7af87d7e"
-    sha256 cellar: :any,                 x86_64_linux:  "1d60db1c962baab8967b8d631a135b9ced2d1f13c81cddfd0182f74560be31d1"
+    manifest_sha256 "08fe312e00ebffc61b1858f50ea773e40f4c35441e3cd0c13a2697e6db7de3eb"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "02488c6893dcfa5b43f9b7aa06dfcc783e566325e970466f8a1ae4f5fe22f213"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "d3bca59cd3cdb647cc921c70e279ba485c82ea753ed98f6d2f4e27160f7be960"
+    sha256 cellar: :any,                 arm64_linux:   "358e71ceb8f28120529eac3573a7a99c52a46b89f590fba1162af60553bf407d"
+    sha256 cellar: :any,                 x86_64_linux:  "6904ebe91e44b57b2f04cca5083a60bf00adb7703c7a519c0332a881fa9675f0"
   end
 
   depends_on "rust" => :build
