@@ -1,7 +1,7 @@
 # Formula Metadata
 
-Generated: 2026-12-12 05:23:24 UTC
-Total formulas: 1189
+Generated: 2026-12-15 06:25:04 UTC
+Total formulas: 1187
 
 [Homebrew acceptance policy](https://docs.brew.sh/Package-Acceptance-Policy#notability): third-party GitHub submissions normally need 75 stars, 30 forks or 30 subscribers; self-submissions use higher thresholds. Counts may be cached; subscribers, upstream age, source/license suitability and CI require separate verification.
 
@@ -127,6 +127,7 @@ Livecheck is the recipe configuration, not a successful livecheck execution.
 | mcpfs | Expose MCP servers as read-only Linux filesystems | 2965 | 161 | 2026-12-01 | - | Apache-2.0 | ✓ | default | Notability candidate | Verify current canonical metrics, age, authorship, livecheck and Core CI | [link](https://github.com/openai/mcpfs) |
 | git-ai | Git extension for tracking AI-generated code in repositories | 2953 | 329 | 2026-11-05 | 2026-11-05 | Apache-2.0 | ✓ | explicit | Notability candidate | Verify current canonical metrics, age, authorship, livecheck and Core CI | [link](https://github.com/git-ai-project/git-ai) |
 | kmon | Linux kernel manager and activity monitor | 2944 | 93 | 2026-07-31 | 2024-12-15 | GPL-3.0-only | ✓ | default | Notability candidate | Verify current canonical metrics, age, authorship, livecheck and Core CI | [link](https://kmon.cli.rs/) |
+| lumen | Terminal diff viewer and code review tool for Git and Jujuts... | 2944 | 169 | 2026-09-17 | 2026-07-16 | MIT | ✓ | default | Notability candidate | Verify current canonical metrics, age, authorship, livecheck and Core CI | [link](https://github.com/jnsahaj/lumen) |
 | git-chglog | CHANGELOG generator implemented in Go (Golang) | 2881 | 227 | 2026-01-18 | 2023-02-15 | MIT | ✓ | default | Notability candidate | Verify current canonical metrics, age, authorship, livecheck and Core CI | [link](https://github.com/git-chglog/git-chglog) |
 | codex-auth | Switch and manage Codex accounts from the terminal | 2854 | 163 | 2026-11-08 | 2026-11-08 | MIT | ✓ | default | Notability candidate | Verify current canonical metrics, age, authorship, livecheck and Core CI | [link](https://github.com/loongphy/codex-auth) |
 | mcp-obsidian | MCP server for interacting with Obsidian via its REST API pl... | 2853 | 358 | 2025-06-28 | - | MIT | ✓ | default | Notability candidate | Verify current canonical metrics, age, authorship, livecheck and Core CI | [link](https://github.com/MarkusPfundstein/mcp-obsidian) |
@@ -191,6 +192,7 @@ Livecheck is the recipe configuration, not a successful livecheck execution.
 | ninjabot | Fast cryptocurrency trading bot implemented in Go | 1616 | 197 | 2026-01-01 | 2025-10-12 | MIT | ✓ | default | Notability candidate | Verify current canonical metrics, age, authorship, livecheck and Core CI | [link](https://rodrigo-brito.github.io/ninjabot/) |
 | collie | Mobile web interface for the coding agents in your terminal | 1611 | 218 | 2026-11-08 | 2026-11-08 | MIT | ✓ | default | Notability candidate | Verify current canonical metrics, age, authorship, livecheck and Core CI | [link](https://github.com/AltanS/collie) |
 | flint-cli | Lightweight tool for managing linux virtual machines | 1611 | 91 | 2025-11-06 | 2025-11-07 | Apache-2.0 | ✓ | default | Notability candidate | Verify current canonical metrics, age, authorship, livecheck and Core CI | [link](https://pkg.go.dev/github.com/ccheshirecat/flint) |
+| sleepytoken | Schedule overnight tasks for AI coding agents | 1606 | 159 | 2026-12-14 | 2026-12-14 | MIT | ✓ | default | Core overlap candidate | [sleepytoken](https://formulae.brew.sh/formula/sleepytoken) (name); verify commands, platforms and migration | [link](https://github.com/erkamyaman/sleepytoken) |
 | rang | Minimal, Header only Modern c++ library for terminal goodies | 1580 | 154 | 2024-07-23 | 2021-07-30 | Unlicense | ✓ | explicit | Notability candidate | Verify current canonical metrics, age, authorship, livecheck and Core CI | [link](https://agauniyal.github.io/rang/) |
 | instagram-cli | Unofficial CLI and terminal client for Instagram | 1572 | 98 | 2026-02-22 | 2026-02-10 | MIT | ✓ | default | Notability candidate | Verify current canonical metrics, age, authorship, livecheck and Core CI | [link](https://github.com/supreme-gg-gg/instagram-cli) |
 | statoscope | Toolkit to analyze and validate webpack bundle | 1565 | 48 | 2026-02-06 | 2025-04-05 | MIT | ✓ | default | Notability candidate | Verify current canonical metrics, age, authorship, livecheck and Core CI | [link](https://github.com/statoscope/statoscope) |
@@ -323,6 +325,7 @@ Livecheck is the recipe configuration, not a successful livecheck execution.
 | agent-slack | Slack automation CLI for AI agents | 576 | 83 | 2026-09-07 | 2026-09-04 | MIT | ✓ | default | Notability candidate | Verify current canonical metrics, age, authorship, livecheck and Core CI | [link](https://github.com/stablyai/agent-slack) |
 | mcp-server-airbnb | Search Airbnb using your AI Agent | 574 | 139 | 2026-12-08 | 2026-12-08 | MIT | ✓ | default | Notability candidate | Verify current canonical metrics, age, authorship, livecheck and Core CI | [link](https://www.openbnb.org/) |
 | tenderly | Debugging, monitoring & tracking smart contract execution | 572 | 173 | 2026-02-06 | 2026-02-06 | GPL-3.0-only | ✓ | default | Notability candidate | Verify current canonical metrics, age, authorship, livecheck and Core CI | [link](https://github.com/Tenderly/tenderly-cli) |
+| dogwood | Check, format, and replay Dogwood policies | 571 | 37 | 2026-12-08 | 2026-12-03 | Apache-2.0 | ✓ | default | Core overlap candidate | [dogwood](https://formulae.brew.sh/formula/dogwood) (name); verify commands, platforms and migration | [link](https://github.com/dogwood-policy/dogwood) |
 | tattoy | Text-based compositor for modern terminals | 567 | 15 | 2025-09-14 | 2025-07-28 | MIT | ✓ | default | Notability candidate | Verify current canonical metrics, age, authorship, livecheck and Core CI | [link](https://github.com/tattoy-org/tattoy) |
 | blush | Grep with colours | 557 | 18 | 2023-09-03 | 2022-04-22 | MIT | ✓ | default | Notability candidate | Verify current canonical metrics, age, authorship, livecheck and Core CI | [link](https://github.com/arsham/blush) |
 | play | TUI playground for grep, sed, awk, jq, and yq | 548 | 16 | 2025-03-28 | 2025-03-28 | Apache-2.0 | ✓ | default | Notability candidate | Verify current canonical metrics, age, authorship, livecheck and Core CI | [link](https://github.com/paololazzari/play) |
