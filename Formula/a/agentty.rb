@@ -1,11 +1,12 @@
 class Agentty < Formula
   desc "Terminal AI pair programmer written in modern C++"
-  homepage "https://github.com/agentty-org/agentty"
-  url "https://github.com/agentty-org/agentty.git",
-      tag:      "v0.9.76",
-      revision: "09b1f117ab93231ecd3f21377e6119dbc5f84511"
+  homepage "https://github.com/xibe-ai/xibe"
+  # Upstream renamed agentty to xibe; the old repository no longer contains the source.
+  url "https://github.com/xibe-ai/xibe.git",
+      tag:      "v0.9.80",
+      revision: "8beedc96d32ca4229ce7fe6db2166795aa0853be"
   license "MIT"
-  head "https://github.com/agentty-org/agentty.git", branch: "master"
+  head "https://github.com/xibe-ai/xibe.git", branch: "master"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
@@ -41,7 +42,7 @@ class Agentty < Formula
 
   def install
     # Homebrew's dependency provider runs before FetchContent's system-package fallback.
-    inreplace "cmake/AgenttySubmodules.cmake",
+    inreplace "cmake/XibeSubmodules.cmake",
               "FetchContent_MakeAvailable(nlohmann_json simdjson)", <<~CMAKE
                 find_package(nlohmann_json CONFIG REQUIRED)
                 find_package(simdjson CONFIG REQUIRED)
@@ -60,14 +61,15 @@ class Agentty < Formula
     system "cmake", "-S", ".", "-B", "build", "-G", "Ninja", *std_cmake_args,
            "-DFETCHCONTENT_TRY_FIND_PACKAGE_MODE=ALWAYS",
            "-DFETCHCONTENT_FULLY_DISCONNECTED=ON",
-           "-DAGENTTY_USE_MIMALLOC=OFF",
-           "-DAGENTTY_BUILD_TESTS=OFF",
-           "-DAGENTTY_COMPILER_CACHE=OFF",
+           "-DXIBE_USE_MIMALLOC=OFF",
+           "-DXIBE_BUILD_TESTS=OFF",
+           "-DXIBE_COMPILER_CACHE=OFF",
            "-DMAYA_NATIVE_TUNING=OFF",
            "-DMAYA_BUILD_EXAMPLES=OFF",
            "-DMAYA_BUILD_TESTS=OFF"
-    system "cmake", "--build", "build", "--target", "agentty"
-    bin.install "build/agentty"
+    system "cmake", "--build", "build", "--target", "xibe"
+    bin.install "build/xibe"
+    bin.install_symlink "xibe" => "agentty"
   end
 
   test do
