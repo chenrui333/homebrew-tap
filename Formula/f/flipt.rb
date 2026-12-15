@@ -1,8 +1,8 @@
 class Flipt < Formula
   desc "Enterprise-ready, Git native feature management solution"
   homepage "https://flipt.io/"
-  url "https://github.com/flipt-io/flipt/archive/refs/tags/v2.14.2.tar.gz"
-  sha256 "242f939f8aa64d9a640c813a7be72af810491764bd2201809738b81d53e31f9a"
+  url "https://github.com/flipt-io/flipt/archive/refs/tags/v2.14.3.tar.gz"
+  sha256 "4991f09d262bea8d6bc04d92b3aad15f4ad245ca014ed085fc0b1273abaae7e8"
   # Fair Core License, Version 1.0, with a future MIT license.
   license :cannot_represent
   head "https://github.com/flipt-io/flipt.git", branch: "v2"
