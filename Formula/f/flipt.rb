@@ -1,18 +1,19 @@
 class Flipt < Formula
   desc "Enterprise-ready, Git native feature management solution"
   homepage "https://flipt.io/"
-  url "https://github.com/flipt-io/flipt/archive/refs/tags/v2.14.2.tar.gz"
-  sha256 "242f939f8aa64d9a640c813a7be72af810491764bd2201809738b81d53e31f9a"
+  url "https://github.com/flipt-io/flipt/archive/refs/tags/v2.14.3.tar.gz"
+  sha256 "4991f09d262bea8d6bc04d92b3aad15f4ad245ca014ed085fc0b1273abaae7e8"
   # Fair Core License, Version 1.0, with a future MIT license.
   license :cannot_represent
   head "https://github.com/flipt-io/flipt.git", branch: "v2"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "de37502311e8db0a6d6b321ccfe487e826683fb8ce97986215df81f1c43acc05"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "b339680e27cb62500e66d590045467b78316b8c43735bb2e800969491a37679d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "bff72c1d187903b7d190681f2f0c9f76ecf0b573dce778a8e8712622f1aef4ee"
-    sha256 cellar: :any,                 x86_64_linux:  "766febf3ca03bb9431136fe5583b864a330a18cad3b0cc61ebad101262664b13"
+    manifest_sha256 "9a865dcf1ccfa3f75bacd5d683dc8366d6c062e18df6060ac43d9de6e3ff73d1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "8ecc30be5a6298b99bb144953166071f23d5df3e67e07f4b21dead431a414455"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "eecfa4bd9d37aad97da9260593e4ec9d0e6577e0ed1f1e291453efc0f7e2d19b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "ae69dfeccc01c922f5f7bf22c0d3f74510347d79fbf436cd8e5a39a046e38d01"
+    sha256 cellar: :any,                 x86_64_linux:  "bc2a2b04b1dbffa75e9d405ea95a70402d76ad9ae7ba4e432350c25382f25549"
   end
 
   depends_on "go" => :build
