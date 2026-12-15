@@ -1,8 +1,8 @@
 class Floci < Formula
   desc "Open-source local AWS emulator"
   homepage "https://github.com/floci-io/floci"
-  url "https://github.com/floci-io/floci/archive/refs/tags/2.6.0.tar.gz"
-  sha256 "39efe3046709c8c824a31fb931576fb9c8d6e887e27680783bbda484a7c9e9bc"
+  url "https://github.com/floci-io/floci/archive/refs/tags/2.7.0.tar.gz"
+  sha256 "d37ec7d63cf17132dd99052690df010961985233bf9cbbf135586790470fb017"
   license "MIT"
   head "https://github.com/floci-io/floci.git", branch: "main"
 
