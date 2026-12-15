@@ -1,8 +1,8 @@
 class Csvi < Formula
   desc "Cross-platform terminal CSV editor"
   homepage "https://hymkor.github.io/csvi/"
-  url "https://github.com/hymkor/csvi/archive/refs/tags/v1.26.0.tar.gz"
-  sha256 "4604cbe29abd2467425bd386960f72dae6d67096522fbf6b0c6705c8c7cc5314"
+  url "https://github.com/hymkor/csvi/archive/refs/tags/v1.27.0.tar.gz"
+  sha256 "e4ab6f148a92073ca0af1b1a3af64530f3368df791f5e5d0d09cc91102259d41"
   license "MIT"
   head "https://github.com/hymkor/csvi.git", branch: "master"
 
