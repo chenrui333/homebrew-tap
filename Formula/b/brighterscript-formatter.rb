@@ -7,11 +7,11 @@ class BrighterscriptFormatter < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "191115eb366ce4a286db60c767db391b4bec06bd5934d934e3b3890498e6ee86"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d4d1343acb2a43793a4104c6021e0a58aa3df6d1a6409ba872f4737aea557e64"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "d4d1343acb2a43793a4104c6021e0a58aa3df6d1a6409ba872f4737aea557e64"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "feadc9abe2b3bd8307a6164ad3ebe969a498fac1ae1ac5e721643daf9aac771f"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "feadc9abe2b3bd8307a6164ad3ebe969a498fac1ae1ac5e721643daf9aac771f"
+    manifest_sha256 "f1b3898de2f51f1fa53eefd9f0546017782b4d2330837dec1aa0081eccbc0b7f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "668cb9e7cc9503c23349342d57f9bacd725b8389238bf8abfccddaceb5e579f5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "668cb9e7cc9503c23349342d57f9bacd725b8389238bf8abfccddaceb5e579f5"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "10f406ac516ae0f11a9429c5acbe74f7a6bd339830b4cc427335c282960ebc6b"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "10f406ac516ae0f11a9429c5acbe74f7a6bd339830b4cc427335c282960ebc6b"
   end
 
   depends_on "node"
