@@ -1,8 +1,8 @@
 class Papr < Formula
   desc "Terminal workspace for academic research"
   homepage "https://github.com/AfrozSaqlain/Papr"
-  url "https://github.com/AfrozSaqlain/Papr/archive/refs/tags/v0.1.3.tar.gz"
-  sha256 "f7e306e82fe75e1503dc4bdfe38ed75235aecb7530981f0986c157d6c7b965cf"
+  url "https://github.com/AfrozSaqlain/Papr/archive/refs/tags/v0.1.4.tar.gz"
+  sha256 "5a3eabcd1453cbd7b7361077e650ce7525c3e9a1433d73ff97ce4c82b211b884"
   license "MIT"
   head "https://github.com/AfrozSaqlain/Papr.git", branch: "main"
 
