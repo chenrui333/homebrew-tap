@@ -7,8 +7,8 @@ class CopilotCli < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "3db3bd68d3cd7a322256dc2376c5b6efbf315ccd030cbbcfc07d32bf1bc06f34"
-    sha256 cellar: :any_skip_relocation, all: "1c14478e03d6028f13057ea5362a5133feb8614d78236fc6f3586e8f8a50cd3d"
+    manifest_sha256 "8b5af2e9506389d389af601da31b611111763907a9dd5881a21206ad912ac000"
+    sha256 cellar: :any_skip_relocation, all: "7986b4b01365e34730598c0a2947798d84e2edfac230ed7a59a32d9476c0c1f3"
   end
 
   depends_on :macos # TODO: add linux support
