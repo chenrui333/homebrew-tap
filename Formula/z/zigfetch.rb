@@ -1,8 +1,8 @@
 class Zigfetch < Formula
   desc "Minimal neofetch/fastfetch like system information tool"
   homepage "https://github.com/utox39/zigfetch"
-  url "https://github.com/utox39/zigfetch/archive/refs/tags/v0.32.1.tar.gz"
-  sha256 "00fe91dcaa2b24bece828c2d7a79e16150180860278b8dfe4e800078f2f29fa6"
+  url "https://github.com/utox39/zigfetch/archive/refs/tags/v0.32.2.tar.gz"
+  sha256 "8b1e690c9f2c83ad76f360be1dc4c200a259150f59b29de01b8d658931658b2b"
   license "MIT"
 
   bottle do
