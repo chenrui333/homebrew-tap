@@ -1,8 +1,8 @@
 class Omnictl < Formula
   desc "CLI for the Sidero Omni Kubernetes management platform"
   homepage "https://omni.siderolabs.com/"
-  url "https://github.com/siderolabs/omni/archive/refs/tags/v1.14.2.tar.gz"
-  sha256 "36f41bed1847f23aaa40131834493f14294414f8bd19f044402c9dca19adceff"
+  url "https://github.com/siderolabs/omni/archive/refs/tags/v1.15.0.tar.gz"
+  sha256 "c9964a909639187c723ab7dc23100345b7d82a9e2808fc880c2e66b0bf73bcc5"
   license "BUSL-1.1"
   head "https://github.com/siderolabs/omni.git", branch: "main"
 
