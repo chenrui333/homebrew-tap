@@ -1,17 +1,17 @@
 class Wolfpack < Formula
   desc "Mobile and desktop command center for controlling AI coding agents"
   homepage "https://github.com/almogdepaz/wolfpack"
-  url "https://registry.npmjs.org/wolfpack-bridge/-/wolfpack-bridge-1.6.29.tgz"
-  sha256 "ab15689c0a180033348a896695d91cd0bbcb3220cf83647647d794674ef8387b"
+  url "https://registry.npmjs.org/wolfpack-bridge/-/wolfpack-bridge-1.7.0.tgz"
+  sha256 "bf927ead393d46824efe1dccb1866d62535f1660479747d557a46f981ecd4426"
   license "MIT"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "cfb204bd76e60ebd3815571ed0d3c7d81d31470b249a4a2f5eccc4997e99a6c0"
-    sha256                               arm64_tahoe:   "4ee8f8ea0c3917eff78fdd4ecf895ae045461475afe8b73be86fd04c1f2019ea"
-    sha256                               arm64_sequoia: "4ee8f8ea0c3917eff78fdd4ecf895ae045461475afe8b73be86fd04c1f2019ea"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "34c9086df551ea040e24217755fc381b8c365d9e70b083fa73173f2a5564b7fa"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "c5314083b2449fb40174580b757848e5435dc35960c43808823effb32bc2d71d"
+    manifest_sha256 "ef8a1fbda3ee151ef6155f47a5314434eedffe02acd9e7d2255466b73e8f196c"
+    sha256                               arm64_tahoe:   "909ff8bc8ca0fc8435f7bf7e2c9ab76e2035f3b9047e61d5ac45a8f50d42df2e"
+    sha256                               arm64_sequoia: "909ff8bc8ca0fc8435f7bf7e2c9ab76e2035f3b9047e61d5ac45a8f50d42df2e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "289f79fbd61016cbdecd97d0baf0680b0fd4063867763cc50005f5498c10fdd1"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "da80f95d3b7839de129b15b86142f4926077265753609b58dcc38a77a4bae0e5"
   end
 
   depends_on "node"
