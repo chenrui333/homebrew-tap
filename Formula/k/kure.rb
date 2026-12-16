@@ -1,8 +1,8 @@
 class Kure < Formula
   desc "CLI password manager with sessions"
   homepage "https://github.com/GGP1/kure"
-  url "https://github.com/GGP1/kure/archive/refs/tags/v1.3.0.tar.gz"
-  sha256 "e9e1fdd94fa152c0707e1526424d075e29840e5a53ad7b8b81ff28210fe98a48"
+  url "https://github.com/GGP1/kure/archive/refs/tags/v1.3.1.tar.gz"
+  sha256 "328187c550dddfbdaa7a2c74f838fef5c9bf31303b46d58ac3139f949de91924"
   license "Apache-2.0"
   head "https://github.com/GGP1/kure.git", branch: "master"
 
