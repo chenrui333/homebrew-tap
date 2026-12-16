@@ -1,18 +1,18 @@
 class RatCommander < Formula
   desc "Dual-pane terminal file manager with a built-in viewer and editor"
   homepage "https://github.com/dividebysandwich/rat-commander"
-  url "https://github.com/dividebysandwich/rat-commander/archive/refs/tags/v1.10.1.tar.gz"
-  sha256 "2f836f8fdea84d3268eb5db0b6e99363d12ae4fbd091486900392fd8221f99f9"
+  url "https://github.com/dividebysandwich/rat-commander/archive/refs/tags/v1.10.2.tar.gz"
+  sha256 "3bb0435355011e2314d71accd7a9f2d612976b45afc6bdb2a318b366ab57a066"
   license "GPL-2.0-only"
   head "https://github.com/dividebysandwich/rat-commander.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "8e3b39f7a408e340cfc0a1de9924525511ab5ffd34397a6d80bdefd4414a86c9"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "ca521963878c660355d5045d95cd13a5529ec62432ef1374dd8780415e4fc000"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "3d554c33fc030e5fc1729a9f5986e0224ddc6f89e232aad60cf449bfab921e73"
-    sha256 cellar: :any,                 arm64_linux:   "5b9caa5534d9628b910ba7f04515d2cca50b90790fe2b18bc651e7b1d48c76b0"
-    sha256 cellar: :any,                 x86_64_linux:  "40282c78245693fb4801b5b1c2e7f346cf39fe9bb14b39632833ca208bd6c9a4"
+    manifest_sha256 "51963b1d30e10507cb6c5282c9a62f4f707ce61e887cd7c04aaa47cfbb9b412d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "6cf889d7c9f48f71ed6f154e85d2fc1d8cf4d57e136034b1885112b817088bef"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "1b63b4e46a0ed3c2da6b9d0d012d757a049453a408fab153205811198c52b49a"
+    sha256 cellar: :any,                 arm64_linux:   "6c8dcc44b9699f508aad14b9b87724f25d890027e12ad83452a3d960ad6f208e"
+    sha256 cellar: :any,                 x86_64_linux:  "3399118b69a081a9c9dc24539ea4dc68b10ff47e8bec6e6209f3b42f8611a05f"
   end
 
   depends_on "pkgconf" => :build
