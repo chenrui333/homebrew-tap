@@ -1,8 +1,8 @@
 class Toast < Formula
   desc "Terminal-based text editor with integrated language servers"
   homepage "https://github.com/paradise-runner/toast"
-  url "https://github.com/paradise-runner/toast/archive/refs/tags/v0.15.2.tar.gz"
-  sha256 "9f2123cca3082f410e7b69ef9866d457ce97d74fab03247dd9a1f74159d2eeb5"
+  url "https://github.com/paradise-runner/toast/archive/refs/tags/v0.16.0.tar.gz"
+  sha256 "5773d7de234eb2a94ffc15016d4eaea83e7b274140327cfb6c0a596926077b78"
   license "MIT"
   head "https://github.com/paradise-runner/toast.git", branch: "main"
 
