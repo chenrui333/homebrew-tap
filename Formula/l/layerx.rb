@@ -8,10 +8,11 @@ class Layerx < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "92d59f3b50fa85749b36edff0fb6f6055f22f7bb9888c0bc1d26554d784b3784"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "92d59f3b50fa85749b36edff0fb6f6055f22f7bb9888c0bc1d26554d784b3784"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "f2f0ba84f3c46d70dd482d0991fc63874e55767919f78685cd56be8e0fd1f77a"
-    sha256 cellar: :any,                 x86_64_linux:  "e1cd67beaaab7c2ec78c32702c59aedc9655035dd6f531c7926a827f445f4fdb"
+    manifest_sha256 "5a0d7e3e09a65f57ad57e21107bb7f95cb7cfeaf2c64db8c009f928216a9a324"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "957f4b374827e862050d71b88917a27fd03a55f51d7c6deb8a77ef47cb11a7c7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "957f4b374827e862050d71b88917a27fd03a55f51d7c6deb8a77ef47cb11a7c7"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "517f0cc4f10c1a6d9996f7ea69d96fc30ac4026b2b6d547972c7eb84e3a38fe3"
+    sha256 cellar: :any,                 x86_64_linux:  "0df935359cecbf621c8e6b33deb0b449b77687e39e4848fe197dd13a15d84f87"
   end
 
   depends_on "go" => :build
