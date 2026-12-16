@@ -1,8 +1,8 @@
 class CopilotCli < Formula
   desc "Copilot coding agent directly to your terminal"
   homepage "https://github.com/github/copilot-cli"
-  url "https://registry.npmjs.org/@github/copilot/-/copilot-1.0.126.tgz"
-  sha256 "12eae42dbd25510422e4b1386d6a07acb6d1ae9092cb9957c49b51c72f1d9bfc"
+  url "https://registry.npmjs.org/@github/copilot/-/copilot-1.0.127.tgz"
+  sha256 "5199e0af1c6b2a3cadebb024bad17a863d0560ede33035b46ab8f0f040f0d342"
   # license :unfree
 
   bottle do
