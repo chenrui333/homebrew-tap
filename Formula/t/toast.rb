@@ -1,18 +1,18 @@
 class Toast < Formula
   desc "Terminal-based text editor with integrated language servers"
   homepage "https://github.com/paradise-runner/toast"
-  url "https://github.com/paradise-runner/toast/archive/refs/tags/v0.15.2.tar.gz"
-  sha256 "9f2123cca3082f410e7b69ef9866d457ce97d74fab03247dd9a1f74159d2eeb5"
+  url "https://github.com/paradise-runner/toast/archive/refs/tags/v0.16.0.tar.gz"
+  sha256 "5773d7de234eb2a94ffc15016d4eaea83e7b274140327cfb6c0a596926077b78"
   license "MIT"
   head "https://github.com/paradise-runner/toast.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "742fa55a39c7f14ff865fb2ea2c0a8460e57d07cbaf538b2a5d4febd7ffc237e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "2c054ab1582a2eaa710d8130ffc2acde3701c7ce888e2a45753772a9f2101e06"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "f9a548e8bb615b111c23a51758834d96089fee35038f1a9a90e61588f00d690b"
-    sha256 cellar: :any,                 arm64_linux:   "df9fcdcb1b7d60c0791e233b1f310b2e4a12f61fcd6d49d275fbb6e61cce15e7"
-    sha256 cellar: :any,                 x86_64_linux:  "4c0be4cce18ac5b0b89102f0ed6b27c0c969bb1df021e1e64e5171701ce4cdd6"
+    manifest_sha256 "21dd7324eb581838a91d583fa2386761995d2f18580810d9f8784134d4dc2322"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d6fa65e91acc111a564e78505e5a700d2e28b2fa9017651e057d1407a913db75"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "11999f40e68e37dc6ecc0321c769d867fd20f9576139902467896017a96ba509"
+    sha256 cellar: :any,                 arm64_linux:   "ef98bfd5c39bc3a2bdfc67c34045eb3f924f41d30e66e88bebd1b4f9d82a908a"
+    sha256 cellar: :any,                 x86_64_linux:  "655d0b71b0b42a04c75b39ab2292fea98599d0bea7ea8f345abacfaf14c749e5"
   end
 
   depends_on "go" => :build
