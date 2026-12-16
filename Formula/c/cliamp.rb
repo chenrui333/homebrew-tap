@@ -1,8 +1,8 @@
 class Cliamp < Formula
   desc "Retro terminal music player inspired by Winamp"
   homepage "https://www.cliamp.stream"
-  url "https://github.com/bjarneo/cliamp/archive/refs/tags/v3.0.1.tar.gz"
-  sha256 "216f55d2365a5882753f2183548daf1de7b14cadb2f473e84664e7003e4591ca"
+  url "https://github.com/bjarneo/cliamp/archive/refs/tags/v3.0.2.tar.gz"
+  sha256 "0172ae9c88a69f76834c0d90fa6be5049b921ed67f3e9e93c6cef27663f777fd"
   license "MIT"
   head "https://github.com/bjarneo/cliamp.git", branch: "main"
 
