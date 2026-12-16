@@ -9,11 +9,11 @@ class NamespaceCli < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "eb283ef613f08f34dc02189e59a5c3533063a8636e20200b64031c5c77463662"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "12ab09c3e430ce26b11520b7ca816b6da984bd151fd1f553f7f1e8b2636c4eed"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "12ab09c3e430ce26b11520b7ca816b6da984bd151fd1f553f7f1e8b2636c4eed"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "07accf8c80dc19c44588e5799e836047ec62cb94db0a115e5bf74ffd8498b67c"
-    sha256 cellar: :any,                 x86_64_linux:  "bd9d5a65d30a107c5e7ece4b399cd28ea0f768c7a8b1ba94f5134423d70e23f4"
+    manifest_sha256 "aea67c54b0d87cf5310f2e116811dfcd136cb1dc6fe2075d98535bdaf0d92194"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "eed672ec27f5dd2332b0e06690484208f939fe443f971a8abba440be275fa8ca"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "eed672ec27f5dd2332b0e06690484208f939fe443f971a8abba440be275fa8ca"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "db8aac70abc782266510af3810a483e333ac152c4380185722eace7a230e2637"
+    sha256 cellar: :any,                 x86_64_linux:  "4cd45ec98571fded7883925dd1dfc755cf863e48b8b6009234ab0a55d60a90cd"
   end
 
   depends_on "go" => :build
