@@ -1,19 +1,19 @@
 class OhMyOpenagent < Formula
   desc "Multi-model agent orchestration plugin and toolkit for OpenCode and Codex"
   homepage "https://github.com/code-yeongyu/oh-my-openagent"
-  url "https://github.com/code-yeongyu/oh-my-openagent/archive/refs/tags/v5.1.113.tar.gz"
-  sha256 "519f6735af77357bf5ac1e51fa1033cb0d59bc33501394cbbd4d2160be0926ed"
+  url "https://github.com/code-yeongyu/oh-my-openagent/archive/refs/tags/v5.1.133.tar.gz"
+  sha256 "50ba6395facd3e776ab61c0d31abab29e31bef6b848c55c2349edba368237e0b"
   # Sustainable Use License 1.0 permits only free, non-commercial redistribution.
   license :cannot_represent
   head "https://github.com/code-yeongyu/oh-my-openagent.git", branch: "dev"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "44c341395d6b9fa6b4e62a9fa4c2d02c9c470e520e61f6cbf71827713719a895"
-    sha256 cellar: :any, arm64_tahoe:   "deed100b0cb36eb21f96b16997972e188203b9c485e2cc3551cdfb5c13b23dc2"
-    sha256 cellar: :any, arm64_sequoia: "b3c5f41ef22e35d02412216137bb0d5a50dc15509a0e405a90d2d3c0781447fc"
-    sha256 cellar: :any, arm64_linux:   "5a75cbd1eb5e54e367eb5dc4731b0da49c85bbb7e3338c6358b6c12a103a8053"
-    sha256 cellar: :any, x86_64_linux:  "e18bdc8893ec883b2827581679014af018e4860df068f8b2026cd8188ce01b02"
+    manifest_sha256 "f8b309020c3155c8e7f7f34cce5a587ef121483a35e80dda3c780b7a6459f90f"
+    sha256 cellar: :any, arm64_tahoe:   "196fe0c2f86ae992007e7bf8af0957b823b636b84eabba45d5bb8c0dca07f280"
+    sha256 cellar: :any, arm64_sequoia: "bf3ae19f692b2a7285427a2a43024ab92f4029527ead4c9405eb487d8277e79c"
+    sha256 cellar: :any, arm64_linux:   "c8a43d7a9c23c3d4d892a3056d7e0887804f9a963a77fa53bf0e2e681e09112d"
+    sha256 cellar: :any, x86_64_linux:  "ef2e3d79ba501a4f21233414afb018ad54ab0cb04a7377be60eb776ebba75926"
   end
 
   depends_on "esbuild" => :build
