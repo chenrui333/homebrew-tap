@@ -8,11 +8,11 @@ class Cliamp < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "c5dbaec3817db9c42eb161eacda8e8f6e72c3f61341323d6156349845b1d2647"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "29b043b7bc151c1211611ea210fbef02818babd2b58eb9ba7164af306fed6bb1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "24c7940819cc317547a68efb466a92cd6365b9943fa53bc75d25f2025a8c2431"
-    sha256 cellar: :any,                 arm64_linux:   "99d0862282c95375ebeab86c0d774f08b39057d25a0d99f26207071f5984620c"
-    sha256 cellar: :any,                 x86_64_linux:  "cadc6c5cc4039cd380958ea3756cedc9555102ee415a6658859aa46bc304951b"
+    manifest_sha256 "5395cec76b97cee7523f54c819f55f72138249d648969ff40594af4c3ff68476"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "5722e940eb7e3473ec4410ada14b9b7c33dbd81602f636f60b30de7c7d91cc1d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "f9ac6b9eced8d27d6c2749c140b5d823663015fa01d9e78c9b9b2acd8006be18"
+    sha256 cellar: :any,                 arm64_linux:   "7c0f473301c0e665da9364930ca5e79284b4dbc35d34282f3886b69366cbd6ba"
+    sha256 cellar: :any,                 x86_64_linux:  "81ab7d45e5be7796325f4052de6a7a3b422ce478f82eaa58bdc9f4443ede2e26"
   end
 
   depends_on "go" => :build
