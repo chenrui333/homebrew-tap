@@ -8,11 +8,11 @@ class Dumper < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "85406c197dfb957ea32ae01b5b7ba3d43352a5055c48a0e1d5270a9975e352a6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "85406c197dfb957ea32ae01b5b7ba3d43352a5055c48a0e1d5270a9975e352a6"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "85406c197dfb957ea32ae01b5b7ba3d43352a5055c48a0e1d5270a9975e352a6"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "ca4b5dac2f151c6878b6c2228935c5001227d5ef6a65fd653e4ef35b4f2ab9e6"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "2357d2bf02747c95715a8c22cca20ee30e8d62db7e16d968ea0f75460adc2a0f"
+    manifest_sha256 "df09a9a9ae3c8adb4ea4e116e174f58d71bdb60c0c5fcf14f84d5f6215400739"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "3b4493e806e6c23de034fd338a8766189b97890597a7d757b965f0371ca1f2d9"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "3b4493e806e6c23de034fd338a8766189b97890597a7d757b965f0371ca1f2d9"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "0196160110e561914cbdeef080333fa7c00884a7ed03c9ea9224f6a8cc40cea8"
+    sha256 cellar: :any,                 x86_64_linux:  "0b14438f55185b8db6708944a3cae46ab11855cad265d9dc143f2c8f0f8d18b4"
   end
 
   depends_on "go" => :build
