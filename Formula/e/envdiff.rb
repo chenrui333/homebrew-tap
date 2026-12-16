@@ -1,8 +1,8 @@
 class Envdiff < Formula
   desc "Tool to snapshot and diff environments"
   homepage "https://github.com/GBerghoff/envdiff"
-  url "https://github.com/GBerghoff/envdiff/archive/refs/tags/v0.2.1.tar.gz"
-  sha256 "94c6a431511d679211489d59f6c9ca53b26a090fd599fec11c0766373ce5d55c"
+  url "https://github.com/GBerghoff/envdiff/archive/refs/tags/v1.0.0.tar.gz"
+  sha256 "af60293e10ec37247cc483f32306c0b1e7f3c88d7be3b56ac0280308c38f47b8"
   license "MIT"
   head "https://github.com/GBerghoff/envdiff.git", branch: "main"
 
