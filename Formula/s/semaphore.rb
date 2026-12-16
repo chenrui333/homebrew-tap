@@ -1,8 +1,8 @@
 class Semaphore < Formula
   desc "Modern UI and powerful API for Ansible, Terraform/OpenTofu/Terragrunt"
   homepage "https://filebrowser.org/"
-  url "https://github.com/semaphoreui/semaphore/archive/refs/tags/v2.20.25.tar.gz"
-  sha256 "335990ed8952f532993132acb468979cd52692c6f6d415cc74c2c056a6fcb83d"
+  url "https://github.com/semaphoreui/semaphore/archive/refs/tags/v2.20.26.tar.gz"
+  sha256 "c0670ca007486a2105f242edc270090cb7fae87d6dcac936fc98b48eb263b334"
   license "MIT"
   head "https://github.com/semaphoreui/semaphore.git", branch: "develop"
 
