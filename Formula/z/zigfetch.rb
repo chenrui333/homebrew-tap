@@ -1,17 +1,17 @@
 class Zigfetch < Formula
   desc "Minimal neofetch/fastfetch like system information tool"
   homepage "https://github.com/utox39/zigfetch"
-  url "https://github.com/utox39/zigfetch/archive/refs/tags/v0.32.1.tar.gz"
-  sha256 "00fe91dcaa2b24bece828c2d7a79e16150180860278b8dfe4e800078f2f29fa6"
+  url "https://github.com/utox39/zigfetch/archive/refs/tags/v0.32.2.tar.gz"
+  sha256 "8b1e690c9f2c83ad76f360be1dc4c200a259150f59b29de01b8d658931658b2b"
   license "MIT"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "016ac0a4e05f8562b495a22c76a6f07ac95928538e958495525a3f8c4de8056f"
-    sha256               arm64_tahoe:   "8d2fbc8381059515bfab012c0fdc2239d2a39e98b513f13b108c6304d4cd9b48"
-    sha256               arm64_sequoia: "ae4d4d1393eb3cb3ee927355e60e04c08edce0bd6066e5cf7a1dc1b9b51345cc"
-    sha256 cellar: :any, arm64_linux:   "f91f5c3a3c97df1034c24dc379f188d961dee9147b6e65ef3aa2ceb902243845"
-    sha256 cellar: :any, x86_64_linux:  "c1247c652b79882dc1392f095283c09a4cd96644890faba5ee686ac59f0ad805"
+    manifest_sha256 "6c0011b15e27587b7c0408fcd610789edf99177a902e5e4f5c63e78f9d6e8202"
+    sha256               arm64_tahoe:   "2bbab10bf8dfbc84ee05230be1bc267d61836d4ef894ff102ca0027af2e67125"
+    sha256               arm64_sequoia: "03d7cbc23a52c3d4bad91e8e366ff7d7a0f90bef6c651e317e7ef3f690f173ee"
+    sha256 cellar: :any, arm64_linux:   "bfd6cf8231280ff59908af2c279c360098a3c08cb67119dc4d0e14ea25d36581"
+    sha256 cellar: :any, x86_64_linux:  "bc5bfb9342c7ac1bda79beab15ab7a95afe0dc527c906f1294cc78295ad8e574"
   end
 
   depends_on "pkgconf" => :build
