@@ -1,8 +1,8 @@
 class Twig < Formula
   desc "Terminal-based JSON and YAML viewer for exploring large files"
   homepage "https://github.com/workdone0/twig"
-  url "https://github.com/workdone0/twig/archive/refs/tags/v3.2.0.tar.gz"
-  sha256 "91284428e805ed14e8fedc80adadd258c5641cb6d0aa97e63855891cb80f9a63"
+  url "https://github.com/workdone0/twig/archive/refs/tags/v3.3.0.tar.gz"
+  sha256 "447f1f6edc2a3075b5647fc947682f4335670449c32b0ec1b59709fb250342f5"
   license "MIT"
   head "https://github.com/workdone0/twig.git", branch: "master"
 
