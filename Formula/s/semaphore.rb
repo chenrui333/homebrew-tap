@@ -8,11 +8,11 @@ class Semaphore < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "d1fad538424566256da770d11167fa5a8ec68de399d81cd94a949693bc3b2d5b"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "bf6b0f03a7eb784bd2180f56e5e97c091b48006d64dc8ad0fbc88614e7e7fd33"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "b91c01d019b8eaf4c29aad8d539cd0d6c13dfe26c59f91919c51df2d3ffb46e4"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "aca0791a064720998b631205e4eeb020eab150e2bfc2a8ac6d1f23fd07e612f4"
-    sha256 cellar: :any,                 x86_64_linux:  "f5e08ee2f47f4f11ec39c911657919c2605e22da620fecc5d5b93aa037ebfea1"
+    manifest_sha256 "55d35c544554b82f21b28f8ff7b8ecabcda6b9a92c6b885b98e360d0546c2d05"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d63b0930ae479062bc00aad999142f91f07d95e9872e5f99c33e9012dd259ff5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "d244e155f76017bd07cb8057d0875f39123ec8e8fddf3bdcc75a9978bd941836"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "de2c1b4821e04784a248b263c3c3beddd2be3fed552d9ddb368a2f3bdba84eae"
+    sha256 cellar: :any,                 x86_64_linux:  "1471f9fa8b11cce7db877373a323f195d9fb722b0e8b5900cd631c80dcb1aebd"
   end
 
   depends_on "go" => :build
