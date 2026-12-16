@@ -1,8 +1,8 @@
 class FairygladeLy < Formula
   desc "TUI (ncurses-like) display manager for Linux and BSD"
   homepage "https://codeberg.org/fairyglade/ly"
-  url "https://github.com/fairyglade/ly/archive/refs/tags/v1.5.0.tar.gz"
-  sha256 "b1f8f631ab5e9f44006e5f1ead1e971ad27a296e59fc0d7a79bcfe5718a8af72"
+  url "https://github.com/fairyglade/ly/archive/refs/tags/v1.5.1.tar.gz"
+  sha256 "1cf5d011e2a97bd1d342cbacbe4e510a3d2adb1ee22b777d57fb194b9b1e4621"
   license "WTFPL"
   head "https://codeberg.org/fairyglade/ly.git", branch: "master"
 
