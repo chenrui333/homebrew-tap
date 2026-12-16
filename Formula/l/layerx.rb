@@ -1,8 +1,8 @@
 class Layerx < Formula
   desc "Inspect Docker image layers"
   homepage "https://github.com/deveshctl/layerx"
-  url "https://github.com/deveshctl/layerx/archive/refs/tags/v1.6.4.tar.gz"
-  sha256 "0d69a72a602acf07dc8832c960fcb8d9321538f96375f063d0a9386ea233da2b"
+  url "https://github.com/deveshctl/layerx/archive/refs/tags/v1.7.0.tar.gz"
+  sha256 "f5e4589ae22edcda574890a791f82e0e8a967d47ec4f575fa5f33a02c8e28c1f"
   license "MIT"
   head "https://github.com/deveshctl/layerx.git", branch: "main"
 
