@@ -1,8 +1,8 @@
 class Pho < Formula
   desc "TUI for GitHub Pull Requests"
   homepage "https://github.com/utkarsh261/pho"
-  url "https://github.com/utkarsh261/pho/archive/refs/tags/v1.0.8.tar.gz"
-  sha256 "ad5e09425de84b8ee3c4c64b3b4272c0816c59422e238b4d6263672f18174967"
+  url "https://github.com/utkarsh261/pho/archive/refs/tags/v1.0.9.tar.gz"
+  sha256 "cfdd552f52f910bd5cd3fa19086509cab27fd51ef0d07ebab36a03e8a1d3aff2"
   license "GPL-3.0-only"
   head "https://github.com/utkarsh261/pho.git", branch: "main"
 
