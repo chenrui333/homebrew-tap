@@ -1,8 +1,8 @@
 class Gittop < Formula
   desc "Beautiful terminal UI for visualizing Git repository statistics"
   homepage "https://github.com/hjr265/gittop"
-  url "https://github.com/hjr265/gittop/archive/refs/tags/v0.6.0.tar.gz"
-  sha256 "f6d0a81e8582453b44bb8dc7dcbf7dce51c9889e5382b61fb4597910ee388fc3"
+  url "https://github.com/hjr265/gittop/archive/refs/tags/v0.7.0.tar.gz"
+  sha256 "b489b6cc1d4a94feb46cc6d24726828ffcaf7eee7b919678d72fe218b86facc8"
   license "BSD-3-Clause"
 
   bottle do
