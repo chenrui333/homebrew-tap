@@ -1,8 +1,8 @@
 class BrighterscriptFormatter < Formula
   desc "Code formatter for BrighterScript (and BrightScript)"
   homepage "https://github.com/rokucommunity/brighterscript-formatter"
-  url "https://registry.npmjs.org/brighterscript-formatter/-/brighterscript-formatter-1.8.5.tgz"
-  sha256 "a8759d32a811958ee16b57a836e3f477565b6de5e744dd52fcbff06f1323dd29"
+  url "https://registry.npmjs.org/brighterscript-formatter/-/brighterscript-formatter-1.8.6.tgz"
+  sha256 "7b402159371f789483307758d3a2b2cb127b4a0d33dbf73ae2c381a3ee991f80"
   license "MIT"
 
   bottle do
