@@ -1,8 +1,8 @@
 class Bombadil < Formula
   desc "Property-based testing for web and terminal UIs"
   homepage "https://antithesishq.github.io/bombadil/"
-  url "https://github.com/antithesishq/bombadil/archive/refs/tags/v0.8.1.tar.gz"
-  sha256 "fa9ff1fb8a57e6517ee279a324f6aff1f91f3b17ad202197dbd2c47eb3ea6f2a"
+  url "https://github.com/antithesishq/bombadil/archive/refs/tags/v0.9.0.tar.gz"
+  sha256 "3beef1de51b7ea05e6c676b63ece282e396871358fe77bfbf3fa29decef7635b"
   license "MIT"
   head "https://github.com/antithesishq/bombadil.git", branch: "main"
 
