@@ -2,11 +2,11 @@ cask "atlassian-cli" do
   arch arm: "arm64", intel: "amd64"
   os macos: "darwin", linux: "linux"
 
-  version "1.3.42"
-  sha256 arm:          "af986b4ebcd9bcc3c60515b60b3057f7ae11e9139dee72502d46192c6a5aff9e",
-         intel:        "6dd83aa7e40ce2a9b192f476840ac93866e5cf5a60fd463afcc7f7487d409630",
-         arm64_linux:  "5342418e889b5f90f7d6f7c66ecb8049f3d2429eaddbf0913cb78682139010b7",
-         x86_64_linux: "140d0a3a688cec7e1aa209a3592b129669ce983109da063c3539b4a930021967"
+  version "1.3.43"
+  sha256 arm:          "ec8dfbfccd171ec10a221a7e42f4acb71ba00936378974014114ceb60979f2b8",
+         intel:        "e3459fdbc54463e4ec08372e0df2fa69a7030ea0fd0c8fb5a4f55ac5f8a2529e",
+         arm64_linux:  "36c88eb5f9d77c657ac6e183e4af67e3de1cfd4e01c12fc69acc212cb5c11e93",
+         x86_64_linux: "ed1a482d9ea9b072a035c17c64471e78b6aa679be723ced9317c6d207d70c8d8"
 
   url "https://acli.atlassian.com/#{os}/#{version}-stable/acli_#{version}-stable_#{os}_#{arch}.tar.gz"
   name "Atlassian CLI"
