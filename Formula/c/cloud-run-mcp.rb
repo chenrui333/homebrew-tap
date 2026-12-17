@@ -1,17 +1,17 @@
 class CloudRunMcp < Formula
   desc "MCP server to deploy code to Google Cloud Run"
   homepage "https://github.com/googlecloudplatform/cloud-run-mcp"
-  url "https://registry.npmjs.org/@google-cloud/cloud-run-mcp/-/cloud-run-mcp-1.13.0.tgz"
-  sha256 "f2f6123be18622d83338fa83937545bb334d226ede00368bc96eb4fe53b61f61"
+  url "https://registry.npmjs.org/@google-cloud/cloud-run-mcp/-/cloud-run-mcp-1.14.0.tgz"
+  sha256 "df4d778cbd9698879d487cfbad5fe37a5d60629f94e597f5b98236a6b3e639d4"
   license "MIT"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "daccdcd441f52493b3c1d30fb04b16983953305ab3ccea6cabe6c76d557d9454"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "32282ca4cd8f4bcf8746be7a0ed4691c5bbd40912cc2f1e8f0cbf002a871eb27"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "32282ca4cd8f4bcf8746be7a0ed4691c5bbd40912cc2f1e8f0cbf002a871eb27"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "abf91d09a96fded69db13d31aff211d96353f5c0eccc13ce18e29c52caf7013c"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "abf91d09a96fded69db13d31aff211d96353f5c0eccc13ce18e29c52caf7013c"
+    manifest_sha256 "dd5cd963134f9e7d9ba89cf6f1dc5b89940c2175eb4a28900f296a4ba78e82f0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "91a243af630de108610a6a27a7f594a9dabf9bb96c09d3b90c1d0ae2d3c19e4b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "91a243af630de108610a6a27a7f594a9dabf9bb96c09d3b90c1d0ae2d3c19e4b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "28b22d0ce70d3629cf7d80c225375a8bc35b56edffe5d7af426535b9a64536dd"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "28b22d0ce70d3629cf7d80c225375a8bc35b56edffe5d7af426535b9a64536dd"
   end
 
   depends_on "node"
