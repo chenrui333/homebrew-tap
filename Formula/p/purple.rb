@@ -1,8 +1,8 @@
 class Purple < Formula
   desc "Terminal SSH config manager and cockpit for your servers"
   homepage "https://github.com/erickochen/purple"
-  url "https://github.com/erickochen/purple/archive/refs/tags/v3.35.0.tar.gz"
-  sha256 "c16f35fb15edf31c89c6d3ca9f46cee798ae37a1683fb0ee3cffa7a1491c550f"
+  url "https://github.com/erickochen/purple/archive/refs/tags/v3.35.1.tar.gz"
+  sha256 "4777ca264e9b31a103a4d3fb9602d23673d6b2807b8e9d7e0355f6dcd53257df"
   license "MIT"
   head "https://github.com/erickochen/purple.git", branch: "master"
 
