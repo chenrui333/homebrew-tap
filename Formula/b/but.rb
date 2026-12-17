@@ -1,11 +1,10 @@
 class But < Formula
   desc "Standalone GitButler command-line Git client"
   homepage "https://docs.gitbutler.com/cli-overview"
-  url "https://github.com/gitbutlerapp/gitbutler/archive/refs/tags/release/0.23.5.tar.gz"
-  sha256 "4eb588359948699057c80426840024c3e824c89a5d3136ecbb7f1af8f1c7818a"
+  url "https://github.com/gitbutlerapp/gitbutler/archive/refs/tags/release/0.23.6.tar.gz"
+  sha256 "731ecb95d27c2e7fe69ef153da54657baff35af45577639d9434011a5a601d4b"
   # Functional Source License 1.1 with a future MIT grant, not current MIT.
   license :cannot_represent
-  revision 1
   head "https://github.com/gitbutlerapp/gitbutler.git", branch: "master"
 
   bottle do
