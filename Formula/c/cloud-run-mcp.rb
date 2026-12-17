@@ -1,8 +1,8 @@
 class CloudRunMcp < Formula
   desc "MCP server to deploy code to Google Cloud Run"
   homepage "https://github.com/googlecloudplatform/cloud-run-mcp"
-  url "https://registry.npmjs.org/@google-cloud/cloud-run-mcp/-/cloud-run-mcp-1.13.0.tgz"
-  sha256 "f2f6123be18622d83338fa83937545bb334d226ede00368bc96eb4fe53b61f61"
+  url "https://registry.npmjs.org/@google-cloud/cloud-run-mcp/-/cloud-run-mcp-1.14.0.tgz"
+  sha256 "df4d778cbd9698879d487cfbad5fe37a5d60629f94e597f5b98236a6b3e639d4"
   license "MIT"
 
   bottle do
