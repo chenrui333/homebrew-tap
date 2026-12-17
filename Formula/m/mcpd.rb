@@ -1,8 +1,8 @@
 class Mcpd < Formula
   desc "Declaratively manage Model Context Protocol (MCP) servers"
   homepage "https://github.com/mozilla-ai/mcpd"
-  url "https://github.com/mozilla-ai/mcpd/archive/refs/tags/v0.9.0.tar.gz"
-  sha256 "e99b5b64c5646694295d6612476649c68c180bab91b5461a376b7a6b293f2cc7"
+  url "https://github.com/mozilla-ai/mcpd/archive/refs/tags/v0.10.1.tar.gz"
+  sha256 "3fb498195ba36ccf11908517892d0c4082c7cb05915db87fb56c016104e93561"
   license "MIT"
   head "https://github.com/mozilla-ai/mcpd.git", branch: "main"
 
