@@ -1,8 +1,8 @@
 class Obelisk < Formula
   desc "Durable and deterministic workflow engine"
   homepage "https://github.com/obeli-sk/obelisk"
-  url "https://github.com/obeli-sk/obelisk/archive/refs/tags/v0.42.0.tar.gz"
-  sha256 "84b5f6d7407712a7e6c98c2b5dec3a025a31fadf7e58227b93e4fa6feef385d5"
+  url "https://github.com/obeli-sk/obelisk/archive/refs/tags/v0.43.0.tar.gz"
+  sha256 "1162cd6975b9fa0a17ff7a5f6fc6934a6309a2c02bf53657bc054177961dac98"
   license "AGPL-3.0-only"
   head "https://github.com/obeli-sk/obelisk.git", branch: "main"
 
