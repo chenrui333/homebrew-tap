@@ -1,18 +1,18 @@
 class Purple < Formula
   desc "Terminal SSH config manager and cockpit for your servers"
   homepage "https://github.com/erickochen/purple"
-  url "https://github.com/erickochen/purple/archive/refs/tags/v3.35.0.tar.gz"
-  sha256 "c16f35fb15edf31c89c6d3ca9f46cee798ae37a1683fb0ee3cffa7a1491c550f"
+  url "https://github.com/erickochen/purple/archive/refs/tags/v3.35.1.tar.gz"
+  sha256 "4777ca264e9b31a103a4d3fb9602d23673d6b2807b8e9d7e0355f6dcd53257df"
   license "MIT"
   head "https://github.com/erickochen/purple.git", branch: "master"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "a0bba1da85553c27a1081f12274a3159f71ef098c1ea56dbab0a354f53d2ed09"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "3b28a2ffd885fdee3e62191acc95003032d2639e1868324ced21ce695a22565f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "f5428b2aff10acd5db53275c2e3dbead586cf5c7af330c2ffc3f27d061c35607"
-    sha256 cellar: :any,                 arm64_linux:   "0cee16dbb3a61d71e7ff3855e6b9973f8c8ff08fef94f2e51c26f8c866f69ab7"
-    sha256 cellar: :any,                 x86_64_linux:  "c3a2a8c055fff69de327305b698965d845d8f02cb851b95294ac78ad86d3120f"
+    manifest_sha256 "f2efff3db008a7e7cb24a6432bd0dd1f70139da16da9a806cef1fa647a12ab6f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d61ae8e009115979a6a0d6941ff4ec17ad024e9235903b0a4f95f975a3908717"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "b5dc8e7dd747d8db63d2ba72d328d904928382d363e336505be01c7a70060857"
+    sha256 cellar: :any,                 arm64_linux:   "440c8338db8c67538d2834d9e13d82659dbeb87d76f52b4052417ee30ac60bc8"
+    sha256 cellar: :any,                 x86_64_linux:  "aecb7de0b17e8a0dcdf72428b9fd576ec9bcb7e7fa1e1e43a8962a5b8a186c05"
   end
 
   depends_on "pkgconf" => :build
