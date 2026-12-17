@@ -8,11 +8,11 @@ class Pgdog < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "e666ff867240c710202d456ec65d87fdb8c2831e3d3409538cebe0dc2deab978"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "ba570712a0d3e1be6c11b1bc0c671de88e7219aada7d484917f2e9eda2319336"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "46cd6d21997a2d1a25eb4c498b4146649baf2529623559d0350c42cab0f30201"
-    sha256 cellar: :any,                 arm64_linux:   "0f9f11b8078d9e9cfbf47348d840c8f6a9ae26bf90fa0accea6ef790d5c032dc"
-    sha256 cellar: :any,                 x86_64_linux:  "03c635322b5cbe5ad01ff8a8a15b7cc0c21a1acf750249f1ca0c83b296e471cf"
+    manifest_sha256 "dac43a7e61c54bd5b6ee10123306fbc64f4510363929069a499a113bedacb5b3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "8a4de883ee2aa19a1e7ee0e259c870068084dff5a5b6ebc4b48665c8a4275e11"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "edf0f05c3a389227bb6ff6d5226d4204a40a50bcfcfe2f8b027016ddb90553c0"
+    sha256 cellar: :any,                 arm64_linux:   "d98ccb6cf9e75e15e06d69bd54907caa00c74d803c5058d03f29b90c03bc8c0c"
+    sha256 cellar: :any,                 x86_64_linux:  "5774d96b43e8ebb650b4b08c31e528f33b561002fbbfe9592c8dfc508229b31a"
   end
 
   depends_on "cmake" => :build
