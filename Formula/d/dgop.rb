@@ -1,15 +1,16 @@
 class Dgop < Formula
   desc "API & CLI for System & Process Monitoring"
   homepage "https://danklinux.com/"
-  url "https://github.com/AvengeMedia/dgop/archive/refs/tags/v2.1.1.tar.gz"
-  sha256 "6577264abfecedd239062e61f46e838f265dd4fd9244381a28bfddc98fb2def7"
+  url "https://github.com/AvengeMedia/dgop/archive/refs/tags/v2.2.0.tar.gz"
+  sha256 "ac74f1c50354db4c56593caace782b508c47b4e7c1544eb1c91e2c135f4306d1"
   license "MIT"
   head "https://github.com/AvengeMedia/dgop.git", branch: "master"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_linux:  "60eb57e5cd677f08234562c72be767a78bb13e0cb1fac9dc9e3c19a9abb0335f"
-    sha256 cellar: :any,                 x86_64_linux: "10acd0bae5c7647eff63309df1e5d6063e2a597afdd4d9e7c0dbfa36e17ac06e"
+    manifest_sha256 "a848ebaab8a7dfcd2f12235431c91dfb6997e3a822b47bebb188c4792b18dc8b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:  "dbe7f9607584cf9f9bbe3f62e01aaa553c91e4854d3f2e12e9496e7b671cbbe0"
+    sha256 cellar: :any,                 x86_64_linux: "7a1da666021334e38ea1335728e5e70e15bc1c88729b921d91b3d456e55de138"
   end
 
   depends_on "go" => :build
