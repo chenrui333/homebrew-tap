@@ -1,8 +1,8 @@
 class Tenderly < Formula
   desc "Debugging, monitoring & tracking smart contract execution"
   homepage "https://github.com/Tenderly/tenderly-cli"
-  url "https://github.com/Tenderly/tenderly-cli/archive/refs/tags/v1.7.1.tar.gz"
-  sha256 "202ff6987768010c68380587f1bd665cecd12c5fbdb935718d38c4ed081b5791"
+  url "https://github.com/Tenderly/tenderly-cli/archive/refs/tags/v1.7.3.tar.gz"
+  sha256 "ca6aa5cc2acd9f06cd4638945bdb7ba9ffcf2b6124a38533fafa07b654798f69"
   license "GPL-3.0-only"
   head "https://github.com/Tenderly/tenderly-cli.git", branch: "master"
 
