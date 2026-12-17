@@ -1,8 +1,8 @@
 class Bombadil < Formula
   desc "Property-based testing for web and terminal UIs"
   homepage "https://antithesishq.github.io/bombadil/"
-  url "https://github.com/antithesishq/bombadil/archive/refs/tags/v0.8.1.tar.gz"
-  sha256 "fa9ff1fb8a57e6517ee279a324f6aff1f91f3b17ad202197dbd2c47eb3ea6f2a"
+  url "https://github.com/antithesishq/bombadil/archive/refs/tags/v0.9.0.tar.gz"
+  sha256 "3beef1de51b7ea05e6c676b63ece282e396871358fe77bfbf3fa29decef7635b"
   license "MIT"
   head "https://github.com/antithesishq/bombadil.git", branch: "main"
 
@@ -22,13 +22,13 @@ class Bombadil < Formula
   depends_on "zig" => :build
 
   resource "ghostty" do
-    url "https://github.com/ghostty-org/ghostty/archive/108cacb17ed8990840cd14abfce43d8ed8503ca1.tar.gz"
-    sha256 "2c276d3e62cb15fb38f0d7f621f199029d1d4df86538096c6bec2a107cad7159"
+    url "https://github.com/ghostty-org/ghostty/archive/573c4a21e02311ae87844af26b6a7a179f82858e.tar.gz"
+    sha256 "cf514fe054ed8abe849a0e136eb82e036fadeb7ed48f24127d85f801341c5642"
   end
 
   resource "wasm-bindgen" do
-    url "https://static.crates.io/crates/wasm-bindgen-cli/wasm-bindgen-cli-0.2.121.crate"
-    sha256 "798e989740602cfbbd28aab1597ef6cacbf50f0e08f739936bf5d0ab13d230b2"
+    url "https://static.crates.io/crates/wasm-bindgen-cli/wasm-bindgen-cli-0.2.130.crate"
+    sha256 "c37f6904387d19a319525c74af274c73912f3871c35555aa49f3ea64ebb2fc7a"
   end
 
   deny_network_access!
