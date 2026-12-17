@@ -1,19 +1,18 @@
 class Openwiki < Formula
   desc "Generate and maintain linked Markdown documentation for a codebase"
   homepage "https://github.com/langchain-ai/openwiki"
-  url "https://github.com/langchain-ai/openwiki/archive/refs/tags/v0.9.0.tar.gz"
-  sha256 "127522b272b94670c95f294addf6af17b2cf0f860e2b03a4be9f7bc43e977e12"
+  url "https://github.com/langchain-ai/openwiki/archive/refs/tags/v0.10.0.tar.gz"
+  sha256 "b9b8fa9533dfafcd1f7ade20371d826ca4cbf3c79f79472d69d90d97677ba663"
   license "MIT"
   head "https://github.com/langchain-ai/openwiki.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    manifest_sha256 "fc4dcb02b5b3b3c5e20b9dab6b4f4aaf2c61605422fa3515ddaca612b3539b0b"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f3fb5c0b572283b7729bef200c6622c2a077c17c6e7647fcc459ffa1c45d831a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "340fa7865bb1c0c9daf4a43380304916d8866172f6ea01ed339e8c457d6fed0f"
-    sha256 cellar: :any,                 arm64_linux:   "6cb05ad2cf4ed5889182b494b228bf11a3146fb529aeb393675f99033f0ebf3c"
-    sha256 cellar: :any,                 x86_64_linux:  "049a4828843885eb871a13f26e61aee385b128e7b3d8792b8e2837cc11cb9163"
+    manifest_sha256 "ccdd185aa83672aca3437d6e21e1753d6e6f7e5ca010c61817cb3663d5aca6de"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "35bc739410f0e11391ebe3ad1dc79832d997b7787b71488da0af4bfa07656691"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "9d425153c65b749ac4290d91a2ac82ca81b04cb9f7efcf0a81e2edf3844e3dc1"
+    sha256 cellar: :any,                 arm64_linux:   "70f1a4c584137e132f572665c7fc887c22e022dff319eb045f913da5322e11d2"
+    sha256 cellar: :any,                 x86_64_linux:  "fd6862c67cf6587fcd6a15cbe70c806351e96383d1048aace62ac9b84e00e725"
   end
 
   depends_on "pnpm@11" => :build
