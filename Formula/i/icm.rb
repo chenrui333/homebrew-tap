@@ -1,8 +1,8 @@
 class Icm < Formula
   desc "Persistent memory with hybrid search for AI agents"
   homepage "https://github.com/rtk-ai/icm"
-  url "https://github.com/rtk-ai/icm/archive/refs/tags/icm-v0.11.7.tar.gz"
-  sha256 "30d5d20708d3cfb7fdd9d111069483158de50a19bef8037a956fd9f1e8ec342d"
+  url "https://github.com/rtk-ai/icm/archive/refs/tags/icm-v0.11.9.tar.gz"
+  sha256 "db8d1ddb987116a99f8b1d8b108accdd67e9d8861c380f3fd2f05ca56fff6b13"
   license "Apache-2.0"
   head "https://github.com/rtk-ai/icm.git", branch: "main"
 
