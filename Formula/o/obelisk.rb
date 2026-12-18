@@ -1,18 +1,18 @@
 class Obelisk < Formula
   desc "Durable and deterministic workflow engine"
   homepage "https://github.com/obeli-sk/obelisk"
-  url "https://github.com/obeli-sk/obelisk/archive/refs/tags/v0.42.0.tar.gz"
-  sha256 "84b5f6d7407712a7e6c98c2b5dec3a025a31fadf7e58227b93e4fa6feef385d5"
+  url "https://github.com/obeli-sk/obelisk/archive/refs/tags/v0.43.0.tar.gz"
+  sha256 "1162cd6975b9fa0a17ff7a5f6fc6934a6309a2c02bf53657bc054177961dac98"
   license "AGPL-3.0-only"
   head "https://github.com/obeli-sk/obelisk.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "648c782ef45e69da900e097d9097a512dd73b00502c2b74ea012f2d0bf8b5164"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "6d4bd4d88783a29e377d40ab6e898109b9a2b3bb81c6238bbd36103bb94b0227"
-    sha256 cellar: :any,                 arm64_linux:   "04acc3ec49c267ed8bf0779c04a878da15fd34cd467ba227c285405955ba8ee7"
-    sha256 cellar: :any,                 x86_64_linux:  "b5763555e31bbe6a2f6a1c794f0b0641438bdd6aa89b359165b9a03bc0e35b18"
+    manifest_sha256 "06dcf89ede9b44d221cf97ceddf228a5488f60908815a16aebb9f40943c88fdc"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "269326279da6cf353bf030ed29f86b6baf8e9a9546ca30ba407e1e11397bed0e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ab8b215d3cc43c75b23624d88e5d38b6a18972240656cf97371f46dfc71b6513"
+    sha256 cellar: :any,                 arm64_linux:   "a1634b1b6aaeec09687681894ea44363e5376dfdf9ee5194862e5dc0a778a15e"
+    sha256 cellar: :any,                 x86_64_linux:  "7097a91d58a23caa852f15427b850fa7b25771e2a15a9cc4dfb9ce3ed3d4cfb8"
   end
 
   depends_on "pkgconf" => :build
