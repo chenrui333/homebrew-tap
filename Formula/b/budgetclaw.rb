@@ -1,8 +1,8 @@
 class Budgetclaw < Formula
   desc "Local spend monitor for Claude Code"
   homepage "https://github.com/RoninForge/budgetclaw"
-  url "https://github.com/RoninForge/budgetclaw/archive/refs/tags/v1.7.157.tar.gz"
-  sha256 "4fed76b1fc4d76fade5ca0c7ce3e3718452280eb1eebbb3995837e0044de245c"
+  url "https://github.com/RoninForge/budgetclaw/archive/refs/tags/v1.7.158.tar.gz"
+  sha256 "5d01324ce922c33e0abbd0db994ed2b066f769d7a04c460b5ed14912a7e40606"
   license "MIT"
 
   bottle do
