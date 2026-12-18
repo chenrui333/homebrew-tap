@@ -1,8 +1,8 @@
 class OhMyOpenagent < Formula
   desc "Multi-model agent orchestration plugin and toolkit for OpenCode and Codex"
   homepage "https://github.com/code-yeongyu/oh-my-openagent"
-  url "https://github.com/code-yeongyu/oh-my-openagent/archive/refs/tags/v5.1.149.tar.gz"
-  sha256 "1d9ea959cbbff007bd5706866258d83eeb8b0f367c68fb2e6a79a493baffcd3b"
+  url "https://github.com/code-yeongyu/oh-my-openagent/archive/refs/tags/v5.1.153.tar.gz"
+  sha256 "d0fa0869a91cc3fc14d17d1f60bbf921572d3caf84ce9ee01080a6066eea2ec1"
   # Sustainable Use License 1.0 permits only free, non-commercial redistribution.
   license :cannot_represent
   head "https://github.com/code-yeongyu/oh-my-openagent.git", branch: "dev"
@@ -48,23 +48,18 @@ class OhMyOpenagent < Formula
   end
 
   resource "designpowers" do
-    url "https://github.com/Owl-Listener/designpowers/archive/cb00757da9d554591fa78d27aa1854d60a05c4f7.tar.gz"
-    sha256 "03c0b5c9e3a143d577812a1d3eac36dfba4104705b8ac79295ad279beb4a5fd8"
+    url "https://github.com/Owl-Listener/designpowers/archive/3870170c68db654261d5d0aaafe9f18e1d68c149.tar.gz"
+    sha256 "4ff70be34e93a91869f0f7b2e0e261aac52dadece10b030c385a657f2e6ceea1"
   end
 
   resource "open-design" do
-    url "https://github.com/nexu-io/open-design/archive/6afe7eae156bfa29251a51fd0636649c257f7444.tar.gz"
-    sha256 "6bf5c781fbc3bd33336ba0ed0e27fec9348c528da833d4d34cd38cc04d4b9f6e"
+    url "https://github.com/nexu-io/open-design/archive/cf58d3857424853f2307c92566c48cdd314c2c12.tar.gz"
+    sha256 "d5dbcea952691a23aa02dd8663b176c4613881466ceb903b1dc8bb004bf35224"
   end
 
   resource "taste-skill" do
-    url "https://github.com/Leonxlnx/taste-skill/archive/b17742737e796305d829b3ad39eda3add0d79060.tar.gz"
-    sha256 "326be442c7a76de4b6013dbca938a182b3c604c402b293da0d1481cff33574b7"
-  end
-
-  resource "ui-ux-pro-max" do
-    url "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/archive/f32d6a61cdf0bfd57404c45854583fd19ff95088.tar.gz"
-    sha256 "414f0fb84f94a470e5af202ab4b0eb643e61f9f4b7a81ea4ac5edfcf1e282169"
+    url "https://github.com/Leonxlnx/taste-skill/archive/bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb.tar.gz"
+    sha256 "fb58ff3c84739e8438184e15917023d93fe3a87eb3eeb98a003f8b3bb79d5411"
   end
 
   deny_network_access!
