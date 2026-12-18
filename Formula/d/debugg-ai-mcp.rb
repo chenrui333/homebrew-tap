@@ -8,8 +8,8 @@ class DebuggAiMcp < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "6cecdc41c034a7bdea998ae9a88984f16f73eb1e518c9faa77f5556324364e15"
-    sha256 cellar: :any_skip_relocation, all: "672c20861f2096ce51137926afb239afbe34e68352d9b7e72eea9ea61b7f852b"
+    manifest_sha256 "bd76f900181c47fe1e897241b53d27607112523eb8ede6ee4c5a6f85885c39e8"
+    sha256 cellar: :any_skip_relocation, all: "a05c5c5344b414f3d68244295580dcc8d68826836d6ccd0a26875c1d35d54eb5"
   end
 
   depends_on "node"
