@@ -1,18 +1,18 @@
 class Gitpane < Formula
   desc "Multi repo Git workspace dashboard for the terminal"
   homepage "https://github.com/affromero/gitpane"
-  url "https://github.com/affromero/gitpane/archive/refs/tags/v0.22.0.tar.gz"
-  sha256 "a0dcf5b342c24bcddee71e4794a7b899ecf42c778397631959234c251ec0edfd"
+  url "https://github.com/affromero/gitpane/archive/refs/tags/v0.23.0.tar.gz"
+  sha256 "641fd1fa69552bd9af993936ea448c74406b0e25013455f8ffe86862fd5a729c"
   license "MIT"
   head "https://github.com/affromero/gitpane.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "5d69b6f1a374fd1db4a05b34215af52e88d7093d072ca5a78876e78e2a79aa87"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "396f98ada025075b20f1af1bb2022c63f3988bfb76470880142525f286760e5c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "f3db03fa84e5d8cff3c1f702ff9fed8381e361c8b597926646449f605eaec598"
-    sha256 cellar: :any,                 arm64_linux:   "5d5d6e6b1e36c55022370b33e09194652ab6cbaf05f25480fb3cf6e934f23cf4"
-    sha256 cellar: :any,                 x86_64_linux:  "d449a2758d5772117729f5cb3f2e55183de953e9e1a5688c8a84456e7f1fce8b"
+    manifest_sha256 "c6b93455464febb1adc754919d8a0cb273a4a7d8a52d2c63c79dd1e2e2a25670"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "0e6e77c3a927bb40f83ef57c24dc143904932a9955aad28ad8d70dba33de1332"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "da80b48987b13de3696d2a963887870e50a40a040d157feec4699e8f18826e35"
+    sha256 cellar: :any,                 arm64_linux:   "4185836cccff65a412089044db2bf02514da822bba3e25078dff79386db66767"
+    sha256 cellar: :any,                 x86_64_linux:  "59396e31df2876ae85ce1e93898a01f052421b749aaae8ed429fca5d10387db8"
   end
 
   depends_on "openssl@4" => :build
