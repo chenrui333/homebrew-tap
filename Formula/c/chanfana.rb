@@ -7,7 +7,8 @@ class Chanfana < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, all: "ca10ff35db69f66d570ba1d50039b81af5ebedd56ebbe03f63c15394d786cf68"
+    manifest_sha256 "22519fb856af904384d3d0e7c8c2fb0e45e32c80780743d5b5a3c5033366d37e"
+    sha256 cellar: :any_skip_relocation, all: "da6b07b6d8689bbce205657b82290571beccf01c38d4077708783072eb182cc9"
   end
 
   depends_on "node"
