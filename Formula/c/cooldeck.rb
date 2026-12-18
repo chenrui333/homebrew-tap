@@ -1,18 +1,18 @@
 class Cooldeck < Formula
   desc "Keyboard-driven terminal dashboard for Coolify"
   homepage "https://github.com/Resetnak/cooldeck"
-  url "https://github.com/Resetnak/cooldeck/archive/refs/tags/v0.6.0.tar.gz"
-  sha256 "3937c5949946fdb13af0aa2712794e8f52132f812898c1d0d29875ae2fc8422c"
+  url "https://github.com/Resetnak/cooldeck/archive/refs/tags/v0.6.2.tar.gz"
+  sha256 "84a2a43f8b7e5e12814abcd9213c681f15d1f3ac16d2a1bd25f4901e3a4dfeb7"
   license "MIT"
   head "https://github.com/Resetnak/cooldeck.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d29853fe2ee294445b6931b4774edddbd7b6e61e7cc88dc36508d5295e714984"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "d29853fe2ee294445b6931b4774edddbd7b6e61e7cc88dc36508d5295e714984"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "d29853fe2ee294445b6931b4774edddbd7b6e61e7cc88dc36508d5295e714984"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "27f03617683518610890204857ae888df64d420adc8b02e83611345d9f2e7ee0"
-    sha256 cellar: :any,                 x86_64_linux:  "6cc485edf1098ba6c50639d63e6b219a8089621ba886ccc028df94c1abb1eaac"
+    manifest_sha256 "77379c3639d3d6108bd21766866c4780fb14e5c1f3222fad25a5910a2b9649af"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "59d0afb2e192f6bcb5f44d1b0d8a2679d2dc83c323f26884169fec73d4a950bf"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "59d0afb2e192f6bcb5f44d1b0d8a2679d2dc83c323f26884169fec73d4a950bf"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "f4f5e73262bc91e914e63cc86888c621f874b82d0f179811d52983334901c1a3"
+    sha256 cellar: :any,                 x86_64_linux:  "852e15a64f21860619125b9b071050e2d56b097edbfcc83195a215603a94d301"
   end
 
   depends_on "go" => :build
