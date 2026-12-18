@@ -1,8 +1,8 @@
 class KilocodeCli < Formula
   desc "AI coding agent with a terminal UI, local console, and sandboxed tools"
   homepage "https://kilo.ai/cli"
-  url "https://github.com/Kilo-Org/kilocode/archive/refs/tags/v7.9.1.tar.gz"
-  sha256 "7da6de1a0af3093c217101e858f4446b7f286a2aefe4baf5747f7b591d369bf7"
+  url "https://github.com/Kilo-Org/kilocode/archive/refs/tags/v7.9.3.tar.gz"
+  sha256 "6a3726398d12d146d6368ff88416fc8fa7a495797e1153bbd8e56cd10d1cca75"
   license "MIT"
   head "https://github.com/Kilo-Org/kilocode.git", branch: "main"
 
