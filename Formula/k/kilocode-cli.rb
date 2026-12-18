@@ -8,11 +8,11 @@ class KilocodeCli < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "698fc2c1603bd5549c785d7a86338dbb41c666660a34d5044bcfaeea08a59473"
-    sha256 arm64_tahoe:   "2932e0b7a1b9b6004a1dfd9bee36f5607b47c93915b09ef87b3ce473d8179baa"
-    sha256 arm64_sequoia: "139bd25a3591cfe33150eb403e988108079b3a6cb50420b328306f78873e54fa"
-    sha256 arm64_linux:   "753693da29b931512959a5b09dbc077a0403f4d1da98c401dab4c88e02002db8"
-    sha256 x86_64_linux:  "c0dfaf28ef7e5d46ffabfc14d9ba87b7b4d531d81a27563be9a18932f5d7986d"
+    manifest_sha256 "a818ec32403a083e93807d512ac294e46a0e318efb2d94e035238d147e272c7d"
+    sha256 arm64_tahoe:   "9d5d1f5fb56fb633f6310b6241cfa36ae5846d8b2599dc985e66c600b4ab4995"
+    sha256 arm64_sequoia: "0a05d5de18c82ed27c22904a02785a210f8a2507e2ecfcd5d1ceda17843d7244"
+    sha256 arm64_linux:   "9cc7e351bd7061830c2abb0277105b2f252dd7276ae2211cc024a13a588abffa"
+    sha256 x86_64_linux:  "094940b5a5c73492514d2a67060aec1110d27b0631afd40684c54c47b0852ade"
   end
 
   depends_on "bun" => :build
