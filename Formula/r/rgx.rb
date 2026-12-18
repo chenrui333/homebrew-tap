@@ -1,8 +1,8 @@
 class Rgx < Formula
   desc "Terminal regex tester with real-time matching and multi-engine support"
   homepage "https://github.com/brevity1swos/rgx"
-  url "https://github.com/brevity1swos/rgx/archive/refs/tags/v0.14.4.tar.gz"
-  sha256 "36b3af13ad865ddff28027abebad5fc683c3364a08a57a1341b25b0efb86247f"
+  url "https://github.com/brevity1swos/rgx/archive/refs/tags/v0.14.5.tar.gz"
+  sha256 "48cec9ca905af3338346aaa2d87a42661a6126004bbd785811cd6747302485e9"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/brevity1swos/rgx.git", branch: "main"
 
