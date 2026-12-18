@@ -1,8 +1,8 @@
 class Kumo < Formula
   desc "Lightweight AWS service emulator written in Go"
   homepage "https://github.com/sivchari/kumo"
-  url "https://github.com/sivchari/kumo/archive/refs/tags/v0.34.0.tar.gz"
-  sha256 "83feb612ce4a1de610b45c0f886fed217edcd573797190aa662679aaa51826d9"
+  url "https://github.com/sivchari/kumo/archive/refs/tags/v0.35.0.tar.gz"
+  sha256 "331108aa17458c76b35b21231cd8dd73a2ba6e1753f7b1e9843f010d2fa72bd4"
   license "MIT"
   head "https://github.com/sivchari/kumo.git", branch: "main"
 
