@@ -8,11 +8,11 @@ class Omnictl < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "23eb4fe9bccff38fd90201854e648434ac697a7a86622b4d013cab7190717833"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "3834b233cf89e4bbca55b965e372de5d853604fc88771e19258c5d051ade5e1f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "fe74592140e97103832fc86e1451470f1afd3b00796b2cd26f72697c4509ebdd"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "dbcd1d9620ac8c80bbaca6610fada506f9db3414590bda85e75bb514c99d6f0f"
-    sha256 cellar: :any,                 x86_64_linux:  "95d3a749536370373e81ca98489c4a52f5d10db4c12ed01cce930a132e2da449"
+    manifest_sha256 "1e70a18e77d3099af1a16e48a2459d90905f3e2118200a1d19ab5c4db90c965c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "2b1f77b13e45b13585838c8c046b0be14df03f52a895930256b1481f04656432"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "336c77ff8adf2d5feb25eed16171bc3942afbb20827d355ea99a0fe673530951"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "b73a499241f5233f02f21642e7a8f0dbb483f4198d2027a37d0569d92653b81e"
+    sha256 cellar: :any,                 x86_64_linux:  "f17f32e6d3ea94189765ad3cf7654d892a52552907b3043be68985f9859e500f"
   end
 
   depends_on "go" => :build
