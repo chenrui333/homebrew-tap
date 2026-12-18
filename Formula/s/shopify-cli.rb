@@ -1,8 +1,8 @@
 class ShopifyCli < Formula
   desc "CLI which helps you build against the Shopify platform faster"
   homepage "https://shopify.dev/"
-  url "https://registry.npmjs.org/@shopify/cli/-/cli-5.2.6.tgz"
-  sha256 "b41ac653531af47014eb6c93e34d98887f18d1b3dfbfb0cd5ab3f4f4aabbfd62"
+  url "https://registry.npmjs.org/@shopify/cli/-/cli-5.2.7.tgz"
+  sha256 "e42b8527faff5cd981e2edfebc6513fc17fb75564a3e341539e50914570a75db"
   license "MIT"
 
   bottle do
