@@ -2,8 +2,8 @@
 class Cmdx < Formula
   desc "Task runner"
   homepage "https://github.com/suzuki-shunsuke/cmdx"
-  url "https://github.com/suzuki-shunsuke/cmdx/archive/refs/tags/v2.0.3.tar.gz"
-  sha256 "7cc1937afb4f860ed95ce4d3e2b6afbd22597a2b0029efa495d0e2f73acebd33"
+  url "https://github.com/suzuki-shunsuke/cmdx/archive/refs/tags/v2.0.4.tar.gz"
+  sha256 "864dda04fb596e26b92dac9ffd394143365fa0ee8a8590e6151da26985c788a5"
   license "MIT"
   head "https://github.com/suzuki-shunsuke/cmdx.git", branch: "main"
 
