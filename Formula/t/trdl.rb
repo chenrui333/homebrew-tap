@@ -1,8 +1,8 @@
 class Trdl < Formula
   desc "Deliver software updates securely from a trusted TUF repository"
   homepage "https://trdl.dev/"
-  url "https://github.com/werf/trdl/archive/refs/tags/v0.14.2.tar.gz"
-  sha256 "14731357d363d7a6ee57899fdb9291145f2a782787528b7a7c86d4c73960df06"
+  url "https://github.com/werf/trdl/archive/refs/tags/v0.15.0.tar.gz"
+  sha256 "78f48ca68c923c8862affac282ed392beb18426aabc5366c214e336092d28756"
   license "Apache-2.0"
   head "https://github.com/werf/trdl.git", branch: "main"
 
