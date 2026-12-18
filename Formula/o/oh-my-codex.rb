@@ -1,18 +1,18 @@
 class OhMyCodex < Formula
   desc "Multi-agent orchestration layer for OpenAI Codex CLI"
   homepage "https://github.com/Yeachan-Heo/oh-my-codex"
-  url "https://registry.npmjs.org/oh-my-codex/-/oh-my-codex-0.23.2.tgz"
-  sha256 "cfb2aa5139f8ba350a80ff4f020c18050f3e8d4f07ac6d86008b63d27e255ec7"
+  url "https://registry.npmjs.org/oh-my-codex/-/oh-my-codex-0.24.1.tgz"
+  sha256 "0cc9ebd0d3e9ebd77a8e53fc04de3c4cb9242ae44194f52caf007ec4404e60d6"
   license "MIT"
   head "https://github.com/Yeachan-Heo/oh-my-codex.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "1b104ba113caa32351d35ff461cdebfcdf202b4eb219b04cdc43c902605f6360"
-    sha256 cellar: :any, arm64_tahoe:   "e52aa12ab5e42c347c8be2bb038fc603f110c488f74c7717ecaa0e6ff473f34b"
-    sha256 cellar: :any, arm64_sequoia: "d18727da8618fdd12318a508ba227ea242480ca49252d7ca8047e671d561be5f"
-    sha256 cellar: :any, arm64_linux:   "700ab3f81412602beba9cf45332464077fc98acd7a03de0316561d751e23d3fa"
-    sha256 cellar: :any, x86_64_linux:  "4c6fe1dcae9ea9a4b320691f909f6f47ad097ca69899d673a64ea16ab883e5e8"
+    manifest_sha256 "ee47300c821bcf738a848cd1a753e2f7292a49d46241234366a96bcd20eb8360"
+    sha256 cellar: :any, arm64_tahoe:   "4445c8c02beb5b69adae9572d8b26c10a802e43132a06be83a13566c52dbb779"
+    sha256 cellar: :any, arm64_sequoia: "d11912071753e654df263ce68096895d2655a398da62b415bb0ffa809974a905"
+    sha256 cellar: :any, arm64_linux:   "b639d35482dc2e4c8ab0dfd5a4bf52193850aab2675a575b78051abc4f8e29a2"
+    sha256 cellar: :any, x86_64_linux:  "aa02abf46f53aa99051d7752c811f04b94e5de1182664de0e97c250dbeacd5bf"
   end
 
   depends_on "rust" => :build
