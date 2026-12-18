@@ -1,8 +1,8 @@
 class Testronaut < Formula
   desc "Autonomous testing with OpenAI functions and browser automation"
   homepage "https://testronaut.app/"
-  url "https://registry.npmjs.org/testronaut/-/testronaut-2.5.0.tgz"
-  sha256 "3db5111f938fea11d00edc871cda0a1a0d50582884c20132d40b6b4a494b5163"
+  url "https://registry.npmjs.org/testronaut/-/testronaut-2.5.1.tgz"
+  sha256 "ee6b787cf0c1a4db674980fdae2e11d13eec5a8477430bd3e275e150b8ab3be8"
   license "MIT"
 
   bottle do
