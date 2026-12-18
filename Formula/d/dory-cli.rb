@@ -1,8 +1,8 @@
 class DoryCli < Formula
   desc "Lightweight static site generator for technical documentation"
   homepage "https://github.com/clidey/dory"
-  url "https://registry.npmjs.org/@clidey/dory/-/dory-1.21.0.tgz"
-  sha256 "f63c42c94c58ee8a9d3ed8f347fa36577eb11d96156a82a501164644e2ce574b"
+  url "https://registry.npmjs.org/@clidey/dory/-/dory-1.22.0.tgz"
+  sha256 "da2ab1fbb392e172c64118a1e665d8bfd01a18083eab5530838bcfad895a7ff3"
   license "MIT"
 
   bottle do
