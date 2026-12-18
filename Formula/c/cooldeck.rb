@@ -1,8 +1,8 @@
 class Cooldeck < Formula
   desc "Keyboard-driven terminal dashboard for Coolify"
   homepage "https://github.com/Resetnak/cooldeck"
-  url "https://github.com/Resetnak/cooldeck/archive/refs/tags/v0.6.0.tar.gz"
-  sha256 "3937c5949946fdb13af0aa2712794e8f52132f812898c1d0d29875ae2fc8422c"
+  url "https://github.com/Resetnak/cooldeck/archive/refs/tags/v0.6.2.tar.gz"
+  sha256 "84a2a43f8b7e5e12814abcd9213c681f15d1f3ac16d2a1bd25f4901e3a4dfeb7"
   license "MIT"
   head "https://github.com/Resetnak/cooldeck.git", branch: "main"
 
