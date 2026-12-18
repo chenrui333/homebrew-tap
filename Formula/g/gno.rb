@@ -1,18 +1,18 @@
 class Gno < Formula
   desc "Local knowledge engine with hybrid search and MCP integration"
   homepage "https://gno.sh"
-  url "https://github.com/gmickel/gno/archive/refs/tags/v2.21.0.tar.gz"
-  sha256 "ea090f136106a6da59b18187bb95e1d6641c95544d70143db4d05dcf0bbd13c8"
+  url "https://github.com/gmickel/gno/archive/refs/tags/v2.21.1.tar.gz"
+  sha256 "1e147ff2ed2d60b3ac386f77efc532b38ad3613e667fde18ca98a7438b6d18fc"
   license "MIT"
   head "https://github.com/gmickel/gno.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "0d0d00054a02290920df76d97f3816ef6d89236b26d691b30185114fb1a3a8aa"
-    sha256 arm64_tahoe:   "a6520496d3616d20e7327c01e22b3a49e82e84d892e555bfc3021ea6a27abbc5"
-    sha256 arm64_sequoia: "ea14b099fd6ceba3dbe59d113b3f844f439032ff7364649b509b67b8f510fe10"
-    sha256 arm64_linux:   "de89dbc2541c70929493f29a6ece42c2e0a16a2f3e5c2262687bfe71eb9e162d"
-    sha256 x86_64_linux:  "3cf9d7b00b475b5448fb8a100c21fd8cce5b43d9348e9cd2bb2d686a1f1dda4b"
+    manifest_sha256 "6dee4d2dc50839a660672ef09d7cae341caaba566b8b0e3cf41c7aad8907d998"
+    sha256 arm64_tahoe:   "0116a201523ed8d24f3759e4ef88e36dba7397f2a34211510badd3e908f271a4"
+    sha256 arm64_sequoia: "535bd277a221bdae50582e00417b83d4655f89d37208462bf359a97c534a26ca"
+    sha256 arm64_linux:   "030445ce9e897dcc35d6db79b2e88ca8d8ca445ff13c349c198fa34348937256"
+    sha256 x86_64_linux:  "512943f0a476584cb27a495eeada2c1e5367644153f049d3244dbf0e6ae10211"
   end
 
   depends_on "cmake" => :build
