@@ -1,13 +1,14 @@
 class Chanfana < Formula
   desc "OpenAPI 3 and 3.1 schema generator and validator for Hono and itty-router"
   homepage "https://github.com/cloudflare/chanfana"
-  url "https://registry.npmjs.org/chanfana/-/chanfana-3.7.0.tgz"
-  sha256 "3f14766050764ac6c6eb960a3003624c75b0ffc9e63c9320c3e897bf74596676"
+  url "https://registry.npmjs.org/chanfana/-/chanfana-3.7.1.tgz"
+  sha256 "bb552056dbe98f0c73a9a9d9e1bde8aba5c444d22840e103b2e606259a3457b9"
   license "MIT"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, all: "ca10ff35db69f66d570ba1d50039b81af5ebedd56ebbe03f63c15394d786cf68"
+    manifest_sha256 "22519fb856af904384d3d0e7c8c2fb0e45e32c80780743d5b5a3c5033366d37e"
+    sha256 cellar: :any_skip_relocation, all: "da6b07b6d8689bbce205657b82290571beccf01c38d4077708783072eb182cc9"
   end
 
   depends_on "node"
