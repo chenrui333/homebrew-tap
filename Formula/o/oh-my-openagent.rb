@@ -9,11 +9,11 @@ class OhMyOpenagent < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "63b7c8475c30b9afdd2631147cca83d8d9fb706b41a71b7211bd6186410e4f9a"
-    sha256 cellar: :any, arm64_tahoe:   "2c91fe37997f30ed42a40112e275d559a3a9704de0068fc20b6d20b6d2b0adb1"
-    sha256 cellar: :any, arm64_sequoia: "3597a048555e24121e222475ebee6645195366ce764ed367ac725ce0da89d4f8"
-    sha256 cellar: :any, arm64_linux:   "04dbaaf2ed7e94103c7e3904da1b9a751a5d1c31fa52bce6c8e78898a0b0f43b"
-    sha256 cellar: :any, x86_64_linux:  "5aa6f2da239402f6e14af2c41eae455682b880a9b2bfed0916772e23b0e9c229"
+    manifest_sha256 "e3813385dc7a90e5476c02367f7c4723076f3daef32514e72329ac02cfe396b8"
+    sha256 cellar: :any, arm64_tahoe:   "7de686cf2e4a384fffdb0c2d53e035599f8f68d76d36701863026c8f87edbca1"
+    sha256 cellar: :any, arm64_sequoia: "43a65310ccf70c3f26220be1ab37f930084e5c11446514140460f32491b476bf"
+    sha256 cellar: :any, arm64_linux:   "802c827c2c66acc02536c4e2ec7d1ebe90346befd69bfa63b028ebe30762f576"
+    sha256 cellar: :any, x86_64_linux:  "d742b17138112ad2d7ad6fe5c059f991f6a23a9c38b4a5da68ddd09e47fd728b"
   end
 
   depends_on "esbuild" => :build
