@@ -1,8 +1,8 @@
 class Dgop < Formula
   desc "API & CLI for System & Process Monitoring"
   homepage "https://danklinux.com/"
-  url "https://github.com/AvengeMedia/dgop/archive/refs/tags/v2.2.0.tar.gz"
-  sha256 "ac74f1c50354db4c56593caace782b508c47b4e7c1544eb1c91e2c135f4306d1"
+  url "https://github.com/AvengeMedia/dgop/archive/refs/tags/v2.2.1.tar.gz"
+  sha256 "d21cf48a3e62925347d8d98932f9570f29622bd30703d7baedeb85a5a03bb695"
   license "MIT"
   head "https://github.com/AvengeMedia/dgop.git", branch: "master"
 
