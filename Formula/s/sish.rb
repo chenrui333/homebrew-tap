@@ -1,8 +1,8 @@
 class Sish < Formula
   desc "HTTP(S)/WS(S)/TCP Tunnels to localhost using only SSH"
   homepage "https://docs.ssi.sh/"
-  url "https://github.com/antoniomika/sish/archive/refs/tags/v4.1.2.tar.gz"
-  sha256 "c9460e8a1ba3b064a896eebee3f29cac693fe4c8c855da6d9f8c06729c50090d"
+  url "https://github.com/antoniomika/sish/archive/refs/tags/v4.2.0.tar.gz"
+  sha256 "9b608ded93308399a0e7bcdb2b6f39eeed531d88b2d890eea60dd12c310ecf0e"
   license "MIT"
   head "https://github.com/antoniomika/sish.git", branch: "main"
 
