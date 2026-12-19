@@ -30,7 +30,7 @@ jobs:
       !github.event.pull_request.merged
     runs-on: ubuntu-24.04
     container:
-      image: ghcr.io/homebrew/ubuntu24.04:main@sha256:dd3e206511bdfde2835800afecb587016c629fdf840e5df8b9ddff53954199b4
+      image: ghcr.io/homebrew/ubuntu24.04:main@sha256:efb7d26d326add3f3259daa6c9f568eb82f13035d0476071b3fcb9136ed87883
     permissions:
       contents: read
       actions: write # for `gh run cancel`
