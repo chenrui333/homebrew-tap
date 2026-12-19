@@ -1,8 +1,8 @@
 class OhMyClaude < Formula
   desc "Teams-first multi-agent orchestration for Claude Code"
   homepage "https://github.com/Yeachan-Heo/oh-my-claudecode"
-  url "https://registry.npmjs.org/oh-my-claude-sisyphus/-/oh-my-claude-sisyphus-5.15.0.tgz"
-  sha256 "846b2e326b71923991ccc7b5731a7fd8c6bf525e6b8cf2424823bec9c3c171e7"
+  url "https://registry.npmjs.org/oh-my-claude-sisyphus/-/oh-my-claude-sisyphus-5.16.0.tgz"
+  sha256 "7dbae1481ce44b3f314c9faf760016489ffc4ce02b5585f8dbb65fb4669d6b89"
   license "MIT"
   head "https://github.com/Yeachan-Heo/oh-my-claudecode.git", branch: "main"
 
