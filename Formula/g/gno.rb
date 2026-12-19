@@ -1,8 +1,8 @@
 class Gno < Formula
   desc "Local knowledge engine with hybrid search and MCP integration"
   homepage "https://gno.sh"
-  url "https://github.com/gmickel/gno/archive/refs/tags/v2.21.1.tar.gz"
-  sha256 "1e147ff2ed2d60b3ac386f77efc532b38ad3613e667fde18ca98a7438b6d18fc"
+  url "https://github.com/gmickel/gno/archive/refs/tags/v2.22.0.tar.gz"
+  sha256 "3fd29b9b2eff70e20388e957f6d07e0647c8afae56bbd5f8c4ee8d4aaef9ed6a"
   license "MIT"
   head "https://github.com/gmickel/gno.git", branch: "main"
 
