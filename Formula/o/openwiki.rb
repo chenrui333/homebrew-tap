@@ -1,8 +1,8 @@
 class Openwiki < Formula
   desc "Generate and maintain linked Markdown documentation for a codebase"
   homepage "https://github.com/langchain-ai/openwiki"
-  url "https://github.com/langchain-ai/openwiki/archive/refs/tags/v0.10.0.tar.gz"
-  sha256 "b9b8fa9533dfafcd1f7ade20371d826ca4cbf3c79f79472d69d90d97677ba663"
+  url "https://github.com/langchain-ai/openwiki/archive/refs/tags/v0.10.1.tar.gz"
+  sha256 "caa41b1df0d2f566b71d6b24270006f9b3ed648435b9663076f973124c1bb3dd"
   license "MIT"
   head "https://github.com/langchain-ai/openwiki.git", branch: "main"
 
