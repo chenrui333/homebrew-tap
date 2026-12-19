@@ -1,8 +1,8 @@
 class Swpui < Formula
   desc "Interactive search and replacement preview"
   homepage "https://github.com/beeb/swpui"
-  url "https://github.com/beeb/swpui/archive/refs/tags/v0.11.0.tar.gz"
-  sha256 "baedd1d09973b07801d077d8b25b3da95d7f1bcffad81ed3b062b0a6cf40a706"
+  url "https://github.com/beeb/swpui/archive/refs/tags/v0.12.0.tar.gz"
+  sha256 "9f200ac9ca5cdab0a0fcf2aafd2ce700b31dfaede5f0bf44c44c249dd1b6eef8"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/beeb/swpui.git", branch: "main"
 
