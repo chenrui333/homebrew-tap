@@ -8,11 +8,11 @@ class Swpui < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "ce72d520a8eea293a41d213dd4320d4746bb4eee2bf11520b2bd6f073ae105e2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "16a68d5132be7c36732ab71c880107e9554ff7b6dea1d5111c9d23501cc62b42"
-    sha256 cellar: :any,                 arm64_linux:   "d397e5c6829868c0fb53197fa7a6f56669abc220e73ac452ccf5e542193d6063"
-    sha256 cellar: :any,                 x86_64_linux:  "b24a39140ec7d81ac37e689f1415378de1af25ae2336c5cdf63e27f9199371e0"
+    manifest_sha256 "5ec9563af449ba2ca52f919b2231f2a337d4e7b8f5acb3f130a5e397639a5128"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "91e4c073188351544245ef6f4696e133b0969fa28d8d62037337add7a36ecdb7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "9cb698be97aa1c296f696ab4537f2d4b5ea4f390016487f91522a641ff4b1172"
+    sha256 cellar: :any,                 arm64_linux:   "94e5d576a49ca22a3dcfb318d730c05df2466d06a80c6ab62ce1d2866c8cafa8"
+    sha256 cellar: :any,                 x86_64_linux:  "90995093885f959a1fd8837d00c1015b33e6d5de52979981eb9dbf6d53513f7b"
   end
 
   depends_on "rust" => :build
