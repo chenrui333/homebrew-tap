@@ -1,17 +1,17 @@
 class GhDash < Formula
   desc "Terminal UI for GitHub"
   homepage "https://github.com/dlvhdr/gh-dash"
-  url "https://github.com/dlvhdr/gh-dash/archive/refs/tags/v4.27.0.tar.gz"
-  sha256 "d2271ac65fd2719d080560e1b5a86804f6095b903ec62beaf5fea213838ec156"
+  url "https://github.com/dlvhdr/gh-dash/archive/refs/tags/v4.28.0.tar.gz"
+  sha256 "e3be283917ee16c937c2669f1bc50a484e4151b36e869e5f96e8686c341a3941"
   license "MIT"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "d25d7c23ff94b95805e06777b94b27ef08cd0f011c43a4d293be4988d45e05fb"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "28b53e95b78fcf65a3706f5f79463e43f59df4898d3f048ac50945bdf85c8326"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "28b53e95b78fcf65a3706f5f79463e43f59df4898d3f048ac50945bdf85c8326"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "2501ddd2dcc92f3c81498a3a0379e286a580b13357e07a44176302755e5f0bd8"
-    sha256 cellar: :any,                 x86_64_linux:  "9c0c2358db37111522ef3ea51da0c2e4acc90aa6694fb65f73c55a35db2072e5"
+    manifest_sha256 "fa301ddca7d0332db159f6e7f32e77825d4714c28fd4b33a776f22d0c18755e6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "4d3ff742034a09aeb349067bbb5722e18abaf6b64653e06d81d645c3ecb33df3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "4d3ff742034a09aeb349067bbb5722e18abaf6b64653e06d81d645c3ecb33df3"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "9be36ca773f8ec20d8f783e4639eec9f1c8f17f547d99e0c806c8ecb5df738fc"
+    sha256 cellar: :any,                 x86_64_linux:  "b9031a671d471efd5fd1a46a5d56a519a9994d11edcb1019198c87130f22076f"
   end
 
   depends_on "go" => :build
