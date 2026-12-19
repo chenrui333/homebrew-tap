@@ -1,18 +1,18 @@
 class Siggy < Formula
   desc "Terminal-based Signal messenger client with vim keybindings"
   homepage "https://github.com/johnsideserf/siggy"
-  url "https://github.com/johnsideserf/siggy/archive/refs/tags/v1.17.0.tar.gz"
-  sha256 "ced96e763ba83bf4c47f076a00fa9a26eceb9b87c15f121ca936b7771120a6cb"
+  url "https://github.com/johnsideserf/siggy/archive/refs/tags/v1.17.1.tar.gz"
+  sha256 "98b601c2be22c4444fbac86da05a7951209c6b22b5bd0ff0ee1190f5c2def342"
   license "GPL-3.0-only"
   head "https://github.com/johnsideserf/siggy.git", branch: "master"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "4f53a5135cab0917bbb71fb233cf517fb8f751b9295056caf4a532417ec40838"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "02bad108c234be87a4abe24dfa6c2f09163ed65d117053de3be1c1e87ac1e1fb"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "200ed8b70431d604446ee34fa925e4de95446f04fce9dfc53297ddc39089f1e7"
-    sha256 cellar: :any,                 arm64_linux:   "5f4bd293dfdbfa12d8ea8db39983e12bca8ce0aab6d25f4b8be0435ca417917c"
-    sha256 cellar: :any,                 x86_64_linux:  "b245b0fb309a3f344e1e19b2b1e3baefbdfa5bf4edec972aaeeefc20a87d9341"
+    manifest_sha256 "469a1062d464953984d1e40cddafbc56634f38a7088ee3ee28a89e8e282e5297"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "97e5f1f790763c1ca1e0fd03c6acd4f1ef2d13aac714e99c5e2584afa0afe696"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "38ce267d3fd82d1ef9cfa5039c3b33a0a6183050d991991e85ce65e85820a4be"
+    sha256 cellar: :any,                 arm64_linux:   "f875c555b49510aa7eeb074fa0607a4c675193c5c02e35a69883fabdc756cc4e"
+    sha256 cellar: :any,                 x86_64_linux:  "f0af89024389694bb1ff249b80889b07729f5beda61d9a8046c11410cdc934b3"
   end
 
   depends_on "rust" => :build
