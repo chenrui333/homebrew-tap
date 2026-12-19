@@ -9,10 +9,11 @@ class Cmdx < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "41b693484af73b580ac5408d0faa2a62a1f63db602936331d88af3560b2de1bc"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "41b693484af73b580ac5408d0faa2a62a1f63db602936331d88af3560b2de1bc"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "175da2bffecdcab9046fd07429861515a4d6efbf98da37499ba0bc9eec6b4ac7"
-    sha256 cellar: :any,                 x86_64_linux:  "1f46b9a7245e27ef5a57c64e4ef26de652a6e5a40beb5666bedcdcb658936e41"
+    manifest_sha256 "efab39d5c9bb1606581ca6feb1c1f5adfd53e6372c5e1cf716f2811a5bb5ea26"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "a541e0e29819aa98116212b37f48706d3ec8ad180d4541664508569c32923cd0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a541e0e29819aa98116212b37f48706d3ec8ad180d4541664508569c32923cd0"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "0b9022910880bbab2547ec98b7996ba3714a8c3f36c71916f6aea74168073e53"
+    sha256 cellar: :any,                 x86_64_linux:  "14252c29cc68e38bd99b05a35996c1723cecfe8cba6a66e876d45d3879bf21cb"
   end
 
   depends_on "go" => :build
