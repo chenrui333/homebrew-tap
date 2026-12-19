@@ -317,6 +317,7 @@ brew install --cask <tool>
 - `distill`
 - `dloom`
 - `dnsforwarder`
+- `dogwood`
 - `doit`
 - `dominds`
 - `dory-cli`
