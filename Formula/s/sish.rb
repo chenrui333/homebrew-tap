@@ -8,11 +8,11 @@ class Sish < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "3467e4def677a04912ddd5533aff8e3d6c918b471d6962db3882a953da45b8d0"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "feeb488e4669acee0b975ce508776f1a93893d6558674fa7eddd491eddfedfdb"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "feeb488e4669acee0b975ce508776f1a93893d6558674fa7eddd491eddfedfdb"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "d05f4145c850135c46fbd84c10d262d242e2b4c929b8bfae0bbbd21f763572c0"
-    sha256 cellar: :any,                 x86_64_linux:  "63050d6098043965520c0969869263bc32f2b25e33ee2038d05c173d53a1726e"
+    manifest_sha256 "5b2551bfafb402f7425b019d531e7f8f287fc004f1c4c0fc1476628a9512a270"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "674c720b6674c90e7f299224059c41fe85a92b631eabfeeb717232837443b9f4"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "674c720b6674c90e7f299224059c41fe85a92b631eabfeeb717232837443b9f4"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "c41249bd2eb8d6fc86d5ded0c26f78dc1ec363e782e72fa7cd25d8eeca288df1"
+    sha256 cellar: :any,                 x86_64_linux:  "d326161b87d70d3723872d759ee672c8622b355ae7e06ae335f2e380527eb478"
   end
 
   depends_on "go" => :build
