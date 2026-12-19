@@ -1,8 +1,8 @@
 class Mandible < Formula
   desc "Interactive reference for installed command-line tools"
   homepage "https://github.com/AS-FOSS/mandible"
-  url "https://github.com/AS-FOSS/mandible/archive/refs/tags/v0.9.1.tar.gz"
-  sha256 "a6274f1a76d75f36442d2d53f761519389270ccb62e14ac57ce2f73e5ad67237"
+  url "https://github.com/AS-FOSS/mandible/archive/refs/tags/v0.9.2.tar.gz"
+  sha256 "47d44b2fcb52de5611bc14c96f74f48261bb59f3a0569748c03ab6485f363f06"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/AS-FOSS/mandible.git", branch: "main"
 
