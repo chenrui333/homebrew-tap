@@ -1,8 +1,8 @@
 class Sbomlyze < Formula
   desc "SBOM diff and analysis tool for software supply-chain security"
   homepage "https://rezmoss.github.io/sbomlyze/"
-  url "https://github.com/rezmoss/sbomlyze/archive/refs/tags/v0.9.1.tar.gz"
-  sha256 "c857f6176b5770f2e5d535b7018838ff1cc3ee61e03f83ef59096647cac165b9"
+  url "https://github.com/rezmoss/sbomlyze/archive/refs/tags/v0.9.3.tar.gz"
+  sha256 "146ad8d564054c2a3f3465fc351b2cd0c3606d2ed0dcb7055221957b56113395"
   license "Apache-2.0"
   head "https://github.com/rezmoss/sbomlyze.git", branch: "main"
 
