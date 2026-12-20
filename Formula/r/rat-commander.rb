@@ -8,11 +8,11 @@ class RatCommander < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "51963b1d30e10507cb6c5282c9a62f4f707ce61e887cd7c04aaa47cfbb9b412d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "6cf889d7c9f48f71ed6f154e85d2fc1d8cf4d57e136034b1885112b817088bef"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "1b63b4e46a0ed3c2da6b9d0d012d757a049453a408fab153205811198c52b49a"
-    sha256 cellar: :any,                 arm64_linux:   "6c8dcc44b9699f508aad14b9b87724f25d890027e12ad83452a3d960ad6f208e"
-    sha256 cellar: :any,                 x86_64_linux:  "3399118b69a081a9c9dc24539ea4dc68b10ff47e8bec6e6209f3b42f8611a05f"
+    manifest_sha256 "4207dc1d8b345300a220dceff48bb3e2f5881268153cb50364b2c6c28ed96d6d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "68c6390c0cba060af86efc81aa123c16f8698689b743883805357fa1f09bf376"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "c3ef22aae13b991fc9549ecb45036419ac9fc427d1a6e3178df2b8a665d63d00"
+    sha256 cellar: :any,                 arm64_linux:   "d7c9480d49d18956378604ce96ec7692912c3d3fc4fc75df2ece848cc450bc6f"
+    sha256 cellar: :any,                 x86_64_linux:  "b11bdcba1cae438d48508a7bd100094a497c0ad8a55c83dd9fcceb732682143a"
   end
 
   depends_on "pkgconf" => :build
