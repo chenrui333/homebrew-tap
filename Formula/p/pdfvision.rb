@@ -1,17 +1,18 @@
 class Pdfvision < Formula
   desc "Extract text, metadata, layout, and images from PDFs for AI agents"
   homepage "https://pdfvision.dev/"
-  url "https://registry.npmjs.org/pdfvision/-/pdfvision-0.18.0.tgz"
-  sha256 "f05b35778252ba1cf24b9998940dd2920e9da6da786ca330a070857c3b97858c"
+  url "https://registry.npmjs.org/pdfvision/-/pdfvision-0.19.0.tgz"
+  sha256 "ab64cbf26b7ede648559afaf3e5bc8261df268da5892715a18dfc79b0d68c19e"
   license "MIT"
   head "https://github.com/yamadashy/pdfvision.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any,                 arm64_tahoe:   "30498ab5708a4546f39e6e6d1b2daff63f30cefa0d3d8a1dd2c1a364bf89609a"
-    sha256 cellar: :any,                 arm64_sequoia: "30498ab5708a4546f39e6e6d1b2daff63f30cefa0d3d8a1dd2c1a364bf89609a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "2566ef044868eb60bf99fab639ab3ea890bfb1ac0ae1911e117cf4d6d83498ef"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "b91e610dde8e1538be6db7863faf9cf15f5e70afe8ec50918fd98c7ff8ebb2e5"
+    manifest_sha256 "f99aade791810418ff1df75c845097b3ee46dc29c9fd557bd4ea7dfe40993bb9"
+    sha256 cellar: :any,                 arm64_tahoe:   "1dc5f6735dec065ef102f2dd8e53c02e6d1977435053ced19c79f2fd448a93f0"
+    sha256 cellar: :any,                 arm64_sequoia: "1dc5f6735dec065ef102f2dd8e53c02e6d1977435053ced19c79f2fd448a93f0"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "28db292eaa87bbcf592902a38aaf84c1cb10984a6cd40941303533d2896e272c"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "74f4c325eaf75648b20405f117ce784fa56360a84e774cfb296636ba6fe60a8e"
   end
 
   depends_on "node"
