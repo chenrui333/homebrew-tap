@@ -7,11 +7,11 @@ class Secco < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "35ed731601810554083616cf1bf4ce6f984163a1603707434db2493c7f86822d"
-    sha256 cellar: :any, arm64_tahoe:   "1485386b66aaa9531aee9888f18fc69c5da19a71f89f42c952ff32f89dd7ddbe"
-    sha256 cellar: :any, arm64_sequoia: "1485386b66aaa9531aee9888f18fc69c5da19a71f89f42c952ff32f89dd7ddbe"
-    sha256 cellar: :any, arm64_linux:   "93c18b611aff780c6e04d4b5f85bc6063394db5765b86f280043b9ae9139d920"
-    sha256 cellar: :any, x86_64_linux:  "89b869a61cf208c2786d4624ce6dd6f37a27a2a7c9b9a3c3b15da4dd24badf76"
+    manifest_sha256 "0541708530707e214ec49153eec445ce855743e19377429af0ebc55fb9e08f29"
+    sha256 cellar: :any, arm64_tahoe:   "2a684b44c6058cf9aac2d824e45f3114e0df53a98130491b473ae8e244115b6b"
+    sha256 cellar: :any, arm64_sequoia: "2a684b44c6058cf9aac2d824e45f3114e0df53a98130491b473ae8e244115b6b"
+    sha256 cellar: :any, arm64_linux:   "6f4f2c5e781e11ab58032f899e1ef5bc422972135ad245553356de1fe939630c"
+    sha256 cellar: :any, x86_64_linux:  "bcaa0e992d40bcc43a371735524c54999df78c02db8b39d4fca22e39e82026c8"
   end
 
   depends_on "node"
