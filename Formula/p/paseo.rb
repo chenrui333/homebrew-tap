@@ -1,17 +1,17 @@
 class Paseo < Formula
   desc "Control your AI coding agents from the command-line"
   homepage "https://github.com/getpaseo/paseo"
-  url "https://registry.npmjs.org/@getpaseo/cli/-/cli-0.21.6.tgz"
-  sha256 "320c3aeafa1ce2b69cb03324d3871b78c2ac42339b79fe0e1c5c554e9ee7eca9"
+  url "https://registry.npmjs.org/@getpaseo/cli/-/cli-0.22.0.tgz"
+  sha256 "cae694631ff3d76e22c4104e40b546ba85795760f79bb3fdc5831ed601d52013"
   license "AGPL-3.0-only"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "3d4276bc53d921d53b485dfcc9bfb2e7ef1ed20e067ad45a0191e4c57e6cd7fa"
-    sha256               arm64_tahoe:   "b6d0f33df4699e63997a694e07a6168c4da804cf06b852f487ad7ff9dbbfc6e4"
-    sha256               arm64_sequoia: "b6d0f33df4699e63997a694e07a6168c4da804cf06b852f487ad7ff9dbbfc6e4"
-    sha256 cellar: :any, arm64_linux:   "b533c98ecc3f22d70f9f2851045331d51e5ab3be38b91c7cf17c5dd52c4b2ae8"
-    sha256 cellar: :any, x86_64_linux:  "26b7b861c6b08d1e5d133d54394d2d355038bcd7930c4643182589d65418f02b"
+    manifest_sha256 "9557dfb7c45d37207e84a974852cea56c10ae7a93ef4e1d7cc80f2bc2bbe2b5b"
+    sha256               arm64_tahoe:   "f205e21d77867b7ba6f7f28a673a88b305d171e1629b6d8c2c555083b7fdaec5"
+    sha256               arm64_sequoia: "f205e21d77867b7ba6f7f28a673a88b305d171e1629b6d8c2c555083b7fdaec5"
+    sha256 cellar: :any, arm64_linux:   "489987496ac3575748f9483f2dcccc668c6a372273c27cba302aedcac84e1664"
+    sha256 cellar: :any, x86_64_linux:  "eb68d71b8fbe0b2ab78e82cb5f1c9f2624a1d9040853752c93ecda506246f9de"
   end
 
   depends_on "node"
