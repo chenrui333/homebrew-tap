@@ -1,18 +1,18 @@
 class Sbomlyze < Formula
   desc "SBOM diff and analysis tool for software supply-chain security"
   homepage "https://rezmoss.github.io/sbomlyze/"
-  url "https://github.com/rezmoss/sbomlyze/archive/refs/tags/v0.9.0.tar.gz"
-  sha256 "12d905da0f927963e7afe88b96acb9276ded8a052b2c136357ed679a6345686d"
+  url "https://github.com/rezmoss/sbomlyze/archive/refs/tags/v0.9.1.tar.gz"
+  sha256 "c857f6176b5770f2e5d535b7018838ff1cc3ee61e03f83ef59096647cac165b9"
   license "Apache-2.0"
   head "https://github.com/rezmoss/sbomlyze.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "4b23e7ba04c6005ad3822b5ecf9f46f52554348891d30a2c3f55d6ee2485d886"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "a46b86913d13f8e121bcb0ce1b1b6b6c6c83fba86ca51ae5e1d90ad8bc4cce95"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a46b86913d13f8e121bcb0ce1b1b6b6c6c83fba86ca51ae5e1d90ad8bc4cce95"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "621153e66bdf838a0c6b517fe5a80dd885f9b4a37a6e8854fe8376ecef46d71b"
-    sha256 cellar: :any,                 x86_64_linux:  "ce58d05d377239b32bd55a762e8362bf36ed64cdec8e7147af3b95681b4864e0"
+    manifest_sha256 "e42f3fc785dd64d49b3e6108138a5b41169afc6ba16d5caac67ed1e28847fcbc"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "580759cfafcf550acdb4d6a0a43330c92c367c00dc0f3ff765ecf936b63050f5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "580759cfafcf550acdb4d6a0a43330c92c367c00dc0f3ff765ecf936b63050f5"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "4b6ef9f0068117052cb02b725e62035a9eec6136d933987afb1f7723ca2c4f87"
+    sha256 cellar: :any,                 x86_64_linux:  "bed83441d5edd1c146004614248f1cdc9da735846ea0a4b9013b6f6db542fcc1"
   end
 
   depends_on "go" => :build
