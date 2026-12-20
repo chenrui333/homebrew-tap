@@ -1,8 +1,8 @@
 class Graphjin < Formula
   desc "Build NodeJS / GO APIs in 5 minutes not weeks"
   homepage "https://graphjin.com/"
-  url "https://github.com/dosco/graphjin/archive/refs/tags/v3.28.51.tar.gz"
-  sha256 "ab7ed846405debd586322c5f2b30a163de22e2e3f496899df530fca780fcb465"
+  url "https://github.com/dosco/graphjin/archive/refs/tags/v3.28.52.tar.gz"
+  sha256 "cda2d2ce390794e47d129ddcaf4203469420261ccf3346ffb64a7bb13c4995a1"
   license "Apache-2.0"
   head "https://github.com/dosco/graphjin.git", branch: "master"
 
