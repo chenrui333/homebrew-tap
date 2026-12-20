@@ -1,8 +1,8 @@
 class SandboxRuntime < Formula
   desc "OS-level filesystem and network sandboxing for arbitrary commands"
   homepage "https://github.com/anthropics/sandbox-runtime"
-  url "https://registry.npmjs.org/@anthropic-ai/sandbox-runtime/-/sandbox-runtime-0.0.83.tgz"
-  sha256 "1be860bd2617d21bf67585dd10f92f781b2af5f5f27299f49badf63fe9848c85"
+  url "https://registry.npmjs.org/@anthropic-ai/sandbox-runtime/-/sandbox-runtime-0.0.84.tgz"
+  sha256 "07c24805b0f5c6a3a8a5efafbfc68c687630056034c1d14cf943ed8375e51e5b"
   license "Apache-2.0"
   head "https://github.com/anthropics/sandbox-runtime.git", branch: "main"
 
