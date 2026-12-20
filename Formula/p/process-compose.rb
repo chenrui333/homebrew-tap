@@ -1,8 +1,8 @@
 class ProcessCompose < Formula
   desc "Flexible scheduler for non-containerized applications"
   homepage "https://f1bonacc1.github.io/process-compose/"
-  url "https://github.com/F1bonacc1/process-compose/archive/refs/tags/v1.124.0.tar.gz"
-  sha256 "1e2fcdfd141d0f4591db266cbf42f20ccee7621183405cec794f762cec33e3ac"
+  url "https://github.com/F1bonacc1/process-compose/archive/refs/tags/v1.130.0.tar.gz"
+  sha256 "1a0c1ff538d198a8432c2125d0213e352e816dbd2588d913e19952af4b7aebde"
   license "Apache-2.0"
   head "https://github.com/F1bonacc1/process-compose.git", branch: "main"
 
