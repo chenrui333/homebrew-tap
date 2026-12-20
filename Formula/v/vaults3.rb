@@ -1,8 +1,8 @@
 class Vaults3 < Formula
   desc "Lightweight, S3-compatible object storage server with built-in web dashboard"
   homepage "https://github.com/Kodiqa-Solutions/VaultS3"
-  url "https://github.com/Kodiqa-Solutions/VaultS3/archive/refs/tags/v5.0.17.tar.gz"
-  sha256 "7421863aca660a54ff28b56e9ce8d9841ba1b509b5c7bf08ef980035af2cdfe2"
+  url "https://github.com/Kodiqa-Solutions/VaultS3/archive/refs/tags/v5.0.18.tar.gz"
+  sha256 "5e8e9b0ae9418e48402cc371214bb44e12267d94d0725239fb400568d4d3c00f"
   license "AGPL-3.0-only"
   head "https://github.com/Kodiqa-Solutions/VaultS3.git", branch: "main"
 
