@@ -1,17 +1,18 @@
 class SandboxRuntime < Formula
   desc "OS-level filesystem and network sandboxing for arbitrary commands"
   homepage "https://github.com/anthropics/sandbox-runtime"
-  url "https://registry.npmjs.org/@anthropic-ai/sandbox-runtime/-/sandbox-runtime-0.0.83.tgz"
-  sha256 "1be860bd2617d21bf67585dd10f92f781b2af5f5f27299f49badf63fe9848c85"
+  url "https://registry.npmjs.org/@anthropic-ai/sandbox-runtime/-/sandbox-runtime-0.0.84.tgz"
+  sha256 "07c24805b0f5c6a3a8a5efafbfc68c687630056034c1d14cf943ed8375e51e5b"
   license "Apache-2.0"
   head "https://github.com/anthropics/sandbox-runtime.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "419d632251781757d9875dfeb8cfcb830738041cb15ac2378e540688cf6743b3"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "419d632251781757d9875dfeb8cfcb830738041cb15ac2378e540688cf6743b3"
-    sha256 cellar: :any,                 arm64_linux:   "eec2f94e30cf822b75f90f0d811974c7aae07a5b5b92ec8bb14d6408bcafd799"
-    sha256 cellar: :any,                 x86_64_linux:  "405719450516681a373ca63c40ace5dd5b2df7767c9e3d3f1560ecb8c5edfe80"
+    manifest_sha256 "ff1c88345ea96bd0661d61476fbef532061dba0714e98456a12cda557f1bf642"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "be829a866c9fb60e0fce4c22d2b78095c90a1c93837fd9994cecd6e9f6ce8a3f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "be829a866c9fb60e0fce4c22d2b78095c90a1c93837fd9994cecd6e9f6ce8a3f"
+    sha256 cellar: :any,                 arm64_linux:   "32184c4b8c5ad4f8bbfb09872ce3f9ff8004571a1bdc936e42a4e613d8668266"
+    sha256 cellar: :any,                 x86_64_linux:  "907f6ff1dffddf07f9eca9ebad94a19750f568a94e656e1999eb11b0a7de8915"
   end
 
   depends_on "openjdk" => :build
