@@ -1,8 +1,8 @@
 class Plannotator < Formula
   desc "Browser-based plan annotation and code review for coding agents"
   homepage "https://plannotator.ai"
-  url "https://github.com/backnotprop/plannotator/archive/refs/tags/v0.29.47.tar.gz"
-  sha256 "bc9de663bb208d785b0377c146d87b322b0ad2eb0d4258c8b91e347d0ba7abdc"
+  url "https://github.com/backnotprop/plannotator/archive/refs/tags/v0.29.48.tar.gz"
+  sha256 "23366da98de417081834446c965fe6e5cf995ab844528f43d360e87832f25995"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/backnotprop/plannotator.git", branch: "main"
 
@@ -13,11 +13,11 @@ class Plannotator < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "c3bdaff4b8df067fcbc19c444378036752d7780f84de034ac577e2837087a663"
-    sha256 arm64_tahoe:   "cb770d07bff24db52b7f8d659bf3aa39a1d4cc91c495cdf0bb91622183317940"
-    sha256 arm64_sequoia: "d206db9bd3b30d2ecb1f1a8a2e85b556ae2bbe7225f0a598e2026ec2d5db8c3a"
-    sha256 arm64_linux:   "d0cbefa47c9dd02a30342fdc04405f014dec03604431d8539a6f9ace44060f46"
-    sha256 x86_64_linux:  "d9fc2ef96506fdae14420f1dc9269d2ce3b968d202b58fcae9871d98b60385a6"
+    manifest_sha256 "01213180d8900ce888bd99b3f3acd3991a60c20d8f1edd48b8193dd0561378b8"
+    sha256 arm64_tahoe:   "0aee4a132032864efc993bab52876230813b21ebb9705df6ed4becbe75851940"
+    sha256 arm64_sequoia: "3291328b51bc703d0490f4809700a32040cf625f3f999d44e17f07509b3e6d40"
+    sha256 arm64_linux:   "97c729d959e0cf0e97c7c632e04e6528d9d32589899f6b0f66d84ffeaf7ac3dc"
+    sha256 x86_64_linux:  "a0176a09168a0f9b6b171e706550dfa907edc12f4147f9ee2645ba08afa82883"
   end
 
   depends_on "bun" => :build
