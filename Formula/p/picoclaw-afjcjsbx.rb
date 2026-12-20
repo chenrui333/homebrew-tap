@@ -2,8 +2,8 @@ class PicoclawAfjcjsbx < Formula
   desc "Actively maintained PicoClaw fork with local and cloud AI agents"
   homepage "https://github.com/afjcjsbx/picoclaw"
   url "https://github.com/afjcjsbx/picoclaw.git",
-      tag:      "v0.5.9",
-      revision: "eaa1da5b833eb2a35956eb3c2617e32bacaf0570"
+      tag:      "v0.5.10",
+      revision: "d120d868a6a628873324a211bf1bd79461e892bf"
   license "MIT"
   head "https://github.com/afjcjsbx/picoclaw.git", branch: "main"
 
@@ -28,7 +28,7 @@ class PicoclawAfjcjsbx < Formula
 
   def install
     ENV["CGO_ENABLED"] = "0"
-    ldflags = "-X github.com/sipeed/picoclaw/pkg/config.Version=#{version}"
+    ldflags = "-X github.com/afjcjsbx/picoclaw/pkg/config.Version=#{version}"
     system "go", "build", *std_go_args(output: bin/"picoclaw", ldflags:), "-tags=goolm,stdjson", "./cmd/picoclaw"
     generate_completions_from_executable(bin/"picoclaw", shell_parameter_format: :cobra)
   end
