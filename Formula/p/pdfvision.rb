@@ -1,8 +1,8 @@
 class Pdfvision < Formula
   desc "Extract text, metadata, layout, and images from PDFs for AI agents"
   homepage "https://pdfvision.dev/"
-  url "https://registry.npmjs.org/pdfvision/-/pdfvision-0.18.0.tgz"
-  sha256 "f05b35778252ba1cf24b9998940dd2920e9da6da786ca330a070857c3b97858c"
+  url "https://registry.npmjs.org/pdfvision/-/pdfvision-0.19.0.tgz"
+  sha256 "ab64cbf26b7ede648559afaf3e5bc8261df268da5892715a18dfc79b0d68c19e"
   license "MIT"
   head "https://github.com/yamadashy/pdfvision.git", branch: "main"
 
