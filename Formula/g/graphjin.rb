@@ -8,11 +8,11 @@ class Graphjin < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "36d2b307375ef04c71edd5d3197cba407b3276db50794a24108d594e8983ef05"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "46787dc53f408f4608630b54db42b7726949b8d8755aeca639854a667d99ba9a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "13f5a0fd13b417283c00c2051910bbead266f0dd8f387c6dabc1fb7232e917e1"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "c11df82e1988d240e2d3fde712dc41c6e07fb0d2b78b80bb8978fed941c3b6b0"
-    sha256 cellar: :any,                 x86_64_linux:  "78e70c4bf731a4bf883985064ee73947e8d9df41f53a3d77a128239bb8ffb67d"
+    manifest_sha256 "b968f2528b85a19a3ceb0458482c388f76da342df095a49a1707cb2b52cb5225"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "5a45a8c1e9baf8505ff88743903fb44e7de335de062a5b1a0aff3f633af9a3a2"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ff6baa88d2e6662d1ca7184e31b60ffcb7878843c89d319d07816c7ca2bc9178"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "64a707ad3e01aa33b35158ca41f564482fa0e0bad85b14fc37bacb5c202ef5d4"
+    sha256 cellar: :any,                 x86_64_linux:  "26ef384fb1792e0ea37cca7691e5e568684a7d9cbd236e8d7389d3d086e6586e"
   end
 
   depends_on "go" => :build
