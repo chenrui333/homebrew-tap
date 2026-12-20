@@ -1,8 +1,8 @@
 class Aven < Formula
   desc "Local-first task manager for power users and agents"
   homepage "https://github.com/raine/aven"
-  url "https://github.com/raine/aven/archive/refs/tags/v0.1.56.tar.gz"
-  sha256 "837811db524200e0a841c1bdc99aec4c22208172157a788c528484e70d1329c3"
+  url "https://github.com/raine/aven/archive/refs/tags/v0.1.57.tar.gz"
+  sha256 "42858f713aff2e50a2479f9b05c76461a519cd932a4c3df5c416f492c151d6b8"
   license "MIT"
   head "https://github.com/raine/aven.git", branch: "main"
 
@@ -13,10 +13,11 @@ class Aven < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "accc67c9a17f4ca0db5fe3bb78ec2d1e4551cf1891dbf41aacadb8adb6c080c8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "cf97a2bb1c74f6cb25ab1a03ff32444fdd4e1741c8225f80d3db9fdec9a27cda"
-    sha256 cellar: :any,                 arm64_linux:   "0402e7f985be7ac4f899cd616de8f99f2aa3a67f3ebe172f23015fefa0178f03"
-    sha256 cellar: :any,                 x86_64_linux:  "8ce2b1038aa433b3b84b760467e6575958df1fb20c48c6b1cf71144efc38ab02"
+    manifest_sha256 "a337d57de12ebad44063d2ea7642a940113f06921ed031d53d97eb4ef315b0be"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "41dbca3bd44b162814c4b444138eeeed0d3b69d09038302c34e6f46318566522"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "bcc9eb43aae292fcde63fd0d4409870bc954a331aae0d5933a3194bf66bc613b"
+    sha256 cellar: :any,                 arm64_linux:   "ca1e50785ac20d620360c962804757f0c7d3392fdce6e32ccc1c4a2d765d8252"
+    sha256 cellar: :any,                 x86_64_linux:  "ee81050bf3cb08a4e42d6572dada26ec4288c0d916277eaf434b8f030c772e81"
   end
 
   depends_on "cmake" => :build
