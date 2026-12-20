@@ -1,8 +1,8 @@
 class Tapflow < Formula
   desc "Self-hosted iOS and Android simulator streaming for the whole team"
   homepage "https://github.com/jo-duchan/tapflow"
-  url "https://registry.npmjs.org/tapflow/-/tapflow-0.35.0.tgz"
-  sha256 "ec6d4ad5678bc049893d72e96103dc192ec297721139a402fae016fa5e8db7e0"
+  url "https://registry.npmjs.org/tapflow/-/tapflow-0.36.0.tgz"
+  sha256 "a9bc173554913c8249f7a45acd2974390d3ce9508141c484accf5b43f517825f"
   license "MIT"
 
   bottle do
