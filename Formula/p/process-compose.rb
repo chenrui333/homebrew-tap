@@ -1,17 +1,18 @@
 class ProcessCompose < Formula
   desc "Flexible scheduler for non-containerized applications"
   homepage "https://f1bonacc1.github.io/process-compose/"
-  url "https://github.com/F1bonacc1/process-compose/archive/refs/tags/v1.124.0.tar.gz"
-  sha256 "1e2fcdfd141d0f4591db266cbf42f20ccee7621183405cec794f762cec33e3ac"
+  url "https://github.com/F1bonacc1/process-compose/archive/refs/tags/v1.130.0.tar.gz"
+  sha256 "1a0c1ff538d198a8432c2125d0213e352e816dbd2588d913e19952af4b7aebde"
   license "Apache-2.0"
   head "https://github.com/F1bonacc1/process-compose.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "85f7483fad3d9f617969c682f49b0e13acaeb9e5c8bbb2d1cc58e5e333fe4d82"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "cfffaa9f50e8d233d8cf2ef1d67901c338fe6245d71bebfe9373c2056ac6b2d6"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "c0e162b6aa66964ad4911af253f490b21e9e69767af2f40ae32c9c86bdb929c9"
-    sha256 cellar: :any,                 x86_64_linux:  "240f543666b36d47c38268c25f150a1497a89bf3c84673d5bbb1c949e69acf8e"
+    manifest_sha256 "08a1bb84dc19ec2ec7c8d07e5bd9f7ca73596f9f8f118ada26dd604ceb2be29a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "28a4ca0d6596ec2ec1d9768bb285b85bf12616e9cf1818e84464672d3f3e9464"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "97d4bb43759c0bc068d2c04d2d82f579b3d5bdfa5c1d1b5301331876a7f7d827"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "02057991f56dd44b04417bbab3e39f8dd148c1d403d6398d9d8ab206d5c12879"
+    sha256 cellar: :any,                 x86_64_linux:  "c20d6a18a2e8c26b9bd572b643cc8afd7b899c02348e7357a2d703797bacdf38"
   end
 
   depends_on "go" => :build
