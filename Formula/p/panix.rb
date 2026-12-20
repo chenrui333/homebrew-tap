@@ -1,8 +1,8 @@
 class Panix < Formula
   desc "Deploy Nix configurations across machines"
   homepage "https://github.com/mihakrumpestar/panix"
-  url "https://github.com/mihakrumpestar/panix/archive/refs/tags/v0.13.0.tar.gz"
-  sha256 "cd5210e5fe670124495905c94d1361ab555ed4301c51896f3d54e1eb7ea00c41"
+  url "https://github.com/mihakrumpestar/panix/archive/refs/tags/v0.14.0.tar.gz"
+  sha256 "27129f53ee395dcf599e6494e4eb91e2f6f2754ffea012b8b6aab65b15ea0058"
   license "AGPL-3.0-only"
   head "https://github.com/mihakrumpestar/panix.git", branch: "main"
 
@@ -30,7 +30,9 @@ class Panix < Formula
 
   test do
     assert_match version.to_s, shell_output("#{bin}/panix --version")
-    output = shell_output("#{bin}/panix schema --output -")
-    assert_match "Panix Configuration Schema", output
+    system bin/"panix", "init", "--output", "fleet.nix"
+    assert_match "fleet.my-infra", (testpath/"fleet.nix").read
+    output = shell_output("#{bin}/panix init --output fleet.nix 2>&1", 1)
+    assert_match "file fleet.nix already exists", output
   end
 end
