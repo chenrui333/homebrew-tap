@@ -8,11 +8,11 @@ class Openspecui < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "9a8251a7ba5f5ec4133530a5638c0dc6f9246f427ed06526bc5f2f6172b4e910"
-    sha256 cellar: :any, arm64_tahoe:   "852249a22a48f9e5b5aca12611a868257120de446f967a88e3a2693dd8fe3bb0"
-    sha256 cellar: :any, arm64_sequoia: "dcdf13f95ae5d6a4b98ebf3b15b3314c953c95c8421b534bcf3c622b9af3fa96"
-    sha256 cellar: :any, arm64_linux:   "6cc5c46e08084c42691dd35b41a605db84dd02083b3a0cb5168d6b6285876bd7"
-    sha256 cellar: :any, x86_64_linux:  "03b5ced12164b929801c7edfa8ba26b624d55fba074ec0395bbb5e19e0079651"
+    manifest_sha256 "33de48decd9373c02de453ba46870c8076b06fff94a2a8b960a9448a9e5d3a8d"
+    sha256 cellar: :any, arm64_tahoe:   "fee278bf0e4ebd28fb5185edc843ad21ad6aa3ece5cda00beedec9be4d790b16"
+    sha256 cellar: :any, arm64_sequoia: "c347c9eef43ed901edade96ca3c99c42cd072b3cbecb2d708947c9cda88508da"
+    sha256 cellar: :any, arm64_linux:   "2f29b4ffa9a521d8c0d40b8398c3e3bd5957c79adb2adebdf57a40142090225c"
+    sha256 cellar: :any, x86_64_linux:  "aff252709b4b3e25733786e6c7c69e1b2ad833a75031ae1ae35484ad746c05f1"
   end
 
   depends_on "bun" => :build
