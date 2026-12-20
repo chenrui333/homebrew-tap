@@ -1,18 +1,18 @@
 class Vaults3 < Formula
   desc "Lightweight, S3-compatible object storage server with built-in web dashboard"
   homepage "https://github.com/Kodiqa-Solutions/VaultS3"
-  url "https://github.com/Kodiqa-Solutions/VaultS3/archive/refs/tags/v5.0.18.tar.gz"
-  sha256 "5e8e9b0ae9418e48402cc371214bb44e12267d94d0725239fb400568d4d3c00f"
+  url "https://github.com/Kodiqa-Solutions/VaultS3/archive/refs/tags/v5.0.21.tar.gz"
+  sha256 "8e21699ccb5d6b6a1038fb4faf2603257f6b8ece4a65fbd64d246d304cc7349a"
   license "AGPL-3.0-only"
   head "https://github.com/Kodiqa-Solutions/VaultS3.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "2da651203bf0caabcec8b83278f892d2b28ddb01bff9bc6f4de3b3fe16c3e1c7"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "265f3ccc84010d9d0c128f688270e717024295dc8dbf0868a3e7937d45a72fb1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "265f3ccc84010d9d0c128f688270e717024295dc8dbf0868a3e7937d45a72fb1"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "f23ed650392181224262ef0d0cae5cc6f6e0993b3584a9f195b18989e9dc2ad7"
-    sha256 cellar: :any,                 x86_64_linux:  "1feb23eee61aea5a9dfef269614a1800b2fb8286248bc81dfd4397dd4943fa63"
+    manifest_sha256 "c4dd7f414d4da6f6b836e06fba4b802067948474f2fcc8d8ebffd52b390c0382"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "be7bf677a8db36483bb97dbd70a7d03f7704f7986273508f9d3a5f53da07ad1c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "be7bf677a8db36483bb97dbd70a7d03f7704f7986273508f9d3a5f53da07ad1c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "d3fe032a8ecf0bfd5a2c0c800b2ef4a2aed3b2e2e024ec17cae0749679be145b"
+    sha256 cellar: :any,                 x86_64_linux:  "abb470f8e68d53f71f635ce8ae65f46d4b689b6b830c6b39efd0da186abc2497"
   end
 
   depends_on "go" => :build
