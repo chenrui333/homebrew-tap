@@ -1,8 +1,8 @@
 class Herald < Formula
   desc "Terminal email and calendar client"
   homepage "https://github.com/herald-email/herald-mail-app"
-  url "https://github.com/herald-email/herald-mail-app/archive/refs/tags/v0.13.0-beta.1.tar.gz"
-  sha256 "375b14515dc66b423ebe6ac580fc561e7285b7ac11bf42c9d3d69e576796ed39"
+  url "https://github.com/herald-email/herald-mail-app/archive/refs/tags/v0.14.0-beta.1.tar.gz"
+  sha256 "0c5b4540305656cf156bbb17691d2e1c593d509a1a8025ebda212e12041438ec"
   license "FSL-1.1-ALv2"
   head "https://github.com/herald-email/herald-mail-app.git", branch: "main"
 
