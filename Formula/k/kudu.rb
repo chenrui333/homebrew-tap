@@ -1,8 +1,8 @@
 class Kudu < Formula
   desc "Manage QEMU virtual machines in the terminal"
   homepage "https://github.com/pythops/kudu"
-  url "https://github.com/pythops/kudu/archive/refs/tags/v0.6.0.tar.gz"
-  sha256 "039147b220dd1ab40d2b07fd4a9a3589e4f667f6b5ec0c739e96544dd07fdc70"
+  url "https://github.com/pythops/kudu/archive/refs/tags/v0.6.1.tar.gz"
+  sha256 "9cbcf90ce1f52bd2ede266855019f74381457d53d2c865f4b4243429f0c0ea10"
   license "GPL-3.0-or-later"
   head "https://github.com/pythops/kudu.git", branch: "main"
 
@@ -25,17 +25,6 @@ class Kudu < Formula
   end
 
   def install
-    # Honor the session runtime directory outside systemd-managed login sessions.
-    # Upstream issue: https://github.com/pythops/kudu/issues/24
-    inreplace "src/lib.rs",
-              'PathBuf::from(format!("/run/user/{}/kudu", unsafe { USER_UID }))',
-              <<~RUST.strip
-                env::var_os("XDG_RUNTIME_DIR")
-                    .map(PathBuf::from)
-                    .unwrap_or_else(|| PathBuf::from(format!("/run/user/{}", unsafe { USER_UID })))
-                    .join("kudu")
-              RUST
-
     system "cargo", "install", *std_cargo_args
   end
 
@@ -77,6 +66,6 @@ class Kudu < Formula
 
     assert_match "KVM", output
     assert_path_exists testpath/".local/share/kudu/vms"
-    assert_path_exists testpath/"run/kudu"
+    assert_path_exists testpath/"run"
   end
 end
