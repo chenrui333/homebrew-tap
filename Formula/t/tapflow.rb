@@ -7,8 +7,8 @@ class Tapflow < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "ec13ae0458b0235afb65356e114e62f361bb90c26896ebd2aae049a34b476c2f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe: "e49585b574e54029ea551ee68f12f79177fa2dff0d87a5de51749f23179a8241"
+    manifest_sha256 "650288e102f65656b1500ae02da5d951e03e7c0b130c942f7064e17c75b74b90"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe: "f445b4f3e82a39883aaf6833ea6d571d80337cd122f4cc890ff96177058b3e8e"
   end
 
   depends_on :macos
