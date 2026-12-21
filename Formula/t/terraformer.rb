@@ -35,10 +35,22 @@ class Terraformer < Formula
       -X github.com/chenrui333/terraformer/version.Version=#{version}
       -X github.com/chenrui333/terraformer/version.GitCommit=#{tap.user}
     ]
-    system "go", "build", *std_go_args(ldflags:)
+    system "go", "build", *std_go_args(ldflags:), "-tags=disable_grpc_modules"
   end
 
   test do
-    assert_match version.to_s, shell_output("#{bin}/terraformer version")
+    assert_equal "Terraformer #{version}", shell_output("#{bin}/terraformer version").strip
+
+    providers = shell_output("#{bin}/terraformer import --help")
+    %w[aws google kubernetes panos].each do |provider|
+      assert_match(/^  #{provider}\s/, providers)
+    end
+    refute_match(/^  gmailfilter\s/, providers)
+
+    services = shell_output("#{bin}/terraformer import aws list").lines.map(&:strip)
+    %w[ecs iam lambda lexv2models s3 vpc].each do |service|
+      assert_includes services, service
+    end
+    refute_includes services, "lex"
   end
 end
