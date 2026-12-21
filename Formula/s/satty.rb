@@ -7,11 +7,11 @@ class Satty < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "f0ffc5b3ed0557d4b9aeb0a371e4a79c03cf0450277d44764e0a3eefb6de71e8"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d2754b9b86bc4f359bd9acb902630db5d031cb2ad82de3017a5a2600587c9e64"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a58631d16eac3cdc270de13a17dd32e0dd3df43284027bfb45972b201e4c65be"
-    sha256 cellar: :any,                 arm64_linux:   "303a4f60e58d84f1fbd2e5f4d5e34bceaec8b5cb8bceec05282605b3bbe8ff66"
-    sha256 cellar: :any,                 x86_64_linux:  "5e1ad1816fbcc4d17b562ad0df12ecca6f48db50a1d02794657e332f614db281"
+    manifest_sha256 "605e4f6f40c6167efcb64c862ceb5288f82f4768399341f41af1f757539facbc"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "20ccf0b8d1f78cb6b246db5bd97b7f9921cb4789170af638c7bb700d5e07c3fe"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2d959ed55aa6c82d3b9efc19b214727999aadb21591f11c1f38b0f8c582fd47c"
+    sha256 cellar: :any,                 arm64_linux:   "03a668a7bb91ccd1ed355a08a113088d72cf398777e3537689c26ff7e3c855dd"
+    sha256 cellar: :any,                 x86_64_linux:  "485a0571c46a24e19763dbfb275beedbb819fb41029ccb25190dbf4f175e55af"
   end
 
   depends_on "pkgconf" => :build
