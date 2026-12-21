@@ -9,11 +9,11 @@ class But < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "46e3f9bfaf7247db6094316c0f0df615f4d3195dd8d9a20d2218280e3d3b22b6"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "5af3d4b2c7c3137cf45fb71298d4d934f0d4f355ef058859aa17f22aaf44404b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "85db3268598f9f19703b4fe7376e8b6123928b518dc9f7d6c182728329ba2071"
-    sha256 cellar: :any,                 arm64_linux:   "d064e04d6d9842c4c9ddbef9eeeb0984cf5e077334fc439692490ca87908e351"
-    sha256 cellar: :any,                 x86_64_linux:  "bc34a16259bca7d5d2dc471b127f20a03824af489630ff7f6d1c354681de1ff0"
+    manifest_sha256 "f6aba0d1108b38d859d42b456795915feb49f325de54e31adae4810e59fa7068"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "7292bcc0fca0eed56ee2341bd7273efbb8d41ed24d5be2efdada3218434dbe1a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "bca0439fb6feadef7c680e193d2ef014b0b26ad4c2762358b06e43d5eea89845"
+    sha256 cellar: :any,                 arm64_linux:   "98451ee043b0fa44f92baccb8b109018b0973e882895fb4e139fec0c036ed6f4"
+    sha256 cellar: :any,                 x86_64_linux:  "e75359628de6ae2d73b004a4cb8b232c68f35c5ef804ea92555f31b36aac2805"
   end
 
   depends_on "openssl@4" => :build
