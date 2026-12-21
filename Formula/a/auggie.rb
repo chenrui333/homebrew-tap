@@ -1,8 +1,8 @@
 class Auggie < Formula
   desc "All the power of Augment Code in your terminal"
   homepage "https://www.augmentcode.com/product/CLI"
-  url "https://registry.npmjs.org/@augmentcode/auggie/-/auggie-1.3.0.tgz"
-  sha256 "12dc9cc531c292958b8c7eba690a6deb21188bf39898a7fedb20494632c8787a"
+  url "https://registry.npmjs.org/@augmentcode/auggie/-/auggie-1.3.1.tgz"
+  sha256 "f4b257024d41c8b123979d40b3f9fec4ad73424be893a63e6aa107b4c5c0b8f1"
   license :cannot_represent
 
   bottle do
