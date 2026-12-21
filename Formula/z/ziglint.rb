@@ -1,8 +1,8 @@
 class Ziglint < Formula
   desc "Linter for the Zig programming language"
   homepage "https://github.com/DonIsaac/zlint"
-  url "https://github.com/DonIsaac/zlint/archive/refs/tags/v0.10.0.tar.gz"
-  sha256 "bd5975933615483f2f7cd108ce8c9143c038a614d989f0237e535d7d54c4e966"
+  url "https://github.com/DonIsaac/zlint/archive/refs/tags/v0.11.0.tar.gz"
+  sha256 "f26ac7c6fd27ba28d1b21f630653b82ff410b2b5539475c3e45a2cce780d2ab1"
   license "MIT"
 
   bottle do
@@ -14,19 +14,18 @@ class Ziglint < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:  "04cc048ca82279632ed78c89ac98607b7bef2d1221b8f80003131c1f2c64f7ba"
   end
 
-  depends_on "zig@0.16" => :build
+  depends_on "zig" => :build
 
   deny_network_access!
 
   def fetch
-    system formula_opt_bin("zig@0.16")/"zig", "build", "--fetch"
+    system "zig", "build", "--fetch"
   end
 
   def install
-    args = ["-Dversion=#{version}"]
-
-    zig = formula_opt_bin("zig@0.16")/"zig"
-    system zig, "build", *args, *std_zig_args(release_mode: :fast)
+    # The default install step also installs test binaries, including one named `test`.
+    system "zig", "build", "-Dversion=#{version}", *std_zig_args(prefix: buildpath/"zig-out", release_mode: :fast)
+    bin.install "zig-out/bin/zlint"
   end
 
   test do
