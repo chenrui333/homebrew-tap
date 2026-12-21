@@ -8,11 +8,11 @@ class Toast < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "21dd7324eb581838a91d583fa2386761995d2f18580810d9f8784134d4dc2322"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d6fa65e91acc111a564e78505e5a700d2e28b2fa9017651e057d1407a913db75"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "11999f40e68e37dc6ecc0321c769d867fd20f9576139902467896017a96ba509"
-    sha256 cellar: :any,                 arm64_linux:   "ef98bfd5c39bc3a2bdfc67c34045eb3f924f41d30e66e88bebd1b4f9d82a908a"
-    sha256 cellar: :any,                 x86_64_linux:  "655d0b71b0b42a04c75b39ab2292fea98599d0bea7ea8f345abacfaf14c749e5"
+    manifest_sha256 "bcd6ddae6ed912d41d671b4cee3ecd76098d543959b28f39bc92c0816ff6736c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "fbd3100feddc68d3c561580df6998dcd3d1fb9a47139239459eba0d66b0dac0b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e7da3273bf306796a4d9e8a958a0d7d53a121c79e71c4987e55c94beb67addde"
+    sha256 cellar: :any,                 arm64_linux:   "3d184d76a933d13e7d8a9bfda67d5480e98beb2f3bc28e14a545250d74913278"
+    sha256 cellar: :any,                 x86_64_linux:  "86bd076b6530120da700b3f4a8ece976e7d01b0dba3617ed3c5e3c04c2ab3271"
   end
 
   depends_on "go" => :build
