@@ -3,8 +3,8 @@ class Cartography < Formula
 
   desc "Pull infrastructure assets and relationships into a Neo4j graph database"
   homepage "https://github.com/cartography-cncf/cartography"
-  url "https://github.com/cartography-cncf/cartography/archive/refs/tags/0.145.0.tar.gz"
-  sha256 "bffcca13c1c2c75b6df2e701138ee5fc550afb8b2a72bbc633135e586756fa63"
+  url "https://github.com/cartography-cncf/cartography/archive/refs/tags/0.146.0.tar.gz"
+  sha256 "656807a9b213ebe93e4ac76646528573ef272047495318b3ced35401ee22db1f"
   license "Apache-2.0"
   head "https://github.com/cartography-cncf/cartography.git", branch: "master"
 
@@ -112,6 +112,11 @@ class Cartography < Formula
     sha256 "4ac0cd3214e36b6a1b6a442686722a5d8cc449603aa833f3f0f40bda836704a3"
   end
 
+  resource "azure-containerregistry" do
+    url "https://files.pythonhosted.org/packages/70/0b/0bf7fd78e8dd45d53d57d6fdca5ab0d23bd9094ea70fe2d4701c6f6cda0a/azure-containerregistry-1.2.0.zip"
+    sha256 "4acd32821d086553eabd5ddfecbb21fb915b5d13ef8375d15afcb2c80bdc96a3"
+  end
+
   resource "azure-core" do
     url "https://files.pythonhosted.org/packages/a6/f3/b416179e408990df5db0d516283022dde0f5d0111d98c1a848e41853e81c/azure_core-1.41.0.tar.gz"
     sha256 "f46ff5dfcd230f25cf1c19e8a34b8dc08a337b2503e268bb600a16c00db8ad5a"
@@ -137,6 +142,11 @@ class Cartography < Formula
     sha256 "435ea0abb5280baaad9553da7a19e73e1b581048783b852210352bfcb0316aff"
   end
 
+  resource "azure-mgmt-appcontainers" do
+    url "https://files.pythonhosted.org/packages/6c/8d/bbd0672d0fa6c5de6cddee66eb5607842ab6e0f1d56d0dafce2d1af0065c/azure_mgmt_appcontainers-5.1.0.tar.gz"
+    sha256 "d218843a49271cc4a47094bd543d491371dfd9254496a67a37359227631e53c2"
+  end
+
   resource "azure-mgmt-authorization" do
     url "https://files.pythonhosted.org/packages/9e/ab/e79874f166eed24f4456ce4d532b29a926fb4c798c2c609eefd916a3f73d/azure-mgmt-authorization-4.0.0.zip"
     sha256 "69b85abc09ae64fc72975bd43431170d8c7eb5d166754b98aac5f3845de57dc4"
@@ -150,6 +160,11 @@ class Cartography < Formula
   resource "azure-mgmt-containerinstance" do
     url "https://files.pythonhosted.org/packages/4c/19/cdb22d87560238893f5c014176b4e6868c3befbd6585bb5c44bdb1ddc997/azure-mgmt-containerinstance-10.1.0.zip"
     sha256 "78d437adb28574f448c838ed5f01f9ced378196098061deb59d9f7031704c17e"
+  end
+
+  resource "azure-mgmt-containerregistry" do
+    url "https://files.pythonhosted.org/packages/34/c2/7438af900017db3d4676cdc4577f99d01f7a7384f554a3572b33686e4450/azure_mgmt_containerregistry-16.0.0.tar.gz"
+    sha256 "529c04deb3ce3575daad1d0eb4381576a350c4c8125c42c177446ae7444063aa"
   end
 
   resource "azure-mgmt-containerservice" do
@@ -673,8 +688,8 @@ class Cartography < Formula
   end
 
   resource "msal" do
-    url "https://files.pythonhosted.org/packages/bb/85/747d28986a44b715cc51cf57aa021c8fd94e9614064261ceec77320e8b0b/msal-1.39.0.tar.gz"
-    sha256 "6ab7de335e6d7f5717e2c7e1dbf86e4dda2f6acf3c56773b78dc53ebc6395b5f"
+    url "https://files.pythonhosted.org/packages/21/9b/7c34f85a1a78d47789af7005597f7ab711e1ec8fc0bc5f0e2ddf3c5a2ad5/msal-1.40.0.tar.gz"
+    sha256 "333d1bd95a4cf81034b187b96077db46d7e501a2e4eb3ccad10e3d842ea92b8b"
   end
 
   resource "msal-extensions" do
@@ -848,8 +863,8 @@ class Cartography < Formula
   end
 
   resource "pyopenssl" do
-    url "https://files.pythonhosted.org/packages/3f/e8/7325d258199b159eb2c03fe32107533e2832e70e63f4fb88a6aa00023201/pyopenssl-26.4.0.tar.gz"
-    sha256 "28dfcce0162b9211413e26dfbfdf1d24317fbeba18fc93c12400a1856b2a0bc7"
+    url "https://files.pythonhosted.org/packages/ae/f8/288355ae9e0b7e21b600807009cc3494bc90234c643b75c400ec51e9060a/pyopenssl-26.5.1.tar.gz"
+    sha256 "390635a570ced549027a8cad18315b2a08c6c6fa06a71d6ad0cd3bb40bb1fcaa"
   end
 
   resource "pyparsing" do
@@ -1073,8 +1088,8 @@ class Cartography < Formula
   end
 
   resource "workos" do
-    url "https://files.pythonhosted.org/packages/b9/78/f7025e6ae9fc49fe614dcf8f53cebb93470df962925cbb7ab6cffab74c3b/workos-10.8.0.tar.gz"
-    sha256 "146cd00a31c9e511c9f229763ac58815cdf44227664dd89a20ec2c9d5ebc7a3b"
+    url "https://files.pythonhosted.org/packages/3f/6c/1ea20659f014da9bce1cec875d0d54e43800a7aabe22370f6de15ee265bb/workos-11.1.1.tar.gz"
+    sha256 "91bd44969249e0666ce05993b8058d781c1efa86ecc1335082165d48938ef9ed"
   end
 
   resource "wrapt" do
@@ -1210,6 +1225,15 @@ class Cartography < Formula
     replace_sdk.call "setuptools-scm", "build-setuptools-scm-7.1.0"
     install_resources.call %w[python-dateutil]
     replace_sdk.call "setuptools-scm", "setuptools-scm"
+
+    # TODO: Install oci unmodified once its metadata allows the shared cryptography 51.
+    # Upstream issue: https://github.com/oracle/oci-python-sdk/issues/921
+    resource("oci").stage do
+      # Setuptools reads the static dependencies in pyproject.toml, not the copy in setup.py.
+      inreplace "pyproject.toml", "cryptography>=3.2.1,<51.0.0", "cryptography>=3.2.1,<52.0.0"
+      venv.pip_install Pathname.pwd, build_isolation: false
+    end
+    installed << resource("oci")
 
     deferred = %w[setuptools neo4j build-setuptools-84.0.0].map { |name| resource(name) }
     venv.pip_install resources - installed - deferred, build_isolation: false
