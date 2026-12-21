@@ -1,18 +1,18 @@
 class Adbtop < Formula
   desc "Monitor Android app performance over ADB from the terminal"
   homepage "https://github.com/aabolfazl/adbtop"
-  url "https://github.com/aabolfazl/adbtop/archive/refs/tags/v0.2.1.tar.gz"
-  sha256 "4a5d0ca5af414c4401b6c7b7d32593d2b049ab235572f455dc25d2d0e55f341d"
+  url "https://github.com/aabolfazl/adbtop/archive/refs/tags/v0.3.0.tar.gz"
+  sha256 "5e9bb8536c3f105614b8462b95b5fbe964705ecd582852227bbcd2359c377b6e"
   license "MIT"
   head "https://github.com/aabolfazl/adbtop.git", branch: "master"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "46efd68a202a22191964fca0fed0bafde26c0b5692f9687f5be0ab10ea724bd6"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f53c33e3f63cc1e29cf3a84a4964aaa0fc0712eafb6cb9d0fa54fa6ece7371ad"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2edd5a7c4124ab211479c249f6c87852987f80312dc8886aaeedc2596e4d3839"
-    sha256 cellar: :any,                 arm64_linux:   "2308003e5fde3c2b29eabce0a16acfb7b98b2e3ebc4f53ae76015f32a7869b04"
-    sha256 cellar: :any,                 x86_64_linux:  "292a185d4fa84effd929690629f8d6bb8dc4a00c4b50bf079180a3f9573dac0a"
+    manifest_sha256 "bb2596a94850c54905909e5049b2769b9393c4a28b08d130de839fecb2d72ba2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c7baf02ed6e4bd1288fa10ade4d7874a8a00641a65e957a6d6cdc41a932d36ec"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "4e650d356dc13b166fde77e008d364aa1daf94942dd26ebde3a8d4b5515d8e3a"
+    sha256 cellar: :any,                 arm64_linux:   "36a782ef3db61441bc7c0bb10682926de2466fa1226019ff616018ec1d7c75b9"
+    sha256 cellar: :any,                 x86_64_linux:  "7f6ddfc848f50e8073008d7b4df47135d2a88b578ac21a96b04f6f0eb827cdb7"
   end
 
   depends_on "rust" => :build
