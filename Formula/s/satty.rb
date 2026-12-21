@@ -1,8 +1,8 @@
 class Satty < Formula
   desc "Modern Screenshot Annotation"
   homepage "https://github.com/gabm/Satty"
-  url "https://github.com/gabm/Satty/archive/refs/tags/v0.23.0.tar.gz"
-  sha256 "33ab13767010663762165f0130df9f11edf133e28e49f13bd7bc45cb02516a79"
+  url "https://github.com/gabm/Satty/archive/refs/tags/v0.23.1.tar.gz"
+  sha256 "41c7b3848f7472edb10b1e81209ec2f3cba488698ceefd12e9a89fdb85f984dc"
   license "MPL-2.0"
 
   bottle do
