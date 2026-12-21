@@ -1,17 +1,17 @@
 class Auggie < Formula
   desc "All the power of Augment Code in your terminal"
   homepage "https://www.augmentcode.com/product/CLI"
-  url "https://registry.npmjs.org/@augmentcode/auggie/-/auggie-1.3.0.tgz"
-  sha256 "12dc9cc531c292958b8c7eba690a6deb21188bf39898a7fedb20494632c8787a"
+  url "https://registry.npmjs.org/@augmentcode/auggie/-/auggie-1.3.1.tgz"
+  sha256 "f4b257024d41c8b123979d40b3f9fec4ad73424be893a63e6aa107b4c5c0b8f1"
   license :cannot_represent
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "f4d85195fa69b8dd3587c5852c4beb1c522a74f3efcfd51fd2ed170f574d448b"
-    sha256 cellar: :any,                 arm64_tahoe:   "72131fd44ea3c095ea4844291f703435371464c2a8aa12a101e203ab887b9134"
-    sha256 cellar: :any,                 arm64_sequoia: "72131fd44ea3c095ea4844291f703435371464c2a8aa12a101e203ab887b9134"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "2df0764880dcc7ae32f88ba796fd4912ff37a559b77fc3b05b412192df616d69"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "ef4744eedfc4d3e83b54cad02ff96eca378095165a9283bb4e7bf4e66ed1831f"
+    manifest_sha256 "408387166cd2b8af2057e23dc42a7f376a777a68fcf93cd5dc486f2b0a7a32f9"
+    sha256 cellar: :any,                 arm64_tahoe:   "15efefdd1c7a3e40217011c98304af462be8b8b0515f2a8afa172d1b8cba4f5b"
+    sha256 cellar: :any,                 arm64_sequoia: "15efefdd1c7a3e40217011c98304af462be8b8b0515f2a8afa172d1b8cba4f5b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "b6e9ff6bce22925fdd8ff1c6b15c10763ee3de6b31d07f6aac9948c110c9b063"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "7ac1d0ec73e4d9ea7655817da836c08c86bb55d4fa559acdb46efa4cd703b9d7"
   end
 
   depends_on "node"
