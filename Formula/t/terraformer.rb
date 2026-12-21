@@ -1,8 +1,8 @@
 class Terraformer < Formula
   desc "CLI tool to generate terraform files from existing infrastructure"
   homepage "https://github.com/chenrui333/terraformer"
-  url "https://github.com/chenrui333/terraformer/archive/refs/tags/v0.14.0.tar.gz"
-  sha256 "0f28ea904e2a583746b783861ee2d4a0da1cbdb2a6b250776c89d2ad38f9071b"
+  url "https://github.com/chenrui333/terraformer/archive/refs/tags/v0.15.0.tar.gz"
+  sha256 "a459a400463dde03ef576ef9719f6b02d7218552e352aebc3bad0f19268d06db"
   license "Apache-2.0"
   head "https://github.com/chenrui333/terraformer.git", branch: "main"
 
@@ -13,11 +13,11 @@ class Terraformer < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "61a8da52efe4bb5eece89441033d1af4dfcc5735f30c4336c3c216dbe2dbf15e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "a6c74b4b7f02cc2c01e4263539872e58716008887205923da3f3959f3847f109"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a6c74b4b7f02cc2c01e4263539872e58716008887205923da3f3959f3847f109"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "4fb9f7dbb3e02342fc4b30d18f108f888b9585acf2cb674ceeb09acf8fe72157"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "68598254170aef506e13cff7a4b527ed5a648c1822743762aad06551c45bfb2c"
+    manifest_sha256 "b500aa6f387bab8d21849474cf20548af9672ae2d20bd6f622f4b237936947c4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "86e7e82acf9aaa3047abca0ba4efabf6b6cb76f677e27027c4b73f2d258149bd"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "86e7e82acf9aaa3047abca0ba4efabf6b6cb76f677e27027c4b73f2d258149bd"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "d7cfc507b23e0ea64bdd5111748ae0ec81dcd4ebb98a5d22d61d78d50253e9fb"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "44f8d32a06b2b8793a9813e49738a3194ebd6022f91e443f484a683d1bdc37e2"
   end
 
   depends_on "go" => :build
@@ -35,10 +35,22 @@ class Terraformer < Formula
       -X github.com/chenrui333/terraformer/version.Version=#{version}
       -X github.com/chenrui333/terraformer/version.GitCommit=#{tap.user}
     ]
-    system "go", "build", *std_go_args(ldflags:)
+    system "go", "build", *std_go_args(ldflags:), "-tags=disable_grpc_modules"
   end
 
   test do
-    assert_match version.to_s, shell_output("#{bin}/terraformer version")
+    assert_equal "Terraformer #{version}", shell_output("#{bin}/terraformer version").strip
+
+    providers = shell_output("#{bin}/terraformer import --help")
+    %w[aws google kubernetes panos].each do |provider|
+      assert_match(/^  #{provider}\s/, providers)
+    end
+    refute_match(/^  gmailfilter\s/, providers)
+
+    services = shell_output("#{bin}/terraformer import aws list").lines.map(&:strip)
+    %w[ecs iam lambda lexv2models s3 vpc].each do |service|
+      assert_includes services, service
+    end
+    refute_includes services, "lex"
   end
 end
