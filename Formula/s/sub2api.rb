@@ -1,8 +1,8 @@
 class Sub2api < Formula
   desc "AI subscription API gateway with an embedded management frontend"
   homepage "https://github.com/Wei-Shaw/sub2api"
-  url "https://github.com/Wei-Shaw/sub2api/archive/refs/tags/v0.2.30.tar.gz"
-  sha256 "ce0de5eeea996e35cb290aa10f65c4955360ad1ec342fccb2167c7e8f4ecab51"
+  url "https://github.com/Wei-Shaw/sub2api/archive/refs/tags/v0.2.31.tar.gz"
+  sha256 "f1df110d547eb488c96065692de3425fdf3616f4d2f02ba67f259a0f264acf7a"
   license "LGPL-3.0-or-later"
   head "https://github.com/Wei-Shaw/sub2api.git", branch: "main"
 
@@ -72,6 +72,8 @@ class Sub2api < Formula
 
   test do
     assert_match version.to_s, shell_output("#{bin}/sub2api --version 2>&1")
+    # The supervisor binds its listener before the server reads the configuration.
+    ENV["SUB2API_NO_SUPERVISOR"] = "1"
     ENV["DATA_DIR"] = testpath.to_s
     ENV["CONFIG_FILE"] = (testpath/"config.yaml").to_s
     (testpath/"config.yaml").write "server: [invalid yaml\n"
