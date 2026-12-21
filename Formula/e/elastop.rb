@@ -1,10 +1,9 @@
 class Elastop < Formula
   desc "HTOP for Elasticsearch"
   homepage "https://github.com/acidvegas/elastop"
-  url "https://github.com/acidvegas/elastop/archive/refs/tags/v1.0.5.tar.gz"
-  sha256 "d97517b9ca1f085972020a085ce51fb087afa4fc24c367952acc7dc02aa4105b"
+  url "https://github.com/acidvegas/elastop/archive/refs/tags/v1.1.0.tar.gz"
+  sha256 "c7d25978f396f8b86cb1f058cab5ef7d850fb1779f11da578ccc56c4c219d64f"
   license "ISC"
-  revision 1
   head "https://github.com/acidvegas/elastop.git", branch: "main"
 
   bottle do
@@ -30,7 +29,12 @@ class Elastop < Formula
   end
 
   test do
-    output = shell_output("#{bin}/elastop 2>&1", 1)
-    assert_match "Error: Must provide either API key or both username and password", output
+    # FIXME: Upstream does not expose a version command; replace this with a version assertion when available.
+    output = shell_output("#{bin}/elastop -apikey key -user elastic 2>&1", 1)
+    assert_match "Error: Cannot use multiple authentication methods simultaneously", output
+
+    (testpath/"ca.pem").write "not a certificate\n"
+    output = shell_output("#{bin}/elastop -ca #{testpath}/ca.pem 2>&1", 1)
+    assert_match "Error parsing CA certificate", output
   end
 end
