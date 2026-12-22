@@ -1,8 +1,8 @@
 class Soundscope < Formula
   desc "TUI app for analyzing audio data such as frequencies and loudness (LUFS)"
   homepage "https://github.com/bananaofhappiness/soundscope"
-  url "https://github.com/bananaofhappiness/soundscope/archive/refs/tags/v1.12.0.tar.gz"
-  sha256 "eb1cc8657edf20344823909179b7416ba026c8c27cf5aad2bee1b689573e6b73"
+  url "https://github.com/bananaofhappiness/soundscope/archive/refs/tags/v1.13.0.tar.gz"
+  sha256 "d81a36ee9949ff562789b064350cd742cb519ce1cf7093d5f5d40e022b3eec75"
   license "MIT"
   head "https://github.com/bananaofhappiness/soundscope.git", branch: "master"
 
