@@ -1,8 +1,8 @@
 class OhMyCodex < Formula
   desc "Multi-agent orchestration layer for OpenAI Codex CLI"
   homepage "https://github.com/Yeachan-Heo/oh-my-codex"
-  url "https://registry.npmjs.org/oh-my-codex/-/oh-my-codex-0.27.1.tgz"
-  sha256 "2b15772ca284725dfc6a9b569112a77a101d29392c069ea6a52cfd6f56ac3d31"
+  url "https://registry.npmjs.org/oh-my-codex/-/oh-my-codex-0.27.3.tgz"
+  sha256 "bc1b031baef8e1b9a0b7b86d6de8cca51f5a3ab0038ba5ced8ace7374936bc92"
   license "MIT"
   head "https://github.com/Yeachan-Heo/oh-my-codex.git", branch: "main"
 
