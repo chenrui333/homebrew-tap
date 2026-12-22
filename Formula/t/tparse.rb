@@ -1,18 +1,18 @@
 class Tparse < Formula
   desc "Tool for summarizing go test output. Pipe friendly. CI/CD friendly"
   homepage "https://github.com/mfridman/tparse"
-  url "https://github.com/mfridman/tparse/archive/refs/tags/v0.20.0.tar.gz"
-  sha256 "f4755207b178523096a592ff2b67d3142467938676d87d5b0f6a03d83e7be71b"
+  url "https://github.com/mfridman/tparse/archive/refs/tags/v0.20.1.tar.gz"
+  sha256 "e5a103c805c9d4cc08124166fa5e5ab7a8065bf064d71d943371e6e313440333"
   license "MIT"
   head "https://github.com/mfridman/tparse.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "bb5fea8cb5122f12a6cfef133af01218d24da0f06976a2a6fa7b315986d003ae"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "bd1f3186980c328db627e7dba4bf3f73294e33f0cd7f9e3da1a2048760a62438"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "bd1f3186980c328db627e7dba4bf3f73294e33f0cd7f9e3da1a2048760a62438"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "48ca6e4961f89e41b8cc089b57c115ba8df130840b0937c1c71b586f2d7c0d88"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "eb351df61ee96d87d1b90984af359cbb719f7c8c4c5929db17fff9bd179614be"
+    manifest_sha256 "d79484ad34f96501c88194cce2eb387cc482e28e7c8ce899b3a1312cb56980a4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "3f83c6c175585c2ec53314310469b3b4cfbf066d6c143c3a9f350d5137ca29ae"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "3f83c6c175585c2ec53314310469b3b4cfbf066d6c143c3a9f350d5137ca29ae"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "4a7d7951cccdee2ac8ba44143ceb32722e8dcc494a05cefd81abfebaa5a3e57e"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "790ff1efda8f46e4b1be145815e5578e5c9337f40ac474a2facec69f65be004f"
   end
 
   depends_on "go" => [:build, :test]
