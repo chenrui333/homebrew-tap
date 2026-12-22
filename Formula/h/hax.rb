@@ -1,8 +1,8 @@
 class Hax < Formula
   desc "Minimalist, terminal-native coding agent written in C"
   homepage "https://usehax.dev"
-  url "https://github.com/OleksandrChekhovskyi/hax/archive/refs/tags/v0.7.0.tar.gz"
-  sha256 "46c40ee15ab7ce6e6ff08d3b0e61ac858cf7b0af91c9167d5e79897e7bc92d2e"
+  url "https://github.com/OleksandrChekhovskyi/hax/archive/refs/tags/v0.8.0.tar.gz"
+  sha256 "3860c851df8ca6bf555c3ab3fb3fdd034e8c26b3ac2d5180142509c50ed173f2"
   license "MIT"
   head "https://github.com/OleksandrChekhovskyi/hax.git", branch: "main"
 
