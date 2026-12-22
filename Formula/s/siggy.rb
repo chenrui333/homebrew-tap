@@ -8,11 +8,11 @@ class Siggy < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "469a1062d464953984d1e40cddafbc56634f38a7088ee3ee28a89e8e282e5297"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "97e5f1f790763c1ca1e0fd03c6acd4f1ef2d13aac714e99c5e2584afa0afe696"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "38ce267d3fd82d1ef9cfa5039c3b33a0a6183050d991991e85ce65e85820a4be"
-    sha256 cellar: :any,                 arm64_linux:   "f875c555b49510aa7eeb074fa0607a4c675193c5c02e35a69883fabdc756cc4e"
-    sha256 cellar: :any,                 x86_64_linux:  "f0af89024389694bb1ff249b80889b07729f5beda61d9a8046c11410cdc934b3"
+    manifest_sha256 "ac27858d516f8a7217c9c34267f07ebe56cbce628857eb13324d16ca7ab3ba97"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "cdd1f1dcc20986c33cc9a6fca271006317e94f523d2c8a06570dcfa3a4b3deaa"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "1c388243a4cbd56696baaa464700d9e60088ab16f3459ec74235a41dea1f0c80"
+    sha256 cellar: :any,                 arm64_linux:   "d0f8a694bcbcf8a460dbf4cef5193595cf5400f955d18d95946c6c73d641477a"
+    sha256 cellar: :any,                 x86_64_linux:  "245022e080ac07ea0fd8eb34fe11709a9b144033622e051bc3e47b1aa69dfc07"
   end
 
   depends_on "rust" => :build
