@@ -1,8 +1,8 @@
 class Tars < Formula
   desc "Local-first autonomous AI supervisor and sidekick powered by Google Gemini"
   homepage "https://github.com/agustinsacco/tars"
-  url "https://registry.npmjs.org/@saccolabs/tars/-/tars-1.56.0.tgz"
-  sha256 "f9c1e42098478e267382ab323bfe3540dabcfbbd059cfe6895658c17c3e63991"
+  url "https://registry.npmjs.org/@saccolabs/tars/-/tars-1.61.0.tgz"
+  sha256 "03136b02114d4523c09e183b9e95fdc8f445f3ab211ce98a77aee0fdbdda4299"
   license "MIT"
 
   bottle do
