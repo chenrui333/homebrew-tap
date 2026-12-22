@@ -1,17 +1,17 @@
 class Tars < Formula
   desc "Local-first autonomous AI supervisor and sidekick powered by Google Gemini"
   homepage "https://github.com/agustinsacco/tars"
-  url "https://registry.npmjs.org/@saccolabs/tars/-/tars-1.56.0.tgz"
-  sha256 "f9c1e42098478e267382ab323bfe3540dabcfbbd059cfe6895658c17c3e63991"
+  url "https://registry.npmjs.org/@saccolabs/tars/-/tars-1.61.0.tgz"
+  sha256 "03136b02114d4523c09e183b9e95fdc8f445f3ab211ce98a77aee0fdbdda4299"
   license "MIT"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "8f500bbf4f425b311cf0e81a252af2c25397a327e48ac29014f3c378fbf793a4"
-    sha256 cellar: :any,                 arm64_tahoe:   "f7465cb545aeafcb25d39450efc4a42bfb1b9d7caba6e64fc829a3c56016fc6f"
-    sha256 cellar: :any,                 arm64_sequoia: "f7465cb545aeafcb25d39450efc4a42bfb1b9d7caba6e64fc829a3c56016fc6f"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "472702015f29c644d0f229f1c2cefe264a2165d33805a7ffaaefd33d8e659305"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "a8741b03802b767fc8b82a048027fcb9928e7eaba3ab1b0ef17f5e222b7c603e"
+    manifest_sha256 "f20f63a8bed9b56f08af600710a3bdce8b4ed758cb40ccfca734dd56fa97ea7f"
+    sha256 cellar: :any,                 arm64_tahoe:   "e9353bc9370b78fdad57c90abcc1ee444e03d238c99e1ec3e8642813d27c7398"
+    sha256 cellar: :any,                 arm64_sequoia: "e9353bc9370b78fdad57c90abcc1ee444e03d238c99e1ec3e8642813d27c7398"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "049e1296c3c818dc076346466ee7bc215d45d1e9402e659c9e798d8e828a478e"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "25f40ce6fcea0fbd2d7f27d97dec0f8780974be7c2679e4cdf78e39b8ae1160a"
   end
 
   depends_on "node"
