@@ -1,8 +1,8 @@
 class Clauth < Formula
   desc "Multi-account manager and usage monitor for Claude Code"
   homepage "https://github.com/uwuclxdy/clauth"
-  url "https://github.com/uwuclxdy/clauth/archive/refs/tags/v0.18.2.tar.gz"
-  sha256 "2f3efd3f27bbb714bda4eb18da92e56dfbe9088ffe00e4efbf63ab0c04f8ca99"
+  url "https://github.com/uwuclxdy/clauth/archive/refs/tags/v0.19.0.tar.gz"
+  sha256 "cfe0ae5842fa9f53437beb2e258e4605751b026132f9d266efb726047f5f911b"
   license "MIT"
   head "https://github.com/uwuclxdy/clauth.git", branch: "mommy"
 
