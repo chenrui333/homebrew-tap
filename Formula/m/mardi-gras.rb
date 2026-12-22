@@ -1,8 +1,8 @@
 class MardiGras < Formula
   desc "Terminal UI for Beads issue tracking"
   homepage "https://github.com/quietpublish/mardi-gras"
-  url "https://github.com/quietpublish/mardi-gras/archive/refs/tags/v0.36.0.tar.gz"
-  sha256 "59fa41cff3749a759f4931baf59d15de4286f7a5d718dd5fa8265d879356b89d"
+  url "https://github.com/quietpublish/mardi-gras/archive/refs/tags/v0.37.0.tar.gz"
+  sha256 "143f3342ff116970bba4a431fc7d9664393e0a21e5455f6d011510a989b4d9ff"
   license "MIT"
   head "https://github.com/quietpublish/mardi-gras.git", branch: "main"
 
