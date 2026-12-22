@@ -1,8 +1,8 @@
 class Headscale < Formula
   desc "Open source, self-hosted implementation of the Tailscale control server"
   homepage "https://github.com/juanfont/headscale"
-  url "https://github.com/juanfont/headscale/archive/refs/tags/v0.29.8.tar.gz"
-  sha256 "77dcadd5e9f6620a20152508af38d65e61aef2c9977bdc031d76db3355e54300"
+  url "https://github.com/juanfont/headscale/archive/refs/tags/v0.29.9.tar.gz"
+  sha256 "da22d4b2abaa40290de89de672dd390435cc919febe5e64f72b64b341e2bfe2e"
   license "BSD-3-Clause"
   head "https://github.com/juanfont/headscale.git", branch: "main"
 
@@ -29,9 +29,6 @@ class Headscale < Formula
   end
 
   def install
-    # TODO: Remove when a release includes Go 1.27-compatible go-json-experiment: https://github.com/juanfont/headscale/pull/3505
-    ENV["GOEXPERIMENT"] = "nojsonv2"
-
     # Version comes only from module build info, which is "(devel)" for source archives.
     inreplace "hscontrol/types/version.go", 'Version:   "dev"', "Version:   \"#{version}\""
 
