@@ -8,11 +8,11 @@ class OhMyClaude < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "126daabc62107c3b6f9ab09604f05fcb14ee69c1714018a10074da4c4a553c12"
-    sha256 cellar: :any, arm64_tahoe:   "e4955c4f3b9a2ead87a8d4806152a0d70d4843d966b6235502ac28cd46b28152"
-    sha256 cellar: :any, arm64_sequoia: "e4955c4f3b9a2ead87a8d4806152a0d70d4843d966b6235502ac28cd46b28152"
-    sha256 cellar: :any, arm64_linux:   "5a4979e2d07e3bd566eae3d2d119310ee2626a287a207235f2d57e0e1ae7d255"
-    sha256 cellar: :any, x86_64_linux:  "f2a3883b5fb0227dcfdff91c91460f42d2a43ca838e41585dcc8082768909f7c"
+    manifest_sha256 "e601cdb10d3f64115c431284699becd99592f83e5e513a85b0c9698189c00cbe"
+    sha256 cellar: :any, arm64_tahoe:   "aeb5651a7ae73846b60937c8f5f4f7add295d73ed99eb68aad4844bc6cbba467"
+    sha256 cellar: :any, arm64_sequoia: "aeb5651a7ae73846b60937c8f5f4f7add295d73ed99eb68aad4844bc6cbba467"
+    sha256 cellar: :any, arm64_linux:   "d09ed26eb380a21093855eba8ca725236f1e9fb48192900b073e6545ecbe3041"
+    sha256 cellar: :any, x86_64_linux:  "c583937e31c0e9620ee111e9a63ccac9b9aaef9993271b7a8078a36fb7b55c72"
   end
 
   depends_on "node"
