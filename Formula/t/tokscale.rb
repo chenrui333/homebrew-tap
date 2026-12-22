@@ -4,8 +4,8 @@ class Tokscale < Formula
   license "MIT"
 
   stable do
-    url "https://github.com/junhoyeo/tokscale/archive/refs/tags/v4.26.1.tar.gz"
-    sha256 "baffd246763f1910fc437d09c09925c995c8add863a96b38084bf9c89d62e4d7"
+    url "https://github.com/junhoyeo/tokscale/archive/refs/tags/v4.27.1.tar.gz"
+    sha256 "496a416b7d1b1e6d69d047e8ef91d16e66640a42064c75c01f4881dd6b507981"
 
     on_linux do
       depends_on "openssl@4"
@@ -17,11 +17,11 @@ class Tokscale < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "7093d0027ace88a2584bbddd8eb0413ebdb8dae495cb16ed7a466f4f3e7f9d96"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "0f42d711633f92bb5086610b66fb0bee14b215333f7c0c5a859199e07bc2c706"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "7d89fd48a2f6aefca6083431285aaefc8a4adeee15d923ebafb572706ad69d07"
-    sha256 cellar: :any,                 arm64_linux:   "e998c0f37032f599390f5acadfacba451805b8b05969de884744bced9b1dd63b"
-    sha256 cellar: :any,                 x86_64_linux:  "4fa95a3f1b41163099af5da215b84abe1257707377a5430e143eccb6902910f4"
+    manifest_sha256 "e0908a4de3a5fc1ed4b925d3cf934e917916f54066190fea039267eb48c41a12"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "0ec2bf774d1426bf42219aaa2c63f87bfdb750ab03b38fd62f2e66eb4ed04c39"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "8e6aaf307fe8f52388f6e71c08b778d4ce4e91d2f0654b541224d294876f6ddc"
+    sha256 cellar: :any,                 arm64_linux:   "4754576df6099635373abe19cdb0a9fc8de96deda60a422c89f6fb47248dc9b6"
+    sha256 cellar: :any,                 x86_64_linux:  "547077b058c4f7f4a7b8986fad1ddef35b682f3b075d778caff8abbc209ba515"
   end
 
   head do
