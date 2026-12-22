@@ -1,8 +1,8 @@
 class Numr < Formula
   desc "Natural language calculator with a terminal UI and command-line interface"
   homepage "https://github.com/nasedkinpv/numr"
-  url "https://github.com/nasedkinpv/numr/archive/refs/tags/v0.11.0.tar.gz"
-  sha256 "9f1f4efd6f3a63f6ac7e56cd5d5a564a904ff6d37989af3140f7ef981a6df985"
+  url "https://github.com/nasedkinpv/numr/archive/refs/tags/v0.11.1.tar.gz"
+  sha256 "2899083ba535701a326bb32e577b7806c2376e279556c30cef4f405e4c418db0"
   license "MIT"
   head "https://github.com/nasedkinpv/numr.git", branch: "master"
 
