@@ -1,8 +1,8 @@
 class Hauler < Formula
   desc "Airgap Swiss Army Knife"
   homepage "https://docs.hauler.dev/docs/intro"
-  url "https://github.com/hauler-dev/hauler/archive/refs/tags/v2.1.2.tar.gz"
-  sha256 "7e1d8a71b4084ca43142c8a5bc421ffb94b289c13379d44185495f1b67400991"
+  url "https://github.com/hauler-dev/hauler/archive/refs/tags/v2.2.0.tar.gz"
+  sha256 "3a4beb51ffd3b5a3be30780501ce84750706e1a2ddafaf6ad04e84ae5203089a"
   license "Apache-2.0"
   head "https://github.com/hauler-dev/hauler.git", branch: "main"
 
