@@ -1,8 +1,8 @@
 class Keyward < Formula
   desc "Manage SSH keys and audit SSH configuration"
   homepage "https://github.com/gateway-of-last-resort/keyward"
-  url "https://github.com/gateway-of-last-resort/keyward/archive/refs/tags/v1.1.0.tar.gz"
-  sha256 "2bafd0effc9da8acbb1c08c3f5739b7894547c3e0fdf44d0ff8a1aeb487d904c"
+  url "https://github.com/gateway-of-last-resort/keyward/archive/refs/tags/v1.2.0.tar.gz"
+  sha256 "ca3aca5beffc7febd0cea37e56722103aa4783c17e4a07fbbfe764db406aaef4"
   license "MIT"
   head "https://github.com/gateway-of-last-resort/keyward.git", branch: "main"
 
