@@ -8,10 +8,11 @@ class Hauler < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "6de02b726622358b3eefb747c28f7af1b5a7dc760e8b742b5633776e3dfcf748"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "593a906b7b0321c6f321363dbbc93539a2bf6ebd4448031fddf69e8a20a3643b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "c40523d51962f2cb80e827e61c649ab59d3bf54fa03fe076c38a1f8955473c01"
-    sha256 cellar: :any,                 x86_64_linux:  "7ed7f8ad2913c538f6239fd793b3f7142eebb263ab1df1997818c8c7de263501"
+    manifest_sha256 "7d620decb0caf345cfe7543c7629513366b2b45c28c00ce899b0b6a55b5e7d70"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "db238d27c628c324aa57247bf6af23031bc2f3a823811c35fc3f5fa0175e78d7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "811fb024d8ac58f9ccea857b9cc4e0b83514a6b21f6d20c636ff2687a5e84444"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "e6ec99fad313917228f4f2e1a0c83e0e7035677c3f0c213026a1a844c3f7a2c9"
+    sha256 cellar: :any,                 x86_64_linux:  "548c416b11ade8fd0c6e38a676afa832ec72cb336fcb11b8afd03d971226d9fe"
   end
 
   depends_on "go" => :build
