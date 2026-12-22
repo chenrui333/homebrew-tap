@@ -1,8 +1,8 @@
 class AdsbTui < Formula
   desc "Modern terminal user interface for tracking aircraft using ADS-B data"
   homepage "https://github.com/j4v3l/ADS-B_TUI"
-  url "https://github.com/j4v3l/ADS-B_TUI/archive/refs/tags/v0.2.1.tar.gz"
-  sha256 "05ce3a5db3b43392c5025b25431e3ff6c314e60be18ae2c852653be5565058d0"
+  url "https://github.com/j4v3l/ADS-B_TUI/archive/refs/tags/v0.3.0.tar.gz"
+  sha256 "0a9bab46674f7199ce2d90c87660a268361a6b000f20dc3fe5ca3387227894f4"
   license :cannot_represent
   head "https://github.com/j4v3l/ADS-B_TUI.git", branch: "main"
 
