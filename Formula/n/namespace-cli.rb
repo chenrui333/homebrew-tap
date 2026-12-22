@@ -2,18 +2,18 @@ class NamespaceCli < Formula
   desc "Command-line interface for the Namespaces platform"
   homepage "https://github.com/namespacelabs/foundation"
   url "https://github.com/namespacelabs/foundation.git",
-      tag:      "v0.0.611",
-      revision: "4c3877438d85583d197b6f2d6079e01e1884ad39"
+      tag:      "v0.0.612",
+      revision: "325e324ff010a81cb0e4b513b101c02104b5fcd0"
   license "Apache-2.0"
   head "https://github.com/namespacelabs/foundation.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "aea67c54b0d87cf5310f2e116811dfcd136cb1dc6fe2075d98535bdaf0d92194"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "eed672ec27f5dd2332b0e06690484208f939fe443f971a8abba440be275fa8ca"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "eed672ec27f5dd2332b0e06690484208f939fe443f971a8abba440be275fa8ca"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "db8aac70abc782266510af3810a483e333ac152c4380185722eace7a230e2637"
-    sha256 cellar: :any,                 x86_64_linux:  "4cd45ec98571fded7883925dd1dfc755cf863e48b8b6009234ab0a55d60a90cd"
+    manifest_sha256 "184728b35fc6823c95768fb2c2716e7f3a163ffccd3a0407b5bd2fd72bf03c1f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "ecc51153b381e58c08d409aecfc8858d79164b153fb1b3b25fc056c439b7392b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ecc51153b381e58c08d409aecfc8858d79164b153fb1b3b25fc056c439b7392b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "fcb484bb99611fc59deb99317d6d2b40cb6838eba59f3bbdb353dc9ea9f474ee"
+    sha256 cellar: :any,                 x86_64_linux:  "cb2880fb19e7e2f4ae2f2efe2828abcffe9de01bf3d4ecfd830eb8d274b1e3da"
   end
 
   depends_on "go" => :build
