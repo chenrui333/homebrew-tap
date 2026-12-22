@@ -1,8 +1,8 @@
 class Epiq < Formula
   desc "Distributed terminal-native issue tracker backed by Git"
   homepage "https://github.com/ljtn/epiq"
-  url "https://registry.npmjs.org/epiq/-/epiq-1.19.3.tgz"
-  sha256 "818c30b665c1164979fa9220c3669c7b050cb8bcbd0cff14f18e15fbd1b811c7"
+  url "https://registry.npmjs.org/epiq/-/epiq-1.19.4.tgz"
+  sha256 "9da45850661b2bd39f88d98d26a1e8928bb0cb99717b5e944f3f25442dcc0fe0"
   license "MIT"
 
   bottle do
