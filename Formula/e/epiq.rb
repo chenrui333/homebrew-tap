@@ -7,8 +7,8 @@ class Epiq < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "3d2753337a187deb5bd4e670cc4f6d6f2e348affb253beac66ba06b682587bd5"
-    sha256 cellar: :any_skip_relocation, all: "660b8df53bde10a6d33c8eb7fa0f308e3756831cd270c95f8aea5bd26f6bf5ef"
+    manifest_sha256 "5caafae9f4cad63bc9205530da748de65436c917bce6c6fe63e971c55df8700d"
+    sha256 cellar: :any_skip_relocation, all: "3e8aeefcd05da764bc928e709de8e9843f36685ee1d8f225d06c82475e017647"
   end
 
   depends_on "node"
