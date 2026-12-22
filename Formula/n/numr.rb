@@ -1,18 +1,18 @@
 class Numr < Formula
   desc "Natural language calculator with a terminal UI and command-line interface"
   homepage "https://github.com/nasedkinpv/numr"
-  url "https://github.com/nasedkinpv/numr/archive/refs/tags/v0.9.4.tar.gz"
-  sha256 "c193abb6977fb9ac4e963b5e2b0893571d2de666ca5d805494e5df692ffebc60"
+  url "https://github.com/nasedkinpv/numr/archive/refs/tags/v0.11.0.tar.gz"
+  sha256 "9f1f4efd6f3a63f6ac7e56cd5d5a564a904ff6d37989af3140f7ef981a6df985"
   license "MIT"
   head "https://github.com/nasedkinpv/numr.git", branch: "master"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "a5289cdb62b67f1d768fea89860cecfcb18791fbf32e837e24d40401014ca678"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "a6753f10bc48d4f0dc322f346c35926565885c851b98071a1eb81cca09ac8e31"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a825447e39107b3d9c5076f76f828ac5d00f15eb26435cf052d56d0b30f88119"
-    sha256 cellar: :any,                 arm64_linux:   "00b470f1e372cf6261c372849d93d75a2e8b041a13422f7e6bc13eff9ba5984b"
-    sha256 cellar: :any,                 x86_64_linux:  "09ee373e4adfb20bb3848321792018ad78bab5058e492ca142a90454afa9c1fb"
+    manifest_sha256 "a4733593ca78580cacbef8f75f3fa37eebd6d6616901927656fcd589310a3941"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "3c2239bed3ff7ced7e1f7652e34740f38aab8258c4e62659634fa1034de62977"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "6493f42c531f7d2116b321a9859bff6d5ce50cac2795c8d99c9c33247448cb96"
+    sha256 cellar: :any,                 arm64_linux:   "348b3e93e1417f82af52b99123c9cf3c9b67d3feb8d14de470f6e999fe298d10"
+    sha256 cellar: :any,                 x86_64_linux:  "2843bdbac25ed2867004c38c36dc8564e32bf6ce2666a868b2322f51bb1add57"
   end
 
   depends_on "rust" => :build
