@@ -1,17 +1,18 @@
 class MardiGras < Formula
   desc "Terminal UI for Beads issue tracking"
   homepage "https://github.com/quietpublish/mardi-gras"
-  url "https://github.com/quietpublish/mardi-gras/archive/refs/tags/v0.36.0.tar.gz"
-  sha256 "59fa41cff3749a759f4931baf59d15de4286f7a5d718dd5fa8265d879356b89d"
+  url "https://github.com/quietpublish/mardi-gras/archive/refs/tags/v0.37.0.tar.gz"
+  sha256 "143f3342ff116970bba4a431fc7d9664393e0a21e5455f6d011510a989b4d9ff"
   license "MIT"
   head "https://github.com/quietpublish/mardi-gras.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "78b2e3bf2f9537a897a73aebfb77b132b58b8561d8606a256e56da62424f2d4c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "78b2e3bf2f9537a897a73aebfb77b132b58b8561d8606a256e56da62424f2d4c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "8430fc213b2a27acab2470a4f0b06f5524d0b148c562a5b913d1f56dac050ddc"
-    sha256 cellar: :any,                 x86_64_linux:  "c51d5c3e206fca80afceadca9412b5f3c8a00958b9092caf55e1dd1bce929a79"
+    manifest_sha256 "f41622d8b70daf4b0d4c7843e68ee43fcfab4ed1112cc6e8ef4676ef083de9b5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "869e8d507347c4146ccbd48b0a71272c7bd5eb933e7a43f61f6a1dcbec40c01d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "869e8d507347c4146ccbd48b0a71272c7bd5eb933e7a43f61f6a1dcbec40c01d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "ee52351e73d9cb927246d4d5f28289d6d19393cc00a274b7067880341ddfb7f8"
+    sha256 cellar: :any,                 x86_64_linux:  "fe870cc0e6d384788c900b89b54d04792832260099092bd230b783c3e51c88d2"
   end
 
   depends_on "go" => :build
