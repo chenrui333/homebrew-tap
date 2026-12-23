@@ -1,14 +1,14 @@
 class ApifyActorsMcpServer < Formula
   desc "MCP server for Apify"
   homepage "https://docs.apify.com/platform/integrations/mcp"
-  url "https://registry.npmjs.org/@apify/actors-mcp-server/-/actors-mcp-server-0.25.1.tgz"
-  sha256 "ecf043a022abb32b407ec42e0bd8e8fadd998a86514ca7108e06f573964e2cb7"
+  url "https://registry.npmjs.org/@apify/actors-mcp-server/-/actors-mcp-server-0.25.2.tgz"
+  sha256 "54dfc3f1933a1d47453bbc98525c3e04eb5a7009d87b11e05571dbf1e68538b9"
   license "MIT"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "b8654ec97992dde544506b58e18fb2161b6da2931781e9fc9b19f5d6917a0316"
-    sha256 cellar: :any_skip_relocation, all: "ba02945521313c75ffc073f6be793418578f042b864f9a80fd4d41200d129959"
+    manifest_sha256 "15078e0ea2f8c4f37ddd1260f0e0daff7aab626040a68529ebbeecba488134ab"
+    sha256 cellar: :any_skip_relocation, all: "55197a3d99da445caea81b432e09663e058d7f474b149485afa1d6f5eca5fe0d"
   end
 
   depends_on "node"
