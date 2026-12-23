@@ -1,8 +1,8 @@
 class Terraformer < Formula
   desc "CLI tool to generate terraform files from existing infrastructure"
   homepage "https://github.com/chenrui333/terraformer"
-  url "https://github.com/chenrui333/terraformer/archive/refs/tags/v0.15.1.tar.gz"
-  sha256 "5d1dccc8c91ce5a7590cbd76e9b2d378404ad9ebaff555fb7e1c6c1602877998"
+  url "https://github.com/chenrui333/terraformer/archive/refs/tags/v0.16.0.tar.gz"
+  sha256 "16884ec14496202f235b2133a3653e4f362d400e21c2dd14f205377c59c769b2"
   license "Apache-2.0"
   head "https://github.com/chenrui333/terraformer.git", branch: "main"
 
@@ -38,11 +38,12 @@ class Terraformer < Formula
       -X github.com/chenrui333/terraformer/version.Version=#{version}
       -X github.com/chenrui333/terraformer/version.GitCommit=#{commit}
     ]
-    system "go", "build", *std_go_args(ldflags:), "-tags=disable_grpc_modules"
+    system "go", "build", *std_go_args(ldflags:), "-tags=disable_grpc_modules,grpcnotrace"
   end
 
   test do
     assert_equal "Terraformer #{version}", shell_output("#{bin}/terraformer version").strip
+    assert_match(/\A[0-9a-f]{40}\z/, shell_output("#{bin}/terraformer version --commit").strip)
 
     providers = shell_output("#{bin}/terraformer import --help")
     %w[aws azure cloudflare datadog github google helm kubernetes panos vault].each do |provider|
