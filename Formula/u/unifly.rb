@@ -1,8 +1,8 @@
 class Unifly < Formula
   desc "CLI/TUI for UniFi network controller management"
   homepage "https://github.com/hyperb1iss/unifly"
-  url "https://github.com/hyperb1iss/unifly/archive/refs/tags/v0.17.0.tar.gz"
-  sha256 "012c312d06532d8d19498da3676a7e2b9d2dedbca0a73d3191553f6a87a4a72e"
+  url "https://github.com/hyperb1iss/unifly/archive/refs/tags/v0.18.0.tar.gz"
+  sha256 "5ae865a11182f043e86bd5f5167feb6859a4ee0916e657c2219052aa74aebfae"
   license "Apache-2.0"
   head "https://github.com/hyperb1iss/unifly.git", branch: "main"
 
