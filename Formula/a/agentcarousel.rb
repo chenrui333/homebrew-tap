@@ -1,8 +1,8 @@
 class Agentcarousel < Formula
   desc "Unit tests for AI agents with LLM judge scoring and signed evidence"
   homepage "https://github.com/agentcarousel/agentcarousel"
-  url "https://github.com/agentcarousel/agentcarousel/archive/refs/tags/v0.17.0.tar.gz"
-  sha256 "74482b8c8c766bb9e0d26f07f3aa4a78b002c9a6f34884256319a1287213cbe9"
+  url "https://github.com/agentcarousel/agentcarousel/archive/refs/tags/v0.18.0.tar.gz"
+  sha256 "80daec51d754da78b2e9a5ce3c0b26d16dfd9ffcace35afab0500b6c715507e0"
   license "MIT"
   head "https://github.com/agentcarousel/agentcarousel.git", branch: "main"
 
