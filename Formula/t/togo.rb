@@ -2,8 +2,8 @@
 class Togo < Formula
   desc "Fast and simple terminal-based task and todo manager"
   homepage "https://github.com/prime-run/togo"
-  url "https://github.com/prime-run/togo/archive/refs/tags/v1.1.0.tar.gz"
-  sha256 "c908fb2cdc8a166b1ff030aa58bec728bd872373c1e22fc7daac2bf35be87abb"
+  url "https://github.com/prime-run/togo/archive/refs/tags/v2.0.0.tar.gz"
+  sha256 "a56e01b1e5f06b4ffad2e1cc9bbc41d9671950f2981c8a5fd279d5fd5393bbbe"
   license "MIT"
   head "https://github.com/prime-run/togo.git", branch: "master"
 
@@ -33,7 +33,7 @@ class Togo < Formula
     require "json"
 
     init_output = shell_output("#{bin}/togo init")
-    assert_match "Initialized .togo in:", init_output
+    assert_match "Initialized project storage in:", init_output
 
     add_output = shell_output("#{bin}/togo --source project add \"write docs\"")
     assert_match "Todo added successfully", add_output
@@ -41,7 +41,7 @@ class Togo < Formula
     add_output = shell_output("#{bin}/togo --source project add \"ship formula\"")
     assert_match "Todo added successfully", add_output
 
-    todo_path = testpath/"todos.json"
+    todo_path = testpath/".togo.json"
     assert_path_exists todo_path
 
     todos = JSON.parse(todo_path.read)
