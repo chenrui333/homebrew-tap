@@ -8,11 +8,11 @@ class Openresearch < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "a7d8c16ac0fb844d1712e07eb0265a6809386dbdca19609ff96286eefa190cdc"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "5640119b6c49f6682de9de434fb49da977032dba03602ca096d4c8b731fb99ce"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "38cc1cb9071eaa93dc1c68c430ddd7718a06b939daa55f8dede9b38baa4e8531"
-    sha256 cellar: :any,                 arm64_linux:   "41d6eab9ec21ae437f29ce47986cca8a94c377e8e168fd426130280b786c4866"
-    sha256 cellar: :any,                 x86_64_linux:  "79d8e9239c21ccb64daedfc6fd496bd9eac857d3aed8806298c511f430a64d41"
+    manifest_sha256 "455b789a39b357acfd9953d11d945fe808bedad72ab0eebd99f91fe4e96211d0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "326ce5854825238176b6ffd1820ae3f030efcd942b03b936df6009284cf37d99"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2ff1ba694e463f4d6e7e06abdcef4f34742772d72a2862f30343412d078efae7"
+    sha256 cellar: :any,                 arm64_linux:   "0db3301316984656315ccacc4d311fad0d32fa192ece3072f5677f50208a9b33"
+    sha256 cellar: :any,                 x86_64_linux:  "fda33cfc9eade95e7230cd64c44b57f8f8217473d55f6bf8faed5a37ed15e87b"
   end
 
   depends_on "node" => :build
