@@ -1,8 +1,8 @@
 class NestCli < Formula
   desc "CLI tool for Nest applications"
   homepage "https://nestjs.com/"
-  url "https://registry.npmjs.org/@nestjs/cli/-/cli-12.0.15.tgz"
-  sha256 "6aabe933af7f3a71c8d98c5172b8540d50134a3e60de6ec065faef673d28c07d"
+  url "https://registry.npmjs.org/@nestjs/cli/-/cli-12.1.0.tgz"
+  sha256 "299a6f8177872f5f64ecf1d3193a138c0e31ee9f8d07423224913bc77cc11ab5"
   license "MIT"
 
   bottle do
