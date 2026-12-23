@@ -1,6 +1,6 @@
 cask "piebald" do
-  version "0.9.0"
-  sha256 "ebe70f22fbc348149d9c78611782d7246aa8f0ed66fb061113828e86c240d8ae"
+  version "0.10.0"
+  sha256 "63de3ee4f853b14dd712028d4a4bd5a9865e2c78fb28c1e4607cab30c9e9f577"
 
   url "https://github.com/Piebald-AI/piebald-issues/releases/download/v#{version}/Piebald_#{version}_universal.dmg"
   name "Piebald"
