@@ -2,8 +2,8 @@ class NamespaceCli < Formula
   desc "Command-line interface for the Namespaces platform"
   homepage "https://github.com/namespacelabs/foundation"
   url "https://github.com/namespacelabs/foundation.git",
-      tag:      "v0.0.613",
-      revision: "b8d402f70a7a49d16c5a1c6c02f0ad4f7a76bae8"
+      tag:      "v0.0.614",
+      revision: "1f67aa2710d1cf6150b79ef422fc64c0be670590"
   license "Apache-2.0"
   head "https://github.com/namespacelabs/foundation.git", branch: "main"
 
