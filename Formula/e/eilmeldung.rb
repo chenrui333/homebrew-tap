@@ -1,8 +1,8 @@
 class Eilmeldung < Formula
   desc "Feature-rich TUI RSS reader"
   homepage "https://github.com/christo-auer/eilmeldung"
-  url "https://github.com/christo-auer/eilmeldung/archive/refs/tags/2.0.0.tar.gz"
-  sha256 "6cfef7f89dd35c081d0c8ca2989874d119774e7b0dce79859c0bde478bf6a5f7"
+  url "https://github.com/christo-auer/eilmeldung/archive/refs/tags/2.0.1.tar.gz"
+  sha256 "7adee87b79a861a310e2ad817c4240c48923fd4fd1f5816b8b5b2b7a28632cd6"
   license "GPL-3.0-or-later"
   head "https://github.com/christo-auer/eilmeldung.git", branch: "main"
 
