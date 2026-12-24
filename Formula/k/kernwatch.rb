@@ -1,15 +1,16 @@
 class Kernwatch < Formula
   desc "Linux kernel observability terminal"
   homepage "https://github.com/matthart1983/kernwatch"
-  url "https://github.com/matthart1983/kernwatch/archive/refs/tags/v0.5.1.tar.gz"
-  sha256 "9596b3b28b8764e4320d0d8e5ec0528cb82733e8f1587c949d82ae1bcb47c1b3"
+  url "https://github.com/matthart1983/kernwatch/archive/refs/tags/v0.5.2.tar.gz"
+  sha256 "231e5dd9f6dcb0deaa6d3973443012ef3e70f1d68281e19e918c2e1f068e410b"
   license "MIT"
   head "https://github.com/matthart1983/kernwatch.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any, arm64_linux:  "8254620aa5cbd28878fb0d1fc871ebd679b3b481c44ec082ec579d39c51e85a3"
-    sha256 cellar: :any, x86_64_linux: "526d47f7769fbf04d806c74ddd283c21aff99de3d51d0beaf5afb5f1c8ac4672"
+    manifest_sha256 "2cf95cef57e9c1f12c6f5c7e9c2e7bd14e2328d6984311d2ba6b93d459a7fbe3"
+    sha256 cellar: :any, arm64_linux:  "81fef5eb40587214d1348bc35332c48401ef4b5f6c1dad7667ab659c9adf0512"
+    sha256 cellar: :any, x86_64_linux: "294be32a6e82125d4740e3a574613023ddfc8fe58f18e62cb2e720b7536f789a"
   end
 
   depends_on "llvm" => :build
