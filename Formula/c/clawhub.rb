@@ -1,14 +1,14 @@
 class Clawhub < Formula
   desc "Install, update, search, and publish agent skills"
   homepage "https://clawhub.ai"
-  url "https://registry.npmjs.org/clawhub/-/clawhub-0.28.0.tgz"
-  sha256 "acfc9647ff24d52e034ec7cde691444d5d674f929dc375dd16153d6ff1ea334a"
+  url "https://registry.npmjs.org/clawhub/-/clawhub-0.28.1.tgz"
+  sha256 "3f3be82487752dda0e09843238c53b28a34fade07237af1998da97e6863efe48"
   license "MIT"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "05ddb382e674cefe2a16456c6c6455466664d355119bf3fd6c33c2f7ca8953e8"
-    sha256 cellar: :any_skip_relocation, all: "4bbad0af939294d4feb9bdb993c8eeecd2ffcb575abfe2be16e0e7c02d13b7f5"
+    manifest_sha256 "875c9ff1433898559b2b4cc51fb41f28a9a8f2626f69c047e0d2be933e3619f8"
+    sha256 cellar: :any_skip_relocation, all: "0576dc8276697031b2cb6873a8e40f0b61cf013de73b3706aa7aa51bd629ed71"
   end
 
   depends_on "node"
