@@ -1,8 +1,8 @@
 class Kernwatch < Formula
   desc "Linux kernel observability terminal"
   homepage "https://github.com/matthart1983/kernwatch"
-  url "https://github.com/matthart1983/kernwatch/archive/refs/tags/v0.5.1.tar.gz"
-  sha256 "9596b3b28b8764e4320d0d8e5ec0528cb82733e8f1587c949d82ae1bcb47c1b3"
+  url "https://github.com/matthart1983/kernwatch/archive/refs/tags/v0.5.2.tar.gz"
+  sha256 "231e5dd9f6dcb0deaa6d3973443012ef3e70f1d68281e19e918c2e1f068e410b"
   license "MIT"
   head "https://github.com/matthart1983/kernwatch.git", branch: "main"
 
