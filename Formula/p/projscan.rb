@@ -1,8 +1,8 @@
 class Projscan < Formula
   desc "Instant codebase insights for any repository"
   homepage "https://github.com/abhiyoheswaran1/projscan"
-  url "https://github.com/abhiyoheswaran1/projscan/archive/refs/tags/v5.0.4.tar.gz"
-  sha256 "68144308c37916b6502dc6ca64618f480d5316c1bfca48332672b6f522809666"
+  url "https://github.com/abhiyoheswaran1/projscan/archive/refs/tags/v5.1.0.tar.gz"
+  sha256 "d00481c826ffae4159292ba12c37d301ff6643b41385b4185b76783588cafb6f"
   license "MIT"
   head "https://github.com/abhiyoheswaran1/projscan.git", branch: "main"
 
@@ -69,8 +69,6 @@ class Projscan < Formula
     resource("wasi-sdk").stage(buildpath/"wasi-sdk")
     ENV["TREE_SITTER_WASI_SDK_PATH"] = buildpath/"wasi-sdk"
     ENV["TREE_SITTER_BINARYEN_PATH"] = formula_opt_prefix("binaryen")
-    # wasi-sdk 34 (used by tree-sitter-cli 0.27) only ships wasm32-wasip* sysroots
-    inreplace "scripts/copy-wasm.mjs", "--target=wasm32-unknown-wasi", "--target=wasm32-wasip1"
     system "npm", "run", "build"
     rm_r buildpath/"npm-fetch"
     system "npm", "install", "--offline", *std_npm_args
