@@ -1,18 +1,18 @@
 class Eilmeldung < Formula
   desc "Feature-rich TUI RSS reader"
   homepage "https://github.com/christo-auer/eilmeldung"
-  url "https://github.com/christo-auer/eilmeldung/archive/refs/tags/2.0.0.tar.gz"
-  sha256 "6cfef7f89dd35c081d0c8ca2989874d119774e7b0dce79859c0bde478bf6a5f7"
+  url "https://github.com/christo-auer/eilmeldung/archive/refs/tags/2.0.1.tar.gz"
+  sha256 "7adee87b79a861a310e2ad817c4240c48923fd4fd1f5816b8b5b2b7a28632cd6"
   license "GPL-3.0-or-later"
   head "https://github.com/christo-auer/eilmeldung.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "a319ade3dc1979ae41605b215b8d9739a69c7ac63ddcf9ea03d1dcf699996735"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "88ecac9e2d5e846bb6d440088c07a9542feeb005fd9a23d8c76f5bc6010b9b78"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "d09028031af9aa6a26ef659afae635a8fcf6be2da08cf8683d8c2b671e164a6b"
-    sha256 cellar: :any,                 arm64_linux:   "40fa3f6a083eaf6dfd6fff9230f44f673b1921e08aaf6fbc39ca1505709af218"
-    sha256 cellar: :any,                 x86_64_linux:  "168621cf05751cf4f24fd7d1728de51972e477484473a9f139977eb8631b1d64"
+    manifest_sha256 "c47f77ebc3e7f5535a21f1c6e4323558f9cf1963185bf4da00c4353337edaa26"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f786bd45031936c3665c418bbfcce3abe1e84b17d2c49a00f2e090b6d45f012e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "7bd5c26df43bcf2a2c072c2bdffd5b5d836f0476e80241b1ba82f3e54f451650"
+    sha256 cellar: :any,                 arm64_linux:   "fdfd3ce5b95cf841980ba260bec3aae060c2c9fb1574f54dc48cace505bd3db9"
+    sha256 cellar: :any,                 x86_64_linux:  "c332b51304a179e5cff323e60dcb377bc2f1694483082dabd53ca057f830e7f7"
   end
 
   depends_on "pkgconf" => :build
