@@ -1,8 +1,8 @@
 class Clawhub < Formula
   desc "Install, update, search, and publish agent skills"
   homepage "https://clawhub.ai"
-  url "https://registry.npmjs.org/clawhub/-/clawhub-0.28.0.tgz"
-  sha256 "acfc9647ff24d52e034ec7cde691444d5d674f929dc375dd16153d6ff1ea334a"
+  url "https://registry.npmjs.org/clawhub/-/clawhub-0.28.1.tgz"
+  sha256 "3f3be82487752dda0e09843238c53b28a34fade07237af1998da97e6863efe48"
   license "MIT"
 
   bottle do
