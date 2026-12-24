@@ -1,19 +1,18 @@
 class Voxtype < Formula
   desc "Push-to-talk local voice transcription for Linux and macOS"
   homepage "https://voxtype.io/"
-  url "https://github.com/peteonrails/voxtype/archive/refs/tags/v1.3.2.tar.gz"
-  sha256 "c98cd433872e30de57c3b48756ec1177404f07ebd7f65a4bd9116d7310240841"
+  url "https://github.com/peteonrails/voxtype/archive/refs/tags/v1.4.0.tar.gz"
+  sha256 "a10aaf2259bf36078c45c90ef0ca6bfec7f59a7e4ee9c4c2e8215bccd0526f90"
   license "MIT"
-  revision 1
   head "https://github.com/peteonrails/voxtype.git", branch: "dev"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "59d982510483370b2ae00d896e297d9d3bd2ca89795f2639738a47daf25c2c3f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "091dd30de1de98d8bc5362cc3350189ceb06e5568986bb1c8a79d938a5fa55d5"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "8846db655fdebdc6654254173d65b157024c8adcf58d7e5748189ac8fd4f016d"
-    sha256 cellar: :any,                 arm64_linux:   "bf49c70c735c96e9fcc7a73b37b914e506736a2bbfd0c9eca5b4117c10690988"
-    sha256 cellar: :any,                 x86_64_linux:  "644b6d713621d74f472fd14fb18aa810c7dce70230e4038036d910d74fdc4e17"
+    manifest_sha256 "7f4cd5abcb6e596a8f0df3db99ac737b0b5e576fbf9cc6a6f8d26d0f9dbfed81"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "7426784d9b6d6b8186463b8f8b16282effa4a2d03917d7739cfeba9a604704a6"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "d43322a059c7976583920c0b1ba94314cbec03b49dca2e0ebe3e4327ba9550fb"
+    sha256 cellar: :any,                 arm64_linux:   "3424212619e09993b90baceb80eb6d818b7612e38797b817da1181396f7d05c1"
+    sha256 cellar: :any,                 x86_64_linux:  "afe1359b52113e052f78a1587f199fcfde9a709b7b02cf2f07013256efa0127e"
   end
 
   depends_on "cmake" => :build
