@@ -7,8 +7,8 @@ class Clawhub < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "05ddb382e674cefe2a16456c6c6455466664d355119bf3fd6c33c2f7ca8953e8"
-    sha256 cellar: :any_skip_relocation, all: "4bbad0af939294d4feb9bdb993c8eeecd2ffcb575abfe2be16e0e7c02d13b7f5"
+    manifest_sha256 "875c9ff1433898559b2b4cc51fb41f28a9a8f2626f69c047e0d2be933e3619f8"
+    sha256 cellar: :any_skip_relocation, all: "0576dc8276697031b2cb6873a8e40f0b61cf013de73b3706aa7aa51bd629ed71"
   end
 
   depends_on "node"
