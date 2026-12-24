@@ -1,14 +1,14 @@
 class Tapflow < Formula
   desc "Self-hosted iOS and Android simulator streaming for the whole team"
   homepage "https://github.com/jo-duchan/tapflow"
-  url "https://registry.npmjs.org/tapflow/-/tapflow-0.36.0.tgz"
-  sha256 "a9bc173554913c8249f7a45acd2974390d3ce9508141c484accf5b43f517825f"
+  url "https://registry.npmjs.org/tapflow/-/tapflow-0.37.0.tgz"
+  sha256 "43eea37464eb812031a70cd649ff1df5a525ca9e4928c9e5d68f87e514b1f00f"
   license "MIT"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "650288e102f65656b1500ae02da5d951e03e7c0b130c942f7064e17c75b74b90"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe: "f445b4f3e82a39883aaf6833ea6d571d80337cd122f4cc890ff96177058b3e8e"
+    manifest_sha256 "f9d33bc34d00efbaab6cb2242b09933a8ff1eabb85cad57a71f6918637b99835"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe: "bea035256c57b5a90f383b37bd3c8ebd1615564f347a5d00a580dccfdd53bf49"
   end
 
   depends_on :macos
