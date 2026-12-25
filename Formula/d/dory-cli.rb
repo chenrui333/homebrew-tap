@@ -1,17 +1,17 @@
 class DoryCli < Formula
   desc "Lightweight static site generator for technical documentation"
   homepage "https://github.com/clidey/dory"
-  url "https://registry.npmjs.org/@clidey/dory/-/dory-1.23.0.tgz"
-  sha256 "1526cbf55984c986a00aa3f58539f345a0f2264b907b58f2e6029982a68529c3"
+  url "https://registry.npmjs.org/@clidey/dory/-/dory-1.24.0.tgz"
+  sha256 "d86127a671e362e5030d7827f85080569f2d231642b3a1cf67004d9ab6883c98"
   license "MIT"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "08f02f341f01998198be7018989f0b46a9690b53c5f36e96cbd08db1573b3543"
-    sha256 cellar: :any,                 arm64_tahoe:   "928ef7030a3dc2a7c70bedd3469fefdd0fae1b33ad08e3fc73c11b456e74709c"
-    sha256 cellar: :any,                 arm64_sequoia: "c553db2c614fc88d475edd21212f45db35a6c78232242bcc8a5b2e211e83ef8a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "af83079a50b1d9131089cd89c05895e880491a56f79af8f93e44c4622ff9949d"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "424ea07d7d00ec47820423597951a0c6967830f296910badadaa5947ae143c16"
+    manifest_sha256 "14b5d5f385333eba4cc5df21a8931e904470d12e101c84e533207ff62fdb2416"
+    sha256 cellar: :any,                 arm64_tahoe:   "2d0c2faa53f3e900c6ec2536ade63d33339346eea22d481cb2224cb10f190e0b"
+    sha256 cellar: :any,                 arm64_sequoia: "c0499f9ff528617c347c17c7c8d8dd8865597d99b128f87bb7f63ada29665b44"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "79b0ffc3d6a8c57b5bb104d01f1f6322c6b6a5c86bd4fe4029320c021f8fc3c8"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "d9a4ec57c91db40a2dc6a4697dd21d19a592682df0156a3613ee11803dc3caa3"
   end
 
   depends_on "node"
