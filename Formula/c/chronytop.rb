@@ -6,6 +6,13 @@ class Chronytop < Formula
   license "MIT"
   head "https://github.com/geerlingguy/chronytop.git", branch: "master"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "ce3444bbe9d0c82f0fc493bab06e4f8af24b0603e38079cbd6e6a575d84b3caf"
+    sha256 cellar: :any_skip_relocation, arm64_linux:  "ded0503b0c0ac907497e5629a2e9acf9020ca2828be4e8a859ebd98084b5ef46"
+    sha256 cellar: :any,                 x86_64_linux: "3fa6fa0b84c7250332a2859bf5eb1b6bfa18aefd8d8b431566b5159e377b5984"
+  end
+
   depends_on "go" => :build
   depends_on :linux
 
