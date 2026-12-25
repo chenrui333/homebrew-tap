@@ -1,4 +1,4 @@
-const { MAX_RERUN_ATTEMPT, rerunStarvedRun } = require("./rerun-starved-jobs")
+const { DEPENDENT_JOBS, MAX_RERUN_ATTEMPT, rerunStarvedRun } = require("./rerun-starved-jobs")
 
 const PUBLISHED_LABEL = "CI-published-bottle-commits"
 const PUBLISHED_HEAD_CONTEXT = "homebrew-tap/published-bottle-head"
@@ -11,10 +11,19 @@ const DISPATCH_TITLE = { [PUBLISH]: "brew pr-pull", [MERGE]: "brew formula-merge
 const GRACE_MS = 30 * 60 * 1000
 // Bounds what one sweep can dispatch, and separately examine for a rerun, if a classification is ever wrong.
 const MAX_DISPATCHES = 5
-// A failed run older than this needs a maintainer whether or not a runner was ever missing.
-const STARVED_WINDOW_MS = 6 * 60 * 60 * 1000
-// A run can wait most of a day for a macOS runner before it fails.
-const STARVED_CREATED_MS = 24 * 60 * 60 * 1000
+const HOUR_MS = 60 * 60 * 1000
+// The formula and cask test workflows whose starved runs can be rerun.
+const TEST_WORKFLOWS = Object.keys(DEPENDENT_JOBS).map(path => path.split("/").at(-1))
+// rerun-starved-jobs can spend attempts 1 and 2 inside one runner shortage, so each later attempt
+// waits long enough for a shortage to pass. Attempt 8 is the last one started automatically.
+const LATE_COOLDOWN_MS = 6 * HOUR_MS
+const MAX_LATE_ATTEMPT = 7
+// A rerun keeps its run's creation time, and GitHub refuses to rerun a run after 30 days.
+const STARVED_CREATED_MS = 14 * 24 * HOUR_MS
+// With this many macOS jobs waiting for a runner, a rerun would only join the queue and starve again.
+const MACOS_BACKLOG = 4
+// GitHub gives up on a job queued for a day; runs still listed as active long after that are stuck.
+const ACTIVE_RUN_MS = 48 * HOUR_MS
 // Event-driven sweeps are at least this far apart; each one examines the next slice of failed runs.
 const ROTATION_MS = 10 * 60 * 1000
 
@@ -82,6 +91,26 @@ async function publishedHead(github, repo, ref) {
     status.creator?.login === "github-actions[bot]")?.state === "success"
 }
 
+// Counts macOS test jobs waiting for a runner, and stops reading once that is a backlog.
+async function queuedMacosJobs(github, repo, now) {
+  let queued = 0
+  for (const workflow of TEST_WORKFLOWS) {
+    for (const status of ["queued", "in_progress"]) {
+      const runs = await github.paginate(github.rest.actions.listWorkflowRuns, {
+        ...repo, workflow_id: workflow, status, per_page: 100,
+      })
+      for (const run of runs.filter(run => now - Date.parse(run.run_started_at) < ACTIVE_RUN_MS)) {
+        const jobs = await github.paginate(github.rest.actions.listJobsForWorkflowRun, {
+          ...repo, run_id: run.id, per_page: 100,
+        })
+        queued += jobs.filter(job => job.status === "queued" && job.labels.some(label => label.startsWith("macos"))).length
+        if (queued >= MACOS_BACKLOG) return queued
+      }
+    }
+  }
+  return queued
+}
+
 async function sweep(tools, { now = Date.now(), dryRun = false } = {}) {
   const { github, context, core } = tools
   const repo = context.repo
@@ -129,25 +158,36 @@ async function sweep(tools, { now = Date.now(), dryRun = false } = {}) {
     }
   }
 
-  // rerun-starved-jobs acts on a run's completion event. When that event is dropped or its job gets no
-  // runner, the starved run stays failed; the same policy and rerun budget decide here, past the grace period.
-  // One listing finds the failed runs of every open head, so a PR costs nothing until its CI fails.
+  // rerun-starved-jobs acts on a run's completion event and only on attempts 1 and 2. When that event is
+  // dropped, its job gets no runner, or a shortage outlasts both reruns, the starved run stays failed; the
+  // same policy decides here, past the grace period or, once those two are spent, the longer cooldown.
+  // One listing per workflow finds the failed runs of every open head, so a PR costs nothing until its CI fails.
   const heads = new Map(pulls.filter(pull => pull.head.repo?.full_name === repository).map(pull => [pull.head.sha, pull]))
-  const failed = (heads.size ? await github.paginate(github.rest.actions.listWorkflowRuns, {
-    ...repo, workflow_id: "tests.yml", event: "pull_request", status: "failure",
-    created: `>=${new Date(now - STARVED_CREATED_MS).toISOString()}`, per_page: 100,
-  }) : []).filter(run => {
-    const age = now - Date.parse(run.updated_at)
-    return heads.has(run.head_sha) && run.run_attempt <= MAX_RERUN_ATTEMPT && age >= GRACE_MS && age < STARVED_WINDOW_MS
-  }).sort((a, b) => a.id - b.id)
+  const failed = []
+  for (const workflow of heads.size ? TEST_WORKFLOWS : []) {
+    failed.push(...(await github.paginate(github.rest.actions.listWorkflowRuns, {
+      ...repo, workflow_id: workflow, event: "pull_request", status: "failure",
+      created: `>=${new Date(now - STARVED_CREATED_MS).toISOString()}`, per_page: 100,
+    })).filter(run => heads.has(run.head_sha) && run.run_attempt <= MAX_LATE_ATTEMPT &&
+      now - Date.parse(run.updated_at) >= (run.run_attempt <= MAX_RERUN_ATTEMPT ? GRACE_MS : LATE_COOLDOWN_MS)))
+  }
+  if (!failed.length) return results
+  failed.sort((a, b) => a.id - b.id)
+  let backlog = await queuedMacosJobs(github, repo, now)
   // Most failed runs are real failures, examined again by every sweep until they leave the window.
   // Examine a bounded slice that advances with time, so a starved run is reached within a few sweeps.
   const first = Math.floor(now / ROTATION_MS) * MAX_DISPATCHES
   const examined = failed.length <= MAX_DISPATCHES ? failed
     : Array.from({ length: MAX_DISPATCHES }, (_, index) => failed[(first + index) % failed.length])
   for (const tests of examined) {
-    const decision = await rerunStarvedRun(tools, tests, { dryRun })
+    if (backlog >= MACOS_BACKLOG) {
+      core.notice(`Not examining more failed CI runs: at least ${backlog} macOS jobs are waiting for a runner`)
+      break
+    }
+    const decision = await rerunStarvedRun(tools, tests, { dryRun, maxAttempt: MAX_LATE_ATTEMPT })
     if (!decision.rerun) continue
+    // Starved jobs are almost always macOS ones; counting them all errs towards a shorter queue.
+    backlog += decision.starved.length
     results.push({
       number: heads.get(tests.head_sha).number, action: "rerun",
       reason: `attempt ${tests.run_attempt} of CI run ${tests.id} never acquired a runner for: ${decision.starved.join(", ")}`,
@@ -156,4 +196,4 @@ async function sweep(tools, { now = Date.now(), dryRun = false } = {}) {
   return results
 }
 
-module.exports = { DISPATCH_TITLE, GRACE_MS, classify, sweep }
+module.exports = { DISPATCH_TITLE, GRACE_MS, LATE_COOLDOWN_MS, classify, sweep }

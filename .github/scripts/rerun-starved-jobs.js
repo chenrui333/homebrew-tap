@@ -5,7 +5,7 @@ const DEPENDENT_JOBS = {
   ".github/workflows/tests.yml": new Set(["formula-conclusion"]),
   ".github/workflows/cask-tests.yml": new Set(["cask-conclusion", "cask-route-verification"]),
 }
-// Attempts 1 and 2 may be rerun, so a head gets at most two automatic reruns.
+// Attempts 1 and 2 may be rerun as soon as they fail; pr-pull-sweep spaces out the later ones.
 const MAX_RERUN_ATTEMPT = 2
 
 function neverStarted(job) {
@@ -17,7 +17,7 @@ function runnerStarved(job, annotations) {
     annotation.annotation_level === "failure" && STARVED_ANNOTATION.test(annotation.message ?? ""))
 }
 
-function classifyRun(run, jobs, annotationsByJob, repository) {
+function classifyRun(run, jobs, annotationsByJob, repository, maxAttempt = MAX_RERUN_ATTEMPT) {
   const dependent = run.event === "pull_request" && DEPENDENT_JOBS[run.path]
   if (!dependent) return { rerun: false, reason: "not a pull request formula or cask test run" }
   if (run.repository?.full_name !== repository || run.head_repository?.full_name !== repository) {
@@ -26,7 +26,7 @@ function classifyRun(run, jobs, annotationsByJob, repository) {
   if (run.status !== "completed" || run.conclusion !== "failure") {
     return { rerun: false, reason: `run is ${run.status}/${run.conclusion}` }
   }
-  if (!Number.isInteger(run.run_attempt) || run.run_attempt < 1 || run.run_attempt > MAX_RERUN_ATTEMPT) {
+  if (!Number.isInteger(run.run_attempt) || run.run_attempt < 1 || run.run_attempt > maxAttempt) {
     return { rerun: false, reason: `attempt ${run.run_attempt} is outside the automatic rerun budget` }
   }
   if (jobs.length === 0 || jobs.some(job => job.run_attempt !== run.run_attempt || job.status !== "completed")) {
@@ -47,7 +47,7 @@ function classifyRun(run, jobs, annotationsByJob, repository) {
 }
 
 // Reruns the failed jobs of one attempt of a run when runner starvation is all that failed it.
-async function rerunStarvedRun({ github, context, core }, { id, run_attempt: attempt }, { dryRun = false } = {}) {
+async function rerunStarvedRun({ github, context, core }, { id, run_attempt: attempt }, { dryRun = false, maxAttempt } = {}) {
   const { owner, repo } = context.repo
   const repository = `${owner}/${repo}`
   const skip = reason => {
@@ -68,7 +68,7 @@ async function rerunStarvedRun({ github, context, core }, { id, run_attempt: att
       owner, repo, check_run_id: job.id, per_page: 100,
     }))
   }
-  const decision = classifyRun(run, jobs, annotationsByJob, repository)
+  const decision = classifyRun(run, jobs, annotationsByJob, repository, maxAttempt)
   if (!decision.rerun) return skip(decision.reason)
 
   const pulls = await github.paginate(github.rest.pulls.list, {
@@ -96,4 +96,4 @@ async function rerunStarvedRun({ github, context, core }, { id, run_attempt: att
 
 const rerunStarvedJobs = tools => rerunStarvedRun(tools, tools.context.payload.workflow_run)
 
-module.exports = { MAX_RERUN_ATTEMPT, classifyRun, rerunStarvedJobs, rerunStarvedRun }
+module.exports = { DEPENDENT_JOBS, MAX_RERUN_ATTEMPT, classifyRun, rerunStarvedJobs, rerunStarvedRun }
