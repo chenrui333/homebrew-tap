@@ -1,18 +1,18 @@
 class Unifly < Formula
   desc "CLI/TUI for UniFi network controller management"
   homepage "https://github.com/hyperb1iss/unifly"
-  url "https://github.com/hyperb1iss/unifly/archive/refs/tags/v0.17.0.tar.gz"
-  sha256 "012c312d06532d8d19498da3676a7e2b9d2dedbca0a73d3191553f6a87a4a72e"
+  url "https://github.com/hyperb1iss/unifly/archive/refs/tags/v0.18.0.tar.gz"
+  sha256 "5ae865a11182f043e86bd5f5167feb6859a4ee0916e657c2219052aa74aebfae"
   license "Apache-2.0"
   head "https://github.com/hyperb1iss/unifly.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "715aa7504ca7c417a8e7f5eb51e612d8f6a83113f9aaed9f498eaebf510c4eb1"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "5ae1b17c08296b12a4ee153440a944dfd642bbfa22ec2ba272bafddd99ade316"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "6a53001935e10f6a0a29e4f5458dd719c29f532315c70ca93bbd0bab0ade8236"
-    sha256 cellar: :any,                 arm64_linux:   "4ccd5bf83f6bb2c669adb1a9ecffc241792b6d4cf284c41891bfa9a2298744f3"
-    sha256 cellar: :any,                 x86_64_linux:  "ff8611975d923214474d3e6a92ce5f155bff1b205aa1a830fe53132420cadb0c"
+    manifest_sha256 "fbd1276418f5bc9bad557fbef56ba94fade174d3efed5460db13a0ede7231d00"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "6db40982e5a4b91fba60dddc36b60e3f313c503df54b0302534241ea7fbcea78"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "d52bf5ada75cb8db0b81fa36f4b7a338cf5aba647d1830b298e0eb29703b9a2c"
+    sha256 cellar: :any,                 arm64_linux:   "3cb788fac000cafb3f3b5cf887b673c250aa1f1e563fa9443f95a3cd9faa450a"
+    sha256 cellar: :any,                 x86_64_linux:  "2ab9f1d519d0fb5d1cfc03b81313c8eaeb5d98713a7e93730c5dcf1783efd019"
   end
 
   depends_on "pkgconf" => :build
