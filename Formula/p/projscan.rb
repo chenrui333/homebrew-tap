@@ -8,11 +8,11 @@ class Projscan < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "2c4c08d02320980c2a7f2eafa5f2c722b50ed3f5750e56e7d90caa78d14c6fe9"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "42ca3a45f97fe54470f3c141f7a990ab91f2c7a0bfd617d33ab6fa6afa799cfc"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "8f809a3689970a64e88d1e168cf85dbd407208018ec55c29a5ca827c53a296de"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "6e43300c340939ffdced5d7120f531c24daf1cd6754d4b32c3e9366eb2dfd0c1"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "19da068e9edad002e8f1f1e834d393a4db4ab873286a55f757c06c12d0c32f49"
+    manifest_sha256 "1c77571df06e981a93b7323cc9e54f4c16f8599aa8164d1b88cf8854fc9b8df4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b5a7899f926e9d74bcca9d0dbdf4348bb3452c2b6f6a9f1feb2e239a18dd5e35"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "4e01092f0947081840006c34a4e0ac025ac043d4cbfb06d123324e0fa8f28be8"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "b15cf3dcc4a6a29b378b286e272592928f9e00de3438482b8975f32ed5355959"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "1046a3d94249d4092c5d49e8fc955e4f450dde0512ddea26cf5310331797c6f6"
   end
 
   depends_on "binaryen" => :build
