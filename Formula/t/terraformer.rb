@@ -1,8 +1,8 @@
 class Terraformer < Formula
   desc "CLI tool to generate terraform files from existing infrastructure"
   homepage "https://github.com/chenrui333/terraformer"
-  url "https://github.com/chenrui333/terraformer/archive/refs/tags/v0.16.0.tar.gz"
-  sha256 "16884ec14496202f235b2133a3653e4f362d400e21c2dd14f205377c59c769b2"
+  url "https://github.com/chenrui333/terraformer/archive/refs/tags/v0.17.0.tar.gz"
+  sha256 "bace8ffae827f7d75f2706cc4fc4f8f80f2a364ad414e39fbbdb922b18d54ecf"
   license "Apache-2.0"
   head "https://github.com/chenrui333/terraformer.git", branch: "main"
 
@@ -56,5 +56,27 @@ class Terraformer < Formula
       assert_includes services, service
     end
     refute_includes services, "lex"
+
+    (testpath/"objects.json").write <<~JSON
+      {"apiVersion":"v1","kind":"List","items":[
+        {"apiVersion":"v1","kind":"Secret","metadata":{"name":"sample","namespace":"default"},
+         "data":{"key":"cHJpdmF0ZQ=="}}]}
+    JSON
+    inventory = shell_output("#{bin}/terraformer inventory kubernetes --file objects.json")
+    assert_equal "sample", JSON.parse(inventory).fetch("resources").first.fetch("name")
+    refute_match "cHJpdmF0ZQ==", inventory
+
+    (testpath/"network.json").write <<~JSON
+      {"version":1,"provider":"aws","account":"111111111111","region":"us-east-1","collections":[
+        {"type":"aws_vpc","status":"complete","resources":[{"id":"vpc-12345678","ownership":"account",
+         "evidence":["caller-account"],"config":{"cidr":"10.0.0.0/16","tenancy":"default"}}]}]}
+    JSON
+    (testpath/"empty.tfstate").write '{"version":4,"resources":[]}'
+    review = shell_output("#{bin}/terraformer adopt --inventory network.json --state empty.tfstate " \
+                          "--bind 1:aws:111111111111:us-east-1 --format json --detailed-exitcode", 2)
+    assert_equal "unmanaged", JSON.parse(review).fetch("findings").first.fetch("status")
+    comparison = shell_output("#{bin}/terraformer compare network.json network.json --json --detailed-exitcode")
+    assert_equal 1, JSON.parse(comparison).fetch("compared")
+    assert_empty JSON.parse(comparison).fetch("findings")
   end
 end
