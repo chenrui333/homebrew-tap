@@ -14,11 +14,11 @@ class Lemonade < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any, arm64_tahoe:   "b4f8a0862de2a263fbf54ad6dca99f16c51cf7fec9dea3cb1b3dbd094d7d078a"
-    sha256 cellar: :any, arm64_sequoia: "1671b6aaa10e56f5d4305a5ee22671f6812724a858aed1d75e8e1fc256e90fa2"
-    sha256               arm64_linux:   "da3d7757a6e0f645b202f2ffa792959f42461c63a4679e7a936cd93b2c036a5f"
-    sha256               x86_64_linux:  "968f66142076f8dd08ba6553238f8b202034f5b0ef9afe3ff46376fdb614c9fa"
+    manifest_sha256 "59c84022c06be47af37fff2016d6adcb034052b109de576e3563854224790c9e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "11b7a9e1a736ede02d6a85d0d6daeb66a28fd5754debaa6b29dbf183058eb210"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e6254a08c3440c9fc6041ff6558cd4c5126f917582451fbaa04b116d1611927c"
+    sha256 cellar: :any,                 arm64_linux:   "22be5566947164fa2918e645045d406926b657d5a91c26d606912f560ec515d0"
+    sha256 cellar: :any,                 x86_64_linux:  "23a2819722da416f78b01e1c68f6f1e8ef58d34f41a10e6c04d74ff07a0fa5bc"
   end
 
   depends_on "cli11" => :build
