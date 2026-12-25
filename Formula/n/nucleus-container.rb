@@ -8,9 +8,9 @@ class NucleusContainer < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "6568dbf928b6d55bcb29fbb3cecf65c536082bad63bf360d821d289eca4c28ec"
-    sha256 cellar: :any, arm64_linux:  "97af8e2eeb450cf045be70b93ed3d7401ce8cda5dcb535b93f253e18c2ae7ea1"
-    sha256 cellar: :any, x86_64_linux: "ce09673d3a408a86edeafa390dc2debee296d798bb511a59e741b3de086bb2db"
+    manifest_sha256 "0a13f8e5ea5a0fabde8b15e9c5417823e81d657a67f1884bbac3472265f0b5b4"
+    sha256 cellar: :any, arm64_linux:  "a737b2c53602dc45edaf789ea6a42c5649bff82c9a2245f182de92b46bd1a0fc"
+    sha256 cellar: :any, x86_64_linux: "025d49e12cabeaea478ce53f46b872de3742af5d12824c6e2154284e19f2aac3"
   end
 
   depends_on "rust" => :build
