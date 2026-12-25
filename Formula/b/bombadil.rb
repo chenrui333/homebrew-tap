@@ -1,18 +1,18 @@
 class Bombadil < Formula
   desc "Property-based testing for web and terminal UIs"
   homepage "https://antithesishq.github.io/bombadil/"
-  url "https://github.com/antithesishq/bombadil/archive/refs/tags/v0.8.1.tar.gz"
-  sha256 "fa9ff1fb8a57e6517ee279a324f6aff1f91f3b17ad202197dbd2c47eb3ea6f2a"
+  url "https://github.com/antithesishq/bombadil/archive/refs/tags/v0.9.0.tar.gz"
+  sha256 "3beef1de51b7ea05e6c676b63ece282e396871358fe77bfbf3fa29decef7635b"
   license "MIT"
   head "https://github.com/antithesishq/bombadil.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "ebb57a641c76b199a2e8592f646b3ffb9a3029f5bd20d852cb9358b9ec7472de"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "3276804f41f466e382ba4456bebd5d609af9da952e1b81d9fd042efa437d6eff"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "5bb6c7871c41e4cf0ac9d9435d1c680895f6f1e852453812dcc767661db5c83d"
-    sha256 cellar: :any,                 arm64_linux:   "c24110e32d377754aed537dd3c5bee38b31c8bdd97a96de97da3411cb03dd84d"
-    sha256 cellar: :any,                 x86_64_linux:  "ff47ea17134ec10680c125b12004ffc23e63a0940948700391d96628f08b81f0"
+    manifest_sha256 "224b339028cd70e43c5a58020f5e9239ee4955b0493ac5f7b63ee060a13a8d3d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "1ab3f31d730d4c310fcd03b351ff297ed945f95071eb21d1aff0387a4d9a3c12"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "c06fd31e0e805314fc86acfe0b1225fbf48f245108051a3f2ef3b1971abddf93"
+    sha256 cellar: :any,                 arm64_linux:   "68c9a783f72976996f5e62ab3aab6aa4e6324db934559c5aa23a1bde82f9f1b6"
+    sha256 cellar: :any,                 x86_64_linux:  "7fe34b251826a31088603dc6e30d423c51a8e799ea2ed79c6649e50bac2394ca"
   end
 
   depends_on "binaryen" => :build
@@ -22,13 +22,13 @@ class Bombadil < Formula
   depends_on "zig" => :build
 
   resource "ghostty" do
-    url "https://github.com/ghostty-org/ghostty/archive/108cacb17ed8990840cd14abfce43d8ed8503ca1.tar.gz"
-    sha256 "2c276d3e62cb15fb38f0d7f621f199029d1d4df86538096c6bec2a107cad7159"
+    url "https://github.com/ghostty-org/ghostty/archive/573c4a21e02311ae87844af26b6a7a179f82858e.tar.gz"
+    sha256 "cf514fe054ed8abe849a0e136eb82e036fadeb7ed48f24127d85f801341c5642"
   end
 
   resource "wasm-bindgen" do
-    url "https://static.crates.io/crates/wasm-bindgen-cli/wasm-bindgen-cli-0.2.121.crate"
-    sha256 "798e989740602cfbbd28aab1597ef6cacbf50f0e08f739936bf5d0ab13d230b2"
+    url "https://static.crates.io/crates/wasm-bindgen-cli/wasm-bindgen-cli-0.2.130.crate"
+    sha256 "c37f6904387d19a319525c74af274c73912f3871c35555aa49f3ea64ebb2fc7a"
   end
 
   deny_network_access!
