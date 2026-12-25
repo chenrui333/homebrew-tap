@@ -1,8 +1,8 @@
 class Gofakeit < Formula
   desc "Random fake data generator written in go"
   homepage "https://github.com/brianvoe/gofakeit"
-  url "https://github.com/brianvoe/gofakeit/archive/refs/tags/v7.19.1.tar.gz"
-  sha256 "e7c35ca027f073da3eb7ba4fc1e234e983e0243cc62f7e8270f36886b94a4052"
+  url "https://github.com/brianvoe/gofakeit/archive/refs/tags/v7.20.3.tar.gz"
+  sha256 "3db054422092c5eaa5238c1eb9d0ae72bf73de3ee6806e6ac661184f4000a99d"
   license "MIT"
   head "https://github.com/brianvoe/gofakeit.git", branch: "master"
 
