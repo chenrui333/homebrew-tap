@@ -327,6 +327,7 @@ brew install --cask <tool>
 - `diskbloom`
 - `distill`
 - `dloom`
+- `dns53`
 - `dnsforwarder`
 - `dogwood`
 - `doit`
