@@ -1,18 +1,18 @@
 class Projscan < Formula
   desc "Instant codebase insights for any repository"
   homepage "https://github.com/abhiyoheswaran1/projscan"
-  url "https://github.com/abhiyoheswaran1/projscan/archive/refs/tags/v5.1.0.tar.gz"
-  sha256 "d00481c826ffae4159292ba12c37d301ff6643b41385b4185b76783588cafb6f"
+  url "https://github.com/abhiyoheswaran1/projscan/archive/refs/tags/v5.1.1.tar.gz"
+  sha256 "87b89afaed7344d09527236b09dc64c1c84063d14ed8cd3e044b6cac1feaa9d4"
   license "MIT"
   head "https://github.com/abhiyoheswaran1/projscan.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "1c77571df06e981a93b7323cc9e54f4c16f8599aa8164d1b88cf8854fc9b8df4"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b5a7899f926e9d74bcca9d0dbdf4348bb3452c2b6f6a9f1feb2e239a18dd5e35"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "4e01092f0947081840006c34a4e0ac025ac043d4cbfb06d123324e0fa8f28be8"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "b15cf3dcc4a6a29b378b286e272592928f9e00de3438482b8975f32ed5355959"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "1046a3d94249d4092c5d49e8fc955e4f450dde0512ddea26cf5310331797c6f6"
+    manifest_sha256 "7d52f8648afdeb919118fc7b773ee0759555d86abd2005b4a6ff960087077567"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "3d2b29db94e976129ddb2a893432bd677548de69bf30151caec37d61ae859460"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "fa25d995d5611937503096ab7845e9de6ff80689b605e22fd79c32132a05ae54"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "677641df233ff9dfc0cbbf7280d4154aedba38708d1fc6806771a5c28ee76ee1"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "d05f0b7a17b63a4a6e7ecacedd2cf72c6c94ee49b31fd706202a09114d57eb81"
   end
 
   depends_on "binaryen" => :build
