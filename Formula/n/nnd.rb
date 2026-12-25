@@ -6,6 +6,12 @@ class Nnd < Formula
   license "Apache-2.0"
   head "https://github.com/al13n321/nnd.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "95f5b6d14c9cd57244ac1fd83aeddbcf92bbbf2112931572906561ffaf5df9ee"
+    sha256 cellar: :any, x86_64_linux: "ee60d9f4a799735d7c54bbe75cf7bcfc8e1922875d79145db01c68bd5838b111"
+  end
+
   depends_on "rust" => :build
   depends_on arch: :x86_64
   depends_on :linux
