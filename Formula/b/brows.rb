@@ -6,6 +6,15 @@ class Brows < Formula
   license "MIT"
   head "https://github.com/rubysolo/brows.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "2aea04b57104e653d131e6044c8d4b55be3817ed24c84ad83beaa87893db7c96"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f7bf317bbfabfe4882dc156299b48b31df0cd432eaac61c5ee3e1cf2b2ac706e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "f7bf317bbfabfe4882dc156299b48b31df0cd432eaac61c5ee3e1cf2b2ac706e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "45b1d7eee798bb16fa68dde610545995e190dd7da59cae2f657418ba534c8d1c"
+    sha256 cellar: :any,                 x86_64_linux:  "6f44bbac7e4f21ba60689d1499e8c73c9ac429286f5f9618aec5c8cad7e12111"
+  end
+
   depends_on "go" => :build
 
   deny_network_access!
