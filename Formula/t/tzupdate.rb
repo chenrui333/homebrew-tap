@@ -6,6 +6,13 @@ class Tzupdate < Formula
   license "MIT"
   head "https://github.com/cdown/tzupdate.git", branch: "master"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "fd6e271fedd7f154ad077937cb1f5548c47853af350e08c447abd9364a802e2e"
+    sha256 cellar: :any, arm64_linux:  "4281d7d90c6f4cac193d3c15a56c70699d678612e33f64d2ef13e838966d0296"
+    sha256 cellar: :any, x86_64_linux: "9f68933dd7e5f6fec904aab4ca4ffe96b88442a30bd5acacf185d57a030c5c47"
+  end
+
   depends_on "rust" => :build
   depends_on :linux
 
