@@ -6,6 +6,13 @@ class Lemurs < Formula
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/coastalwhite/lemurs.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "77fcdee41ef37af75669f0eb2f258afe4abdbfce12f29d6ebc92a04ba0811bfd"
+    sha256 cellar: :any, arm64_linux:  "29ccfed7e2a747ea39199398c158c0a4611fbe87b262d6fcd521331804b88984"
+    sha256 cellar: :any, x86_64_linux: "976b90d912ac618ec10bac0bfd87bae99a18ab2d347a73dff53f660344c560a4"
+  end
+
   depends_on "rust" => :build
   depends_on :linux
   depends_on "linux-pam"
