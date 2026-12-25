@@ -66,11 +66,22 @@ for (const [name, overrides, labels] of [
   })
 }
 
-test("a failed publish run needs a maintainer instead of another automatic attempt", () => {
+const RETRY_COOLDOWN_MS = 60 * 60 * 1000
+
+test("a failed publish run is a candidate for one retry after an hour", () => {
   const failed = run(PUBLISH, { conclusion: "failure" })
-  const result = decide({ runs: [run(TESTS), failed] })
-  assert.equal(result.action, "attention")
+  const at = FINISHED + RETRY_COOLDOWN_MS
+  assert.equal(decide({ runs: [run(TESTS), failed], at: at - 1 }).action, "none")
+  const result = decide({ runs: [run(TESTS), failed], at })
+  assert.deepEqual([result.action, result.attempts], ["retry", [failed.id]])
   assert.match(result.reason, new RegExp(`run ${failed.id} ended failure`))
+  // The dispatch is the retry; another failure needs a maintainer.
+  assert.equal(decide({ runs: [run(TESTS), failed], dispatches: [dispatch(PUBLISH, { conclusion: "failure" })],
+    at: Date.parse("2026-12-05T00:00:00Z") }).action, "attention")
+})
+
+test("a publish run that succeeded without merging or publishing is not retried", () => {
+  assert.equal(decide({ runs: [run(TESTS), run(PUBLISH)], at: FINISHED + RETRY_COOLDOWN_MS }).action, "attention")
 })
 
 test("a head is re-dispatched once: the earlier dispatch for this PR is the attempt", () => {
@@ -365,3 +376,50 @@ for (const [path, title] of Object.entries(DISPATCH_TITLE)) {
       `github.event_name == 'workflow_dispatch' && format('${title} #{0}', inputs.pr_number) || ''`)
   })
 }
+
+// A sweep over one green pr-pull PR whose publish run failed, with every attempt's jobs of that run.
+const UPLOAD_STEP = "Upload bottles"
+function failedPublication(publishJobs) {
+  const state = fixture([pull()])
+  const { actions } = state.github.rest
+  const { paginate } = state.github
+  actions.listJobsForWorkflowRun = async () => {}
+  state.github.paginate = async (route, params) => {
+    if (route === actions.listJobsForWorkflowRun) {
+      assert.equal(params.filter, "all")
+      return publishJobs
+    }
+    const found = await paginate(route, params)
+    return route === actions.listWorkflowRunsForRepo ? [...found, run(PUBLISH, { conclusion: "failure" })] : found
+  }
+  return state
+}
+const publishJob = (...steps) => ({
+  status: "completed", conclusion: "failure", steps: steps.map(([name, conclusion]) => ({ name, conclusion })),
+})
+for (const [name, publishJobs, dispatched] of [
+  ["failed before the upload", [publishJob(["Validate PR", "failure"], [UPLOAD_STEP, "skipped"])], 1],
+  ["never got a runner", [{ status: "completed", conclusion: "cancelled", steps: [] }], 1],
+  ["failed during the upload", [publishJob([UPLOAD_STEP, "failure"])], 0],
+  ["failed after the upload", [publishJob([UPLOAD_STEP, "success"], ["Push commits", "skipped"])], 0],
+  ["was cancelled during the upload", [publishJob([UPLOAD_STEP, "cancelled"])], 0],
+  ["uploaded in an earlier attempt",
+    [publishJob([UPLOAD_STEP, "success"]), publishJob(["Validate PR", "failure"], [UPLOAD_STEP, "skipped"])], 0],
+  ["has no job record", [], 0],
+]) {
+  test(`a publication that ${name} is ${dispatched ? "retried once as a first publication" : "left for a maintainer"}`, async () => {
+    const state = failedPublication(publishJobs)
+    const results = await sweep(state, { now: FINISHED + RETRY_COOLDOWN_MS })
+    assert.deepEqual(results.map(({ action }) => action), [dispatched ? "dispatch" : "attention"])
+    assert.deepEqual(state.dispatched.map(({ workflow_id, inputs }) => [workflow_id, inputs]),
+      dispatched ? [["publish.yml", { pr_number: "15260", repair: "false" }]] : [])
+  })
+}
+
+test("the sweep looks for the upload step publish.yml really has", () => {
+  const steps = readFileSync(PUBLISH, "utf8").split(`      - name: ${UPLOAD_STEP}\n`)
+  assert.equal(steps.length, 2)
+  // Nothing before it may push, label, set a status or upload while publishing.
+  const publishing = steps[0].split("      - name: Set up Homebrew\n")[1]
+  assert.doesNotMatch(publishing, /brew pr-upload|git push|git-try-push|gh pr edit|--method POST/)
+})

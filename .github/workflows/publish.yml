@@ -55,12 +55,25 @@ jobs:
           GH_TOKEN: ${{ secrets.HOMEBREW_GITHUB_API_TOKEN }}
         run: |
           set -euo pipefail
+          # Reads change nothing, so repeat them through a quota or gateway error.
+          gh_read() {
+            local delay response
+            for delay in 15 45 120; do
+              if response="$(gh api "$@")"; then
+                printf '%s\n' "$response"
+                return
+              fi
+              echo "::warning::GitHub read failed; retrying in ${delay}s." >&2
+              sleep "$delay"
+            done
+            gh api "$@"
+          }
           # A bare `jq -e` guard exits without output; name the guard that rejected the publication.
           reject() {
             echo "::error::$1"
             exit 1
           }
-          pr_data="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR")"
+          pr_data="$(gh_read "repos/$GITHUB_REPOSITORY/pulls/$PR")"
           state="$(jq -r '.state' <<< "$pr_data")"
           draft="$(jq -r '.draft' <<< "$pr_data")"
           base_branch="$(jq -r '.base.ref' <<< "$pr_data")"
@@ -120,7 +133,7 @@ jobs:
             echo "base_branch=$base_branch"
           } >> "$GITHUB_OUTPUT"
 
-          published_status="$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/commits/$expected_head/statuses" | \
+          published_status="$(gh_read --paginate --slurp "repos/$GITHUB_REPOSITORY/commits/$expected_head/statuses" | \
             jq -r --arg context "$PUBLISHED_HEAD_CONTEXT" '
               [.[][] | select(.context == $context and .creator.login == "github-actions[bot]")] |
               first | .state == "success"')"
@@ -129,7 +142,7 @@ jobs:
           legacy_marker_author=""
           if [[ "$published_status" != true ]]; then
             legacy_marker="$({
-              gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/issues/$PR/comments"
+              gh_read --paginate --slurp "repos/$GITHUB_REPOSITORY/issues/$PR/comments"
             } | jq -c --arg owner "$GITHUB_REPOSITORY_OWNER" '
               [.[][] | select(.user.login == "github-actions[bot]" or .user.login == $owner) |
                 select((.body // "") | test("^<!-- homebrew-tap: published-bottle-head [0-9a-f]{40} -->$")) |
@@ -149,7 +162,7 @@ jobs:
             bottle_commits=0
             reached_source_head=false
             while (( bottle_commits < 20 )); do
-              commit_data="$(gh api "repos/$GITHUB_REPOSITORY/commits/$candidate")"
+              commit_data="$(gh_read "repos/$GITHUB_REPOSITORY/commits/$candidate")"
               if ! jq -e --arg email "1589480+BrewTestBot@users.noreply.github.com" '
                   .commit.author.name == "BrewTestBot" and .commit.author.email == $email and
                   .commit.committer.name == "BrewTestBot" and .commit.committer.email == $email and
@@ -165,7 +178,7 @@ jobs:
             done
 
             if [[ "$reached_source_head" == true ]] && (( bottle_commits > 0 )); then
-              source_tested="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/tests.yml/runs?head_sha=$candidate&event=pull_request&status=success" | \
+              source_tested="$(gh_read "repos/$GITHUB_REPOSITORY/actions/workflows/tests.yml/runs?head_sha=$candidate&event=pull_request&status=success" | \
                 jq -r --arg sha "$candidate" --arg repo "$GITHUB_REPOSITORY" --arg branch "$head_branch" '
                   [.workflow_runs[] | select(.head_sha == $sha and .head_repository.full_name == $repo and .head_branch == $branch)] |
                   length > 0')"
@@ -190,7 +203,7 @@ jobs:
             # gh pagination alone is insufficient if an API response silently omits a page or collection.
             delays=(5 10 20 30 60 60 60 60 60 60 60 60)
             for (( attempt = 0; attempt <= ${#delays[@]}; attempt++ )); do
-              runs="$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/workflows/tests.yml/runs?head_sha=$expected_head&per_page=100")"
+              runs="$(gh_read --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/workflows/tests.yml/runs?head_sha=$expected_head&per_page=100")"
               run="$(jq -ce --arg sha "$expected_head" --arg repo "$GITHUB_REPOSITORY" --arg branch "$head_branch" '
                 if length == 0 or
                    any(.[]; (.total_count | type) != "number" or (.workflow_runs | type) != "array")
@@ -214,7 +227,7 @@ jobs:
                 error("Newest tests run does not match the source PR")
               ' <<< "$runs")"
               run_id="$(jq -er '.id | select(type == "number" and . > 0 and . == floor)' <<< "$run")"
-              run="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id")"
+              run="$(gh_read "repos/$GITHUB_REPOSITORY/actions/runs/$run_id")"
               jq -e --argjson id "$run_id" --arg sha "$expected_head" --arg repo "$GITHUB_REPOSITORY" --arg branch "$head_branch" '
                 .id == $id and .head_sha == $sha and .head_repository.full_name == $repo and
                 .repository.full_name == $repo and .head_branch == $branch and
@@ -233,7 +246,7 @@ jobs:
               # for a runner, as formula-conclusion does once label-pr has finished.
               jq -e '(.status == "in_progress" or .status == "queued") and .conclusion == null' > /dev/null <<< "$run" ||
                 reject "Tests run $run_id attempt $run_attempt is $(jq -r '"\(.status)/\(.conclusion)"' <<< "$run"): neither successful nor reporting its result."
-              jobs="$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/jobs?filter=all&per_page=100")"
+              jobs="$(gh_read --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/jobs?filter=all&per_page=100")"
               if ! jq -e --argjson run "$run_id" --argjson attempt "$run_attempt" '
                 length > 0 and
                 all(.[]; (.total_count | type) == "number" and (.jobs | type) == "array") and
@@ -261,7 +274,7 @@ jobs:
                 exit 1
               fi
               sleep "${delays[attempt]}"
-              pr_data="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR")"
+              pr_data="$(gh_read "repos/$GITHUB_REPOSITORY/pulls/$PR")"
               if jq -e 'any(.labels[]; .name == "in progress")' > /dev/null <<< "$pr_data"; then
                 echo "PR was held while waiting for source CI; skipping."
                 echo "publish=false" >> "$GITHUB_OUTPUT"
@@ -275,7 +288,7 @@ jobs:
               ' > /dev/null <<< "$pr_data" || reject "PR #$PR changed state, head or labels while waiting for source CI."
             done
 
-            artifacts="$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/artifacts?per_page=100")"
+            artifacts="$(gh_read --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/artifacts?per_page=100")"
             # Artifacts are run-scoped, not attempt-scoped. Homebrew selects the newest artifact of
             # each name, including retained successful platforms from a failed-jobs-only rerun.
             artifacts="$(jq -ce --argjson run "$run_id" --arg sha "$expected_head" --arg branch "$head_branch" '
@@ -308,7 +321,7 @@ jobs:
             attempt_starts='[]'
             if jq -e 'any(.[]; .name | startswith("failed-bottles"))' > /dev/null <<< "$artifacts"; then
               for (( previous_attempt = 2; previous_attempt <= run_attempt; previous_attempt++ )); do
-                attempt_data="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/attempts/$previous_attempt")"
+                attempt_data="$(gh_read "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/attempts/$previous_attempt")"
                 started="$(jq -er --argjson run "$run_id" --argjson attempt "$previous_attempt" --arg sha "$expected_head" '
                   select(.id == $run and .run_attempt == $attempt and .head_sha == $sha) |
                   .run_started_at | fromdateiso8601
@@ -475,11 +488,24 @@ jobs:
           GH_TOKEN: ${{ secrets.HOMEBREW_GITHUB_API_TOKEN }}
         run: |
           set -euo pipefail
+          # Reads change nothing, so repeat them through a quota or gateway error.
+          gh_read() {
+            local delay response
+            for delay in 15 45 120; do
+              if response="$(gh api "$@")"; then
+                printf '%s\n' "$response"
+                return
+              fi
+              echo "::warning::GitHub read failed; retrying in ${delay}s." >&2
+              sleep "$delay"
+            done
+            gh api "$@"
+          }
           reject() {
             echo "::error::$1"
             exit 1
           }
-          pr_data="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR")"
+          pr_data="$(gh_read "repos/$GITHUB_REPOSITORY/pulls/$PR")"
           if jq -e 'any(.labels[]; .name == "in progress")' > /dev/null <<< "$pr_data"; then
             echo "PR was held before upload; skipping."
             exit 0
@@ -496,7 +522,7 @@ jobs:
           fi
           # The source may have been rerun while pr-pull downloaded/prepared its artifacts. Do not
           # upload against a different newest run/attempt, even if the earlier admission was green.
-          runs="$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/workflows/tests.yml/runs?head_sha=$EXPECTED_HEAD&per_page=100")"
+          runs="$(gh_read --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/workflows/tests.yml/runs?head_sha=$EXPECTED_HEAD&per_page=100")"
           jq -e --argjson id "$QUALIFIED_RUN_ID" --argjson attempt "$QUALIFIED_RUN_ATTEMPT" \
             --arg sha "$EXPECTED_HEAD" --arg repo "$GITHUB_REPOSITORY" --arg branch "$HEAD_BRANCH" '
             length > 0 and all(.[]; (.total_count | type) == "number" and (.workflow_runs | type) == "array") and
@@ -512,7 +538,7 @@ jobs:
                 .id == $id and .run_attempt == $attempt and .status == "completed" and .conclusion == "success"))
           ' > /dev/null <<< "$runs" ||
             reject "Tests run $QUALIFIED_RUN_ID attempt $QUALIFIED_RUN_ATTEMPT is no longer the newest successful source run."
-          run="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$QUALIFIED_RUN_ID")"
+          run="$(gh_read "repos/$GITHUB_REPOSITORY/actions/runs/$QUALIFIED_RUN_ID")"
           jq -e --argjson id "$QUALIFIED_RUN_ID" --argjson attempt "$QUALIFIED_RUN_ATTEMPT" \
             --arg sha "$EXPECTED_HEAD" --arg repo "$GITHUB_REPOSITORY" --arg branch "$HEAD_BRANCH" '
             .id == $id and .run_attempt == $attempt and .head_sha == $sha and
@@ -524,7 +550,7 @@ jobs:
           workflow_id="$(jq -r '.workflow_id' <<< "$run")"
           # pr-pull currently selects the last matching suite among checkSuites(first: 100), not a
           # caller-supplied run ID. Verify its actual selector agrees, and refuse truncated suites.
-          consumer="$(gh api graphql -f owner="$GITHUB_REPOSITORY_OWNER" -f name="${GITHUB_REPOSITORY#*/}" -F pr="$PR" -f query="$(cat <<'GRAPHQL'
+          consumer="$(gh_read graphql -f owner="$GITHUB_REPOSITORY_OWNER" -f name="${GITHUB_REPOSITORY#*/}" -F pr="$PR" -f query="$(cat <<'GRAPHQL'
             query($owner: String!, $name: String!, $pr: Int!) {
               repository(owner: $owner, name: $name) {
                 pullRequest(number: $pr) {
@@ -607,11 +633,29 @@ jobs:
           REPAIR_UPLOAD: ${{ github.event_name == 'workflow_dispatch' && inputs.repair && '--warn-on-upload-failure' || '' }}
         run: |
           set -euo pipefail
-          # shellcheck disable=SC2086 # REPAIR_UPLOAD is empty or a single flag
-          brew pr-upload \
-            --debug \
-            $REPAIR_UPLOAD \
-            --root-url="https://ghcr.io/v2/chenrui333/tap"
+          # Homebrew commits the bottle block before it uploads anything. While HEAD is still the source
+          # head, a failure (such as a bad response for the image schemas) happened before any upload,
+          # so start over from the same bottles. "brew bottle --merge" replaces files, never edits them.
+          retained="$(mktemp -d "$RUNNER_TEMP/retained-bottles.XXXXXXXX")"
+          find . -maxdepth 1 -type f -exec ln {} "$retained/" \;
+          for delay in 30 120 ""; do
+            # shellcheck disable=SC2086 # REPAIR_UPLOAD is empty or a single flag
+            if brew pr-upload \
+              --debug \
+              $REPAIR_UPLOAD \
+              --root-url="https://ghcr.io/v2/chenrui333/tap"; then
+              break
+            fi
+            if [[ -z "$delay" || "$(git -C "$REPO_PATH" rev-parse HEAD)" != "$EXPECTED_HEAD" ]]; then
+              echo "::error::brew pr-upload failed."
+              exit 1
+            fi
+            echo "::warning::brew pr-upload failed before uploading anything; retrying in ${delay}s."
+            sleep "$delay"
+            git -C "$REPO_PATH" reset --hard "$EXPECTED_HEAD"
+            find . -mindepth 1 -delete
+            find "$retained" -type f -exec ln {} . \;
+          done
 
           published_head_sha="$(git -C "$REPO_PATH" rev-parse HEAD)"
           if [[ "$published_head_sha" == "$EXPECTED_HEAD" ]]; then
@@ -630,7 +674,21 @@ jobs:
           GH_TOKEN: ${{ secrets.HOMEBREW_GITHUB_API_TOKEN }}
         run: |
           set -euo pipefail
-          pr_data="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR")"
+          # Reads change nothing, so repeat them through a quota or gateway error. The bottles are
+          # uploaded by now, and giving up here leaves a publication that needs a manual repair.
+          gh_read() {
+            local delay response
+            for delay in 15 45 120 300 600; do
+              if response="$(gh api "$@")"; then
+                printf '%s\n' "$response"
+                return
+              fi
+              echo "::warning::GitHub read failed; retrying in ${delay}s." >&2
+              sleep "$delay"
+            done
+            gh api "$@"
+          }
+          pr_data="$(gh_read "repos/$GITHUB_REPOSITORY/pulls/$PR")"
           if jq -e 'any(.labels[]; .name == "in progress")' > /dev/null <<< "$pr_data"; then
             echo "PR was held before push; skipping."
             echo "held=true" >> "$GITHUB_OUTPUT"
@@ -748,7 +806,13 @@ jobs:
           fi
 
           if [[ "$HOLD_PUBLISHED_HEAD" == true ]]; then
-            gh pr edit "$PR" --repo "$GITHUB_REPOSITORY" --add-label "in progress"
+            for delay in 15 45 120 ""; do
+              if gh pr edit "$PR" --repo "$GITHUB_REPOSITORY" --add-label "in progress"; then
+                break
+              fi
+              [[ -n "$delay" ]] || exit 1
+              sleep "$delay"
+            done
             echo "Published bottle head held for final review."
           fi
 
@@ -756,13 +820,26 @@ jobs:
         if: steps.pr-upload.outputs.published_head_sha != '' && steps.push-admission.outputs.held != 'true'
         env:
           GH_TOKEN: ${{ secrets.HOMEBREW_GITHUB_API_TOKEN }}
-        run: gh pr edit --add-label CI-published-bottle-commits "$PR" --repo "$GITHUB_REPOSITORY"
+        run: |
+          for delay in 15 45 120 ""; do
+            if gh pr edit --add-label CI-published-bottle-commits "$PR" --repo "$GITHUB_REPOSITORY"; then
+              break
+            fi
+            [[ -n "$delay" ]] || exit 1
+            sleep "$delay"
+          done
 
       - name: Record published bottle head
         if: steps.pr-upload.outputs.published_head_sha != '' && steps.push-admission.outputs.held != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           PUBLISHED_HEAD: ${{ steps.pr-upload.outputs.published_head_sha }}
-        run: >-
-          gh api --method POST --silent "repos/$GITHUB_REPOSITORY/statuses/$PUBLISHED_HEAD"
-          -f state=success -f context="$PUBLISHED_HEAD_CONTEXT" -f description="Bottle commit published"
+        run: |
+          for delay in 15 45 120 ""; do
+            if gh api --method POST --silent "repos/$GITHUB_REPOSITORY/statuses/$PUBLISHED_HEAD" \
+              -f state=success -f context="$PUBLISHED_HEAD_CONTEXT" -f description="Bottle commit published"; then
+              break
+            fi
+            [[ -n "$delay" ]] || exit 1
+            sleep "$delay"
+          done

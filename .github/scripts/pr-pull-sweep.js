@@ -72,7 +72,28 @@ function classify({ pull, repository, published, runs, dispatches, now }) {
     return { action: "dispatch", workflow: "publish.yml", reason }
   }
   const last = newest(attempts)
-  return attention(`${DISPATCH_TITLE[workflow]} run ${last.id} ended ${last.conclusion} and left the PR open`)
+  const reason = `${DISPATCH_TITLE[workflow]} run ${last.id} ended ${last.conclusion} and left the PR open`
+  if (workflow !== PUBLISH || last.conclusion === "success" || retries.length) return attention(reason)
+  // The caller still has to rule out that the failed run uploaded anything.
+  if (now - Date.parse(last.updated_at) < RETRY_COOLDOWN_MS) return none(`${reason}; waiting before one retry`)
+  return { action: "retry", workflow: "publish.yml", reason, attempts: attempts.map(run => run.id) }
+}
+
+// The shared token's quota resets every hour; a publication that ran out of it can succeed after that.
+const RETRY_COOLDOWN_MS = 60 * 60 * 1000
+// The first step of publish.yml that writes outside the run, apart from provenance records.
+const UPLOAD_STEP = "Upload bottles"
+
+// Only a publication that never reached the upload can be repeated as a first publication.
+async function uploadedNothing(github, repo, runIds) {
+  for (const run_id of runIds) {
+    const jobs = await github.paginate(github.rest.actions.listJobsForWorkflowRun, {
+      ...repo, run_id, filter: "all", per_page: 100,
+    })
+    if (!jobs.length || jobs.some(job => job.status !== "completed" ||
+        (job.steps ?? []).some(step => step.name === UPLOAD_STEP && step.conclusion !== "skipped"))) return false
+  }
+  return true
 }
 
 async function publishedHead(github, repo, ref) {
@@ -112,7 +133,12 @@ async function sweep(tools, { now = Date.now(), dryRun = false } = {}) {
   const results = []
   let dispatched = 0
   for (const { pull, runs, published } of candidates) {
-    const result = classify({ pull, repository, published, runs, dispatches, now })
+    let result = classify({ pull, repository, published, runs, dispatches, now })
+    if (result.action === "retry") {
+      const { attempts, workflow, reason } = result
+      result = await uploadedNothing(github, repo, attempts)
+        ? { action: "dispatch", workflow, reason: `${reason} before uploading anything` } : attention(reason)
+    }
     results.push({ number: pull.number, ...result })
     const line = `#${pull.number}: ${result.reason}`
     if (result.action === "attention") core.warning(line)
