@@ -349,7 +349,7 @@ const activeRun = (jobs, overrides = {}) => run(TESTS, {
 })
 const macosBacklog = overrides => [
   activeRun(Array(2).fill(macosJob()), overrides),
-  activeRun(Array(2).fill(macosJob()), { path: CASK_TESTS, status: "queued", ...overrides }),
+  activeRun(Array(2).fill(macosJob({ labels: ["xcode-27"] })), { path: CASK_TESTS, status: "queued", ...overrides }),
 ]
 
 test("nothing is examined or rerun while macOS jobs of either workflow are backed up", async () => {

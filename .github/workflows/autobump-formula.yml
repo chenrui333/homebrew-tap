@@ -95,15 +95,19 @@ jobs:
           fi
 
           # Every new pull request asks for two macOS builds, and GitHub cancels jobs that wait too long
-          # for a scarce macOS runner. Stop opening pull requests once this many builds are waiting; a
-          # later run continues. The minimum keeps bumps moving through a long shortage.
-          max_waiting_macos_jobs=20
-          min_new_prs=3
+          # for a scarce macOS runner. While other builds already wait for one, leave the runners to them.
+          # Otherwise open pull requests until this many builds wait: about seven start per hour, so they
+          # are done before the next run. The minimum keeps bumps moving through a long shortage.
+          busy_macos_jobs=6
+          max_waiting_macos_jobs=16
+          min_new_prs=1
           read_new_pr_budget() {
             local waiting
             new_pr_budget=0
             if waiting="$(GH_TOKEN="$ACTIONS_TOKEN" node "$RUNNER_TEMP/macos-demand.js")"; then
-              new_pr_budget=$(((max_waiting_macos_jobs - waiting) / 2))
+              if ((waiting < busy_macos_jobs)); then
+                new_pr_budget=$(((max_waiting_macos_jobs - waiting) / 2))
+              fi
               echo "macOS test jobs waiting for a runner: $waiting"
             else
               echo "::warning::Could not read the macOS queue; treating it as full."
