@@ -53,7 +53,8 @@ if (args[0] === "pr" && args[1] === "checkout") {
   appendFileSync(root + "/effects", "status\\n")
   console.log("{}")
 } else if (args.includes("graphql")) {
-  reply("consumer", data.consumer)
+  if (args.some(arg => arg.includes("pullRequests("))) reply("rivals", data.rivals)
+  else reply("consumer", data.consumer)
 } else if (path.endsWith("/pulls/11999")) {
   const pr = structuredClone(data.pr)
   if (state.pushed) pr.head.sha = data.pushedSha
@@ -151,6 +152,13 @@ function consumerResponse({sha = "a".repeat(40), runId = 42, workflowId = 123, s
   }}]}}}}}
 }
 
+const rivalPull = (number, ...paths) => ({
+  number, files: {pageInfo: {hasNextPage: false}, nodes: paths.map(path => ({path}))},
+})
+const rivalPages = (...pages) => pages.map(nodes => ({
+  data: {repository: {pullRequests: {pageInfo: {hasNextPage: false}, nodes}}},
+}))
+const ownPull = rivalPull(11999, "Formula/h/hello.rb")
 const bottleTag = "arm64_sonoma"
 const bottleName = tag => `hello--2.12.2.${tag}.bottle.tar.gz`
 const bottleBytes = gzipSync(Buffer.alloc(1024))
@@ -183,6 +191,7 @@ function publicationFixture(overrides, options, execute) {
       statuses: {}, comments: [], commits: {}, runs: [],
       sourceRuns: [sourceRun()], artifacts: [bottleArtifact()], jobs: [], attempts: {},
       responses: {}, consumer: consumerResponse(), pushedSha: "b".repeat(40),
+      rivals: rivalPages([ownPull, rivalPull(12000, "Formula/o/other.rb")]),
       ...options,
     }
     const bottlePath = join(directory, "pr-pull-11999-retained")
@@ -1017,6 +1026,40 @@ for (const [name, response] of [
     assert.deepEqual(result.effects, ["pull"])
   })
 }
+
+for (const [name, rivals, message] of [
+  ["another pr-pull PR for the formula", rivalPages([ownPull, rivalPull(12000, "Formula/h/hello.rb")]), /same formula: #12000\./],
+  ["a rival on a later page", rivalPages([ownPull], [rivalPull(12001, "README.md", "Formula/h/hello.rb")]), /same formula: #12001\./],
+  ["a PR list that misses this PR", rivalPages([rivalPull(12000, "Formula/o/other.rb")]), /Could not verify/],
+  ["a truncated file list", rivalPages([ownPull, {number: 12000, files: {pageInfo: {hasNextPage: true}, nodes: []}}]), /Could not verify/],
+  ["a partial PR list", [{...rivalPages([ownPull])[0], errors: [{message: "partial"}]}], /Could not verify/],
+  ["an unavailable PR list", {_error: true}, /Could not verify/],
+]) {
+  test(`${name} prevents attestation and upload`, () => {
+    const result = publish(bottlePr, {rivals})
+    assert.equal(result.status, 1, result.stderr + result.stdout)
+    assert.match(result.stdout, message)
+    assert.deepEqual(result.effects, ["pull"])
+  })
+}
+
+// Evaluates the workflow's own concurrency key.
+function publishGroup({event_name, event = {}, inputs = {}}) {
+  const expression = workflow.match(/^  group: \$\{\{ (.*) \}\}$/m)[1]
+  return Function("github", "inputs", "format", `return (${expression.replace(/github\.event\./g, "github.event?.")
+    .replace(/\?\.(label|pull_request)\./g, "?.$1?.")})`)(
+    {event_name, event, run_id: 42}, inputs, (template, value) => template.replace("{0}", value))
+}
+
+test("a PR's label event and dispatch share one queue that no other PR waits in", () => {
+  const labeled = number => ({event_name: "pull_request_target", event: {label: {name: "pr-pull"}, pull_request: {number}}})
+  assert.equal(publishGroup(labeled(11999)), "brew-pr-pull-11999")
+  assert.equal(publishGroup({event_name: "workflow_dispatch", inputs: {pr_number: 11999}}), "brew-pr-pull-11999")
+  assert.equal(publishGroup(labeled(12000)), "brew-pr-pull-12000")
+  assert.equal(publishGroup({...labeled(11999), event: {label: {name: "go"}, pull_request: {number: 11999}}}), "brew-pr-pull-skip-42")
+  // Without these a second run of the PR would cancel the first or drop a waiting one.
+  assert.match(workflow, /^  cancel-in-progress: false\n  queue: max$/m)
+})
 
 const reviewHoldPr = {labels: [{name: "pr-pull"}, {name: "CI-hold-published-head"}]}
 

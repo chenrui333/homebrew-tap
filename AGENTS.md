@@ -299,6 +299,7 @@ brew style <formula>
 - For exact published-head review before merge, opt in with `CI-hold-published-head` before the publisher's pre-push admission. Source qualification and bottle upload remain unchanged; the publisher adds `in progress` only after verifying the pushed or recovered bottle head, before recording published success.
   - Remove both `CI-hold-published-head` and `in progress` only after current-head CI, final-HEAD review, and exact bottle verification pass. Existing formula updates retain anonymous verification; new formulae may use authenticated verification while their package is private.
   - This is not a source-qualification or approval bypass. Ordinary PRs and `CI-no-bottles` no-ops keep their existing routes.
+- Publications of different PRs run in parallel; events and dispatches of one PR queue behind each other. Publish refuses to upload while another open `pr-pull` PR changes the same formula: close that PR or remove its `pr-pull` label, then re-dispatch.
 - PR titles must not contain `$`, backtick or `;` (publish rejects them); rename the PR and re-dispatch publish.
 - Never close and reopen a PR to retrigger CI: closing deletes the head branch, and restoring it means recreating the ref.
 - If an already-published head needs a non-bottle change, push a new commit and add `CI-no-bottles`; publish skips bottles and formula-merge merges once checks pass.
