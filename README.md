@@ -1153,6 +1153,7 @@ brew install --cask <tool>
 - `tpm`
 - `tracexec`
 - `travelgrunt`
+- `trcli`
 - `trdl`
 - `tredis`
 - `treekanga`
