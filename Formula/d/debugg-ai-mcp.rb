@@ -2,8 +2,8 @@
 class DebuggAiMcp < Formula
   desc "MCP Server for Debugg AI"
   homepage "https://debugg.ai/"
-  url "https://registry.npmjs.org/@debugg-ai/debugg-ai-mcp/-/debugg-ai-mcp-6.2.23.tgz"
-  sha256 "958d7efe660bee04053c8f2fd2eb89f2ac16058ce6b122549c53adca2042e221"
+  url "https://registry.npmjs.org/@debugg-ai/debugg-ai-mcp/-/debugg-ai-mcp-6.2.24.tgz"
+  sha256 "edd9001950ce18b7c160b241984b6c159a4306ee89b61fc82c7c4797f802f5eb"
   license "Apache-2.0" # license fix PR, https://github.com/debugg-ai/debugg-ai-mcp/pull/4
 
   bottle do
