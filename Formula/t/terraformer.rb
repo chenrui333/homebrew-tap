@@ -1,8 +1,8 @@
 class Terraformer < Formula
   desc "CLI tool to generate terraform files from existing infrastructure"
   homepage "https://github.com/chenrui333/terraformer"
-  url "https://github.com/chenrui333/terraformer/archive/refs/tags/v0.17.0.tar.gz"
-  sha256 "bace8ffae827f7d75f2706cc4fc4f8f80f2a364ad414e39fbbdb922b18d54ecf"
+  url "https://github.com/chenrui333/terraformer/archive/refs/tags/v0.18.0.tar.gz"
+  sha256 "6cc14f590470fc51c39736f69175361512586530bd735199c54d93f9c41d95ee"
   license "Apache-2.0"
   head "https://github.com/chenrui333/terraformer.git", branch: "main"
 
