@@ -8,6 +8,11 @@ class Clin < Formula
   revision 1
   head "https://github.com/reekta92/clin-rs.git", branch: "main"
 
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
+
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
     manifest_sha256 "b8b8b6c121bda61553916729c8bc37939a618178d7c72944aaef78e0491382f2"
