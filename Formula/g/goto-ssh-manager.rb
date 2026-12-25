@@ -6,6 +6,15 @@ class GotoSshManager < Formula
   license "MIT"
   head "https://github.com/grafviktor/goto.git", branch: "develop"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "89ba3442f0f8aad1226da886402e3a59efcadd6da8f36ee67d2a11f8bd93b0af"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "afb96d171c5d3933eca01752a05e81787926ccd71bf5527f7b1a8385b7ec711c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "afb96d171c5d3933eca01752a05e81787926ccd71bf5527f7b1a8385b7ec711c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "f7a944f8a67660c7128f7cd1e649ece15859cf505f97f36cc38f92d2c935f09f"
+    sha256 cellar: :any,                 x86_64_linux:  "c70e5ceecf9d1fa2708853e996fb4fad80b19414524a706b5257ad4b954528dc"
+  end
+
   depends_on "go" => :build
 
   on_linux do
