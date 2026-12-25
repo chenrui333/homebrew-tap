@@ -1,4 +1,7 @@
 const assert = require("node:assert/strict")
+const {spawnSync} = require("node:child_process")
+const {readFileSync} = require("node:fs")
+const {join} = require("node:path")
 const test = require("node:test")
 
 const environment = require("./environment.js")
@@ -106,32 +109,29 @@ async function runEnvironment({
   return {outputs, apiCalls, sleeps}
 }
 
-async function buildMatrix(formulaFile, eventName = "pull_request") {
-  const {outputs} = await runEnvironment({formulaFile, eventName})
-  return JSON.parse(outputs.get("build-matrix")).map(({runner}) => runner)
+const runners = (outputs, name) => JSON.parse(outputs.get(name)).map(({runner}) => runner)
+
+// The builds that start at once, then those that wait for a passing Linux build.
+async function buildWaves(formulaFile) {
+  const {outputs} = await runEnvironment({formulaFile})
+  return [runners(outputs, "build-matrix"), runners(outputs, "macos-matrix")]
 }
 
-test("generates the supported cross-platform formula matrix", async () => {
-  assert.deepEqual(await buildMatrix("Formula/w/watchfiles.rb"), [
-    "macos-26",
-    "macos-15",
-    "ubuntu-24.04",
-    "ubuntu-24.04-arm",
+const buildMatrix = async (formulaFile) => (await buildWaves(formulaFile)).flat()
+
+test("a cross-platform pull request defers its macOS builds behind Linux", async () => {
+  assert.deepEqual(await buildWaves("Formula/w/watchfiles.rb"), [
+    ["ubuntu-24.04", "ubuntu-24.04-arm"],
+    ["macos-26", "macos-15"],
   ])
 })
 
-test("generates the supported macOS-only formula matrix", async () => {
-  assert.deepEqual(await buildMatrix("Formula/c/ctxmv.rb"), [
-    "macos-26",
-    "macos-15",
-  ])
+test("a macOS-only formula builds on macOS at once", async () => {
+  assert.deepEqual(await buildWaves("Formula/c/ctxmv.rb"), [["macos-26", "macos-15"], []])
 })
 
-test("generates the supported Linux-only formula matrix", async () => {
-  assert.deepEqual(await buildMatrix("Formula/a/amdtop.rb"), [
-    "ubuntu-24.04",
-    "ubuntu-24.04-arm",
-  ])
+test("a Linux-only formula defers nothing", async () => {
+  assert.deepEqual(await buildWaves("Formula/a/amdtop.rb"), [["ubuntu-24.04", "ubuntu-24.04-arm"], []])
 })
 
 test("does not generate obsolete formula macOS runners", async () => {
@@ -172,6 +172,7 @@ test("merge_group skips PR file lookups and uses the full supported formula matr
     "ubuntu-24.04",
     "ubuntu-24.04-arm",
   ])
+  assert.equal(outputs.get("macos-matrix"), "[]")
   assert.match(outputs.get("test-bot-formulae-args"), /--testing-formulae=watchfiles/)
 })
 
@@ -206,6 +207,7 @@ test("manual dispatch builds on Linux unless it asks for macOS", async () => {
   const runners = async (inputs) => {
     const {outputs, apiCalls} = await runEnvironment({eventName: "workflow_dispatch", inputs})
     assert.deepEqual(apiCalls, [])
+    assert.equal(outputs.get("macos-matrix"), "[]")
     return JSON.parse(outputs.get("build-matrix")).map(({runner}) => runner)
   }
 
@@ -402,6 +404,99 @@ test("autobump pull requests from forks keep the default matrix fail-fast", asyn
   })
 
   assert.equal(outputs.get("fail-fast"), "true")
+})
+
+// Evaluates the workflow's own job conditions and conclusion script over the results of earlier jobs.
+const workflow = readFileSync(join(__dirname, "../workflows/tests.yml"), "utf8")
+const jobText = (name) => workflow.split(`\n  ${name}:\n`)[1].split(/\n  [\w-]+:\n/)[0]
+
+function jobRuns(name, needs, {event = "pull_request", cancelled = false} = {}) {
+  const condition = jobText(name).match(/^    if: [|>]-?\n((?: {6,}.*\n)+)/m)[1]
+    .replace(/needs\.([\w-]+)\.(outputs\.)?([\w-]+)/g, 'need("$1", "$3")')
+  const repo = {full_name: repository}
+  const github = {event_name: event, repository, event: {pull_request: {head: {repo}}}}
+  return Boolean(new Function("need", "github", "cancelled", "always", `return (${condition.trim()})`)(
+    (job, key) => needs[job]?.[key] ?? "", github, () => cancelled, () => true,
+  ))
+}
+
+function conclude(needs) {
+  const [declarations, body] = jobText("conclusion").split("        env:\n")[1].split("        run: |\n")
+  const env = Object.fromEntries([...declarations.matchAll(/(\w+): \$\{\{ needs\.([\w-]+)\.(?:outputs\.)?([\w-]+) \}\}/g)]
+    .map(([, variable, job, key]) => [variable, needs[job]?.[key] ?? ""]))
+  return spawnSync("bash", ["--noprofile", "--norc", "-e", "-c", body.replace(/^ {10}/gm, "")], {env: {PATH: process.env.PATH, ...env}}).status === 0
+}
+
+// passed is what build-formula reports when at least one of its builds passed.
+async function formulaCi(formulaFile, build, macos, options = {}) {
+  const {outputs} = await runEnvironment({formulaFile, ...options})
+  const needs = {
+    "tap-syntax": {result: "success"},
+    "set-environment": {result: "success", ...Object.fromEntries(outputs)},
+  }
+  const built = jobRuns("build-formula", needs)
+  needs["build-formula"] = built ? build : {result: "skipped"}
+  const ranMacos = jobRuns("build-formula-macos", needs)
+  needs["build-formula-macos"] = {result: ranMacos ? macos : "skipped"}
+  return {built, ranMacos, green: conclude(needs), labeled: jobRuns("label-pr", needs)}
+}
+
+const portable = "Formula/w/watchfiles.rb"
+const passing = {result: "success", passed: "true"}
+
+test("macOS builds follow a passing Linux build and are required for a green conclusion", async () => {
+  assert.deepEqual(await formulaCi(portable, passing, "success"), {built: true, ranMacos: true, green: true, labeled: true})
+  for (const macos of ["failure", "cancelled"]) {
+    assert.deepEqual(await formulaCi(portable, passing, macos), {built: true, ranMacos: true, green: false, labeled: false})
+  }
+})
+
+test("macOS builds still run when only one Linux build passed, without hiding the failure", async () => {
+  assert.deepEqual(await formulaCi(portable, {result: "failure", passed: "true"}, "success"),
+    {built: true, ranMacos: true, green: false, labeled: false})
+})
+
+test("no macOS runner is requested when no Linux build passed, and CI stays red", async () => {
+  // A Linux job that never acquired a runner is cancelled; its rerun decides about macOS again.
+  for (const result of ["failure", "cancelled"]) {
+    assert.deepEqual(await formulaCi(portable, {result, passed: ""}), {built: true, ranMacos: false, green: false, labeled: false})
+  }
+})
+
+test("a deferred macOS build that was skipped is never green", () => {
+  const needs = {
+    "tap-syntax": {result: "success"}, "build-formula": passing, "build-formula-macos": {result: "skipped"},
+    "set-environment": {result: "success", "syntax-only": "false", "macos-matrix": '[{"runner":"macos-26"}]'},
+  }
+  assert.equal(conclude(needs), false)
+  assert.equal(jobRuns("label-pr", needs), false)
+  delete needs["set-environment"]["macos-matrix"]
+  assert.equal(conclude(needs), false)
+  assert.equal(jobRuns("label-pr", needs), false)
+})
+
+test("platform-only pull requests are green and labeled without a second build job", async () => {
+  for (const formulaFile of ["Formula/c/ctxmv.rb", "Formula/a/amdtop.rb"]) {
+    assert.deepEqual(await formulaCi(formulaFile, passing), {built: true, ranMacos: false, green: true, labeled: true})
+  }
+})
+
+test("a syntax-only pull request builds nothing, passes and is not labeled", async () => {
+  assert.deepEqual(await formulaCi(portable, null, null, {labels: ["CI-syntax-only"]}),
+    {built: false, ranMacos: false, green: true, labeled: false})
+})
+
+test("a cancelled run does not go on to request macOS runners", () => {
+  const needs = {"build-formula": passing, "set-environment": {result: "success", "macos-matrix": '[{"runner":"macos-26"}]'}}
+  assert.equal(jobRuns("build-formula-macos", needs), true)
+  assert.equal(jobRuns("build-formula-macos", needs, {cancelled: true}), false)
+})
+
+test("deferred macOS builds keep the name and steps of the other formula builds", () => {
+  const macos = jobText("build-formula-macos")
+  // publish.yml looks for "build-formula (" and rerun reports name the runner.
+  assert.match(macos, /^    name: build-formula \(\$\{\{ matrix\.runner \}\}, \$\{\{ matrix\.cleanup \}\}\)$/m)
+  assert.match(macos, /^    steps: \*build-steps$/m)
 })
 
 test("CI-version-downgrade skips only the stable version audit", async () => {
