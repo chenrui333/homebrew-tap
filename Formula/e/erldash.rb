@@ -6,6 +6,15 @@ class Erldash < Formula
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/sile/erldash.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "fe9d1fd6def2fa349013d25382fb6a5d3f3b40670c54d8e36bf393e163ef8faf"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "009085e0cdfcf32567fc1ee276bf927505ade9eba72b88c695bfc8fa98efc6f2"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "c1ca41ef4bd5625fb49b1ecffc94b7d2f013b08bd4b06bf92ae0462cf856d10d"
+    sha256 cellar: :any,                 arm64_linux:   "fa282c08298c7b1528cd8b3c82753d89a6b2a003edb75671df34e0c3061b2ff5"
+    sha256 cellar: :any,                 x86_64_linux:  "600127fac508b30b0ba93b6d835ac3a93e871e55ebef29e50c7c6a70e1858e9d"
+  end
+
   depends_on "rust" => :build
 
   deny_network_access!
