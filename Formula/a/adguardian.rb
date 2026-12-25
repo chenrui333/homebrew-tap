@@ -6,6 +6,15 @@ class Adguardian < Formula
   license "MIT"
   head "https://github.com/Lissy93/AdGuardian-Term.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "943d6f205680686a9547bcde8c7c445eed53f0391e28cd32bb80eafee39dbddd"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "afbf9d29953803f221984df644e4a0382a6b051615199db99d65ecd595a3dadd"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "85b95aa0b7a75a632d3af0da6c1ae982b1e88b677659f0764ae9eddd122cce29"
+    sha256 cellar: :any,                 arm64_linux:   "62d5ff2846072ad2ed630c47c5439474a4873a99e1db4ccca41787bcd7bfe65a"
+    sha256 cellar: :any,                 x86_64_linux:  "66594048c278f100d92fc32f5ef72662791ffdbaa39695c106b1cd2579b930db"
+  end
+
   depends_on "rust" => :build
 
   deny_network_access!
