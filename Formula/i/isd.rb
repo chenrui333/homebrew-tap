@@ -8,6 +8,13 @@ class Isd < Formula
   license "GPL-3.0-or-later"
   head "https://github.com/kainctl/isd.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "a750f99020bd24b79cd6cdf92e51b56ccd8295d1281e5922df93beb0448bc6a2"
+    sha256 cellar: :any, arm64_linux:  "8680add1d79eac3db64883b101031a8a93caa4788bd44ff551bf3f6d077f6be2"
+    sha256 cellar: :any, x86_64_linux: "69fdc0fbb6c8abc2226ef7eb5eeb4b68ea9196cc0ea6e2069b285b71d23660b4"
+  end
+
   depends_on "cython" => :build
   depends_on "python-setuptools" => :build
   depends_on "libyaml"
