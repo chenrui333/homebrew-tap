@@ -6,6 +6,15 @@ class Dns53 < Formula
   license "MIT"
   head "https://github.com/purpleclay/dns53.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "df29c2de2fe48af5902cf550282585c828fec5b563c841db745185583be3b258"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f51f0595921d9be229452c695250680aa01d8c9aab45cc626e620192573bd8de"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "f51f0595921d9be229452c695250680aa01d8c9aab45cc626e620192573bd8de"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "dbd4141217e6d277928ef6d24ac97e4fe0bb764df16f657f42ddc246aa8830e3"
+    sha256 cellar: :any,                 x86_64_linux:  "919362913697050c94852dca2e1dcc42113ef08ffafcf0737edf52c186cdb5de"
+  end
+
   depends_on "go" => :build
 
   deny_network_access!
