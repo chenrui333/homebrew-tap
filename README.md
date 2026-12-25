@@ -343,6 +343,7 @@ brew install --cask <tool>
 - `dtop`
 - `dumper`
 - `dupehound`
+- `dusage`
 - `duster`
 - `dustoff`
 - `dvm`
