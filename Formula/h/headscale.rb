@@ -13,11 +13,11 @@ class Headscale < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "667f57127da6930bff375c181b3ecdd6704088f240ea31c403164d065194c89f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "3a05ebc42485aaff2959eeccdd88e275e003dfbbc6b3adb841c73719aa573747"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "71c2fe6797fdab91871cdda2b6c92b405a895736b354002afeeff057bd657163"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "3193ab9a9577c6a534a217fe0d722ac96df296e75b3c8398db20afb2f044b9b1"
-    sha256 cellar: :any,                 x86_64_linux:  "5f8c5ed6041cd3f51dc88cec23abae3b730ef50d01eb4e174c62786bdefc8a14"
+    manifest_sha256 "1bfe08d06100972d303f8577a90aac9a9460d6f5f96e48b94b8d7050a6b57a55"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "99829c82fbc337043fb1e2fa75a9f4253936901bf96bfaa99354eefa5094170d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "da810e54e26f9f5e85a1e26ae7c9d09ba5bb0e6aa0534ba91789d2fec75be2f3"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "677a03b92d61c153bf61773f69f072617590cc12e361de937a056ddf065c7ad1"
+    sha256 cellar: :any,                 x86_64_linux:  "69d955fb4f58254f0c3fe5f30c74946cafc79716fd542284bd119f914f1aafc2"
   end
 
   depends_on "go" => :build
