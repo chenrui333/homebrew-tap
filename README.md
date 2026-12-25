@@ -272,7 +272,6 @@ brew install --cask <tool>
 - `context42`
 - `continue-cli`
 - `cooldeck`
-- `copilot-cli`
 - `countryfetch`
 - `cozypkg`
 - `cpa-usage-keeper`
