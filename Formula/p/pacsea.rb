@@ -11,6 +11,13 @@ class Pacsea < Formula
     strategy :github_latest
   end
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "3e721cf038a77e9c50c72610ea3f19cb992fc86a906fb874eb259142c6b99fa0"
+    sha256 cellar: :any, arm64_linux:  "b98272109497ea59238480818d3c84b9afd7bfd66181a4cb3b8ed70f06d81b21"
+    sha256 cellar: :any, x86_64_linux: "0bf0b6c033ada3a1a16609146be7f9bfdbea16f777e1b866398a2ffaeb2c6b0d"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on :linux
