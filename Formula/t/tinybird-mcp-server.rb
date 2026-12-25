@@ -16,6 +16,8 @@ class TinybirdMcpServer < Formula
     sha256 cellar: :any,                 x86_64_linux:  "123bbf5189fee04b689c11b402b4b5aacc3e0a81e6099c5a4f951a0f3c88f33a"
   end
 
+  deprecate! date: "2026-12-24", because: :repo_removed
+
   depends_on "certifi" => :no_linkage
   depends_on "cryptography" => :no_linkage
   depends_on "pydantic" => :no_linkage
