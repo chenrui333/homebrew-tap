@@ -1,15 +1,16 @@
 class Kudu < Formula
   desc "Manage QEMU virtual machines in the terminal"
   homepage "https://github.com/pythops/kudu"
-  url "https://github.com/pythops/kudu/archive/refs/tags/v0.6.0.tar.gz"
-  sha256 "039147b220dd1ab40d2b07fd4a9a3589e4f667f6b5ec0c739e96544dd07fdc70"
+  url "https://github.com/pythops/kudu/archive/refs/tags/v0.6.1.tar.gz"
+  sha256 "9cbcf90ce1f52bd2ede266855019f74381457d53d2c865f4b4243429f0c0ea10"
   license "GPL-3.0-or-later"
   head "https://github.com/pythops/kudu.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any, arm64_linux:  "0f48fc525f655f8f22add07e4a2a8d72eb47209560d52eb16eeb7b9da40a1244"
-    sha256 cellar: :any, x86_64_linux: "6215af2fe65651e912af661f5ad3f644a2b9658f25e515baae67c80856223716"
+    manifest_sha256 "52f6e62a1548ff656d294fdb4d5fd14100c47559105f819a7f59838609cfe966"
+    sha256 cellar: :any, arm64_linux:  "b968962c186b505f43b26ab8823398bc760a0f816d7a5702b695b0e259f01b94"
+    sha256 cellar: :any, x86_64_linux: "7e59c3e100360aa0c5441e7fc719cbfc4dbc4b5d04b662c08ca5383f511c3b52"
   end
 
   depends_on "rust" => :build
@@ -25,17 +26,6 @@ class Kudu < Formula
   end
 
   def install
-    # Honor the session runtime directory outside systemd-managed login sessions.
-    # Upstream issue: https://github.com/pythops/kudu/issues/24
-    inreplace "src/lib.rs",
-              'PathBuf::from(format!("/run/user/{}/kudu", unsafe { USER_UID }))',
-              <<~RUST.strip
-                env::var_os("XDG_RUNTIME_DIR")
-                    .map(PathBuf::from)
-                    .unwrap_or_else(|| PathBuf::from(format!("/run/user/{}", unsafe { USER_UID })))
-                    .join("kudu")
-              RUST
-
     system "cargo", "install", *std_cargo_args
   end
 
@@ -77,6 +67,6 @@ class Kudu < Formula
 
     assert_match "KVM", output
     assert_path_exists testpath/".local/share/kudu/vms"
-    assert_path_exists testpath/"run/kudu"
+    assert_path_exists testpath/"run"
   end
 end
