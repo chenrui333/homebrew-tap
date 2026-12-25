@@ -111,6 +111,7 @@ brew install --cask <tool>
 - `azure-pipelines-language-server`
 - `backport`
 - `balcony`
+- `ballast-cli`
 - `basalt`
 - `base-mcp-server`
 - `bash-script-tools`
