@@ -6,6 +6,13 @@ class Tufw < Formula
   license "MIT"
   head "https://github.com/peltho/tufw.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "3d13a9909e6c46984374fbaccc32cf0daa50536e330a60fea48d77be01a4ae4d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:  "590307a2163b2cd43356db43f4aa46098e5927660ed98ed9e2ac30606a58da2c"
+    sha256 cellar: :any_skip_relocation, x86_64_linux: "c8813e25b73a015b8fd4ba02fe9de9596c72089ac7d5e2e289870e2ab9372a0b"
+  end
+
   depends_on "go" => :build
   depends_on :linux
 
