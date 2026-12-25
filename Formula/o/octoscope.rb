@@ -1,8 +1,8 @@
 class Octoscope < Formula
   desc "Terminal dashboard for your GitHub account"
   homepage "https://github.com/gfazioli/octoscope"
-  url "https://github.com/gfazioli/octoscope/archive/refs/tags/v0.42.1.tar.gz"
-  sha256 "cd5b644ef5b852fe2aebff1171f9f13369d8038694f275018b053d28a7210bd4"
+  url "https://github.com/gfazioli/octoscope/archive/refs/tags/v0.43.0.tar.gz"
+  sha256 "c12d71339792f1fb58d808cfcde79a1d162c0b48bec47b6cd461214879ba762d"
   license "MIT"
   head "https://github.com/gfazioli/octoscope.git", branch: "main"
 
