@@ -147,6 +147,7 @@ brew install --cask <tool>
 - `brew-cleaner`
 - `brighterscript-formatter`
 - `brotab`
+- `brows`
 - `browserbase-mcp-server`
 - `brunette`
 - `bsky-cli`
