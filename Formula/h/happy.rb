@@ -7,11 +7,11 @@ class Happy < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "1e3258c780461e17698567706a6ba64d191c82acb15cf9cad952a339b0b7f974"
-    sha256               arm64_tahoe:   "6786da74ddddb11794535475ae675673a80c12628a0e4141de3e795e8ca61f3d"
-    sha256               arm64_sequoia: "6786da74ddddb11794535475ae675673a80c12628a0e4141de3e795e8ca61f3d"
-    sha256 cellar: :any, arm64_linux:   "a1373a4688b931f5940762296ba52156528df350656e064902874e288fceaeec"
-    sha256 cellar: :any, x86_64_linux:  "bc5293d8e7253d4e7735afcaae48b033ca5c507b3f1a5486766f04311205d69a"
+    manifest_sha256 "76bf2401ca850586eceef1552e2060c1c5fe95dd6f6d4cc640ae4ff39d758ee8"
+    sha256               arm64_tahoe:   "0d76ccda8b1060552d80369864a38b5fbc90017fd9f2a1f599e91a3362a17cd2"
+    sha256               arm64_sequoia: "03fa4fdc9087c449579f45a25c11da224672737d17fdf8f3bef29ef3bff9af9f"
+    sha256 cellar: :any, arm64_linux:   "2664748084d17ed7dc47710aaa0c0f10bbff4d319947e7184cd384e621b62329"
+    sha256 cellar: :any, x86_64_linux:  "3be64f3b7ecba6afb67b38ebe877b3dfa8ba4f0bccdb0d2880ea1468068760ff"
   end
 
   depends_on "node"
