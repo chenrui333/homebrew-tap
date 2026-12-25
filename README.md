@@ -70,6 +70,7 @@ brew install --cask <tool>
 - `amp-cli`
 - `amux`
 - `anchor`
+- `andcli`
 - `angryoxide`
 - `anvil`
 - `aoc-cli`
