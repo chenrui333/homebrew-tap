@@ -501,6 +501,7 @@ brew install --cask <tool>
 - `hcom`
 - `hdf-cli`
 - `headscale`
+- `heh`
 - `helius-personal-finance-tracker`
 - `hello`
 - `herald`
