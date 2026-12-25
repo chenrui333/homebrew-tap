@@ -206,10 +206,39 @@ jobs:
       BOTTLES_DIR: ${{matrix.workdir || github.workspace}}/bottles
     steps: &build-steps
       - name: Pre-test steps
+        if: runner.os != 'macOS'
         uses: Homebrew/actions/pre-build@1e34f2e2acaa766b7efacb8c26352e6abbb023f9 # 2026.09.13.1
         with:
           bottles-directory: ${{ env.BOTTLES_DIR }}
           cleanup: ${{ matrix.cleanup }}
+
+      # pre-build always clones the full history of homebrew/core and homebrew/cask, which takes longer
+      # than most builds. The next steps do the rest of its work; compare them when updating its version.
+      # test-bot removes homebrew/cask before it tests dependents, and no formula check here reads it.
+      - name: Set up Homebrew
+        id: set-up-homebrew
+        if: runner.os == 'macOS'
+        uses: Homebrew/actions/setup-homebrew@1e34f2e2acaa766b7efacb8c26352e6abbb023f9 # 2026.09.13.1
+        with:
+          core: false
+          cask: false
+        env:
+          HOMEBREW_NO_UPDATE_REPORT_NEW: 1
+
+      - name: Clone homebrew/core without its history
+        if: runner.os == 'macOS'
+        run: .github/scripts/clone-taps.sh homebrew/core
+
+      - name: Clean up the macOS runner
+        if: runner.os == 'macOS' && matrix.cleanup
+        run: brew test-bot --only-cleanup-before
+
+      - name: Set up test-bot and the bottles directory
+        if: runner.os == 'macOS'
+        run: |
+          brew test-bot --only-setup
+          rm -rf "${BOTTLES_DIR:?}"
+          mkdir "$BOTTLES_DIR"
 
       - name: Run brew test-bot
         id: brew-test-bot-formulae

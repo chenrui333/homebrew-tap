@@ -9,7 +9,6 @@ const directory = join(__dirname, "../workflows")
 const NEEDS_MACOS = {
   "autobump-cask.yml": ["autobump"], // brew bump-cask-pr audits and fixes downloaded apps with macOS tools
   "cask-status.yml": ["generate-metadata"], // reports cask versions as macOS resolves them
-  "cask-tests.yml": ["generate-matrix"],
 }
 
 test("only jobs with a recorded reason ask for a fixed macOS runner", () => {
