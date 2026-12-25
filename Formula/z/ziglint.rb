@@ -7,11 +7,11 @@ class Ziglint < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "34773149d55090f8d0930d677ce765524c11360e38483848c18771b72e804588"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "038e2574ed2b8f73f6f984a7838276b57ae93fa8b7d99d1143f5cb9aa54fa03f"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "c3d1dd643c7df33d197ddf58b28ff74dbbd06de16ce05e1c26a14a881c8ddf84"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "04cc048ca82279632ed78c89ac98607b7bef2d1221b8f80003131c1f2c64f7ba"
+    manifest_sha256 "4d00234c3fc08517c3e0690917630350b50c385b148c582a40b7039aadaf0f36"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "a22390b445657f3d434013119d1534565d5b3dad8ee125c1442e338db234e3b9"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "f6185ef2037bf158f60bbaf1e26bfde9a5858013185f74d6bbe0d786eb81da34"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "55224b31e99a0284655f8af28061717f7d501da32e5a93cb7f4c4c6e7381d5e3"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "2757eefe43052854798a9685eb5fe0cc06cd59a4efae0f28eda3f972e7411337"
   end
 
   depends_on "zig" => :build
