@@ -1,9 +1,18 @@
 class Autolith < Formula
   desc "Live, self-modifying Common Lisp coding agent"
   homepage "https://github.com/lambda-symbolics/autolith"
-  url "https://github.com/lambda-symbolics/autolith/archive/refs/tags/v0.77.0.tar.gz"
-  sha256 "bf54e7ae3fa680eb514965a60a52195db21b02b1adc6869f369aa41fe3f0a747"
-  license "ISC"
+  url "https://github.com/lambda-symbolics/autolith/archive/refs/tags/v0.79.1.tar.gz"
+  sha256 "9ef0cd9e24495eebcc2959ed677b2511b1e3904c801f109559e1c0b3851470fe"
+  # Autolith is ISC; the other entries cover bundled components.
+  # COLL-Attribution, the notice-retention licence of most bundled Lisp libraries, has no SPDX identifier:
+  # https://github.com/lambda-symbolics/argo/blob/f46d7804d404274c6fbdc7d6c94f70e95573d4d6/LICENSE.lisp
+  license all_of: [
+    "BSD-2-Clause", "BSD-3-Clause", "CC-BY-4.0", "CC0-1.0", "FSFAP", "ISC", "MIT",
+    "OLDAP-2.8", "Unlicense", "WTFPL", "Xerox", "Zlib",
+    { "GPL-2.0-only" => { with: "GCC-exception-2.0" } },
+    { "LGPL-2.1-only" => { with: "LLGPL" } },
+    :public_domain, :cannot_represent
+  ]
   head "https://github.com/lambda-symbolics/autolith.git", branch: "master"
 
   bottle do
@@ -34,6 +43,12 @@ class Autolith < Formula
   resource "sbcl-source" do
     url "https://downloads.sourceforge.net/project/sbcl/sbcl/2.6.10/sbcl-2.6.10-source.tar.bz2"
     sha256 "c23eac1d0aa9ae0add7eb741f3c91b816f5ce216147f37b99da1578e5261b17c"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/lambda-symbolics/autolith/refs/tags/v#{LATEST_VERSION}/sbcl.version"
+      regex(/^v?(\d+(?:\.\d+)+)$/i)
+      strategy :page_match
+    end
   end
 
   resource "qlot" do
@@ -49,52 +64,49 @@ class Autolith < Formula
 
   resource "fff" do
     url "https://github.com/dmtrKovalenko/fff/archive/9a7b1c8fc1d20236a255bf3ddb24eeb761bd6bd9.tar.gz"
+    version "9a7b1c8fc1d20236a255bf3ddb24eeb761bd6bd9"
     sha256 "9c571f3c6464a573d9aab83944052ca731e8c1f54ef0c5ee9d99bf4d3f565b96"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/lambda-symbolics/autolith/refs/tags/v#{LATEST_VERSION}/native/fff/commit"
+      regex(/^(\h{40})$/i)
+      strategy :page_match
+    end
   end
 
   resource "colorlisp" do
     url "https://github.com/lambda-symbolics/colorlisp/archive/f4420173bd1ac4c2810a9c0dd4ac8ec3c62f224e.tar.gz"
+    version "f4420173bd1ac4c2810a9c0dd4ac8ec3c62f224e"
     sha256 "89756851c22ed74df1cbf0fc1d6ca021b0e55ef5a8a5fb3cf39ede11b5d1804c"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/lambda-symbolics/autolith/refs/tags/v#{LATEST_VERSION}/qlfile"
+      regex(/^git colorlisp \S+ :ref (\h{40})$/i)
+      strategy :page_match
+    end
   end
 
   resource "cl-exec-sandbox" do
     url "https://github.com/lambda-symbolics/cl-exec-sandbox/archive/f66a68297a856a8503c003782be2fbf4d4fb1319.tar.gz"
+    version "f66a68297a856a8503c003782be2fbf4d4fb1319"
     sha256 "1753555dc581718bb62117bfe653e32125e833e29c444372773e1e0344cd6c18"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/lambda-symbolics/autolith/refs/tags/v#{LATEST_VERSION}/qlfile"
+      regex(/^git cl-exec-sandbox \S+ :ref (\h{40})$/i)
+      strategy :page_match
+    end
   end
 
   resource "defingerprinter" do
     url "https://github.com/chakanysystems/defingerprinter/archive/20ff2c26a89ce18fad0dc8bb4fdfd97f3d98327d.tar.gz"
+    version "20ff2c26a89ce18fad0dc8bb4fdfd97f3d98327d"
     sha256 "17f1834325496e787c495c9ac186319459dbbb55b0bf474d1edacfa1b9257454"
-  end
 
-  resource "cl-skills" do
-    url "https://github.com/lambda-symbolics/cl-skills/archive/46bb7b82e2146cf0d033d3055634aff0837372a4.tar.gz"
-    sha256 "d6ff0ea1d42dafda0863ec10b3b605e99852cc7a5cae0a56bfab2830fc0c84fc"
-  end
-
-  resource "image-daemon" do
-    url "https://github.com/lambda-symbolics/image-daemon/archive/aefb6578b1f5a84884c1eedfe4b71781154ed1ce.tar.gz"
-    sha256 "fa4b14d856e7c905a25d1894ea717bf5285e05413ca5c27580ef3f9a1372f4a9"
-
-    # Keep the runtime and message API's package exports idempotent.
-    patch do
-      url "https://github.com/lambda-symbolics/image-daemon/commit/9ff0a250c8779267b38c9818f4fc0f4eac5522bc.patch?full_index=1"
-      sha256 "f8fee9ab7c5b18b6c4cf1e0224b69157c6bd43b01888ef8f75a917bb5e62688d"
-      type :unofficial
-      resolves "https://github.com/lambda-symbolics/image-daemon/pull/3"
-    end
-  end
-
-  resource "sbcl-workers" do
-    url "https://github.com/lambda-symbolics/sbcl-workers/archive/bf346b7700cdf1593ba7157701c36dee5315889e.tar.gz"
-    sha256 "2b28aa8cc2ba8aa173566aa6a45565a4a3a925c258f0092505c4ae6a5147a6a1"
-
-    # Keep the host callback API's package exports idempotent.
-    patch do
-      url "https://github.com/lambda-symbolics/sbcl-workers/commit/89621386f38f34907313ba57f77278d8005b8d37.patch?full_index=1"
-      sha256 "47b55cec85442cc109154c7ba1bda17853c278e2c5c52b01aa2a0c27e2a66a69"
-      type :unofficial
-      resolves "https://github.com/lambda-symbolics/sbcl-workers/pull/3"
+    livecheck do
+      url "https://raw.githubusercontent.com/lambda-symbolics/autolith/refs/tags/v#{LATEST_VERSION}/qlfile"
+      regex(/^git defingerprinter \S+ :ref (\h{40})$/i)
+      strategy :page_match
     end
   end
 
@@ -125,7 +137,7 @@ class Autolith < Formula
     # Resources mirror upstream's lockfiles; fail a bump that leaves one behind instead of mixing sources.
     if build.stable?
       lock = (buildpath/"qlfile.lock").read
-      pins = %w[cl-exec-sandbox cl-skills colorlisp defingerprinter image-daemon sbcl-workers].to_h do |name|
+      pins = %w[cl-exec-sandbox colorlisp defingerprinter].to_h do |name|
         [name, lock[/^\("#{Regexp.escape(name)}" \.\n.*\n.*:ref "(\h{40})"/, 1]]
       end
       pins["fff"] = (buildpath/"native/fff/commit").read.strip
@@ -178,6 +190,18 @@ class Autolith < Formula
     resource("fff").stage do
       system "cargo", "build", "--release", "--locked", "--manifest-path", "crates/fff-c/Cargo.toml", "--lib"
       libexec.install "target/release/#{shared_library("libfff_c")}"
+      # The library statically links these crates' C sources, whose licences require shipping their notices.
+      lock = Pathname("Cargo.lock").read
+      {
+        "libgit2-sys"     => %w[libgit2/COPYING],
+        "lmdb-master-sys" => %w[lmdb/libraries/liblmdb/LICENSE lmdb/libraries/liblmdb/COPYRIGHT],
+      }.each do |crate, files|
+        crate_version = lock[/^name = "#{crate}"\nversion = "([^"]+)"/, 1]
+        source = Pathname(ENV.fetch("CARGO_HOME")).glob("registry/src/*/#{crate}-#{crate_version}").first
+        odie "#{crate} #{crate_version} source not found" if source.nil?
+        (pkgshare/"licenses"/crate).mkpath
+        files.each { |file| cp source/file, pkgshare/"licenses"/crate }
+      end
     end
     ENV["AUTOLITH_FFF_LIBRARY"] = libexec/shared_library("libfff_c")
 
@@ -210,6 +234,11 @@ class Autolith < Formula
     # Keep the application's lock and Qlot's own TLS bootstrap on the same upstream binding.
     inreplace [pkgshare/"qlfile", pkgshare/"qlfile.lock"],
               "d7a92f9ed0cbae10f07b1b9a9c3c5cc179798748", "2f59226c91aa5667688d52dd60944a612ee688a1"
+    # TODO: Remove once upstream locks this commit or a later one. The locked commit grants no licence;
+    # this next one only adds COLL-Attribution, without code changes:
+    # https://github.com/lambda-symbolics/autolith-asdf/commit/ad76c051cdae60f7286ed3f49a86b7c30713bfe1
+    inreplace [pkgshare/"qlfile", pkgshare/"qlfile.lock"],
+              "6e8d6bd90f65b1cd441018294858e1ad3134438d", "ad76c051cdae60f7286ed3f49a86b7c30713bfe1"
     system "sh", libexec/"qlot/scripts/setup.sh"
     qlot_setup = libexec/"qlot-homebrew-setup.lisp"
     qlot_setup.write <<~LISP
@@ -224,26 +253,20 @@ class Autolith < Formula
         system libexec/"qlot/bin/qlot", "install", "--jobs", "1"
       end
     end
+    # Fail rather than bottle this library without its licence.
+    if pkgshare.glob(".qlot/dists/autolith-asdf/software/*/LICENSE.lisp").empty?
+      odie "autolith-asdf was installed without its licence"
+    end
     installed_bindings = pkgshare.glob(".qlot/dists/cl+ssl/software/*").fetch(0)
     cp config, installed_bindings/"src/config.lisp"
-    %w[cl-skills image-daemon sbcl-workers].each do |name|
-      destination = pkgshare.glob(".qlot/dists/#{name}/software/*").fetch(0)
-      resource(name).stage { cp_r Pathname.pwd.children, destination }
-    end
-    # Declare this release's optional executable API in DEFPACKAGE so package reloads remain idempotent.
-    # Upstream: https://github.com/lambda-symbolics/cl-skills/pull/3
-    skills = pkgshare.glob(".qlot/dists/cl-skills/software/*").fetch(0)
-    executable = skills/"src/executable.lisp"
-    export_form, symbols = executable.read.match(/^\(export '\(([^()]+)\)\)\n/).to_a
-    declarations = symbols.split.map { |symbol| "   #:#{symbol}\n" }.join
-    inreplace executable, export_form, ""
-    inreplace skills/"src/package.lisp", "  (:export\n", "  (:export\n#{declarations}"
     ENV["ASDF_OUTPUT_TRANSLATIONS"] =
       "(:output-translations (t \"#{pkgshare}/fasls/\") :ignore-inherited-configuration)"
     system runtime/"bin/sbcl", "--noinform", "--no-userinit", "--no-sysinit", "--non-interactive",
            "--load", pkgshare/".qlot/setup.lisp", "--eval", "(require :asdf)",
            "--eval", "(asdf:load-asd #P\"#{pkgshare}/autolith.asd\")",
-           "--eval", "(mapc #'asdf:load-system '(:autolith :autolith/structural :autolith/debug))",
+           "--load", pkgshare/"script/roots.lisp",
+           "--eval", "(asdf:load-system :autolith)",
+           "--eval", "(autolith-script-preload-repository-lodes #P\"#{pkgshare}/\")",
            "--eval", "(handler-bind ((warning #'error)) " \
                      "(dolist (entry '((\"cl-skills\" \"src/package.lisp\") " \
                      "(\"image-daemon\" \"src/package.lisp\") (\"sbcl-workers\" \"source/package.lisp\"))) " \
