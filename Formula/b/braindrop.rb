@@ -8,6 +8,12 @@ class Braindrop < Formula
   license "GPL-3.0-or-later"
   head "https://github.com/davep/braindrop.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "bdcd6bea1d88cc1600356fc9b9720640570238c3cb9a983da03b9a2efb907b2a"
+    sha256 cellar: :any_skip_relocation, all: "2b4606dbb2cd90c210712902d05704346ec2ff91a99f791b1524ceed55883642"
+  end
+
   depends_on "python-setuptools" => :build
   depends_on "certifi" => :no_linkage
   depends_on "python@3.15"
