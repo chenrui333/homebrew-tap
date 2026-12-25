@@ -24,7 +24,10 @@ concurrency:
 
 jobs:
   autobump:
-    runs-on: macos-latest
+    # brew bump evaluates, downloads and audits recipes without building them, also for macOS-only
+    # formulae, and Homebrew/core bumps on Linux too. Do not set HOMEBREW_SIMULATE_MACOS_ON_LINUX:
+    # updating Python resources installs a Python bottle for the host.
+    runs-on: ubuntu-latest
     steps:
       - name: Check out workflow helpers
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
