@@ -70,6 +70,7 @@ brew install --cask <tool>
 - `amp-cli`
 - `amux`
 - `anchor`
+- `angryoxide`
 - `anvil`
 - `aoc-cli`
 - `apify-actors-mcp-server`
@@ -124,6 +125,7 @@ brew install --cask <tool>
 - `blade-formatter`
 - `blindfold`
 - `blue`
+- `bluetui`
 - `blueutil-tui`
 - `blush`
 - `bombadil`
@@ -196,6 +198,7 @@ brew install --cask <tool>
 - `chock`
 - `chproxy`
 - `chroncal`
+- `chronytop`
 - `ck`
 - `clai`
 - `claude-agent-acp`
@@ -317,6 +320,7 @@ brew install --cask <tool>
 - `distill`
 - `dloom`
 - `dnsforwarder`
+- `dogwood`
 - `doit`
 - `dominds`
 - `dory-cli`
@@ -798,6 +802,7 @@ brew install --cask <tool>
 - `oysttyer`
 - `oyui`
 - `packemon`
+- `pacsea`
 - `pal-mcp-server`
 - `pam`
 - `panix`
@@ -831,6 +836,7 @@ brew install --cask <tool>
 - `pixeli`
 - `pixelle`
 - `pj`
+- `pkgtop`
 - `pktz`
 - `plandex`
 - `plannotator-tui`
@@ -1039,6 +1045,7 @@ brew install --cask <tool>
 - `swamp`
 - `swaptop`
 - `swpui`
+- `systemd-manager-tui`
 - `systeroid`
 - `t3code`
 - `tabminal`
@@ -1119,6 +1126,7 @@ brew install --cask <tool>
 - `tortuise`
 - `tparse`
 - `tpm`
+- `tracexec`
 - `travelgrunt`
 - `trdl`
 - `tredis`
@@ -1128,6 +1136,7 @@ brew install --cask <tool>
 - `trieve-cli`
 - `tsuki`
 - `ttt-editor`
+- `tufw`
 - `tui-banner`
 - `tui-test`
 - `tunnelto`
@@ -1137,6 +1146,7 @@ brew install --cask <tool>
 - `twiggy`
 - `twilio-mcp-server`
 - `typeui-sh`
+- `tzupdate`
 - `ugdb`
 - `ugm`
 - `unarj`
@@ -1236,6 +1246,7 @@ brew install --cask <tool>
 - `accomplish`
 - `agent-sessions`
 - `atlassian-cli`
+- `benben`
 - `cc-hdrm`
 - `claude-control`
 - `cleanboard`
