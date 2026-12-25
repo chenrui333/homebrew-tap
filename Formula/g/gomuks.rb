@@ -1,0 +1,89 @@
+class Gomuks < Formula
+  desc "Matrix client with web and terminal frontends"
+  homepage "https://github.com/gomuks/gomuks"
+  url "https://github.com/gomuks/gomuks/archive/refs/tags/v0.2612.0.tar.gz"
+  sha256 "f2c9f8eea68e7a0024f82a816ee21c482c6192372e0981eac7578f79d49b4988"
+  license "AGPL-3.0-or-later"
+  head "https://github.com/gomuks/gomuks.git", branch: "main"
+
+  depends_on "go" => :build
+  depends_on "node" => :build
+
+  # The test requests the embedded web frontend from a loopback server.
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+    cd "web" do
+      system "npm", "ci", "--include=dev", "--ignore-scripts"
+    end
+  end
+
+  def install
+    # Upstream only accepts a release tag here, so leave it empty for HEAD builds.
+    tag = "v#{version}" if build.stable?
+    commit = build.head? ? Utils.git_head : tap.user
+    ldflags = %W[
+      -X go.mau.fi/gomuks/version.Tag=#{tag}
+      -X go.mau.fi/gomuks/version.Commit=#{commit}
+      -X go.mau.fi/gomuks/version.BuildTime=#{time.iso8601}
+    ]
+
+    with_env(GOOS: "js", GOARCH: "wasm", CGO_ENABLED: "0") do
+      wasm = buildpath/"web/src/api/wasm/_gomuks.wasm"
+      system "go", "build", *std_go_args(output: wasm, ldflags:, tags: "sqlite_fts5"), "./cmd/wasmuks"
+    end
+
+    cd "web" do
+      system "./export-go-data.sh"
+      system "npm", "run", "build"
+    end
+
+    # The SQLite, WebP and HEIF bindings require cgo, which Homebrew disables on Linux ARM.
+    if OS.linux? && Hardware::CPU.arm?
+      ENV["CGO_ENABLED"] = "1"
+      # Workaround to avoid patchelf corruption when cgo is required
+      ENV["GO_EXTLINK_ENABLED"] = "1"
+      ENV.append "GOFLAGS", "-buildmode=pie"
+    end
+
+    system "go", "build", *std_go_args(ldflags:, tags: "sqlite_fts5"), "./cmd/gomuks"
+    system "go", "build", *std_go_args(output: bin/"gomuks-terminal", ldflags:), "./cmd/gomuks-terminal"
+  end
+
+  def caveats
+    <<~EOS
+      Run `gomuks` once to choose a username and password before starting the service.
+      The web frontend is then available at http://localhost:29325, and
+      `gomuks-terminal` can log in to the same backend.
+    EOS
+  end
+
+  service do
+    run opt_bin/"gomuks"
+    log_path var/"log/gomuks.log"
+    error_log_path var/"log/gomuks.log"
+  end
+
+  test do
+    assert_match version.to_s, shell_output("#{bin}/gomuks --version-json")
+    assert_path_exists bin/"gomuks-terminal"
+
+    port = free_port
+    (testpath/"config/config.yaml").write <<~YAML
+      web:
+        listen_address: 127.0.0.1:#{port}
+        username: brew
+        password_hash: unused
+    YAML
+
+    url = "http://127.0.0.1:#{port}"
+    with_test_process("env", "GOMUKS_ROOT=#{testpath}", bin/"gomuks",
+                      out: (testpath/"gomuks.log").to_s, err: [:child, :out]) do
+      index = shell_output("curl -fsS --retry 10 --retry-connrefused --retry-delay 1 #{url}/")
+      assert_match "gomuks web", index
+      assert_match "gomuks-version-description", index
+      assert_match "FI.MAU.GOMUKS.MISSING_COOKIE", shell_output("curl -sS #{url}/_gomuks/codeblock/monokai.css")
+    end
+  end
+end
