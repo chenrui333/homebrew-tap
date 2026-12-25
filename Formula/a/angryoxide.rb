@@ -7,6 +7,13 @@ class Angryoxide < Formula
   license "GPL-3.0-only"
   head "https://github.com/Ragnt/AngryOxide.git", branch: "master"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "b65037a6f2cf04ca098c59db853fdd734d28c9580f86f33b0a3dba24111e32f3"
+    sha256 cellar: :any, arm64_linux:  "41c46449720278df5dceb9884c2adb6dfdba2edab1b6ad9f8906516a792b22f2"
+    sha256 cellar: :any, x86_64_linux: "c4cfb641a2ccd4d57de1034f2e4ec7d838a6967c7ebc77b750fe125408593c72"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on :linux
