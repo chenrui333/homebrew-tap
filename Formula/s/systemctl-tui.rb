@@ -6,6 +6,13 @@ class SystemctlTui < Formula
   license "MIT"
   head "https://github.com/rgwood/systemctl-tui.git", branch: "master"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "3b1b3ae6e06558c565e76171c7ee4c2e8a7ae774876d1373f8f8584b4f68330b"
+    sha256 cellar: :any, arm64_linux:  "66c0e9f510b8736f329b759cc4870d76746b43d54c3c501d6cdbb9f2ff7a7e60"
+    sha256 cellar: :any, x86_64_linux: "618d74f7db810550b1f81174cc6ec87ecb08211205b1ca748f9dafd54a679474"
+  end
+
   depends_on "rust" => :build
   depends_on :linux
 
