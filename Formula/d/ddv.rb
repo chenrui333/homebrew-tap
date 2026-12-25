@@ -6,6 +6,15 @@ class Ddv < Formula
   license "MIT"
   head "https://github.com/lusingander/ddv.git", branch: "master"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "7f727274816a58f14011da3ea1dfd462256f4eab6d091b76ec1ceeaa67855cb2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b04a631a25b92d7b30a0eb331eb040c2c4e51a877009849699334ac76a328ba2"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "982716077f2233d142f513381c981eddb4615a6bee2d03e67e0b5e54c4aac0fd"
+    sha256 cellar: :any,                 arm64_linux:   "f172ac9773573c681e06a827a139a02c41f33f44bf2db4b0b9dcc44cc7902f94"
+    sha256 cellar: :any,                 x86_64_linux:  "d788ca3a6eefa9243592ee50fd93c25df54fedd0244d75077ae478e6d4e55ce5"
+  end
+
   depends_on "rust" => :build
 
   deny_network_access!
