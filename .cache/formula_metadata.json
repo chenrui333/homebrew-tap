@@ -1,4 +1,10 @@
 {
+  "codeberg:cage/tinmop": {
+    "forks": 4,
+    "last_commit": "2026-12-21",
+    "last_release": null,
+    "stars": 28
+  },
   "codeberg:ckruse/Gitte": {
     "forks": 14,
     "last_commit": "2026-06-14",
@@ -515,6 +521,12 @@
     "last_release": "2025-08-01",
     "stars": 962
   },
+  "github:Firstp1ck/Pacsea": {
+    "forks": 13,
+    "last_commit": "2026-12-25",
+    "last_release": "2026-12-05",
+    "stars": 309
+  },
   "github:Fission-AI/OpenSpec": {
     "forks": 1600,
     "last_commit": "2026-02-16",
@@ -803,6 +815,12 @@
     "last_release": null,
     "stars": 51
   },
+  "github:Lissy93/AdGuardian-Term": {
+    "forks": 91,
+    "last_commit": "2026-11-13",
+    "last_release": "2026-10-06",
+    "stars": 1705
+  },
   "github:MacroPower/kat": {
     "forks": 1,
     "last_commit": "2026-02-16",
@@ -911,6 +929,12 @@
     "last_release": "2026-02-26",
     "stars": 9
   },
+  "github:NustyFrozen/SEE": {
+    "forks": 1,
+    "last_commit": "2026-04-30",
+    "last_release": "2026-04-30",
+    "stars": 95
+  },
   "github:ODwyerSoftware/brunette": {
     "forks": null,
     "last_commit": null,
@@ -971,6 +995,12 @@
     "last_release": "2025-11-09",
     "stars": 663
   },
+  "github:PabloLec/neoss": {
+    "forks": 5,
+    "last_commit": "2026-12-21",
+    "last_release": "2024-11-16",
+    "stars": 236
+  },
   "github:ParadigmMC/mcman": {
     "forks": 23,
     "last_commit": "2025-12-28",
@@ -1006,6 +1036,12 @@
     "last_commit": "2026-06-14",
     "last_release": "2026-06-12",
     "stars": 24
+  },
+  "github:Ragnt/AngryOxide": {
+    "forks": 138,
+    "last_commit": "2026-12-25",
+    "last_release": "2025-12-20",
+    "stars": 2046
   },
   "github:ReVanced/revanced-cli": {
     "forks": 214,
@@ -1313,6 +1349,12 @@
     "last_release": "2026-03-03",
     "stars": 69
   },
+  "github:XuehaiPan/nvitop": {
+    "forks": 259,
+    "last_commit": "2026-12-21",
+    "last_release": "2026-10-26",
+    "stars": 7289
+  },
   "github:Yeachan-Heo/oh-my-claudecode": {
     "forks": 2796,
     "last_commit": "2026-04-20",
@@ -1558,6 +1600,12 @@
     "last_commit": "2026-09-04",
     "last_release": "2026-09-01",
     "stars": 12
+  },
+  "github:al13n321/nnd": {
+    "forks": 40,
+    "last_commit": "2026-12-24",
+    "last_release": "2026-07-09",
+    "stars": 1744
   },
   "github:alDuncanson/Handler": {
     "forks": 6,
@@ -2285,6 +2333,12 @@
     "last_release": "2025-11-07",
     "stars": 1611
   },
+  "github:cdown/tzupdate": {
+    "forks": 23,
+    "last_commit": "2025-09-01",
+    "last_release": null,
+    "stars": 244
+  },
   "github:cello-proj/cello": {
     "forks": 37,
     "last_commit": "2025-10-31",
@@ -2482,6 +2536,12 @@
     "last_commit": "2026-01-22",
     "last_release": "2026-01-13",
     "stars": 3415
+  },
+  "github:coastalwhite/lemurs": {
+    "forks": 60,
+    "last_commit": "2026-10-16",
+    "last_release": "2025-02-22",
+    "stars": 1372
   },
   "github:cockroachdb/crlfmt": {
     "forks": 14,
@@ -2687,6 +2747,12 @@
     "last_release": "2024-12-11",
     "stars": 34
   },
+  "github:davep/braindrop": {
+    "forks": 6,
+    "last_commit": "2026-12-03",
+    "last_release": "2026-12-03",
+    "stars": 176
+  },
   "github:davep/rogallo": {
     "forks": 0,
     "last_commit": "2026-09-07",
@@ -2854,6 +2920,12 @@
     "last_commit": "2025-03-19",
     "last_release": "2025-03-02",
     "stars": 78
+  },
+  "github:dogwood-policy/dogwood": {
+    "forks": 36,
+    "last_commit": "2026-12-08",
+    "last_release": "2026-12-03",
+    "stars": 591
   },
   "github:dollspace-gay/chainlink": {
     "forks": 26,
@@ -3106,6 +3178,18 @@
     "last_commit": "2026-05-18",
     "last_release": "2026-05-17",
     "stars": 289
+  },
+  "github:erikjuhani/basalt": {
+    "forks": 43,
+    "last_commit": "2026-12-25",
+    "last_release": "2026-11-24",
+    "stars": 1436
+  },
+  "github:erkamyaman/sleepytoken": {
+    "forks": 252,
+    "last_commit": "2026-12-24",
+    "last_release": "2026-12-14",
+    "stars": 2729
   },
   "github:esengine/DeepSeek-Reasonix": {
     "forks": 2507,
@@ -3377,6 +3461,12 @@
     "last_release": null,
     "stars": 1271
   },
+  "github:geerlingguy/chronytop": {
+    "forks": 10,
+    "last_commit": "2026-12-04",
+    "last_release": "2026-12-04",
+    "stars": 183
+  },
   "github:gembaadvantage/uplift": {
     "forks": 9,
     "last_commit": "2025-10-09",
@@ -3508,6 +3598,12 @@
     "last_commit": "2025-05-09",
     "last_release": "2023-12-02",
     "stars": 477
+  },
+  "github:godzie44/BugStalker": {
+    "forks": 35,
+    "last_commit": "2026-11-27",
+    "last_release": "2026-11-27",
+    "stars": 1437
   },
   "github:google/addlicense": {
     "forks": 189,
@@ -3785,6 +3881,12 @@
     "last_release": "2025-04-21",
     "stars": 80
   },
+  "github:ifd3f/caligula": {
+    "forks": 45,
+    "last_commit": "2026-12-17",
+    "last_release": "2026-05-21",
+    "stars": 2507
+  },
   "github:iflow-ai/iflow-cli": {
     "forks": 420,
     "last_commit": "2026-03-20",
@@ -4043,6 +4145,12 @@
     "last_release": "2025-12-03",
     "stars": 6648
   },
+  "github:jnsahaj/lumen": {
+    "forks": 169,
+    "last_commit": "2026-09-17",
+    "last_release": "2026-07-16",
+    "stars": 2946
+  },
   "github:jo-duchan/tapflow": {
     "forks": 5,
     "last_commit": "2026-06-14",
@@ -4204,6 +4312,12 @@
     "last_commit": "2026-03-21",
     "last_release": "2026-03-17",
     "stars": 1324
+  },
+  "github:kainctl/isd": {
+    "forks": 25,
+    "last_commit": "2026-10-31",
+    "last_release": "2026-10-31",
+    "stars": 2167
   },
   "github:kaluma-project/kaluma-cli": {
     "forks": 10,
@@ -4414,6 +4528,12 @@
     "last_commit": "2026-02-23",
     "last_release": "2026-02-23",
     "stars": 212
+  },
+  "github:kxxt/tracexec": {
+    "forks": 7,
+    "last_commit": "2026-12-21",
+    "last_release": "2026-09-06",
+    "stars": 450
   },
   "github:kyotalab/vento": {
     "forks": 0,
@@ -4763,6 +4883,12 @@
     "last_release": null,
     "stars": 1815
   },
+  "github:matheus-git/systemd-manager-tui": {
+    "forks": 25,
+    "last_commit": "2026-10-18",
+    "last_release": "2026-10-10",
+    "stars": 1610
+  },
   "github:matheuswhite/scope-rs": {
     "forks": 4,
     "last_commit": "2026-08-17",
@@ -5038,6 +5164,12 @@
     "last_commit": "2026-02-16",
     "last_release": "2026-02-10",
     "stars": 917
+  },
+  "github:moson-mo/pacseek": {
+    "forks": 19,
+    "last_commit": "2026-09-07",
+    "last_release": "2026-09-07",
+    "stars": 677
   },
   "github:mozilla-ai/mcpd": {
     "forks": 17,
@@ -5507,6 +5639,12 @@
     "last_release": "2024-12-15",
     "stars": 2944
   },
+  "github:orhun/pkgtop": {
+    "forks": 12,
+    "last_commit": "2025-04-20",
+    "last_release": "2023-10-13",
+    "stars": 353
+  },
   "github:orhun/systeroid": {
     "forks": 27,
     "last_commit": "2026-01-01",
@@ -5614,6 +5752,12 @@
     "last_commit": "2026-06-08",
     "last_release": "2026-06-08",
     "stars": 212
+  },
+  "github:peltho/tufw": {
+    "forks": 26,
+    "last_commit": "2026-11-25",
+    "last_release": "2026-11-16",
+    "stars": 887
   },
   "github:peteonrails/voxtype": {
     "forks": 208,
@@ -5759,6 +5903,18 @@
     "last_release": "2025-02-18",
     "stars": 15
   },
+  "github:pythops/bluetui": {
+    "forks": 87,
+    "last_commit": "2026-11-23",
+    "last_release": "2026-11-22",
+    "stars": 3102
+  },
+  "github:pythops/impala": {
+    "forks": 63,
+    "last_commit": "2026-12-06",
+    "last_release": "2026-08-27",
+    "stars": 2911
+  },
   "github:pythops/kudu": {
     "forks": 5,
     "last_commit": "2026-09-03",
@@ -5770,6 +5926,18 @@
     "last_commit": "2025-05-16",
     "last_release": "2025-05-16",
     "stars": 116
+  },
+  "github:pythops/oryx": {
+    "forks": 76,
+    "last_commit": "2026-10-18",
+    "last_release": "2026-02-04",
+    "stars": 2630
+  },
+  "github:pythops/tegratop": {
+    "forks": 8,
+    "last_commit": "2026-11-27",
+    "last_release": "2025-12-14",
+    "stars": 87
   },
   "github:qhkm/zeptoclaw": {
     "forks": 32,
@@ -5920,6 +6088,12 @@
     "last_commit": "2026-02-20",
     "last_release": "2026-02-18",
     "stars": 14
+  },
+  "github:rgwood/systemctl-tui": {
+    "forks": 61,
+    "last_commit": "2026-12-16",
+    "last_release": "2026-12-16",
+    "stars": 2141
   },
   "github:rhysd/fixjson": {
     "forks": 6,
@@ -6443,6 +6617,12 @@
     "last_release": "2026-04-27",
     "stars": 21905
   },
+  "github:smanookian/calinator": {
+    "forks": 10,
+    "last_commit": "2026-12-25",
+    "last_release": "2026-12-25",
+    "stars": 187
+  },
   "github:snipt/snipt": {
     "forks": 3,
     "last_commit": "2026-04-02",
@@ -6701,6 +6881,12 @@
     "last_release": "2024-12-10",
     "stars": 500
   },
+  "github:synoet/ballast": {
+    "forks": 2,
+    "last_commit": "2025-07-03",
+    "last_release": null,
+    "stars": 48
+  },
   "github:szhekpisov/diffyml": {
     "forks": 2,
     "last_commit": "2026-06-08",
@@ -6916,6 +7102,12 @@
     "last_commit": "2025-09-01",
     "last_release": null,
     "stars": 76
+  },
+  "github:tjblackheart/andcli": {
+    "forks": 3,
+    "last_commit": "2026-11-15",
+    "last_release": "2026-09-11",
+    "stars": 165
   },
   "github:tkmru/mln": {
     "forks": 0,
@@ -7277,6 +7469,12 @@
     "last_release": null,
     "stars": 416
   },
+  "github:wentbackward/nv-monitor": {
+    "forks": 48,
+    "last_commit": "2026-11-07",
+    "last_release": "2026-11-07",
+    "stars": 331
+  },
   "github:werf/kubedog": {
     "forks": 50,
     "last_commit": "2026-04-29",
@@ -7378,6 +7576,12 @@
     "last_commit": "2026-11-30",
     "last_release": "2026-11-23",
     "stars": 22974
+  },
+  "github:xibe-ai/xibe": {
+    "forks": 37,
+    "last_commit": "2026-12-25",
+    "last_release": "2026-12-24",
+    "stars": 582
   },
   "github:xplshn/dbin": {
     "forks": 7,
