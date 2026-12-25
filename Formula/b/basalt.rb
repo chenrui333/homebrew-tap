@@ -11,6 +11,15 @@ class Basalt < Formula
     regex(%r{^basalt/v?(\d+(?:\.\d+)+)$}i)
   end
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "e9b494f04894821453e48de9eb67ee4f65d4de164d5d3b13a42f408a7d9688ee"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "5ab1dc50ba5650a37e05cf5a6e4f4a1777378ad296ff2f9f74714b333d30ae26"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "0ca825e0d17fcc44c3377d07ef8eed4304cad482e700bc06b800ce3d71b60703"
+    sha256 cellar: :any,                 arm64_linux:   "11fcfc31471c51aef3654ca1e8168f80cf915a3eec7f2f6da1b6bff28d945383"
+    sha256 cellar: :any,                 x86_64_linux:  "41675d97567c869fb5498c91454c2e8180415fb070aeeeea9319feef775529b8"
+  end
+
   depends_on "rust" => :build
 
   deny_network_access!
