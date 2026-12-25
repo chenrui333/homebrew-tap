@@ -8,11 +8,11 @@ class Calinator < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "7f3241d9415529fd281a8c9862d23879d6022277adae44ca1de66219379d7a43"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "82dce661ad3c2cafadfb5f7bca80ec7e6b651933213ee8f03224b381f26d9942"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "9abfebf3b3fbd5d7f616a0ada4dfee470066a017dac19cb210d3395683c69e58"
-    sha256 cellar: :any,                 arm64_linux:   "de34b09ae7d1b9711af8d9c2fde3d9af1a217699b2b333e2b33165130054d215"
-    sha256 cellar: :any,                 x86_64_linux:  "3fa7d247763509ba8a013d0ed302bdd94d397f9becefb47444adb408e154218d"
+    manifest_sha256 "a178763c15c5cc2fcd1825754a9a7c751aeb1376789985567784de685646b641"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "5c95ba48ca5bbaf40ae3d7d5d638f72a3e9657f5ce9bd8e4e9cb9ce83dc56374"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "c17d0665c07a4dff04eecb7fcd0c13e09beeec5948d8c74c1ee193c7518d2c94"
+    sha256 cellar: :any,                 arm64_linux:   "b3fbbc2c7df3ba9ba0ca74608ea9f196cf52bc859043b7afc8a8ab1ae19434b8"
+    sha256 cellar: :any,                 x86_64_linux:  "002c3758e2c59f818abb21ff754a30745ce1b21f45a396378c7f04d0716a48b5"
   end
 
   depends_on "rust" => :build
