@@ -8,10 +8,12 @@ const ACTIVE_RUN_MS = 48 * 60 * 60 * 1000
 // A formula builds on two macOS versions.
 const MACOS_BUILDS = 2
 
+// Homebrew runs cask jobs on GitHub's Xcode images, which are macOS machines too.
+const isMacosJob = job => job.labels.some(label => /^(macos|xcode)-/.test(label))
 const recent = (run, now) => now - Date.parse(run.run_started_at) < ACTIVE_RUN_MS
 
 function waitingMacosJobs(jobs) {
-  const macos = jobs.filter(job => job.labels.some(label => label.startsWith("macos")))
+  const macos = jobs.filter(isMacosJob)
   if (macos.length) return macos.filter(job => job.status === "queued").length
   // The matrix is not expanded yet. Some of these runs never ask for macOS, so this can be too high.
   return jobs.some(job => job.status !== "completed") ? MACOS_BUILDS : 0
@@ -31,4 +33,4 @@ function main(repository, now = Date.now()) {
 
 if (require.main === module) console.log(main(process.env.GITHUB_REPOSITORY))
 
-module.exports = { ACTIVE_RUN_MS, recent, waitingMacosJobs }
+module.exports = { ACTIVE_RUN_MS, isMacosJob, recent, waitingMacosJobs }

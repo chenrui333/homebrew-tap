@@ -1,3 +1,4 @@
+const { isMacosJob } = require("./macos-demand")
 const { DEPENDENT_JOBS, MAX_RERUN_ATTEMPT, rerunStarvedRun } = require("./rerun-starved-jobs")
 
 const PUBLISHED_LABEL = "CI-published-bottle-commits"
@@ -124,7 +125,7 @@ async function queuedMacosJobs(github, repo, now) {
         const jobs = await github.paginate(github.rest.actions.listJobsForWorkflowRun, {
           ...repo, run_id: run.id, per_page: 100,
         })
-        queued += jobs.filter(job => job.status === "queued" && job.labels.some(label => label.startsWith("macos"))).length
+        queued += jobs.filter(job => job.status === "queued" && isMacosJob(job)).length
         if (queued >= MACOS_BACKLOG) return queued
       }
     }

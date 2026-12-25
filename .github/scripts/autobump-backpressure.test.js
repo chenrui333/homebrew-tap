@@ -52,31 +52,32 @@ console.log(value)`)
 const names = count => Array.from({ length: count }, (_, index) => `f${index + 1}`)
 
 test("an idle queue lets a run open pull requests until its own builds fill the queue", t => {
-  const { bumped, readings, summary } = autobump(t, { formulae: names(20), demand: [0, 20] })
-  assert.deepEqual(bumped, names(10))
+  const { bumped, readings, summary } = autobump(t, { formulae: names(20), demand: [0, 16] })
+  assert.deepEqual(bumped, names(8))
   assert.equal(readings.length, 2)
-  assert.match(summary, /deferred to a later run[^\n]*: 10$/m)
+  assert.match(summary, /deferred to a later run[^\n]*: 12$/m)
 })
 
 test("a run continues when the queue drained while it worked", t => {
-  const { bumped } = autobump(t, { formulae: names(9), demand: [14, 16, 0] })
-  assert.deepEqual(bumped, names(9))
+  const { bumped } = autobump(t, { formulae: names(12), demand: [5, 5, 0] })
+  assert.deepEqual(bumped, names(12))
 })
 
-test("a backed-up queue still lets every run open a few pull requests", t => {
-  assert.deepEqual(autobump(t, { formulae: names(20), demand: [40, 40] }).bumped, names(3))
+test("a backed-up queue still lets every run open a pull request", t => {
+  assert.deepEqual(autobump(t, { formulae: names(20), demand: [40, 40] }).bumped, names(1))
+  assert.deepEqual(autobump(t, { formulae: names(20), demand: [6, 6] }).bumped, names(1))
 })
 
 test("up-to-date and already open formulae use neither the limit nor more API reads", t => {
   const openPrs = [{ number: 7, title: "f1 2.0", headRefName: "bump-f1-2.0" }]
-  const { bumped, readings } = autobump(t, { formulae: names(30), outdated: ["f29"], openPrs, demand: [40] })
+  const { bumped, readings } = autobump(t, { formulae: names(30), outdated: ["f30"], openPrs, demand: [40] })
   assert.deepEqual(bumped, names(30).slice(1))
   assert.deepEqual(readings, ["workflow-token"])
 })
 
 test("an unreadable queue allows only the minimum instead of stopping or flooding", t => {
   const { bumped, output } = autobump(t, { formulae: names(20), demand: ["", ""] })
-  assert.deepEqual(bumped, names(3))
+  assert.deepEqual(bumped, names(1))
   assert.match(output, /::warning::Could not read the macOS queue/)
 })
 
@@ -100,6 +101,7 @@ test("every formula leads a run soon, so none is deferred forever", t => {
 test("macOS demand counts waiting jobs and those a run has yet to request", () => {
   const job = (status, label) => ({ status, labels: [label] })
   assert.equal(waitingMacosJobs([job("queued", "macos-26"), job("in_progress", "macos-15"), job("queued", "ubuntu-latest")]), 1)
+  assert.equal(waitingMacosJobs([job("completed", "macos-latest"), job("queued", "xcode-27"), job("queued", "xcode-27")]), 2)
   assert.equal(waitingMacosJobs([job("completed", "macos-26"), job("in_progress", "ubuntu-latest")]), 0)
   assert.equal(waitingMacosJobs([job("completed", "ubuntu-24.04"), job("in_progress", "ubuntu-24.04-arm")]), 2)
   assert.equal(waitingMacosJobs([job("completed", "ubuntu-24.04")]), 0)
