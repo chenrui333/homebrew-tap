@@ -6,6 +6,15 @@ class Gocovsh < Formula
   license "GPL-3.0-only"
   head "https://github.com/orlangure/gocovsh.git", branch: "master"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "b7e89d93c78d5dce659614fe04454221317ecc8c3c6dabc4989d86f373fabf55"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "afd74747058592f9334af8c16dc4c1529f7bb8f633d9240f2ddf07a1e65dae07"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "afd74747058592f9334af8c16dc4c1529f7bb8f633d9240f2ddf07a1e65dae07"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "b8cd39883bb7dafe9d1b91433fcb9b1667ccddddfb455e70c4857b6f70dd67b3"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "2f2327313b91d4e7110a298e44057f030c8b9454e3299aef7652b05d6e1b6c89"
+  end
+
   depends_on "go" => :build
 
   deny_network_access!
