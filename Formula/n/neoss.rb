@@ -5,6 +5,12 @@ class Neoss < Formula
   sha256 "7d6390435eda02ca3157a3ca463e2db0282b774cab211d857bb322f423f2cee4"
   license "BSD-3-Clause"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "e25d77e8b5a68f554482b61f46c5dee7cb2206ac9ded68526e1be9cab9aaf12b"
+    sha256 cellar: :any_skip_relocation, all: "96bf242abaf3b9b62104d4b9f27283ad6e1b37bbff6944d4ca7abd7256747c09"
+  end
+
   depends_on :linux
   depends_on "node"
 
