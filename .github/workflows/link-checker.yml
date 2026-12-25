@@ -10,6 +10,7 @@ on:
       - "claudedocs/**"
       - "formula-status/**"
       - "cask-status/cask-status.md"
+      - ".github/scripts/report-broken-links.js"
       - ".github/workflows/link-checker.yml"
   push:
     branches:
@@ -22,6 +23,7 @@ on:
       - "claudedocs/**"
       - "formula-status/**"
       - "cask-status/cask-status.md"
+      - ".github/scripts/report-broken-links.js"
       - ".github/workflows/link-checker.yml"
   schedule:
     - cron: "0 7 * * 1"
@@ -41,6 +43,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+          fetch-depth: 2 # a pull request merge commit and its first parent, the base
 
       - name: Restore lychee cache
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
@@ -52,8 +55,19 @@ jobs:
             cache-lychee-${{ runner.os }}-
 
       - name: Link Checker
+        id: lychee
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           args: --config ./lychee.toml --no-progress README.md cmd docs claudedocs formula-status cask-status
+          format: json
+          output: lychee/out.json
+          fail: false # the next step decides
+
+      # Homepages die on their own; one already on main must not block every generated report.
+      - name: Fail on broken links, except those a pull request inherits from its base
+        env:
+          LYCHEE_EXIT_CODE: ${{ steps.lychee.outputs.exit_code }}
+          BASE_REF: ${{ github.event_name == 'pull_request' && 'HEAD^1' || '' }}
+        run: node .github/scripts/report-broken-links.js lychee/out.json
