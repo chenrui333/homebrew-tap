@@ -5,6 +5,13 @@ class Tinmop < Formula
   sha256 "d2d457205382579bf14f3c45893407924b1d65bc56c57fbd41f91fafd15b704e"
   license "GPL-3.0-or-later"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "ce89df2f646f292d5047d00ab7844148c40d870e1fdf688bfec5c7e04a155027"
+    sha256 cellar: :any, arm64_linux:  "d39ead84efb75e4ac951f4c7211e9090ca48e43a9a1b1db4b3674105fe283d61"
+    sha256 cellar: :any, x86_64_linux: "a7c2b95e8c24c375196ad75f8636e8e96034233fd1c0fc5328d6702ae11678ed"
+  end
+
   # Patchelf corrupts the SBCL core that is appended to the executable.
   pour_bottle? only_if: :default_prefix
 
