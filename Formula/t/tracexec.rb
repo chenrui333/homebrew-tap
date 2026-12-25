@@ -6,6 +6,13 @@ class Tracexec < Formula
   license "GPL-2.0-or-later"
   head "https://github.com/kxxt/tracexec.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "d8cc5b9654eb267073abc05ca4d434b6781264247693243735f2d508fe06788c"
+    sha256 cellar: :any, arm64_linux:  "22de0c1ee173b4eb7f71311a5f495bd4d0e4c983ed83a9a9155a2e0ae101cbc8"
+    sha256 cellar: :any, x86_64_linux: "a3aec0e7a92c60454041240cb80e29702240aa28bd2e2418ae1df4a6f8aa63b3"
+  end
+
   depends_on "linux-headers@6.8" => :build
   depends_on "llvm" => :build
   depends_on "pkgconf" => :build
