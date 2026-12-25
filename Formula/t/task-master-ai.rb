@@ -1,6 +1,6 @@
 class TaskMasterAi < Formula
   desc "AI task manager for Cursor, Lovable, Windsurf, Roo, and more"
-  homepage "https://www.task-master.dev/"
+  homepage "https://github.com/eyaltoledano/claude-task-master"
   url "https://registry.npmjs.org/task-master-ai/-/task-master-ai-0.43.1.tgz"
   sha256 "5b792287ec2e61d3428bf8bf680fe6df0fecfe77554342c01ac0feebad25c5a5"
   license "MIT" # should be "LicenseRef-MIT-with-commons-clause"
