@@ -8,12 +8,11 @@ class Elastop < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b67ef016e584156b41e1d243fc1ce5d55933906095c704f37d05cbac28b515f4"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "b67ef016e584156b41e1d243fc1ce5d55933906095c704f37d05cbac28b515f4"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "b67ef016e584156b41e1d243fc1ce5d55933906095c704f37d05cbac28b515f4"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "2656c74b66ba8861ae9128656dfdc5c3d08c8c724ca986631270f8a6f27c59d6"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "74633176205d935a845abe8c6282d2a20b2e90683bc9119e707e67ea1b949ea3"
+    manifest_sha256 "f5a43718fef818cc980aaac85de8a46b1989f9e8017e9013ceb0474781b141d2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "6bef27a8ba996bb005261ed8e822dcb39d665d24e522bb07f24648c1497f4683"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "6bef27a8ba996bb005261ed8e822dcb39d665d24e522bb07f24648c1497f4683"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "2c0524c73832e534c4c5fc40009651654dbe1a293ea3282a7dafcbf77d412da2"
+    sha256 cellar: :any,                 x86_64_linux:  "ebfb170f9f03d61f65957eb4f276257740d77f6159d0c3cea7bb2561a7778eef"
   end
 
   depends_on "go" => :build
