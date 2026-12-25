@@ -6,6 +6,11 @@ class NoMistakes < Formula
   license "MIT"
   head "https://github.com/kunchenguid/no-mistakes.git", branch: "main"
 
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
+
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:   "483ac31ad921e5b99ea9c8b19a2e34eee9053e5ae28d9e60c080ab57a54258df"
