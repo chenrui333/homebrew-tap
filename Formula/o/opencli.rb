@@ -8,8 +8,8 @@ class Opencli < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "6874c2f98d811873685d8af2764db3c23ddf21aa30c74dea9029682f6b13d9fe"
-    sha256 cellar: :any_skip_relocation, all: "6ac85461c0d8dc30cdb40c935ecc572039e66f4db142d94f570ac26f2261944a"
+    manifest_sha256 "fe6c118e16ee40df5db0bd2a918deead7e7f9f2c174766e8ff99b547e4db56f2"
+    sha256 cellar: :any_skip_relocation, all: "4d5c4d7a984a78efc306ceebd6c0e36fcc0b99b1ae8a4c95d8fe7717414d3755"
   end
 
   depends_on "node"
