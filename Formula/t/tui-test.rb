@@ -1,10 +1,17 @@
 class TuiTest < Formula
   desc "Control, inspect, test, and record applications in a headless terminal"
   homepage "https://github.com/microsoft/tui-test"
-  url "https://github.com/microsoft/tui-test/archive/refs/tags/0.1.2.tar.gz"
-  sha256 "deb4196cea605fd526d178c571247d07e0a8d87a600fb96ce258a3e25da793d9"
+  url "https://github.com/microsoft/tui-test.git",
+      tag:      "0.1.2",
+      revision: "7ff76f8367ec7ed888075d20be03ff7c69c79d9b"
   license all_of: ["MIT", "OFL-1.1"]
+  revision 1
   head "https://github.com/microsoft/tui-test.git", branch: "main"
+
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
@@ -29,6 +36,8 @@ class TuiTest < Formula
     system "cargo", "fetch", *std_cargo_fetch_args
     resource("ghostty").stage buildpath/"ghostty"
     ENV["ZIG_GLOBAL_CACHE_DIR"] = buildpath/"zig-cache"
+    # Keep Ghostty's version detection from reading the tag of the enclosing tui-test checkout.
+    ENV["GIT_CEILING_DIRECTORIES"] = buildpath.to_s
     cd "ghostty" do
       system "zig", "build", "--fetch=all", "-Demit-lib-vt=true", "-Dapp-runtime=none",
                     "-Demit-xcframework=false"
@@ -37,9 +46,11 @@ class TuiTest < Formula
 
   def install
     ENV["ZIG_GLOBAL_CACHE_DIR"] = buildpath/"zig-cache"
+    # Keep Ghostty's version detection from reading the tag of the enclosing tui-test checkout.
+    ENV["GIT_CEILING_DIRECTORIES"] = buildpath.to_s
     ENV["GHOSTTY_SOURCE_DIR"] = buildpath/"ghostty"
     # Keep the CLI's Ghostty, Rio, xterm.js, and bundled recording-font features.
-    # The immutable source archive includes the MIT xterm.js bundles and licensed font assets.
+    # The tagged source includes the MIT xterm.js bundles and licensed font assets.
     system "cargo", "install", *std_cargo_args(path: "crates/tui-test-cli")
     pkgshare.install "crates/tui-test/assets"
   end
