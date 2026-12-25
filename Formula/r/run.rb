@@ -1,6 +1,6 @@
 class Run < Formula
   desc "Universal multi-language runner and smart REPL written in Rust"
-  homepage "https://run.esubalew.et/"
+  homepage "https://github.com/Esubaalew/run"
   url "https://github.com/Esubaalew/run/archive/refs/tags/v0.10.0.tar.gz"
   sha256 "fcb22f803107cc7a7a5a3bcafc37e12e150d50ea6b41837577a750779774c1a2"
   license "Apache-2.0"
