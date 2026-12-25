@@ -12,6 +12,13 @@ class SystemdManagerTui < Formula
     strategy :github_latest
   end
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "729bf30eba78636311ac41befb45b61d0340c40a049f6fb5aac9d44d037b609e"
+    sha256 cellar: :any, arm64_linux:  "7636d0670b2e2663fa72f708036fc514afd37295b74b3debb7a88f5bd3c31f7c"
+    sha256 cellar: :any, x86_64_linux: "ad51c92af89f0f8e3db06f7ba1ddb43aba7af9d1a702f6eb288c1cb59fb0d695"
+  end
+
   depends_on "rust" => :build
   depends_on :linux
 
