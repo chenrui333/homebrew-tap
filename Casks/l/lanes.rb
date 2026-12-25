@@ -1,6 +1,6 @@
 cask "lanes" do
-  version "0.50.3"
-  sha256 "4000dfca1b6845457f601ce9234f318259b4b1baf85fdd7202f974b6423156f1"
+  version "0.50.4"
+  sha256 "52fa92e5c1aaac94c7f566f17001b24288f51b23eaaa64d0df868ac03e62a074"
 
   url "https://github.com/lanes-sh/app/releases/download/v#{version}/Lanes_#{version}_universal.dmg"
   name "Lanes"
