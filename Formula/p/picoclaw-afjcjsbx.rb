@@ -9,11 +9,11 @@ class PicoclawAfjcjsbx < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "5a81f647ea1bc81ae8674dd6ce9debdea8628c68b10c5134e9514f8767b7298d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "7564296b13bf88aa768c13a40538bf8a34c112bcd0773479302cb52cba0bdc09"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "7564296b13bf88aa768c13a40538bf8a34c112bcd0773479302cb52cba0bdc09"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "fe660a1b444c7f6b72c0b559822d53eaded3a2a8c65068a92acf6d5ad508caa2"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "053ff2c2abd774ef97537b043a096f920b32e5770976497ab82ce0300b89e078"
+    manifest_sha256 "70db537edf64e7cc45b9438c1d02411234ffe6785d5c7504575a5fd11454bba3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "57f77c7df99abd2fb4b5a9cc62645d86890425de1e47eea3c81b8fa5abb188d5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "57f77c7df99abd2fb4b5a9cc62645d86890425de1e47eea3c81b8fa5abb188d5"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "1d3ebde8afc200ffc69b2f5429134da71209b24187bd579811b8dbeec7cbfbaa"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "5fa28c469bf20fd25a831990dbcf4e5a5a789605239d28f6869507358c505718"
   end
 
   depends_on "go" => :build
