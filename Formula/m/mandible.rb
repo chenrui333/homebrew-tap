@@ -1,17 +1,18 @@
 class Mandible < Formula
   desc "Interactive reference for installed command-line tools"
   homepage "https://github.com/AS-FOSS/mandible"
-  url "https://github.com/AS-FOSS/mandible/archive/refs/tags/v0.9.1.tar.gz"
-  sha256 "a6274f1a76d75f36442d2d53f761519389270ccb62e14ac57ce2f73e5ad67237"
+  url "https://github.com/AS-FOSS/mandible/archive/refs/tags/v0.9.2.tar.gz"
+  sha256 "47d44b2fcb52de5611bc14c96f74f48261bb59f3a0569748c03ab6485f363f06"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/AS-FOSS/mandible.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "189e8e32838b15fbb63f0e13915786ced2eb7d9c13c2c6efe178c3e1906020d6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "6ee8d4b68f90a29ac78d93acf441906398810f521dd49904c3e7588d61bc0da7"
-    sha256 cellar: :any,                 arm64_linux:   "a0d7b94d41ce83b0885f4a2f1a905e55b309d16b8fdfa8d4d1d64856597d7c4d"
-    sha256 cellar: :any,                 x86_64_linux:  "720bc4c8e52603ec72519da7b6d96519cce6ea3f189e8a81a010d86ad32ed8c6"
+    manifest_sha256 "4e4501a58b9f34f95662ef802380c70403e24ef76ae68b0295a3bfa1395783ed"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "497c7f6726ec8251dfcbe1cd43d982bcc5f19f541089e24bb4607902c6658257"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "3166c5d2cb1b6764a845d1051cf75f4c841631b45a1810a0c8652ad70efb6f5b"
+    sha256 cellar: :any,                 arm64_linux:   "feb5a0a4495bb49e2b5b4fc5fd4ce61016740a0cfdd3b5a8034b491e998d7473"
+    sha256 cellar: :any,                 x86_64_linux:  "449a1b59a1daa8a79251bb95b861a59d710798835438be76ce7257b08437b18a"
   end
 
   depends_on "rust" => :build
@@ -29,7 +30,7 @@ class Mandible < Formula
 
   test do
     assert_match version.to_s, shell_output("#{bin}/mandible --version")
-    output = shell_output("#{bin}/mandible 2>&1", 1)
+    output = shell_output("#{bin}/mandible 2>&1", 2)
     assert_match "no tool given", output
   end
 end
