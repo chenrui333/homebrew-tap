@@ -7,11 +7,11 @@ class Knip < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "e954d8e1ab2c7d26f2146da0fc70f5567e775e5349fce4a6cedec478661b02be"
-    sha256 cellar: :any,                 arm64_tahoe:   "81d93e727603db243e323602b5fff96cf41d3ee7d34ea3a928f8ed1adbc3b89b"
-    sha256 cellar: :any,                 arm64_sequoia: "81d93e727603db243e323602b5fff96cf41d3ee7d34ea3a928f8ed1adbc3b89b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "9610e0f9505bf67a1c4a340395ab10fd31ec767a9a3a37cadff5850532aa1e3c"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "c8b64b4585da23e6dda68f9bdf3073c53de9fe12905868dd0329d041b7414976"
+    manifest_sha256 "53b545fe4e3796601e439d0ec629585d8de7e376a9afb0974ff5934ed13c3143"
+    sha256 cellar: :any,                 arm64_tahoe:   "cd27b907be53a8b18a2a9b446cd06d2d3d2bb15bc914c6549783d8d231477a42"
+    sha256 cellar: :any,                 arm64_sequoia: "cd27b907be53a8b18a2a9b446cd06d2d3d2bb15bc914c6549783d8d231477a42"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "1be4bde9351bd2c28322af4ed8692b953078e8ee8be7d4c33accf0aad48e057f"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "72c64791c17d749c42ab4c628c68a1b836184ededa3821230e6d0ab87868c78f"
   end
 
   depends_on "node"
