@@ -15,6 +15,8 @@ class Toolctl < Formula
     sha256 cellar: :any,                 x86_64_linux:  "d82ee1713adad389844efc87d3d0c9361cf0887fed2aa1346690fd21efb68306"
   end
 
+  disable! date: "2026-12-24", because: :repo_removed
+
   depends_on "go" => :build
 
   deny_network_access!
