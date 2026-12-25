@@ -7,6 +7,15 @@ class BallastCli < Formula
   license "MIT"
   head "https://github.com/synoet/ballast.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "c600c37b23a95c960cf1e642cd99e81c5e5da8e07e4ff1289e132004b25f1b03"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e651273dc42f724da19b8d62dc7eacff6440981017e18c836ad298e0312716ba"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "761910502a9e2c2e82c7db4fb6363fe0909a1186ad92d7786f21d3c4b3db8869"
+    sha256 cellar: :any,                 arm64_linux:   "b6e8ac5cde44aeaf213182fc6c8dd49bc58436c1a1f9554513bc471365e8c931"
+    sha256 cellar: :any,                 x86_64_linux:  "52c966ca87ac5ac140236f891832046aa1d1c4006f1bb890603a7f7bf5382221"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
