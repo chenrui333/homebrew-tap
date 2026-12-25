@@ -2,18 +2,18 @@
 class Togo < Formula
   desc "Fast and simple terminal-based task and todo manager"
   homepage "https://github.com/prime-run/togo"
-  url "https://github.com/prime-run/togo/archive/refs/tags/v1.1.0.tar.gz"
-  sha256 "c908fb2cdc8a166b1ff030aa58bec728bd872373c1e22fc7daac2bf35be87abb"
+  url "https://github.com/prime-run/togo/archive/refs/tags/v2.0.0.tar.gz"
+  sha256 "a56e01b1e5f06b4ffad2e1cc9bbc41d9671950f2981c8a5fd279d5fd5393bbbe"
   license "MIT"
   head "https://github.com/prime-run/togo.git", branch: "master"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 2
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "8d2e2b06327895e175873b8d0e5dd96f5c71bc0a102835989a18c2c6ede4ef2a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "8d2e2b06327895e175873b8d0e5dd96f5c71bc0a102835989a18c2c6ede4ef2a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "ad5899aa8a627c33434c1d476f9022d9345bce3eaeac9d1f3adea27c3b9ae79f"
-    sha256 cellar: :any,                 x86_64_linux:  "b9376f9eb50920d5762fcf44dbfb83be68e526ed75e60ad00895ea7a8f0619ca"
+    manifest_sha256 "85a30a8cfc689a7c22f5252f114e1c950ef7a37fb32918e972aeb0d51863e46d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "3de53453cb98a21b341c76163b0de2d3c6fd944c232ea6fdad10dd03f8e1a709"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "3de53453cb98a21b341c76163b0de2d3c6fd944c232ea6fdad10dd03f8e1a709"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "d6c0cdad1c5b2da90083eaa369216969e9b39983da6a52c61598c260d2f4b521"
+    sha256 cellar: :any,                 x86_64_linux:  "552b75d430b44fb485a7c108f4353c8407ba49537987bba8f8ed03b68ed1cc1a"
   end
 
   depends_on "go" => :build
@@ -33,7 +33,7 @@ class Togo < Formula
     require "json"
 
     init_output = shell_output("#{bin}/togo init")
-    assert_match "Initialized .togo in:", init_output
+    assert_match "Initialized project storage in:", init_output
 
     add_output = shell_output("#{bin}/togo --source project add \"write docs\"")
     assert_match "Todo added successfully", add_output
@@ -41,7 +41,7 @@ class Togo < Formula
     add_output = shell_output("#{bin}/togo --source project add \"ship formula\"")
     assert_match "Todo added successfully", add_output
 
-    todo_path = testpath/"todos.json"
+    todo_path = testpath/".togo.json"
     assert_path_exists todo_path
 
     todos = JSON.parse(todo_path.read)
