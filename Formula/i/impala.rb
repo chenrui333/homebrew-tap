@@ -6,6 +6,13 @@ class Impala < Formula
   license "GPL-3.0-only"
   head "https://github.com/pythops/impala.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "80665de4c05ec87c347e7254594a5b98b379cf0f4150011e97e98c28b64cf15a"
+    sha256 cellar: :any, arm64_linux:  "c581506c39c943899f456fd36f16badad2776777c5ef888ea7f5b334490e6737"
+    sha256 cellar: :any, x86_64_linux: "4aee047c7de46164bb4da511933ef362804d126d1e9fc4b3b5763ec9fa464002"
+  end
+
   depends_on "rust" => :build
   depends_on :linux
 
