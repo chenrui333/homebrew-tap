@@ -7,6 +7,15 @@ class Trcli < Formula
   sha256 "9989939086c229e66aa98fbb06baa645b5870140e6de5cd83af7eab589e81963"
   license "MPL-2.0"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "eec9f8d51fffc7b6886d4429c1b2966af5848b5e18f0b1a8ead812ae17e848e3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "fe75353687be219d44ad5fd4f439e0dddcdd93f43759d35ed502f7e2ddb075a5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "cbb32e53aab92e7cfd29d664204e9c3f93f269f70e9f1c38c24d6dfad8253fde"
+    sha256 cellar: :any,                 arm64_linux:   "80b09afb38298756e63f0b66e80ff38c1975531ed2df10092344ec1bd50ff3c5"
+    sha256 cellar: :any,                 x86_64_linux:  "d9ae05321c76fc7122ed730c5ae44a01616f094f216655ecf33b2b54cdcace2b"
+  end
+
   depends_on "cython" => :build
   depends_on "python-setuptools" => :build
   depends_on "certifi" => :no_linkage
