@@ -8,6 +8,11 @@ class Agentty < Formula
   license "MIT"
   head "https://github.com/xibe-ai/xibe.git", branch: "master"
 
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
+
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
     manifest_sha256 "6e44074731b187e849847c8c9fe0ddffad515f9efb46921babd006b849fa47ee"
