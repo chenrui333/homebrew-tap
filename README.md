@@ -464,6 +464,7 @@ brew install --cask <tool>
 - `go-zzz`
 - `gobgp`
 - `goboscript`
+- `gocovsh`
 - `gofakeit`
 - `goimports-reviser`
 - `gokin`
