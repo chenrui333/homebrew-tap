@@ -1,8 +1,8 @@
 class FastXmlParser < Formula
   desc "Validate XML, Parse XML and Build XML rapidly"
   homepage "https://naturalintelligence.github.io/fast-xml-parser/"
-  url "https://registry.npmjs.org/fast-xml-parser/-/fast-xml-parser-5.12.1.tgz"
-  sha256 "b5e1b988bf12a23838b41ab6cae3ef2993f6f8c3482ebac133ab55fa39837016"
+  url "https://registry.npmjs.org/fast-xml-parser/-/fast-xml-parser-5.12.2.tgz"
+  sha256 "050c485e92a1e98e4cf0c3fe9880ba4fbe98af10e7e840c2c4aa089e5c72a052"
   license "MIT"
 
   bottle do
