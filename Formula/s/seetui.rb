@@ -7,6 +7,13 @@ class Seetui < Formula
   license "GPL-3.0-only"
   head "https://github.com/NustyFrozen/SEE.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "725bba73aeeaa6a67634005f2b5a8bfea2d040932bf063d903404ed75640ae35"
+    sha256 cellar: :any, arm64_linux:  "f5df90f35005152b25a36358c290081894e3c57d4fe779ff266f239b8b342b6b"
+    sha256 cellar: :any, x86_64_linux: "ba697c6a1ec17541ce7b0e4ab92b599affb45b28c843ee7a862469a2ecc96aa6"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on :linux
