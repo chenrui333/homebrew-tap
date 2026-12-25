@@ -34,7 +34,7 @@ jobs:
       - name: Preserve autobump helpers
         run: >-
           cp .github/scripts/autobump-formula-failure.js .github/scripts/autobump-pr-number.jq
-          .github/scripts/macos-demand.js "$RUNNER_TEMP/"
+          .github/scripts/autobump-cooldown.js .github/scripts/macos-demand.js "$RUNNER_TEMP/"
 
       - name: Set up Homebrew
         id: set-up-homebrew
@@ -115,7 +115,14 @@ jobs:
           }
 
           deferred_formulae=0
+          cooling_formulae=()
+          cooldowns=""
           if [[ -z "$REQUESTED_FORMULAE" ]]; then
+            # Formulae that release several times a day wait a day between scheduled bumps.
+            if ! cooldowns="$(node "$RUNNER_TEMP/autobump-cooldown.js" "$tap_path")"; then
+              echo "::warning::Could not read the bump history; no formula waits for a cooldown."
+              cooldowns=""
+            fi
             # Start each run at another point of the list (golden-ratio steps spread evenly), so a
             # limited run does not always defer the same formulae.
             start=$((GITHUB_RUN_NUMBER * 618034 % 1000000 * ${#formulae[@]} / 1000000))
@@ -133,6 +140,12 @@ jobs:
             --json number,title,headRefName)"
           for index in "${!formulae[@]}"; do
             formula="${formulae[index]}"
+            hours_left="$(awk -F '\t' -v name="${formula##*/}" '$1 == name { print $2 }' <<< "$cooldowns")"
+            if [[ -n "$hours_left" ]]; then
+              cooling_formulae+=("$formula: ${hours_left}h left")
+              echo "::notice::Skipping $formula: it is bumped very often, so the next scheduled bump waits ${hours_left}h."
+              continue
+            fi
             # Read the queue again only after this run used up its budget: some builds may have started.
             if [[ -z "$REQUESTED_FORMULAE" ]] && ((new_pr_budget <= 0)); then
               read_new_pr_budget
@@ -218,6 +231,11 @@ jobs:
             echo "- Bump commands completed: ${#successful_formulae[@]}"
             echo "- Candidates skipped for an existing PR or formula-specific blocker: ${#skipped_formulae[@]}"
             echo "- Formulae deferred to a later run because macOS runners are backed up: $deferred_formulae"
+            echo "- Frequently bumped formulae waiting out their cooldown: ${#cooling_formulae[@]}"
+            if ((${#cooling_formulae[@]} > 0)); then
+              printf '\n### Cooling down\n\n'
+              printf -- '- %s\n' "${cooling_formulae[@]}"
+            fi
             if ((${#skipped_formulae[@]} > 0)); then
               printf '\n### Skipped candidates\n\n'
               printf -- '- %s\n' "${skipped_formulae[@]}"

@@ -11,7 +11,7 @@ const shell = workflow.split("      - name: Bump formulae\n")[1].split("        
 
 // Runs the workflow's own shell. demand lists what each backlog reading returns, "" being a failed one;
 // every formula in outdated opens a pull request.
-function autobump(t, { formulae, outdated = formulae, demand, requested = "", runNumber = 0, openPrs = [] }) {
+function autobump(t, { formulae, outdated = formulae, demand, requested = "", runNumber = 0, openPrs = [], cooldowns = "" }) {
   const directory = mkdtempSync(join(tmpdir(), "autobump-"))
   t.after(() => rmSync(directory, { recursive: true, force: true }))
   const file = name => join(directory, name)
@@ -34,6 +34,8 @@ const value = demand.shift()
 fs.writeFileSync(${JSON.stringify(file("demand"))}, JSON.stringify(demand))
 if (value === "" || value === undefined) process.exit(1)
 console.log(value)`)
+  writeFileSync(file("autobump-cooldown.js"), cooldowns === null ? "process.exit(1)"
+    : `if (process.argv[2] !== ${JSON.stringify(directory)}) process.exit(1)\nprocess.stdout.write(${JSON.stringify(cooldowns)})`)
   for (const helper of ["autobump-formula-failure.js", "autobump-pr-number.jq"]) {
     copyFileSync(join(__dirname, helper), file(helper))
   }
@@ -85,6 +87,25 @@ test("formulae requested by hand are never deferred or reordered", t => {
   const { bumped, readings } = autobump(t, { requested: names(10).join(" "), formulae: names(10), demand: [], runNumber: 5 })
   assert.deepEqual(bumped, names(10))
   assert.deepEqual(readings, [])
+})
+
+test("a cooling formula is skipped without using the limit, and only that formula", t => {
+  const { bumped, readings, summary, output } = autobump(t, { formulae: ["f1", "f10", "f2"], demand: [40], cooldowns: "f1\t7\n" })
+  assert.deepEqual(bumped, ["f10"])
+  assert.equal(readings.length, 2)
+  assert.match(summary, /waiting out their cooldown: 1$/m)
+  assert.match(summary, /^- f1: 7h left$/m)
+  assert.match(output, /::notice::Skipping f1: .* waits 7h/)
+})
+
+test("a formula requested by hand ignores its cooldown", t => {
+  assert.deepEqual(autobump(t, { requested: "f1", formulae: ["f1"], demand: [], cooldowns: "f1\t7\n" }).bumped, ["f1"])
+})
+
+test("an unreadable bump history cools nothing down", t => {
+  const { bumped, output } = autobump(t, { formulae: names(3), demand: [0], cooldowns: null })
+  assert.deepEqual(bumped, names(3))
+  assert.match(output, /::warning::Could not read the bump history/)
 })
 
 test("every formula leads a run soon, so none is deferred forever", t => {
