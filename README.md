@@ -795,6 +795,7 @@ brew install --cask <tool>
 - `oracle`
 - `orbi-cli`
 - `orla`
+- `oryx`
 - `osintui`
 - `osmar`
 - `otelgen`
