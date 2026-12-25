@@ -47,6 +47,7 @@ brew install --cask <tool>
 - `actionbook`
 - `adbtop`
 - `adbtuifm`
+- `adguardian`
 - `adsb-tui`
 - `agent-pd`
 - `agent-slack`
