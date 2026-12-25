@@ -35,6 +35,7 @@
   "claudekit": "homebrew/core",
   "comrak": "homebrew/core",
   "config-file-validator": "homebrew/core",
+  "copilot-cli": "homebrew/cask",
   "crd2pulumi": "homebrew/core",
   "darker": "homebrew/core",
   "dblab": "homebrew/core",
