@@ -169,6 +169,7 @@ jobs:
           } >> "$GITHUB_OUTPUT"
 
       - name: Wait for successful checks on the published head
+        id: checks
         if: steps.validate.outputs.eligible == 'true'
         env:
           EXPECTED_HEAD_SHA: ${{ steps.validate.outputs.head_sha }}
@@ -179,7 +180,11 @@ jobs:
           deadline=$((SECONDS + 4 * 60 * 60))
 
           while (( SECONDS < deadline )); do
-            current_head="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER" --jq '.head.sha')"
+            if ! current_head="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER" --jq '.head.sha')"; then
+              echo "::warning::Could not read the PR head; retrying."
+              sleep 30
+              continue
+            fi
             if [[ "$current_head" != "$EXPECTED_HEAD_SHA" ]]; then
               echo "PR head changed while checks were running; leaving it for the new-head run."
               exit 0
@@ -187,6 +192,12 @@ jobs:
 
             checks="$(gh pr checks "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" \
               --json name,state,bucket,workflow 2>/dev/null || true)"
+            # gh fails while checks are pending, but still lists them; no list means no answer.
+            if [[ -z "$checks" ]]; then
+              echo "::warning::Could not read the PR checks; retrying."
+              sleep 30
+              continue
+            fi
             summary="$(jq -cer '
               map(select(.workflow != "brew formula-merge" and .name != "merge-ready")) as $checks |
               {
@@ -202,6 +213,19 @@ jobs:
             if [[ "$(jq '(.failed | length) + (.unsupported | length)' <<< "$summary")" -gt 0 ]]; then
               jq -r '"Checks failed or have an unsupported result: " + ((.failed + .unsupported) | join(", "))' <<< "$summary"
               exit 1
+            fi
+
+            # A PR event can precede the end of formula CI by most of an hour. Do not hold a runner
+            # that CI needs: its completion starts this workflow again, and pr-pull-sweep dispatches
+            # it if GitHub drops that event.
+            if [[ "$GITHUB_EVENT_NAME" == pull_request_target ]] &&
+               jq -e --argjson summary "$summary" '
+                 ($summary.missing | length) > 0 or
+                 any(.[]; .workflow == "Build and Test Formulae" and .bucket == "pending")
+               ' > /dev/null <<< "$checks"; then
+              echo "Formula CI has not finished; leaving the merge to the run that its completion starts."
+              echo "ci_pending=true" >> "$GITHUB_OUTPUT"
+              exit 0
             fi
 
             if [[ "$(jq '(.pending | length) + (.missing | length)' <<< "$summary")" -eq 0 ]]; then
@@ -223,7 +247,7 @@ jobs:
 
       - name: Verify uploaded first-publish manifest with registry credentials
         id: bottle-access
-        if: steps.validate.outputs.eligible == 'true'
+        if: steps.validate.outputs.eligible == 'true' && steps.checks.outputs.ci_pending != 'true'
         env:
           EXPECTED_HEAD_SHA: ${{ steps.validate.outputs.head_sha }}
           PR_NUMBER: ${{ steps.validate.outputs.pr_number }}
