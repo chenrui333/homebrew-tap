@@ -32,11 +32,14 @@ concurrency:
 
 jobs:
   cask-merge:
+    # Triage also finishes on every formula PR. A run already waiting on a cask PR waits for its first
+    # spell check too; only a repeated one can turn failed checks green after that run gave up.
     if: |
       github.event_name == 'workflow_dispatch' ||
       (github.event_name == 'workflow_run' &&
        github.event.workflow_run.event == 'pull_request' &&
-       github.event.workflow_run.conclusion == 'success') ||
+       github.event.workflow_run.conclusion == 'success' &&
+       (github.event.workflow_run.name == 'Build and Test Casks' || github.event.workflow_run.run_attempt > 1)) ||
       (github.event_name == 'pull_request_target' &&
        (contains(fromJSON('["synchronize", "reopened", "ready_for_review"]'), github.event.action) ||
         (github.event.action == 'labeled' && github.event.label.name == 'pr-cask-merge') ||

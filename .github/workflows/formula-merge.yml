@@ -32,14 +32,43 @@ permissions:
   pull-requests: write
   statuses: read
 
+# Most label, push and CI events cannot lead to a merge, and each would hold a runner that builds need.
+# The job conditions below read the event payload, so such an event needs no runner; whatever makes a
+# PR eligible later sends its own event. Actions decides concurrency before it evaluates those
+# conditions, and a new run replaces the pending one of its group: an event without a job must not
+# enter the shared group. Keep this expression equal to "cancel-stale-auto-merge or merge runs".
 concurrency:
-  group: formula-merge-${{ github.event.pull_request.head.ref || github.event.workflow_run.head_branch || github.run_id }}
+  group: >-
+    ${{
+      (github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'workflow_run' &&
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      (github.event.workflow_run.name == 'Build and Test Formulae' || github.event.workflow_run.run_attempt > 1)) ||
+      (github.event_name == 'pull_request_target' &&
+      ((github.event.pull_request.auto_merge &&
+      (contains(fromJSON('["synchronize", "unlabeled", "converted_to_draft", "edited"]'), github.event.action) ||
+      (github.event.action == 'labeled' && github.event.label.name == 'in progress'))) ||
+      (github.event.pull_request.state == 'open' &&
+      !github.event.pull_request.draft &&
+      github.event.pull_request.base.ref == 'main' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      contains(github.event.pull_request.labels.*.name, 'pr-pull') &&
+      (contains(github.event.pull_request.labels.*.name, 'CI-published-bottle-commits') ||
+      contains(github.event.pull_request.labels.*.name, 'CI-no-bottles')) &&
+      !contains(github.event.pull_request.labels.*.name, 'in progress'))))) &&
+      format('formula-merge-{0}', github.event.pull_request.head.ref || github.event.workflow_run.head_branch || github.run_id) ||
+      format('formula-merge-skip-{0}', github.run_id)
+    }}
   cancel-in-progress: false
 
 jobs:
   cancel-stale-auto-merge:
+    # Auto-merge that was on when the PR changed is in the event payload.
     if: >-
       github.event_name == 'pull_request_target' &&
+      github.event.pull_request.auto_merge &&
       (contains(fromJSON('["synchronize", "unlabeled", "converted_to_draft", "edited"]'), github.event.action) ||
       (github.event.action == 'labeled' && github.event.label.name == 'in progress'))
     runs-on: ubuntu-latest
@@ -66,7 +95,21 @@ jobs:
     if: >-
       !cancelled() &&
       (needs.cancel-stale-auto-merge.result == 'success' || needs.cancel-stale-auto-merge.result == 'skipped') &&
-      (github.event_name != 'workflow_run' || github.event.workflow_run.event == 'pull_request')
+      (github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'workflow_run' &&
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      (github.event.workflow_run.name == 'Build and Test Formulae' || github.event.workflow_run.run_attempt > 1)) ||
+      (github.event_name == 'pull_request_target' &&
+      github.event.pull_request.state == 'open' &&
+      !github.event.pull_request.draft &&
+      github.event.pull_request.base.ref == 'main' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      contains(github.event.pull_request.labels.*.name, 'pr-pull') &&
+      (contains(github.event.pull_request.labels.*.name, 'CI-published-bottle-commits') ||
+      contains(github.event.pull_request.labels.*.name, 'CI-no-bottles')) &&
+      !contains(github.event.pull_request.labels.*.name, 'in progress')))
     # ubuntu-slim jobs have a 15-minute maximum runtime.
     runs-on: ubuntu-latest
     timeout-minutes: 240
