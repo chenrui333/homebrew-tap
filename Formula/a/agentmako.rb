@@ -14,6 +14,8 @@ class Agentmako < Formula
     sha256 cellar: :any, x86_64_linux:  "151b8b0e3359ba62ad6326bafe13ebaa6fa966b59b003da7fc2ddce4d497f2f3"
   end
 
+  deprecate! date: "2026-12-24", because: :repo_removed
+
   depends_on "node"
 
   deny_network_access!
