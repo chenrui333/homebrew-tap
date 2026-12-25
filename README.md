@@ -527,6 +527,7 @@ brew install --cask <tool>
 - `ifstate`
 - `iftree`
 - `imgcat`
+- `impala`
 - `inbucket`
 - `incus-compose`
 - `infraspec`
@@ -803,6 +804,7 @@ brew install --cask <tool>
 - `oyui`
 - `packemon`
 - `pacsea`
+- `pacseek`
 - `pal-mcp-server`
 - `pam`
 - `panix`
@@ -967,6 +969,7 @@ brew install --cask <tool>
 - `seastar`
 - `secco`
 - `seednaut`
+- `seetui`
 - `semaphore`
 - `sephera`
 - `sflowtool`
