@@ -8,10 +8,11 @@ class Mandible < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "189e8e32838b15fbb63f0e13915786ced2eb7d9c13c2c6efe178c3e1906020d6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "6ee8d4b68f90a29ac78d93acf441906398810f521dd49904c3e7588d61bc0da7"
-    sha256 cellar: :any,                 arm64_linux:   "a0d7b94d41ce83b0885f4a2f1a905e55b309d16b8fdfa8d4d1d64856597d7c4d"
-    sha256 cellar: :any,                 x86_64_linux:  "720bc4c8e52603ec72519da7b6d96519cce6ea3f189e8a81a010d86ad32ed8c6"
+    manifest_sha256 "4e4501a58b9f34f95662ef802380c70403e24ef76ae68b0295a3bfa1395783ed"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "497c7f6726ec8251dfcbe1cd43d982bcc5f19f541089e24bb4607902c6658257"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "3166c5d2cb1b6764a845d1051cf75f4c841631b45a1810a0c8652ad70efb6f5b"
+    sha256 cellar: :any,                 arm64_linux:   "feb5a0a4495bb49e2b5b4fc5fd4ce61016740a0cfdd3b5a8034b491e998d7473"
+    sha256 cellar: :any,                 x86_64_linux:  "449a1b59a1daa8a79251bb95b861a59d710798835438be76ce7257b08437b18a"
   end
 
   depends_on "rust" => :build
