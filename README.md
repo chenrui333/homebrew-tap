@@ -373,6 +373,7 @@ brew install --cask <tool>
 - `eprofiler-tui`
 - `ereandel`
 - `ergo`
+- `erldash`
 - `every-code`
 - `excise`
 - `fabrika`
