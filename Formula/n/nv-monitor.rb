@@ -6,6 +6,13 @@ class NvMonitor < Formula
   license "MIT"
   head "https://github.com/wentbackward/nv-monitor.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "bc1eaed48e3b33bf8cbaa3fdeff38b5d99cb66695817eab16afed936e412c0f8"
+    sha256 cellar: :any, arm64_linux:  "76357f827f1b632b8b088180f2f826c3e6925a53067c82f86cc284c8281710af"
+    sha256 cellar: :any, x86_64_linux: "ebee5e4bae846dce0aa545664bae547a92c156e9e155da492529123149b3925b"
+  end
+
   depends_on :linux
   depends_on "ncurses"
 
