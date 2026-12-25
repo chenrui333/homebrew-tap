@@ -1,18 +1,18 @@
 class Autolith < Formula
   desc "Live, self-modifying Common Lisp coding agent"
   homepage "https://github.com/lambda-symbolics/autolith"
-  url "https://github.com/lambda-symbolics/autolith/archive/refs/tags/v0.76.0.tar.gz"
-  sha256 "c3372b5c00c8bef46b61bb60cab9d2f6b548f2b584d979f5852c1d67b7fb47b7"
+  url "https://github.com/lambda-symbolics/autolith/archive/refs/tags/v0.77.0.tar.gz"
+  sha256 "bf54e7ae3fa680eb514965a60a52195db21b02b1adc6869f369aa41fe3f0a747"
   license "ISC"
   head "https://github.com/lambda-symbolics/autolith.git", branch: "master"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "2724b8d5f6692e984f56b139a683f79e8c95f64a6adedfe4e180f8554eda5486"
-    sha256 cellar: :any, arm64_tahoe:   "76daf0eb5671f525dfd0058c8debd3a5d9f4020f09a7541fa1849b17c6334987"
-    sha256 cellar: :any, arm64_sequoia: "0dad51e28733e72a193b54bbd498f267deb6c010fbee7aeea727f2bfedc10e83"
-    sha256 cellar: :any, arm64_linux:   "e1151783da934ba40786c81890acb580df73300123eed3d795fdeb21a50e37ee"
-    sha256 cellar: :any, x86_64_linux:  "66f6c3b40d5d41c92e7ba197b00d294119d5b37616b7db7ff232f7d16b9f60b3"
+    manifest_sha256 "94da0c964a5f8dc0bd785cb539d0c382757f5091093251bf186cb514da50e019"
+    sha256 cellar: :any, arm64_tahoe:   "d7396764eb941144a499c0fde0b351a9b39eb55dcf303806d36ba969f3e4d995"
+    sha256 cellar: :any, arm64_sequoia: "5fb026849545877cc9c0973baf1cf10ef37d6b0252a6a7d650e435ec245fe271"
+    sha256 cellar: :any, arm64_linux:   "5a1a129db8cef52830059480dcc22abc59452985d9906b427ce23786959ac725"
+    sha256 cellar: :any, x86_64_linux:  "2781e9af28fbee3090e95c9463f13607a7b1ad6bb06474ab0c5f62d5e32a3cfa"
   end
 
   depends_on "cmake" => :build
@@ -53,13 +53,13 @@ class Autolith < Formula
   end
 
   resource "colorlisp" do
-    url "https://github.com/lambda-symbolics/colorlisp/archive/414b50d8a620d2fa55d5839515bf4c54fab8193d.tar.gz"
-    sha256 "4430226d7f4b6f050c90841cfd91834ef6193062e46ecfc3bc7f5dbf3e7ca270"
+    url "https://github.com/lambda-symbolics/colorlisp/archive/f4420173bd1ac4c2810a9c0dd4ac8ec3c62f224e.tar.gz"
+    sha256 "89756851c22ed74df1cbf0fc1d6ca021b0e55ef5a8a5fb3cf39ede11b5d1804c"
   end
 
   resource "cl-exec-sandbox" do
-    url "https://github.com/lambda-symbolics/cl-exec-sandbox/archive/5011603d22fc742df0b29aa23d865772803d3d91.tar.gz"
-    sha256 "4bbecc91670b8e7196ceb965b3c9af4cde76369564336e0dc84dd93248a37491"
+    url "https://github.com/lambda-symbolics/cl-exec-sandbox/archive/f66a68297a856a8503c003782be2fbf4d4fb1319.tar.gz"
+    sha256 "1753555dc581718bb62117bfe653e32125e833e29c444372773e1e0344cd6c18"
   end
 
   resource "defingerprinter" do
@@ -68,13 +68,13 @@ class Autolith < Formula
   end
 
   resource "cl-skills" do
-    url "https://github.com/lambda-symbolics/cl-skills/archive/271001e103dc8134092fb890cb490ac98fc5889c.tar.gz"
-    sha256 "a302b8c754af04c58cfcc25cb0fae5d5f2e40a495876813cd48b9ff42576e86e"
+    url "https://github.com/lambda-symbolics/cl-skills/archive/46bb7b82e2146cf0d033d3055634aff0837372a4.tar.gz"
+    sha256 "d6ff0ea1d42dafda0863ec10b3b605e99852cc7a5cae0a56bfab2830fc0c84fc"
   end
 
   resource "image-daemon" do
-    url "https://github.com/lambda-symbolics/image-daemon/archive/69e2867ecca76a7baaaa1eb14a73f6f43fe1513d.tar.gz"
-    sha256 "f823fd5b36b3b5e1fce9c1cdc036a63c54934f3f4f4983c20240b01159bad047"
+    url "https://github.com/lambda-symbolics/image-daemon/archive/aefb6578b1f5a84884c1eedfe4b71781154ed1ce.tar.gz"
+    sha256 "fa4b14d856e7c905a25d1894ea717bf5285e05413ca5c27580ef3f9a1372f4a9"
 
     # Keep the runtime and message API's package exports idempotent.
     patch do
@@ -86,8 +86,8 @@ class Autolith < Formula
   end
 
   resource "sbcl-workers" do
-    url "https://github.com/lambda-symbolics/sbcl-workers/archive/cded09d0c0d2a3c889f6fbb3414342b957978d74.tar.gz"
-    sha256 "d0115a40be7815281f237e27256c336a02aa0d3663549f279411d0a0c70f2258"
+    url "https://github.com/lambda-symbolics/sbcl-workers/archive/bf346b7700cdf1593ba7157701c36dee5315889e.tar.gz"
+    sha256 "2b28aa8cc2ba8aa173566aa6a45565a4a3a925c258f0092505c4ae6a5147a6a1"
 
     # Keep the host callback API's package exports idempotent.
     patch do
