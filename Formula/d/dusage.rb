@@ -6,6 +6,15 @@ class Dusage < Formula
   license "MIT"
   head "https://github.com/mihaigalos/dusage.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "cf5065c815cbab34e75f1d7b17e93f83e5d18bdeb97cf3903c8c702398c7abb0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "6cf07cf0304b5d2640b45d1867cd67c19ae5490148d5d6a1af9658adc86e4f7d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "fd874ae0559cbc5d7a931f12559526fd4ed2119b1f9b41265d9fda2c1873d26c"
+    sha256 cellar: :any,                 arm64_linux:   "f4b324dc832123aeee9c568f75facdc5dc2bfdc26c44fa8ed9f2945b05f07ea2"
+    sha256 cellar: :any,                 x86_64_linux:  "d9c5f96da39eefcce5e990bfe6c2ab6ea23cee5bc751d68e3efde2f6e32bb578"
+  end
+
   depends_on "rust" => :build
 
   deny_network_access!
