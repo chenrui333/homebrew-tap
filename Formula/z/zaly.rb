@@ -1,8 +1,8 @@
 class Zaly < Formula
   desc "Hackable terminal coding agent"
   homepage "https://zaly.dev"
-  url "https://github.com/folke/zaly/archive/refs/tags/v0.16.0.tar.gz"
-  sha256 "4485ba19c92c5e76ddaf66e9e4aee02c44cc86e7a52071168aeeac55018a5d2e"
+  url "https://github.com/folke/zaly/archive/refs/tags/v0.17.0.tar.gz"
+  sha256 "e68a9048c753333e131d8f8c51c13810af6e122036b345eb105d62e06d6e4116"
   license "MIT"
   head "https://github.com/folke/zaly.git", branch: "main"
 
