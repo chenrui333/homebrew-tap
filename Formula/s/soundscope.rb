@@ -8,11 +8,11 @@ class Soundscope < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "de4f9b53afc24c01f9d0bfcd240d90ff94369230de6a136d977e8a4f2d2d4b79"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "9f51e386397b0995febf2d72346d829eee4cf16bf8b8db84bbc0c5447a2fde5a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "c6f36bd9e338216d4313ad7e0a49c52cc1921730c1a7657a22d04e35735235a7"
-    sha256 cellar: :any,                 arm64_linux:   "9e84adb1d563c644cce24ecf8b7817a517ed5225b094ced13a2874f73eb53c8a"
-    sha256 cellar: :any,                 x86_64_linux:  "fd1c1e129573aa6122134299ea0b4074d4dde5b0c3b39192f148eded8005e49e"
+    manifest_sha256 "3993d802cd1f974f1f50688ec031207b3c310e718d04e43289a678713f508a42"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "4e3e196451aa12ef9ba87266895bba5d5dbc68fac4e9fa5781705d871a39e536"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "7f4a84236398edd6603ff47f2c2a4bd5466e784275f546934ef1da7a97f68be5"
+    sha256 cellar: :any,                 arm64_linux:   "763cae28a2972b119040b1bd6b5455c13e5377fcca9118b95b9fde4d323cdb8b"
+    sha256 cellar: :any,                 x86_64_linux:  "220acbfb12c128dee2c9cc702cd41ca4611a605c4b78e8e0b67e276569d92716"
   end
 
   depends_on "pkgconf" => :build
