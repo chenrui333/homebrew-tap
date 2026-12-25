@@ -6,6 +6,15 @@ class Calinator < Formula
   license "MIT"
   head "https://github.com/smanookian/calinator.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "7f3241d9415529fd281a8c9862d23879d6022277adae44ca1de66219379d7a43"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "82dce661ad3c2cafadfb5f7bca80ec7e6b651933213ee8f03224b381f26d9942"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "9abfebf3b3fbd5d7f616a0ada4dfee470066a017dac19cb210d3395683c69e58"
+    sha256 cellar: :any,                 arm64_linux:   "de34b09ae7d1b9711af8d9c2fde3d9af1a217699b2b333e2b33165130054d215"
+    sha256 cellar: :any,                 x86_64_linux:  "3fa7d247763509ba8a013d0ed302bdd94d397f9becefb47444adb408e154218d"
+  end
+
   depends_on "rust" => :build
 
   deny_network_access!
