@@ -307,6 +307,7 @@ brew install --cask <tool>
 - `dbin`
 - `dcv`
 - `ddev`
+- `ddv`
 - `deadbranch`
 - `dealve-tui`
 - `debugg-ai-mcp` <!-- spellchecker:disable-line -->
