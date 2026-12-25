@@ -6,6 +6,13 @@ class Pacseek < Formula
   license "MIT"
   head "https://github.com/moson-mo/pacseek.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "b2cc46270b0c7ad6d055dc9d9c6d61014e02e1b465fb570adcf69ae669607d71"
+    sha256 cellar: :any, arm64_linux:  "121d2965c288c8a81ce2825422e8192ef341ad3d64315b8177152fe6f066f838"
+    sha256 cellar: :any, x86_64_linux: "42613ab3914e70c0d34844eb6e1ed14f31f0dfeb21781e68ebac10a71b10e753"
+  end
+
   depends_on "go" => :build
   depends_on :linux
   depends_on "makepkg" # provides libalpm and pacman-conf
