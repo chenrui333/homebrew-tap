@@ -148,6 +148,7 @@ brew install --cask <tool>
 - `btczee`
 - `budgetclaw`
 - `bufisk`
+- `bugstalker`
 - `bullmq-dash`
 - `bunsen`
 - `burn`
@@ -621,6 +622,7 @@ brew install --cask <tool>
 - `lazyworktree`
 - `lean-ctx`
 - `lemonade`
+- `lemurs`
 - `leveldb-cli`
 - `lib-x`
 - `librarian-mcp`
@@ -733,6 +735,7 @@ brew install --cask <tool>
 - `ncgopher`
 - `needle`
 - `needs`
+- `neoss`
 - `nest-cli`
 - `netperf`
 - `newsjack`
@@ -746,6 +749,7 @@ brew install --cask <tool>
 - `nino`
 - `nkv`
 - `nless`
+- `nnd`
 - `no-mistakes`
 - `nocc`
 - `nosy`
@@ -753,6 +757,8 @@ brew install --cask <tool>
 - `npm-np`
 - `nucleus-container`
 - `numr`
+- `nv-monitor`
+- `nvitop`
 - `nvrs`
 - `oatmeal`
 - `obelisk`
@@ -1048,6 +1054,7 @@ brew install --cask <tool>
 - `swamp`
 - `swaptop`
 - `swpui`
+- `systemctl-tui`
 - `systemd-manager-tui`
 - `systeroid`
 - `t3code`
@@ -1109,6 +1116,7 @@ brew install --cask <tool>
 - `timetrace`
 - `tincan`
 - `tinifier`
+- `tinmop`
 - `tinybird-mcp-server`
 - `tlint`
 - `tmmpr`
