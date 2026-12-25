@@ -7,6 +7,11 @@ class Collie < Formula
   license "MIT"
   head "https://github.com/AltanS/collie.git", branch: "main"
 
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
+
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
     manifest_sha256 "5ad512a3b7f50c926aed4264bb7876756a8f36a2f5acc498414bd7a25b0c11f8"
