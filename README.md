@@ -541,6 +541,7 @@ brew install --cask <tool>
 - `ips`
 - `iptraf-ng`
 - `iris-disasm`
+- `isd`
 - `jaggr`
 - `jelly`
 - `jetzig`
@@ -1078,6 +1079,7 @@ brew install --cask <tool>
 - `tcpterm`
 - `td-cli`
 - `tdd-guard`
+- `tegratop`
 - `teldrive`
 - `telert`
 - `tempo`
