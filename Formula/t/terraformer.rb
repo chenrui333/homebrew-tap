@@ -78,5 +78,13 @@ class Terraformer < Formula
     comparison = shell_output("#{bin}/terraformer compare network.json network.json --json --detailed-exitcode")
     assert_equal 1, JSON.parse(comparison).fetch("compared")
     assert_empty JSON.parse(comparison).fetch("findings")
+
+    graph = JSON.parse(shell_output("#{bin}/terraformer graph --inventory network.json"))
+    assert_equal "aws/111111111111/us-east-1/aws_vpc/vpc-12345678", graph.fetch("nodes").first.fetch("key")
+
+    migration = shell_output("#{bin}/terraformer migration-review --source network.json " \
+                             "--destination network.json --format json --detailed-exitcode", 3)
+    assert_includes JSON.parse(migration).fetch("reasons"), "state_not_supplied"
+    refute_match "vpc-12345678", migration
   end
 end
