@@ -161,6 +161,7 @@ brew install --cask <tool>
 - `bytebox`
 - `c3x`
 - `c4go`
+- `calinator`
 - `captan`
 - `carbon-now-cli`
 - `cargo-aoc`
