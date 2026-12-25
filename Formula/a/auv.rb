@@ -6,6 +6,11 @@ class Auv < Formula
   license all_of: ["Apache-2.0", "BSD-3-Clause"]
   head "https://github.com/moeru-ai/auv.git", branch: "main"
 
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
+
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
     manifest_sha256 "46ec160196a8f2b407b9be502ac136061d20fea771aef52915b4c626721d6162"
@@ -25,7 +30,7 @@ class Auv < Formula
   end
 
   on_linux do
-    # Locked bindgen 0.69 emits incomplete SPA structs with libclang 22+.
+    # Locked bindgen 0.64 (leptonica-sys, tesseract-sys) predates the libclang 22+ fix in 0.72.1.
     # https://github.com/rust-lang/rust-bindgen/issues/3275
     depends_on "llvm@21" => :build
     depends_on "dbus"
