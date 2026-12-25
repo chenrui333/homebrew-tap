@@ -6,6 +6,12 @@ class Tegratop < Formula
   license "GPL-3.0-only"
   head "https://github.com/pythops/tegratop.git", branch: "master"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "499eb64e9305c31335c187d15a00db38a2eed4a1e377823810edfbb74455b021"
+    sha256 cellar: :any, arm64_linux: "abc0116232009e9bdeb9f9366981d455d983fff86951f699961fafb13e47acf1"
+  end
+
   depends_on "rust" => :build
   depends_on arch: :arm64
   depends_on :linux
