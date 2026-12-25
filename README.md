@@ -138,6 +138,7 @@ brew install --cask <tool>
 - `bpftui`
 - `bpfvet`
 - `bpfviewer`
+- `braindrop`
 - `branchlet`
 - `brave-search-mcp-server`
 - `breathe-cli`
