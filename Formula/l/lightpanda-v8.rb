@@ -7,6 +7,11 @@ class LightpandaV8 < Formula
   license "MIT"
   head "https://github.com/lightpanda-io/zig-v8-fork.git", branch: "main"
 
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
+
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:   "134e3b73646517ce7984be6e6c408586879ad00d71a9d3b585ee7c79dc170529"
