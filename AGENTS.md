@@ -484,6 +484,7 @@ If a helper does not match the job cleanly, fall back to the explicit `brew`/`gh
 ## Renovate And Autobump Ownership
 
 - Formula version bumps are owned by [autobump-formula.yml](.github/workflows/autobump-formula.yml). Keep Renovate from opening `Formula/**` update PRs; if Renovate proposes a formula update, close it as a duplicate of the BrewTestBot/autobump PR or update [.github/renovate.json5](.github/renovate.json5).
+- Scheduled formula autobumps stop opening pull requests while about 20 macOS test jobs are waiting for a runner, after at least three new ones per run, and leave the rest to a later run, which starts at another point of the list. The job summary counts the deferred formulae. To bump one now, dispatch the workflow with its name; requested formulae are never deferred.
 - Do not add `Casks/**` to Renovate ignore rules just to mirror `Formula/**`. Renovate's current Homebrew manager does not scan casks, and leaving `Casks/**` visible preserves future native cask support. Cask bumps remain owned by [autobump-cask.yml](.github/workflows/autobump-cask.yml) unless the repo intentionally changes policy.
 
 ## Workflow Maintenance

@@ -15,6 +15,7 @@ on:
     - cron: "15 */2 * * *"
 
 permissions:
+  actions: read # count the macOS jobs waiting for a runner
   contents: read
 
 concurrency:
@@ -31,7 +32,9 @@ jobs:
           persist-credentials: false
 
       - name: Preserve autobump helpers
-        run: cp .github/scripts/autobump-formula-failure.js .github/scripts/autobump-pr-number.jq "$RUNNER_TEMP/"
+        run: >-
+          cp .github/scripts/autobump-formula-failure.js .github/scripts/autobump-pr-number.jq
+          .github/scripts/macos-demand.js "$RUNNER_TEMP/"
 
       - name: Set up Homebrew
         id: set-up-homebrew
@@ -77,6 +80,8 @@ jobs:
           HOMEBREW_GITHUB_API_TOKEN: ${{ secrets.HOMEBREW_GITHUB_API_TOKEN }}
           GH_TOKEN: ${{ secrets.HOMEBREW_GITHUB_API_TOKEN }}
           HOMEBREW_TEST_BOT_AUTOBUMP: 1
+          ACTIONS_TOKEN: ${{ github.token }}
+          REQUESTED_FORMULAE: ${{ github.event.inputs.formulae }}
           INPUT_FORMULAE: ${{ github.event.inputs.formulae || steps.autobump.outputs.autobump_list }}
         run: |
           set -euo pipefail
@@ -89,12 +94,51 @@ jobs:
             exit 1
           fi
 
+          # Every new pull request asks for two macOS builds, and GitHub cancels jobs that wait too long
+          # for a scarce macOS runner. Stop opening pull requests once this many builds are waiting; a
+          # later run continues. The minimum keeps bumps moving through a long shortage.
+          max_waiting_macos_jobs=20
+          min_new_prs=3
+          read_new_pr_budget() {
+            local waiting
+            new_pr_budget=0
+            if waiting="$(GH_TOKEN="$ACTIONS_TOKEN" node "$RUNNER_TEMP/macos-demand.js")"; then
+              new_pr_budget=$(((max_waiting_macos_jobs - waiting) / 2))
+              echo "macOS test jobs waiting for a runner: $waiting"
+            else
+              echo "::warning::Could not read the macOS queue; treating it as full."
+            fi
+          }
+
+          deferred_formulae=0
+          if [[ -z "$REQUESTED_FORMULAE" ]]; then
+            # Start each run at another point of the list (golden-ratio steps spread evenly), so a
+            # limited run does not always defer the same formulae.
+            start=$((GITHUB_RUN_NUMBER * 618034 % 1000000 * ${#formulae[@]} / 1000000))
+            formulae=("${formulae[@]:start}" "${formulae[@]:0:start}")
+            read_new_pr_budget
+            if ((new_pr_budget < min_new_prs)); then
+              new_pr_budget=$min_new_prs
+            fi
+          fi
+
           failed_formulae=()
           skipped_formulae=()
           successful_formulae=()
           open_prs="$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --limit 1000 \
             --json number,title,headRefName)"
-          for formula in "${formulae[@]}"; do
+          for index in "${!formulae[@]}"; do
+            formula="${formulae[index]}"
+            # Read the queue again only after this run used up its budget: some builds may have started.
+            if [[ -z "$REQUESTED_FORMULAE" ]] && ((new_pr_budget <= 0)); then
+              read_new_pr_budget
+              if ((new_pr_budget <= 0)); then
+                deferred_formulae=$((${#formulae[@]} - index))
+                echo "::notice::macOS runners are backed up; leaving $deferred_formulae formulae to a later run."
+                break
+              fi
+            fi
+
             if [[ "$formula" == */*/* ]]; then
               qualified_formula="$formula"
             else
@@ -125,6 +169,7 @@ jobs:
                 pr_url="$(grep -Ex "https://github\.com/$GITHUB_REPOSITORY/pull/[0-9]+" "$bump_log" | tail -n 1 || true)"
                 pr_number="${pr_url##*/}"
                 if [[ -n "$pr_number" ]]; then
+                  new_pr_budget=$((${new_pr_budget:-0} - 1))
                   if ! gh pr edit "$pr_number" --repo "$GITHUB_REPOSITORY" --add-label CI-no-fail-fast; then
                     echo "::warning::Could not set CI-no-fail-fast on PR #$pr_number; formula CI will still use no-fail-fast for autobumps."
                   fi
@@ -168,6 +213,7 @@ jobs:
             echo "## Formula autobump results"
             echo "- Bump commands completed: ${#successful_formulae[@]}"
             echo "- Candidates skipped for an existing PR or formula-specific blocker: ${#skipped_formulae[@]}"
+            echo "- Formulae deferred to a later run because macOS runners are backed up: $deferred_formulae"
             if ((${#skipped_formulae[@]} > 0)); then
               printf '\n### Skipped candidates\n\n'
               printf -- '- %s\n' "${skipped_formulae[@]}"
