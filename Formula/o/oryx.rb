@@ -6,6 +6,13 @@ class Oryx < Formula
   license "GPL-3.0-only"
   head "https://github.com/pythops/oryx.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "73803132c65fb7f0be207cff8baf983d982c071ec0a427dbc545f1a7258fa001"
+    sha256 cellar: :any, arm64_linux:  "f077f39c3cee5faf5f4782857fa1f6310072263d3ec5abe3ed22c3eac54cc70f"
+    sha256 cellar: :any, x86_64_linux: "de9e07164397b62c22a88fcef79da55afa1f8a4a6ae08ec927ed600ca61f2f3a"
+  end
+
   # The linker must use the same LLVM as the Rust compiler.
   depends_on "llvm" => :build
   depends_on "rust" => :build
