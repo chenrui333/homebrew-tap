@@ -10,6 +10,8 @@
  * - container: Container configuration for Linux builds
  * - build-matrix: JSON matrix for the formula builds that start at once
  * - macos-matrix: JSON matrix for the macOS builds that wait for a passing Linux build, or []
+ * - macos-skip-test: Whether those macOS builds may skip `brew test` once every Linux build passed it
+ * - macos-skip-dependents: Whether no formula in this tap depends on the ones those builds test
  * - test-bot-formulae-args: Arguments for brew test-bot
  */
 const PUBLISHED_LABEL = 'CI-published-bottle-commits'
@@ -17,6 +19,11 @@ const PUBLISHED_HEAD_CONTEXT = 'homebrew-tap/published-bottle-head'
 // `brew pr-upload` commits bottles as BrewTestBot (git-user-config) with `brew bottle --merge`'s subject.
 const BOTTLE_COMMIT_EMAIL = '1589480+BrewTestBot@users.noreply.github.com'
 const BOTTLE_COMMIT_MESSAGE = /^[^\s:]+: (?:add|update) \S+ bottle\.$/
+
+// Linux runs every formula's test; set this to false to repeat it on macOS as well.
+const SKIP_MACOS_TESTS = true
+// Formulae that behave differently on macOS keep their macOS test.
+const PLATFORM_SPECIFIC = /\bon_(?:macos|linux|system|sonoma|sequoia|tahoe|golden_gate)\b|\bOS\.(?:mac\?|linux\?|kernel_name\b)|\bMacOS\b|\bmacos\b|[Dd]arwin|DARWIN/
 
 module.exports = async ({github, context, core}, formula_detect, {
     sleep = ms => new Promise(resolve => setTimeout(resolve, ms)),
@@ -120,6 +127,7 @@ module.exports = async ({github, context, core}, formula_detect, {
         console.log('Bottle publication was not recorded in time. Running tests job.')
         return false
     }
+    const workspace = process.env.GITHUB_WORKSPACE || process.cwd()
     const linux_runner = 'ubuntu-24.04'
     const linux_arm64_runner = 'ubuntu-24.04-arm'
     const container = {
@@ -150,6 +158,14 @@ module.exports = async ({github, context, core}, formula_detect, {
         }
     ]
 
+    // A manual dispatch names its formulae; a pull request changes their files.
+    function requested_formula_files() {
+        return (context.payload?.inputs?.formulae ?? '').split(/[\s,]+/).filter(Boolean).map(name => {
+            const formula = name.split('/').at(-1)
+            return `Formula/${formula.startsWith('lib') ? 'lib' : formula[0]}/${formula}.rb`
+        })
+    }
+
     async function changed_formula_files() {
         if (!is_pull_request) {
             return []
@@ -172,7 +188,6 @@ module.exports = async ({github, context, core}, formula_detect, {
             return 'unknown'
         }
 
-        const workspace = process.env.GITHUB_WORKSPACE || process.cwd()
         const scopes = new Set()
 
         for (const formula_file of formula_files) {
@@ -196,6 +211,25 @@ module.exports = async ({github, context, core}, formula_detect, {
         }
 
         return scopes.size === 1 ? [...scopes][0] : 'all'
+    }
+
+    function can_skip_test(formula_files) {
+        return formula_files.length > 0 && formula_files.every(file => {
+            const formula_path = path.join(workspace, file)
+            if (!fs.existsSync(formula_path)) return false
+            const code = fs.readFileSync(formula_path, 'utf8').replace(/^\s*#.*$/gm, '')
+            return !PLATFORM_SPECIFIC.test(code)
+        })
+    }
+
+    // test-bot spends most of a minute looking for dependents. Only formulae in this tap can be any.
+    function has_dependents(formula_files) {
+        if (formula_files.length === 0) return true
+        const names = new Set(formula_files.map(file => path.basename(file, '.rb')))
+        return fs.readdirSync(path.join(workspace, 'Formula'), {recursive: true})
+            .filter(file => file.endsWith('.rb'))
+            .some(file => [...fs.readFileSync(path.join(workspace, 'Formula', file), 'utf8')
+                .matchAll(/\bdepends_on\s+"(?:chenrui333\/tap\/)?([^"]+)"/g)].some(([, name]) => names.has(name)))
     }
 
     async function detect_platform_scope() {
@@ -292,10 +326,14 @@ module.exports = async ({github, context, core}, formula_detect, {
     // Configure build matrix
     const platform_scope = await detect_platform_scope()
     console.log(`Formula build matrix platform scope: ${platform_scope}`)
-    // Only a pull request has Linux results to wait for without delaying a queue or a manual request.
-    const linux_first = is_pull_request && platform_scope === 'all'
+    // A merge queue should not wait for one platform before it starts the other.
+    const linux_first = context.eventName !== 'merge_group' && platform_scope === 'all'
     core.setOutput('build-matrix', JSON.stringify(linux_first ? linux_matrix : build_matrix_for_scope(platform_scope)))
     core.setOutput('macos-matrix', JSON.stringify(linux_first ? macos_matrix : []))
+
+    const tested_files = !linux_first ? [] : is_pull_request ? await changed_formula_files() : requested_formula_files()
+    core.setOutput('macos-skip-test', String(SKIP_MACOS_TESTS && can_skip_test(tested_files)))
+    core.setOutput('macos-skip-dependents', String(!has_dependents(tested_files)))
 
     // Build test-bot arguments
     const test_bot_formulae_args = ["--only-formulae", "--junit", "--only-json-tab"]
