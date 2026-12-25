@@ -1,18 +1,18 @@
 class Mandible < Formula
   desc "Interactive reference for installed command-line tools"
   homepage "https://github.com/AS-FOSS/mandible"
-  url "https://github.com/AS-FOSS/mandible/archive/refs/tags/v0.9.2.tar.gz"
-  sha256 "47d44b2fcb52de5611bc14c96f74f48261bb59f3a0569748c03ab6485f363f06"
+  url "https://github.com/AS-FOSS/mandible/archive/refs/tags/v0.9.3.tar.gz"
+  sha256 "7a1ff479f687bfe6afdf094fcf6395cdf89475eaae9c580297d37ee8c0739f53"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/AS-FOSS/mandible.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "4e4501a58b9f34f95662ef802380c70403e24ef76ae68b0295a3bfa1395783ed"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "497c7f6726ec8251dfcbe1cd43d982bcc5f19f541089e24bb4607902c6658257"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "3166c5d2cb1b6764a845d1051cf75f4c841631b45a1810a0c8652ad70efb6f5b"
-    sha256 cellar: :any,                 arm64_linux:   "feb5a0a4495bb49e2b5b4fc5fd4ce61016740a0cfdd3b5a8034b491e998d7473"
-    sha256 cellar: :any,                 x86_64_linux:  "449a1b59a1daa8a79251bb95b861a59d710798835438be76ce7257b08437b18a"
+    manifest_sha256 "e927929a96f0f0a62058857a7a5057bff08b581666787a37b8394d92fff85d43"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "a5fa2a1d501deb59ed9218d6cfbd70120929f6a46bb0bb2fbc9e5e5296e2db65"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a9eb180748b29299e7a98b2117297c827ed309065ab83590166f2fe492d70503"
+    sha256 cellar: :any,                 arm64_linux:   "8a599738796d8088bdc0bfe0db5de652a050bd59954e3dbb9c2cb298a80781a5"
+    sha256 cellar: :any,                 x86_64_linux:  "c94fa1f38c4d956914f31fc998ea0e4415cbc5487a932ba6717177f0ac118d06"
   end
 
   depends_on "rust" => :build
