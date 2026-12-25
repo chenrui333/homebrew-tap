@@ -1,11 +1,12 @@
 const assert = require("node:assert/strict")
 const { readFileSync } = require("node:fs")
 const test = require("node:test")
-const { DISPATCH_TITLE, GRACE_MS, classify, sweep } = require("./pr-pull-sweep")
+const { DISPATCH_TITLE, GRACE_MS, LATE_COOLDOWN_MS, classify, sweep } = require("./pr-pull-sweep")
 
 const repository = "chenrui333/homebrew-tap"
 const HEAD = "a".repeat(40), OLD = "b".repeat(40)
 const TESTS = ".github/workflows/tests.yml"
+const CASK_TESTS = ".github/workflows/cask-tests.yml"
 const PUBLISH = ".github/workflows/publish.yml"
 const MERGE = ".github/workflows/formula-merge.yml"
 const FINISHED = Date.parse("2026-12-02T17:31:16Z")
@@ -19,7 +20,7 @@ const pull = (labels = ["pr-pull"], overrides = {}) => ({
 let nextId = 1
 const run = (path, overrides = {}) => ({
   id: nextId++, path, head_sha: HEAD, status: "completed", conclusion: "success",
-  event: path === TESTS ? "pull_request" : "pull_request_target", display_title: "cargo-readme 3.4.2",
+  event: [TESTS, CASK_TESTS].includes(path) ? "pull_request" : "pull_request_target", display_title: "cargo-readme 3.4.2",
   created_at: "2026-12-02T14:01:25Z", updated_at: "2026-12-02T17:31:16Z", ...overrides,
 })
 const dispatch = (path, overrides = {}) => run(path, {
@@ -137,14 +138,17 @@ test("failed CI on a published head is reported", () => {
   assert.equal(decide({ labels: publishedLabels, published: true, runs }).action, "attention")
 })
 
-function fixture(pulls, { statuses = [], testsStarted = {}, dispatches = [], ci = {}, jobs = [], annotations = [] } = {}) {
+function fixture(pulls, {
+  statuses = [], testsStarted = {}, dispatches = [], ci = {}, ciPath = TESTS, jobs = [], annotations = [], active = [],
+} = {}) {
   const list = async () => {}, listWorkflowRunsForRepo = async () => {}, listWorkflowRuns = async () => {}
   const listJobsForWorkflowRunAttempt = async () => {}, listAnnotations = async () => {}
+  const listJobsForWorkflowRun = async () => {}
   const dispatched = [], messages = [], dispatchQueries = [], failureQueries = [], reruns = [], calls = []
   const headCi = new Map()
   const tests = sha => {
     if (!headCi.has(sha)) {
-      headCi.set(sha, run(TESTS, { head_sha: sha, created_at: testsStarted[sha] ?? "2026-12-02T14:01:25Z", ...ci }))
+      headCi.set(sha, run(ciPath, { head_sha: sha, created_at: testsStarted[sha] ?? "2026-12-02T14:01:25Z", ...ci }))
     }
     return headCi.get(sha)
   }
@@ -155,7 +159,15 @@ function fixture(pulls, { statuses = [], testsStarted = {}, dispatches = [], ci 
       if (route === listWorkflowRuns && params.status === "failure") {
         calls.push("failed runs")
         failureQueries.push(params)
-        return pulls.map(({ head }) => tests(head.sha)).filter(({ conclusion }) => conclusion === "failure")
+        return pulls.map(({ head }) => tests(head.sha))
+          .filter(({ conclusion, path }) => conclusion === "failure" && path.endsWith(`/${params.workflow_id}`))
+      }
+      if (route === listWorkflowRuns && params.status) {
+        calls.push("active runs")
+        return active.filter(({ status, path }) => status === params.status && path.endsWith(`/${params.workflow_id}`))
+      }
+      if (route === listJobsForWorkflowRun) {
+        return calls.push("active jobs") && active.find(({ id }) => id === params.run_id).jobs
       }
       if (route === listWorkflowRuns && params.head_sha) return calls.push("head runs") && [tests(params.head_sha)]
       if (route === listWorkflowRuns) {
@@ -171,7 +183,7 @@ function fixture(pulls, { statuses = [], testsStarted = {}, dispatches = [], ci 
       pulls: { list },
       repos: { listCommitStatusesForRef: async () => calls.push("statuses") && { data: statuses } },
       actions: {
-        listWorkflowRunsForRepo, listWorkflowRuns, listJobsForWorkflowRunAttempt,
+        listWorkflowRunsForRepo, listWorkflowRuns, listJobsForWorkflowRunAttempt, listJobsForWorkflowRun,
         createWorkflowDispatch: async request => { dispatched.push(request) },
         getWorkflowRun: async ({ run_id }) =>
           calls.push("run") && { data: [...headCi.values()].find(({ id }) => id === run_id) },
@@ -272,6 +284,9 @@ const notAcquired = [{
 }]
 const starvedHead = (options = {}) =>
   fixture([pull(["go"])], { ci: starvedCi(), jobs: [unplaced, dependent], annotations: notAcquired, ...options })
+const lateAttempt = attempt => ({
+  ci: starvedCi({ run_attempt: attempt }), jobs: [unplaced, dependent].map(job => ({ ...job, run_attempt: attempt })),
+})
 
 test("a starved CI run that rerun-starved-jobs never handled is rerun past the grace period", async () => {
   const state = starvedHead()
@@ -283,8 +298,8 @@ test("a starved CI run that rerun-starved-jobs never handled is rerun past the g
 
 for (const [name, options, at = now] of [
   ["its completion event may still be delivered", {}, now - 1],
-  ["it failed six hours ago", {}, FINISHED + 6 * 60 * 60 * 1000],
-  ["the automatic rerun budget is spent", { ci: starvedCi({ run_attempt: 3 }) }],
+  ["its two immediate reruns starved within the cooldown", lateAttempt(3), FINISHED + LATE_COOLDOWN_MS - 1],
+  ["the automatic rerun budget is spent", lateAttempt(8), FINISHED + LATE_COOLDOWN_MS],
   ["a job also failed on a runner", { jobs: [unplaced, { ...dependent, name: "build-formula (ubuntu-24.04)" }] }],
   ["its cancellation was not a runner shortage", { annotations: [] }],
 ]) {
@@ -294,6 +309,66 @@ for (const [name, options, at = now] of [
     assert.deepEqual(state.reruns, [])
   })
 }
+
+test("a run whose immediate reruns starved is retried after a cooldown of hours, up to attempt 8", async () => {
+  assert.ok(LATE_COOLDOWN_MS >= 2 * 60 * 60 * 1000)
+  for (const attempt of [3, 7]) {
+    const state = starvedHead(lateAttempt(attempt))
+    await sweep(state, { now: FINISHED + LATE_COOLDOWN_MS })
+    assert.equal(state.reruns.length, 1, `attempt ${attempt}`)
+  }
+})
+
+test("a run that starved days ago is still recovered", async () => {
+  const state = starvedHead(lateAttempt(3))
+  await sweep(state, { now: FINISHED + 10 * 24 * 60 * 60 * 1000 })
+  assert.equal(state.reruns.length, 1)
+})
+
+test("a starved cask run is rerun by the same policy", async () => {
+  const jobs = [{ ...unplaced, name: "codex (macos-26)" }, { ...dependent, name: "cask-conclusion" }]
+  const state = starvedHead({ ciPath: CASK_TESTS, jobs })
+  assert.deepEqual((await sweep(state, { now })).map(({ action }) => action), ["rerun"])
+  assert.equal(state.reruns.length, 1)
+})
+
+const macosJob = (overrides = {}) => ({ status: "queued", labels: ["macos-26"], ...overrides })
+const activeRun = (jobs, overrides = {}) => run(TESTS, {
+  status: "in_progress", conclusion: null, run_started_at: "2026-12-02T17:00:00Z", jobs, ...overrides,
+})
+const macosBacklog = overrides => [
+  activeRun(Array(2).fill(macosJob()), overrides),
+  activeRun(Array(2).fill(macosJob()), { path: CASK_TESTS, status: "queued", ...overrides }),
+]
+
+test("nothing is examined or rerun while macOS jobs of either workflow are backed up", async () => {
+  const state = starvedHead({ active: macosBacklog() })
+  assert.deepEqual(await sweep(state, { now }), [])
+  assert.deepEqual(state.reruns, [])
+  assert.ok(!state.calls.includes("run"))
+  assert.match(state.messages.join("\n"), /notice: .*4 macOS jobs are waiting for a runner/)
+})
+
+test("running macOS jobs, queued Linux jobs and long-stuck runs are not a macOS backlog", async () => {
+  for (const active of [
+    [activeRun(Array(6).fill(macosJob({ status: "in_progress" })))],
+    [activeRun(Array(6).fill(macosJob({ labels: ["ubuntu-24.04"] })))],
+    macosBacklog({ run_started_at: "2026-07-13T02:38:25Z" }),
+  ]) {
+    const state = starvedHead({ active })
+    await sweep(state, { now })
+    assert.equal(state.reruns.length, 1)
+  }
+})
+
+test("a sweep stops once its own reruns fill the macOS queue", async () => {
+  const state = fixture(openPulls(5), {
+    ci: starvedCi(), jobs: [unplaced, { ...unplaced, id: 6, name: "build-formula (macos-15, true)" }, dependent],
+    annotations: notAcquired,
+  })
+  await sweep(state, { now })
+  assert.equal(state.reruns.length, 2)
+})
 
 test("a fork's failed CI run is never rerun", async () => {
   const state = fixture([pull(["go"], { head: { sha: HEAD, repo: { full_name: "fork/homebrew-tap" } } })],
@@ -315,28 +390,29 @@ const openPulls = count => Array.from({ length: count }, (_, index) => pull(["go
   number: 200 + index, head: { sha: String(index).padStart(40, "c"), repo: { full_name: repository } },
 }))
 
-test("open PRs without pr-pull cost one listing of recent failed CI runs, not a call each", async () => {
+test("open PRs without pr-pull cost one listing of failed runs per CI workflow, not a call each", async () => {
   const state = fixture(openPulls(30))
   assert.deepEqual(await sweep(state, { now }), [])
-  assert.deepEqual(state.calls, ["pulls", "failed runs"])
+  assert.deepEqual(state.calls, ["pulls", "failed runs", "failed runs"])
   assert.deepEqual(state.failureQueries.map(({ workflow_id, event, status, created }) => [workflow_id, event, status, created]),
-    [["tests.yml", "pull_request", "failure", ">=2026-12-01T18:01:16.000Z"]])
+    ["tests.yml", "cask-tests.yml"].map(path => [path, "pull_request", "failure", ">=2026-11-18T18:01:16.000Z"]))
 })
 
 test("one sweep examines a bounded slice of failed CI runs", async () => {
   const realFailure = { ...dependent, name: "build-formula (ubuntu-24.04)" }
   const state = fixture(openPulls(30), { ci: starvedCi(), jobs: [realFailure] })
   assert.deepEqual(await sweep(state, { now }), [])
-  assert.deepEqual(state.calls, ["pulls", "failed runs", ...Array(5).fill(["run", "jobs"]).flat()])
+  assert.deepEqual(state.calls, ["pulls", "failed runs", "failed runs", ...Array(4).fill("active runs"),
+    ...Array(5).fill(["run", "jobs"]).flat()])
 })
 
 test("successive sweeps reach every failed CI run in the window", async () => {
-  const state = fixture(openPulls(12), { ci: starvedCi(), jobs: [unplaced, dependent], annotations: notAcquired })
-  for (const minutes of [0, 10, 20]) {
-    const results = await sweep(state, { now: now + minutes * 60 * 1000 })
-    assert.equal(results.length, 5)
-  }
-  assert.equal(new Set(state.reruns).size, 12)
+  const state = fixture(openPulls(12), { ci: starvedCi(), jobs: [{ ...dependent, name: "build-formula (ubuntu-24.04)" }] })
+  const examined = new Set()
+  const { getWorkflowRun } = state.github.rest.actions
+  state.github.rest.actions.getWorkflowRun = request => examined.add(request.run_id) && getWorkflowRun(request)
+  for (const minutes of [0, 10, 20]) await sweep(state, { now: now + minutes * 60 * 1000 })
+  assert.equal(examined.size, 12)
 })
 
 // Workflow concurrency is decided before a job's `if`. A run that entered the group and then skipped
