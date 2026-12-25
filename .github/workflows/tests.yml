@@ -281,7 +281,19 @@ jobs:
       - name: Check if PR has 'in progress' label
         id: check-label
         run: |
-          LABELS=$(gh pr view "${{ github.event.pull_request.number }}" --repo "${{ github.repository }}" --json labels --jq '.labels[].name')
+          # Every command here can be repeated safely; do not fail green CI over a quota or gateway error.
+          retry() {
+            local delay output
+            for delay in 15 45 120; do
+              if output="$("$@")"; then
+                printf '%s\n' "$output"
+                return
+              fi
+              sleep "$delay"
+            done
+            "$@"
+          }
+          LABELS=$(retry gh pr view "${{ github.event.pull_request.number }}" --repo "${{ github.repository }}" --json labels --jq '.labels[].name')
           if grep -qx 'in progress' <<< "$LABELS"; then
             echo "skip_label=true" >> "$GITHUB_ENV"
           else
@@ -293,6 +305,18 @@ jobs:
       - name: Check for bottle JSON artifacts
         if: env.skip_label == 'false'
         run: |
+          # Every command here can be repeated safely; do not fail green CI over a quota or gateway error.
+          retry() {
+            local delay output
+            for delay in 15 45 120; do
+              if output="$("$@")"; then
+                printf '%s\n' "$output"
+                return
+              fi
+              sleep "$delay"
+            done
+            "$@"
+          }
           temp_dir="$(mktemp -d)"
           trap 'rm -rf "$temp_dir"' EXIT
 
@@ -300,7 +324,7 @@ jobs:
           while IFS= read -r artifact_name; do
             [ -n "$artifact_name" ] || continue
             rm -rf "${temp_dir:?}"/*
-            gh run download "${{ github.run_id }}" \
+            retry gh run download "${{ github.run_id }}" \
               --repo "${{ github.repository }}" \
               --name "$artifact_name" \
               --dir "$temp_dir"
@@ -309,7 +333,7 @@ jobs:
               break
             fi
           done < <(
-            gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts" \
+            retry gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts" \
               --jq '.artifacts[] | select(.name | startswith("bottles_")) | .name'
           )
 
@@ -323,12 +347,24 @@ jobs:
           (env.has_bottle_json == 'true' ||
            contains(github.event.pull_request.labels.*.name, 'CI-no-bottles'))
         run: |
-          LABELS=$(gh pr view "${{ github.event.pull_request.number }}" --repo "${{ github.repository }}" --json labels --jq '.labels[].name')
+          # Every command here can be repeated safely; do not fail green CI over a quota or gateway error.
+          retry() {
+            local delay output
+            for delay in 15 45 120; do
+              if output="$("$@")"; then
+                printf '%s\n' "$output"
+                return
+              fi
+              sleep "$delay"
+            done
+            "$@"
+          }
+          LABELS=$(retry gh pr view "${{ github.event.pull_request.number }}" --repo "${{ github.repository }}" --json labels --jq '.labels[].name')
           # Re-adding the label is what emits the labeled event that starts publishing.
           if grep -qx 'pr-pull' <<< "$LABELS"; then
-            gh pr edit "${{ github.event.pull_request.number }}" --remove-label 'pr-pull' --repo "${{ github.repository }}"
+            retry gh pr edit "${{ github.event.pull_request.number }}" --remove-label 'pr-pull' --repo "${{ github.repository }}"
           fi
-          gh pr edit "${{ github.event.pull_request.number }}" --add-label 'pr-pull' --repo "${{ github.repository }}"
+          retry gh pr edit "${{ github.event.pull_request.number }}" --add-label 'pr-pull' --repo "${{ github.repository }}"
         env:
           GH_TOKEN: ${{ secrets.HOMEBREW_GITHUB_API_TOKEN }}
 

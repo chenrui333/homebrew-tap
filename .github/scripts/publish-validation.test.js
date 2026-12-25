@@ -44,6 +44,11 @@ function reply(key, fallback) {
 }
 if (args[0] === "pr" && args[1] === "checkout") {
   appendFileSync(root + "/effects", "checkout\\n")
+} else if (state.writeErrors?.[args.includes("POST") ? "status" : args[args.indexOf("--add-label") + 1]] > 0) {
+  state.writeErrors[args.includes("POST") ? "status" : args[args.indexOf("--add-label") + 1]] -= 1
+  writeFileSync(root + "/state.json", JSON.stringify(state))
+  console.error("fixture API unavailable")
+  process.exit(1)
 } else if (args[0] === "pr" && args[1] === "edit") {
   if (args[args.indexOf("--add-label") + 1] === "in progress") {
     if (data.reviewHoldError) { console.error("fixture hold unavailable"); process.exit(1) }
@@ -92,6 +97,7 @@ if (args.includes("ls-remote") && args.at(-1).startsWith("refs/pull/") && data.p
 } else if (args.includes("ls-remote")) console.log((data.branchHead || (state.pushed ? data.pushedSha : data.pr.head.sha)) + "\\trefs/heads/network-sandbox/example")
 else if (args.includes("rev-parse")) console.log(state.uploaded ? data.pushedSha : data.pr.head.sha)
 else if (args.includes("--show-current")) console.log(data.pr.head.ref)
+else if (args.includes("reset")) appendFileSync(root + "/effects", "reset\\n")
 else if (args.includes("push")) {
   state.pushed = true
   writeFileSync(root + "/state.json", JSON.stringify(state))
@@ -104,6 +110,20 @@ const root = process.env.PUBLISH_TEST_DIR
 const command = process.argv[2]
 if (command === "pr-upload") {
   const state = JSON.parse(readFileSync(root + "/state.json"))
+  const {readdirSync, rmSync} = require("node:fs")
+  const failure = JSON.parse(readFileSync(root + "/fixture.json")).uploadErrors?.[state.uploads || 0]
+  state.uploads = (state.uploads || 0) + 1
+  if (failure) {
+    // "commits" fails after the bottle commit, when bottles may already be in the registry.
+    if (failure === "commits") state.uploaded = true
+    writeFileSync(root + "/state.json", JSON.stringify(state))
+    appendFileSync(root + "/effects", "upload-failed\\n")
+    // brew bottle --merge deletes and replaces bottle files, and a partial image can remain.
+    for (const file of readdirSync(".")) rmSync(file)
+    require("node:fs").mkdirSync("partial-image")
+    process.exit(1)
+  }
+  appendFileSync(root + "/uploaded-files", readdirSync(".").sort().join(" ") + "\\n")
   state.uploaded = true
   writeFileSync(root + "/state.json", JSON.stringify(state))
   appendFileSync(root + "/effects", "upload\\n")
@@ -208,8 +228,8 @@ function publicationFixture(overrides, options, execute) {
       if (options.bottleSymlink) symlinkSync(join(directory, "fixture.json"), join(bottlePath, bottleName(bottleTag)))
     }
     writeFileSync(join(directory, "fixture.json"), JSON.stringify(data))
-    writeFileSync(join(directory, "state.json"), JSON.stringify({calls: {}}))
-    for (const file of ["calls", "effects", "sleeps", "upload-flags"]) writeFileSync(join(directory, file), "")
+    writeFileSync(join(directory, "state.json"), JSON.stringify({calls: {}, writeErrors: options.writeErrors}))
+    for (const file of ["calls", "effects", "sleeps", "upload-flags", "uploaded-files"]) writeFileSync(join(directory, file), "")
     for (const [file, source] of [["gh", fakeGh], ["git", fakeGit], ["brew", fakeBrew], ["sleep", fakeSleep]]) {
       writeFileSync(join(directory, file), source, {mode: 0o755})
     }
@@ -275,7 +295,7 @@ function publicationFixture(overrides, options, execute) {
     const result = execute(run)
     const lines = file => readFileSync(join(directory, file), "utf8").trim().split("\n").filter(Boolean)
     return {...result, outputs, subjects, effects: lines("effects"), calls: lines("calls"), sleeps: lines("sleeps").map(Number),
-      uploadFlags: lines("upload-flags")}
+      uploadFlags: lines("upload-flags"), uploadedFiles: lines("uploaded-files")}
   } finally {
     rmSync(directory, {recursive: true, force: true})
   }
@@ -1105,4 +1125,45 @@ test("a PR title with a shell metacharacter is rejected with an annotation", () 
   assert.equal(result.status, 1, result.stderr + result.stdout)
   assert.match(result.stdout, /^::error::PR title contains a character rejected for shell safety \(\$, backtick or ;\): rename the PR and re-dispatch publish$/m)
   assert.doesNotMatch(result.stdout, /add; network/)
+})
+
+const published = ["pull", "attest", "upload", "push", "label", "status"]
+
+test("a read that fails for a while delays a publication without repeating any write", () => {
+  const unavailable = {_error: true}
+  const result = publish(bottlePr, {responses: {
+    // Validation, the check before upload and the check before push each lose their first reads.
+    pr: [unavailable, unavailable, bottleSourcePr(), unavailable, bottleSourcePr(),
+      ...Array(5).fill(unavailable), bottleSourcePr(), {...bottleSourcePr(), head: prAt(pushedSha).head}],
+    consumer: [unavailable, consumerResponse()],
+  }})
+  assert.equal(result.status, 0, result.stderr + result.stdout)
+  assert.deepEqual(result.effects, published)
+  assert.deepEqual(result.sleeps, [15, 45, 15, 15, 15, 45, 120, 300, 600])
+})
+
+test("labels and the published status are repeated until GitHub accepts them", () => {
+  const result = publish(reviewHoldPr, {writeErrors: {"in progress": 2, "CI-published-bottle-commits": 1, status: 3}})
+  assert.equal(result.status, 0, result.stderr + result.stdout)
+  assert.deepEqual(result.effects, ["pull", "attest", "upload", "push", "review-hold", "label", "status"])
+})
+
+test("an upload that failed before the bottle commit starts over from the same bottles", () => {
+  const result = publish(bottlePr, {uploadErrors: ["before", "before"]})
+  assert.equal(result.status, 0, result.stderr + result.stdout)
+  assert.deepEqual(result.effects, ["pull", "attest", "upload-failed", "reset", "upload-failed", "reset", ...published.slice(2)])
+  assert.deepEqual(result.uploadedFiles, [`${`hello--2.12.2.${bottleTag}.bottle.json`} ${bottleName(bottleTag)}`])
+  assert.deepEqual(result.sleeps, [30, 120])
+})
+
+test("an upload that keeps failing before the bottle commit gives up", () => {
+  const result = publish(bottlePr, {uploadErrors: ["before", "before", "before"]})
+  assert.equal(result.status, 1, result.stderr + result.stdout)
+  assert.ok(!result.effects.includes("upload") && !result.effects.includes("push"))
+})
+
+test("an upload that failed after the bottle commit is never repeated", () => {
+  const result = publish(bottlePr, {uploadErrors: ["commits"]})
+  assert.equal(result.status, 1, result.stderr + result.stdout)
+  assert.deepEqual(result.effects, ["pull", "attest", "upload-failed"])
 })
