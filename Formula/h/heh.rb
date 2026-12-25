@@ -6,6 +6,15 @@ class Heh < Formula
   license "MIT"
   head "https://github.com/ndd7xv/heh.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "41f5116a12e5e44d01f6d29c01d30b7594b75bf39a9d5aaf91ccfbe45ec8eacd"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d0da93b00897a113556f26ace8a2a9925cdb3b751d55bdecbe4f0e1a5ec22e76"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "6eadec98b19d7b5c11f2b05326d7cab35efee0f100da2a257a307a2d01aa5f46"
+    sha256 cellar: :any,                 arm64_linux:   "172a5f94e427f6e1e244bca1b99f700a1d5fe711a7bdfbfeef89108764cf2fed"
+    sha256 cellar: :any,                 x86_64_linux:  "68481cae3bee7a98fff4361c68d45a69a39a70f26be66ea2b683ebb86f7d831c"
+  end
+
   depends_on "rust" => :build
 
   deny_network_access!
