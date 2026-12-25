@@ -52,6 +52,19 @@ test("reruns when the only unsuccessful build job never acquired a runner", () =
   })
 })
 
+test("a starved Linux build is rerun although the macOS builds behind it were skipped", () => {
+  const jobs = [
+    ran(1, "tap-syntax"), ran(2, "set-environment"),
+    unacquired(4, "build-formula (ubuntu-24.04-arm, ...)"), unacquired(5, "build-formula (ubuntu-24.04, ...)"),
+    // GitHub does not expand the matrix, or the name, of a skipped job.
+    skipped(8, "build-formula (${{ matrix.runner }}, ${{ matrix.cleanup }})"),
+    ran(6, "formula-conclusion", "failure"), skipped(7, "label-pr"),
+  ]
+  assert.deepEqual(classifyRun(workflowRun(), jobs, notAcquired(4, 5), repository), {
+    rerun: true, starved: ["build-formula (ubuntu-24.04-arm, ...)", "build-formula (ubuntu-24.04, ...)"],
+  })
+})
+
 test("a real build failure next to a starved job is left for a maintainer", () => {
   const jobs = starvedMatrix()
   jobs[4] = ran(5, "build-formula (macos-15, true)", "failure")

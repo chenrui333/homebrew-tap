@@ -6,14 +6,15 @@ const test = require("node:test")
 // brew keeps HOMEBREW_GITHUB_API_TOKEN readable while it evaluates a formula or cask, and formula
 // builds run upstream code, so a job that runs brew on a pull request must not hold a secret.
 const EXPECTED = {
-  "tests.yml": ["tap-syntax", "build-formula"],
+  "tests.yml": ["tap-syntax", "build-formula", "build-formula-macos"],
   "cask-tests.yml": ["generate-matrix", "test"],
 }
 
 function parse(workflow) {
   const [preamble, body] = readFileSync(join(__dirname, "../workflows", workflow), "utf8").split(/^jobs:\n/m)
   const jobs = body.split(/^(?=  [\w-]+:\n)/m).map(text => ({ name: text.match(/^  ([\w-]+):/)[1], text }))
-  return { preamble, brewJobs: jobs.filter(({ text }) => /\bbrew |Homebrew\/actions\//.test(text)) }
+  // Steps shared through a YAML alias are the anchored job's, which is itself in the list.
+  return { preamble, brewJobs: jobs.filter(({ text }) => /\bbrew |Homebrew\/actions\/|^    steps: \*/m.test(text)) }
 }
 
 const secrets = text => [...text.matchAll(/secrets\.(\w+)/g)].map(match => match[1])

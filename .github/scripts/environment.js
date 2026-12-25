@@ -8,7 +8,8 @@
  * - fail-fast: Whether to stop on first failing matrix build
  * - timeout-minutes: Timeout for build jobs
  * - container: Container configuration for Linux builds
- * - build-matrix: JSON matrix for formula build jobs
+ * - build-matrix: JSON matrix for the formula builds that start at once
+ * - macos-matrix: JSON matrix for the macOS builds that wait for a passing Linux build, or []
  * - test-bot-formulae-args: Arguments for brew test-bot
  */
 const PUBLISHED_LABEL = 'CI-published-bottle-commits'
@@ -291,7 +292,10 @@ module.exports = async ({github, context, core}, formula_detect, {
     // Configure build matrix
     const platform_scope = await detect_platform_scope()
     console.log(`Formula build matrix platform scope: ${platform_scope}`)
-    core.setOutput('build-matrix', JSON.stringify(build_matrix_for_scope(platform_scope)))
+    // Only a pull request has Linux results to wait for without delaying a queue or a manual request.
+    const linux_first = is_pull_request && platform_scope === 'all'
+    core.setOutput('build-matrix', JSON.stringify(linux_first ? linux_matrix : build_matrix_for_scope(platform_scope)))
+    core.setOutput('macos-matrix', JSON.stringify(linux_first ? macos_matrix : []))
 
     // Build test-bot arguments
     const test_bot_formulae_args = ["--only-formulae", "--junit", "--only-json-tab"]

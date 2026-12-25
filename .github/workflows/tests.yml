@@ -138,6 +138,7 @@ jobs:
       timeout-minutes: ${{ steps.check-labels.outputs.timeout-minutes }}
       container: ${{ steps.check-labels.outputs.container }}
       build-matrix: ${{ steps.check-labels.outputs.build-matrix }}
+      macos-matrix: ${{ steps.check-labels.outputs.macos-matrix }}
       test-bot-formulae-args: ${{ steps.check-labels.outputs.test-bot-formulae-args }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -178,6 +179,10 @@ jobs:
       (needs.tap-syntax.result == 'success' || needs.tap-syntax.result == 'skipped') &&
       (needs.set-environment.result == 'success' || needs.set-environment.result == 'skipped') &&
       ((github.event_name != 'pull_request' && github.event_name != 'merge_group') || needs.set-environment.outputs.syntax-only != 'true')
+    outputs:
+      # One passing build sets this for the whole matrix: the empty value of a failed build is never
+      # stored. A rerun of other jobs keeps it.
+      passed: ${{ steps.brew-test-bot-formulae.outcome == 'success' && 'true' || '' }}
     strategy:
       matrix:
         include: ${{ fromJson(needs.set-environment.outputs.build-matrix) }}
@@ -185,7 +190,7 @@ jobs:
     runs-on: ${{matrix.runner}}
     container: ${{matrix.container}}
     timeout-minutes: ${{ matrix.timeout || ((github.event_name == 'pull_request' || github.event_name == 'merge_group') && fromJson(needs.set-environment.outputs.timeout-minutes) || 240) }}
-    defaults:
+    defaults: &build-defaults
       run:
         shell: /bin/bash -e {0}
         working-directory: ${{matrix.workdir || github.workspace}}
@@ -193,13 +198,13 @@ jobs:
     # keeps HOMEBREW_GITHUB_API_TOKEN readable while it evaluates a formula. Never put a maintainer
     # token in this job: the read-only workflow token covers test-bot's GitHub API reads (pull
     # request labels, check suites and artifacts of earlier runs, audit lookups).
-    permissions:
+    permissions: &build-permissions
       contents: read
-    env:
+    env: &build-env
       GITHUB_TOKEN: ${{ github.token }}
       HOMEBREW_GITHUB_API_TOKEN: ${{ github.token }}
       BOTTLES_DIR: ${{matrix.workdir || github.workspace}}/bottles
-    steps:
+    steps: &build-steps
       - name: Pre-test steps
         uses: Homebrew/actions/pre-build@1e34f2e2acaa766b7efacb8c26352e6abbb023f9 # 2026.09.13.1
         with:
@@ -237,9 +242,31 @@ jobs:
           bottles-directory: ${{ env.BOTTLES_DIR }}
           logs-directory: ${{ format('{0}/logs', env.BOTTLES_DIR) }}
 
+  # macOS runners are scarce, so a pull request that builds on both platforms asks for them only
+  # after its Linux builds, and only if one of those passed: a failure there may be Linux-specific.
+  # macos-matrix is empty whenever build-formula already has every build.
+  build-formula-macos:
+    # Workflows and scripts find formula builds by this name.
+    name: build-formula (${{ matrix.runner }}, ${{ matrix.cleanup }})
+    needs: [set-environment, build-formula]
+    if: |
+      !cancelled() &&
+      needs.set-environment.outputs.macos-matrix != '[]' &&
+      needs.build-formula.outputs.passed == 'true'
+    strategy:
+      matrix:
+        include: ${{ fromJson(needs.set-environment.outputs.macos-matrix) }}
+      fail-fast: ${{ fromJson(needs.set-environment.outputs.fail-fast) }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: ${{ fromJson(needs.set-environment.outputs.timeout-minutes) }}
+    defaults: *build-defaults
+    permissions: *build-permissions
+    env: *build-env
+    steps: *build-steps
+
   conclusion:
     name: formula-conclusion
-    needs: [tap-syntax, set-environment, build-formula]
+    needs: [tap-syntax, set-environment, build-formula, build-formula-macos]
     if: always() && (github.event_name == 'pull_request' || github.event_name == 'merge_group')
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -249,6 +276,8 @@ jobs:
           TAP_SYNTAX_RESULT: ${{ needs.tap-syntax.result }}
           SET_ENVIRONMENT_RESULT: ${{ needs.set-environment.result }}
           BUILD_FORMULA_RESULT: ${{ needs.build-formula.result }}
+          BUILD_MACOS_RESULT: ${{ needs.build-formula-macos.result }}
+          MACOS_MATRIX: ${{ needs.set-environment.outputs.macos-matrix }}
           SYNTAX_ONLY: ${{ needs.set-environment.outputs.syntax-only }}
         run: |
           if [[ "$TAP_SYNTAX_RESULT" != "success" || "$SET_ENVIRONMENT_RESULT" != "success" ]]; then
@@ -256,7 +285,9 @@ jobs:
             exit 1
           fi
 
-          if [[ "$BUILD_FORMULA_RESULT" == "success" ]]; then
+          # A skipped macOS build is a result only when no macOS build was deferred.
+          if [[ "$BUILD_FORMULA_RESULT" == "success" ]] &&
+             [[ "$BUILD_MACOS_RESULT" == "success" || ( "$BUILD_MACOS_RESULT" == "skipped" && "$MACOS_MATRIX" == "[]" ) ]]; then
             exit 0
           fi
 
@@ -265,13 +296,16 @@ jobs:
             exit 0
           fi
 
-          echo "Unexpected formula build result: $BUILD_FORMULA_RESULT"
+          echo "Unexpected formula build result: build-formula=$BUILD_FORMULA_RESULT build-formula-macos=$BUILD_MACOS_RESULT"
           exit 1
 
   label-pr:
-    needs: build-formula
+    needs: [set-environment, build-formula, build-formula-macos]
     if: >-
-      success() &&
+      !cancelled() &&
+      needs.build-formula.result == 'success' &&
+      (needs.build-formula-macos.result == 'success' ||
+       (needs.build-formula-macos.result == 'skipped' && needs.set-environment.outputs.macos-matrix == '[]')) &&
       github.event_name == 'pull_request' &&
       github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
