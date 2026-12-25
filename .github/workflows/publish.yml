@@ -18,8 +18,11 @@ on:
         type: boolean
         default: true
 
+# A publication writes only to its own PR (branch, labels, commit status) and to the packages of the
+# formulae it changes, never to main, so different PRs publish at the same time. Label events and
+# dispatches of one PR share its queue; "Qualify retained bottles" keeps two PRs off one formula.
 concurrency:
-  group: ${{ (github.event_name == 'workflow_dispatch' || github.event.label.name == 'pr-pull') && 'brew-pr-pull' || format('brew-pr-pull-skip-{0}', github.run_id) }}
+  group: ${{ (github.event_name == 'workflow_dispatch' || github.event.label.name == 'pr-pull') && format('brew-pr-pull-{0}', inputs.pr_number || github.event.pull_request.number) || format('brew-pr-pull-skip-{0}', github.run_id) }}
   cancel-in-progress: false
   queue: max
 
@@ -33,8 +36,8 @@ jobs:
         github.event.pull_request.state == 'open' &&
         !github.event.pull_request.draft))
     runs-on: ubuntu-latest
-    # Publications finish within about 15 minutes. Cap a hung run so it cannot hold the
-    # repository-wide brew-pr-pull queue for the six-hour default.
+    # Publications finish within about 15 minutes. Cap a hung run so it cannot hold a runner and
+    # its PR's queue for the six-hour default.
     timeout-minutes: 60
     env:
       PR: ${{ inputs.pr_number || github.event.pull_request.number }}
@@ -581,6 +584,30 @@ jobs:
             [[ -f "$file" && ! -L "$file" ]]
           done < "$checksums"
           sha256sum --check --strict --status "$checksums"
+          # Two PRs for one formula could both find its bottle tag unused and overwrite each other's
+          # upload. Each run is labeled before it gets here, so of two overlapping runs at least the
+          # one whose PR was labeled last sees the other PR and stops.
+          rivals="$(gh api graphql --paginate --slurp -f owner="$GITHUB_REPOSITORY_OWNER" -f name="${GITHUB_REPOSITORY#*/}" -f query="$(cat <<'GRAPHQL'
+            query($owner: String!, $name: String!, $endCursor: String) {
+              repository(owner: $owner, name: $name) {
+                pullRequests(states: OPEN, baseRefName: "main", labels: ["pr-pull"], first: 50, after: $endCursor) {
+                  pageInfo { hasNextPage endCursor }
+                  nodes { number files(first: 100) { pageInfo { hasNextPage } nodes { path } } }
+                }
+              }
+            }
+          GRAPHQL
+          )" | jq -er --argjson pr "$PR" '
+            if any(.[]; ((.errors // []) | length) > 0) then error("Incomplete pr-pull PR response") else . end |
+            [.[].data.repository.pullRequests.nodes[]] as $open |
+            if all($open[]; .files.pageInfo.hasNextPage == false) and any($open[]; .number == $pr)
+            then . else error("Unverifiable pr-pull PR list") end |
+            [$open[] | select(.number == $pr) | .files.nodes[].path | select(startswith("Formula/"))] as $formulae |
+            if ($formulae | length) > 0 then . else error("PR changes no formula") end |
+            [$open[] | select(.number != $pr and any(.files.nodes[].path; IN($formulae[]))) | "#\(.number)"] | join(", ")
+          ')" || reject "Could not verify that no other pr-pull PR changes the same formula."
+          [[ -z "$rivals" ]] ||
+            reject "Another open pr-pull PR changes the same formula: $rivals. Close it or remove its pr-pull label, then re-dispatch publish."
           git -C "$REPO_PATH" fetch --no-tags origin +refs/heads/main:refs/remotes/origin/main
           echo "checksums=$checksums" >> "$GITHUB_OUTPUT"
 
