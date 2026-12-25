@@ -6,6 +6,15 @@ class Andcli < Formula
   license "MIT"
   head "https://github.com/tjblackheart/andcli.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "3564ca09fba3cbbb57e9d9a19982f395091ae7c68c05b5c6d6f880a48f913f16"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "8ff19fd5f8101908fcae3fe7de29606f211b991c9c3042fae1d29f444d83fd9a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "8ff19fd5f8101908fcae3fe7de29606f211b991c9c3042fae1d29f444d83fd9a"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "8825cd5cafc85963e794f387bab85e452a7ca0aaf47ebe95300871033e90ef49"
+    sha256 cellar: :any,                 x86_64_linux:  "be84fb23752d9b9962f1448c21c12b47c902a17f7002e81635f73e84ecee6193"
+  end
+
   depends_on "go" => :build
 
   deny_network_access!
