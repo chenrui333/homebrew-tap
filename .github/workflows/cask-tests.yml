@@ -47,7 +47,9 @@ jobs:
   generate-matrix:
     outputs:
       matrix: ${{ steps.generate-matrix.outputs.matrix }}
-    runs-on: macos-latest
+    # Only reads the changed casks and picks the runners that test them. Keep an ARM host: a cask can
+    # nest its macOS requirement in on_arm or on_intel, and every macOS runner in the matrix is ARM.
+    runs-on: ubuntu-24.04-arm
     steps:
       - name: Set up Homebrew
         id: set-up-homebrew
