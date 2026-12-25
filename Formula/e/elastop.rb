@@ -1,20 +1,18 @@
 class Elastop < Formula
   desc "HTOP for Elasticsearch"
   homepage "https://github.com/acidvegas/elastop"
-  url "https://github.com/acidvegas/elastop/archive/refs/tags/v1.0.5.tar.gz"
-  sha256 "d97517b9ca1f085972020a085ce51fb087afa4fc24c367952acc7dc02aa4105b"
+  url "https://github.com/acidvegas/elastop/archive/refs/tags/v1.1.0.tar.gz"
+  sha256 "c7d25978f396f8b86cb1f058cab5ef7d850fb1779f11da578ccc56c4c219d64f"
   license "ISC"
-  revision 1
   head "https://github.com/acidvegas/elastop.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b67ef016e584156b41e1d243fc1ce5d55933906095c704f37d05cbac28b515f4"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "b67ef016e584156b41e1d243fc1ce5d55933906095c704f37d05cbac28b515f4"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "b67ef016e584156b41e1d243fc1ce5d55933906095c704f37d05cbac28b515f4"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "2656c74b66ba8861ae9128656dfdc5c3d08c8c724ca986631270f8a6f27c59d6"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "74633176205d935a845abe8c6282d2a20b2e90683bc9119e707e67ea1b949ea3"
+    manifest_sha256 "f5a43718fef818cc980aaac85de8a46b1989f9e8017e9013ceb0474781b141d2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "6bef27a8ba996bb005261ed8e822dcb39d665d24e522bb07f24648c1497f4683"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "6bef27a8ba996bb005261ed8e822dcb39d665d24e522bb07f24648c1497f4683"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "2c0524c73832e534c4c5fc40009651654dbe1a293ea3282a7dafcbf77d412da2"
+    sha256 cellar: :any,                 x86_64_linux:  "ebfb170f9f03d61f65957eb4f276257740d77f6159d0c3cea7bb2561a7778eef"
   end
 
   depends_on "go" => :build
@@ -30,7 +28,12 @@ class Elastop < Formula
   end
 
   test do
-    output = shell_output("#{bin}/elastop 2>&1", 1)
-    assert_match "Error: Must provide either API key or both username and password", output
+    # FIXME: Upstream does not expose a version command; replace this with a version assertion when available.
+    output = shell_output("#{bin}/elastop -apikey key -user elastic 2>&1", 1)
+    assert_match "Error: Cannot use multiple authentication methods simultaneously", output
+
+    (testpath/"ca.pem").write "not a certificate\n"
+    output = shell_output("#{bin}/elastop -ca #{testpath}/ca.pem 2>&1", 1)
+    assert_match "Error parsing CA certificate", output
   end
 end
