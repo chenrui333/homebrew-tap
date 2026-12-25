@@ -1,8 +1,8 @@
 class Terraformer < Formula
   desc "CLI tool to generate terraform files from existing infrastructure"
   homepage "https://github.com/chenrui333/terraformer"
-  url "https://github.com/chenrui333/terraformer/archive/refs/tags/v0.17.0.tar.gz"
-  sha256 "bace8ffae827f7d75f2706cc4fc4f8f80f2a364ad414e39fbbdb922b18d54ecf"
+  url "https://github.com/chenrui333/terraformer/archive/refs/tags/v0.18.0.tar.gz"
+  sha256 "6cc14f590470fc51c39736f69175361512586530bd735199c54d93f9c41d95ee"
   license "Apache-2.0"
   head "https://github.com/chenrui333/terraformer.git", branch: "main"
 
@@ -13,11 +13,11 @@ class Terraformer < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "6e19067f061e17df3da0b8a5f85e6117f64eb29a378cf1ef0dee6f6f3b16c32a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "4def512cec69259322ecda8e0c2e669db85b71ff83b5878ac080b029bdf2b3fa"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "4def512cec69259322ecda8e0c2e669db85b71ff83b5878ac080b029bdf2b3fa"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "f4efff5dc29cd7f357f000c5c44ae04e392d0dd71b69afad71565a0d6f684d5e"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "ee0525c5c183e45887e03edf9dc6fd84ed89a2bd8f5c250a4761f5d77ed5eb19"
+    manifest_sha256 "e39fdda4bdd36ffafa04a2bbb8d074e0c8635ef2659579bc51b26c079160b9b7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "41dc1bc2c4043aae72cdec755a60664fead9dd83405bd960c753c2f8c1514c01"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "41dc1bc2c4043aae72cdec755a60664fead9dd83405bd960c753c2f8c1514c01"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "4f3c554ac73e5eac51ae4903a52cd7082bb8cd9514d8c165112c610d76c0d346"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "b65a7c1df3916c14398a6fde5bc06c123073c6e85d429357b9e69d905bd2706a"
   end
 
   depends_on "go" => :build
@@ -78,5 +78,13 @@ class Terraformer < Formula
     comparison = shell_output("#{bin}/terraformer compare network.json network.json --json --detailed-exitcode")
     assert_equal 1, JSON.parse(comparison).fetch("compared")
     assert_empty JSON.parse(comparison).fetch("findings")
+
+    graph = JSON.parse(shell_output("#{bin}/terraformer graph --inventory network.json"))
+    assert_equal "aws/111111111111/us-east-1/aws_vpc/vpc-12345678", graph.fetch("nodes").first.fetch("key")
+
+    migration = shell_output("#{bin}/terraformer migration-review --source network.json " \
+                             "--destination network.json --format json --detailed-exitcode", 3)
+    assert_includes JSON.parse(migration).fetch("reasons"), "state_not_supplied"
+    refute_match "vpc-12345678", migration
   end
 end
