@@ -8,11 +8,11 @@ class Openclacky < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "92c767b9d79d333105fce9c66ca0b534d8b05286baa4b24440635d37c60ec648"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "8ee745f7b59d86c2db536638de6f201e2b0a400e7bbd5787e18a4fba687d2fef"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "8ee745f7b59d86c2db536638de6f201e2b0a400e7bbd5787e18a4fba687d2fef"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "39aea0d5792276dcbcd034aab4b6f1de61be8849a8f3d55d005b56cb31e27e0a"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "39aea0d5792276dcbcd034aab4b6f1de61be8849a8f3d55d005b56cb31e27e0a"
+    manifest_sha256 "a6f491232b65e443774225d3ba97fc5715895e6713e153594184c9bd4cb49935"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e7d23c362dc35f86681913ebdaa58ba3c55de1fff61f80e027822f5e81a361ee"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e7d23c362dc35f86681913ebdaa58ba3c55de1fff61f80e027822f5e81a361ee"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "2aa0ad03358bda66894fd1b032369c7631164ef08d21a478735faf59f49ed36a"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "2aa0ad03358bda66894fd1b032369c7631164ef08d21a478735faf59f49ed36a"
   end
 
   depends_on "ruby"
