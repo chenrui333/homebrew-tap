@@ -1,8 +1,8 @@
 class Calinator < Formula
   desc "Terminal calendar with Google, Outlook, iCloud and CalDAV sync"
   homepage "https://github.com/smanookian/calinator"
-  url "https://github.com/smanookian/calinator/archive/refs/tags/v0.2.8.tar.gz"
-  sha256 "60d65cee280f0767d96405a6c902d0cfd5b5fbc184e86e47d1aa8413ac78c20a"
+  url "https://github.com/smanookian/calinator/archive/refs/tags/v0.2.9.tar.gz"
+  sha256 "90ac58aba50894f22c368f7f72bf83a5af7b0b4afbc2a63d8406602e2c8310b4"
   license "MIT"
   head "https://github.com/smanookian/calinator.git", branch: "main"
 
