@@ -501,6 +501,7 @@ If a helper does not match the job cleanly, fall back to the explicit `brew`/`gh
 - A pull request that builds on both platforms starts its macOS builds (`build-formula-macos` in `tests.yml`) after its Linux builds finish, and skips them when no Linux build passed; `formula-conclusion` stays red in that case. Platform-only formulae, merge groups and manual dispatches start every build at once. "Re-run failed jobs" on a failed Linux build also reruns the macOS builds, because they depend on it.
 - For workflows where a dependency job intentionally runs only on pull requests, keep non-PR events explicitly allowed through skipped dependency jobs. Do not require a PR-only job to have `success` on `push`, `schedule`, or `workflow_dispatch` events.
 - When pinning a workflow container to a specific Ubuntu generation, pin the host runner to the matching `ubuntu-<version>` label instead of `ubuntu-latest`. YAML workflow container references should use Renovate-maintained digests; JS-generated dynamic container values may use Homebrew's `main` tag only when a nearby comment explains why a floating tag is intentional.
+- macOS test jobs clone `homebrew/core` (and `homebrew/cask`) without history through `.github/scripts/clone-taps.sh`; full clones took them six minutes or more. Run it after `setup-homebrew`, and do not run `brew update` afterwards, because it rejects such clones. `tests.yml` repeats the remaining steps of `Homebrew/actions/pre-build` on macOS, so compare them when updating that action.
 
 ## CI Failures
 

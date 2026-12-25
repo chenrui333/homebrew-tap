@@ -114,9 +114,13 @@ jobs:
         id: set-up-homebrew
         uses: Homebrew/actions/setup-homebrew@1e34f2e2acaa766b7efacb8c26352e6abbb023f9 # 2026.09.13.1
         with:
-          core: true
-          cask: true
+          core: ${{ runner.os != 'macOS' }}
+          cask: ${{ runner.os != 'macOS' }}
           stable: ${{ matrix.stable || false }}
+
+      - name: Clone homebrew/core and homebrew/cask without their history
+        if: runner.os == 'macOS'
+        run: .github/scripts/clone-taps.sh homebrew/core homebrew/cask
 
       - name: Enable debug mode
         if: runner.debug
