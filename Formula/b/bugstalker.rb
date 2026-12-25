@@ -6,6 +6,12 @@ class Bugstalker < Formula
   license "MIT"
   head "https://github.com/godzie44/BugStalker.git", branch: "master"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "54d567bd6f18aff3dd2d0e0e3af50475ad59c0f54178bebd482af326ca1f94d7"
+    sha256 cellar: :any, x86_64_linux: "2083eefb4078e8ae1a3c05c733798e198dbf624df63fe396df99ddbfc5584b47"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on arch: :x86_64
