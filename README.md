@@ -1282,6 +1282,7 @@ brew install --cask <tool>
 - `trieve-cli`
 - `tsuki`
 - `ttt-editor`
+- `ttymap`
 - `ttyper`
 - `tufw`
 - `tui-banner`
