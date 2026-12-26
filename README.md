@@ -432,6 +432,7 @@ brew install --cask <tool>
 - `ftdv`
 - `fuck-u-code`
 - `funes`
+- `fuzpad`
 - `g1c`
 - `gdbf`
 - `gecit`
