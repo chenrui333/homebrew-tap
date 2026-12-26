@@ -8,6 +8,12 @@ class Peplum < Formula
   license "GPL-3.0-or-later"
   head "https://github.com/davep/peplum.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "3bdb6ffb0e9c647c7948a883adc5c16ed082d0fdcba2ec373d847da3c4d20d30"
+    sha256 cellar: :any_skip_relocation, all: "e6c20af60c84751339edac09882997a37ed926950cc5ef520ee2368b49bca9f9"
+  end
+
   depends_on "python-setuptools" => :build
   depends_on "certifi" => :no_linkage
   depends_on "python@3.15"
