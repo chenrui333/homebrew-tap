@@ -8,6 +8,12 @@ class Logmerger < Formula
   license "MIT"
   head "https://github.com/ptmcg/logmerger.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "d314ed5f479a536bc18d2d5f57c536b63be485d3e4fd537595e004d5f91e779e"
+    sha256 cellar: :any_skip_relocation, all: "732777a35385d102b7ff86b0d82ee8e6ef44aa0ba75c3550237f46c6613d02a7"
+  end
+
   depends_on "python-setuptools" => :build
   depends_on "python@3.15"
 
