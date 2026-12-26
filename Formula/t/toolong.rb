@@ -8,6 +8,12 @@ class Toolong < Formula
   license "MIT"
   head "https://github.com/Textualize/toolong.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "01ffedd90f0eb17d1802fc153a7d16d980458f20439ff9a88847726ff9aa064a"
+    sha256 cellar: :any_skip_relocation, all: "d7a34d5e1891cec9affd0b9e535df53244069b1dbda1bfc36f8837c7c9531b40"
+  end
+
   depends_on "python-setuptools" => :build
   depends_on "python@3.15"
 
