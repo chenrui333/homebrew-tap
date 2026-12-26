@@ -6,6 +6,15 @@ class Updo < Formula
   license "MIT"
   head "https://github.com/Owloops/updo.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "2d925a93aab8b957f65e21575d1d902a9fc4cdd4dc43f64fc725b0226ad9ecf2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "3c9ea15c06665bc0a6a72f2edbaf76c8e5957b412614544900c0aa2d5f284c10"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "3c9ea15c06665bc0a6a72f2edbaf76c8e5957b412614544900c0aa2d5f284c10"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "18d0b17a92152bca137eb38a8bd37bacd7f0af12b2a35606c2fe68dd88f932c8"
+    sha256 cellar: :any,                 x86_64_linux:  "bb5312e9051aa8128d038020e5911f1bd408b2878c8b5a8962ddfabe140d5e0e"
+  end
+
   depends_on "go" => :build
 
   uses_from_macos "zip" => :build
