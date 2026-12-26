@@ -8,6 +8,15 @@ class Zeit < Formula
   license :cannot_represent
   head "https://github.com/mrusme/zeit.git", branch: "master"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "bd014d2d65e9f8bd63418b9b98231844364b6d794a4584c8a5df09fd8a59b327"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "3c878012fa104a45aa4a0178e3e48cadc9a6878e337fcc3f65bf4aaade623f97"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "3c878012fa104a45aa4a0178e3e48cadc9a6878e337fcc3f65bf4aaade623f97"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "31536427045c3b8bdc52673e674be37d124cc4510adab32ff13ae901d8547c2b"
+    sha256 cellar: :any,                 x86_64_linux:  "37066776efe9018973db04555d040523b4c5803770dccf1e1f68d65727841c10"
+  end
+
   depends_on "go" => :build
 
   deny_network_access!
