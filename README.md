@@ -674,6 +674,7 @@ brew install --cask <tool>
 - `locport`
 - `logfire-mcp`
 - `logira`
+- `logria`
 - `lola`
 - `loom-ai`
 - `lssh`
@@ -681,6 +682,7 @@ brew install --cask <tool>
 - `lsv`
 - `luaformatter`
 - `lumen`
+- `lumon`
 - `luvus`
 - `macfan`
 - `macime`
