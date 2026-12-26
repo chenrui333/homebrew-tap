@@ -32,6 +32,15 @@ class Wuzz < Formula
     end
   end
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "b1a65b1b7422a7cc2a61f4b07c6cd86e3d5603cf1d2174c65c5d28c12af3eed6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "2ac71ce8d0ccc58967ac41abae747ed02a23dc3e402b50abe41453a06a427a43"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2ac71ce8d0ccc58967ac41abae747ed02a23dc3e402b50abe41453a06a427a43"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "bb16014723a77571a33f40f3c21ab23af6d94d5b98ae98d55b88411e79f1b25e"
+    sha256 cellar: :any,                 x86_64_linux:  "1167b7bcf5207496daf5382aaaeb15cd3dbb999c77c6b86e79ea77bb0ff6c20f"
+  end
+
   depends_on "go" => :build
 
   deny_network_access!
