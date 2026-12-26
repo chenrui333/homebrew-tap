@@ -6,6 +6,15 @@ class Httplab < Formula
   license "MIT"
   head "https://github.com/qustavo/httplab.git", branch: "master"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "250d34096c2cf92fb6b401a64a5c6a137ba2e00993c5c8ef7a2bda74c5b9e318"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "5ed4fe35e1be875bcc46104844600af74a046fc43cea8653aae3eb7d51e857ee"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "5ed4fe35e1be875bcc46104844600af74a046fc43cea8653aae3eb7d51e857ee"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "9c3b73bc191ce335177273ac0035b5c357c00c07186a38c28d40c1a9f66baa6d"
+    sha256 cellar: :any,                 x86_64_linux:  "04d635a18e1239b2234b969d741e560975a87278fb1e14975a94ae67bf39f2cc"
+  end
+
   depends_on "go" => :build
 
   # The test sends a request to the loopback server that httplab runs.
