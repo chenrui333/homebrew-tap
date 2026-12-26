@@ -6,6 +6,15 @@ class Podliner < Formula
   license "GPL-3.0-only"
   head "https://github.com/timkicker/podliner.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "a79dfb9ac408c887e5e6c2860e72d62fddaf0f92c634354dc7e22f3a2bd4a43e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "5b22bc30da93a26e53273181f8c0515fbffb8e7b35fd3baa00f665cf9dbde0ae"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "21702bf84736b7a5db8cea14e4b965202ab980f5a4fb7c0ae38fc064b8936bed"
+    sha256 cellar: :any,                 arm64_linux:   "0152ec9713b542df0d9d21b9ed877f5fdeb2065d14cf89386346e11994cc4aaa"
+    sha256 cellar: :any,                 x86_64_linux:  "17e558a44d04a703c3fd8c4cfa5abfbab799b1dbed3ca91c0412ce1c1a515e2e"
+  end
+
   depends_on "dotnet@10"
   depends_on "mpv"
 
