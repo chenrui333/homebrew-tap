@@ -6,6 +6,12 @@ class Fuzpad < Formula
   license "GPL-3.0-only"
   head "https://github.com/JianZcar/FuzPad.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "f0d3772670271949e8067bfe9b8ef3b8b7b11bd9e878a8842a744bee7af45e39"
+    sha256 cellar: :any_skip_relocation, all: "81e97c376b5057bed4cb9a811f8e15950dc176f1bf5e8f26724f4f2a3e3930a7"
+  end
+
   depends_on "bat"
   depends_on "fzf"
 
