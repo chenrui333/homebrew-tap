@@ -6,6 +6,15 @@ class Regname < Formula
   license "MIT"
   head "https://github.com/linkdd/regname.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "283eb46fc3f24621ee7428e14a8021459fc2ced1dc2cc1eb94983d9c46df5395"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "5c893f8b87146779811ccc3da85246dce278e097c2d9f2076c8b242347d95cf3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "3645e61444a43ba1539f8eeec54a51c8c037fa09d5785b5e4daef8be18b44f1d"
+    sha256 cellar: :any,                 arm64_linux:   "ca15c9c7292b5eb722e41ef5276ad5cf586ed6a9707488cbf6e6eb6f18b8e908"
+    sha256 cellar: :any,                 x86_64_linux:  "12c590ec7f637dacf730768becb1a5fcbea08cb088b8f76a5a375e2157b99f4d"
+  end
+
   depends_on "rust" => :build
 
   deny_network_access!
