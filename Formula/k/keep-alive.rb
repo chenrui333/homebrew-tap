@@ -6,6 +6,15 @@ class KeepAlive < Formula
   license "MIT"
   head "https://github.com/stigoleg/keep-alive.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "3400ba31d16183d4534bb1d305e5e575d6a81771d562874a72821dc1cc61bc2c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "89ebc688354e183318f1eb55471fd3fe60317329c5f493116ae32f7ad17e7a13"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "34dfa55b919dc8453c7cc339f316f40e059671757a9406383f5fe9bdc9968fea"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "c45a7568c08651812ca28bcd117494f81bd68dfc11586ce263b5b09e70922bdd"
+    sha256 cellar: :any,                 x86_64_linux:  "2549e2dd6b09259353abb71e77a6c5b8545638c24c4535f47a453c949602d8fe"
+  end
+
   depends_on "go" => :build
 
   deny_network_access!
