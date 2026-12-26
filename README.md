@@ -127,6 +127,7 @@ brew install --cask <tool>
 - `bibiman`
 - `bin-fq`
 - `bitchat-tui`
+- `bkp`
 - `blade-formatter`
 - `blindfold`
 - `blue`
@@ -1136,6 +1137,7 @@ brew install --cask <tool>
 - `tavily-mcp`
 - `taws`
 - `tclint`
+- `tcping-go`
 - `tcpterm`
 - `td-cli`
 - `tdd-guard`
@@ -1272,6 +1274,7 @@ brew install --cask <tool>
 - `wedl`
 - `weekly-git-summary`
 - `werk`
+- `wg-cmd`
 - `wiki-tui`
 - `wiremix`
 - `wisu`
