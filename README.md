@@ -170,6 +170,7 @@ brew install --cask <tool>
 - `c4go`
 - `caligula`
 - `calinator`
+- `caps-log`
 - `captan`
 - `carbon-now-cli`
 - `cargo-aoc`
@@ -587,6 +588,7 @@ brew install --cask <tool>
 - `imgcat`
 - `impala`
 - `inbucket`
+- `incplot`
 - `incus-compose`
 - `infraspec`
 - `ingero`
