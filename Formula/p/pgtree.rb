@@ -6,6 +6,12 @@ class Pgtree < Formula
   license "MIT"
   head "https://github.com/joknarf/pgtree.git", branch: "master"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "5592e19259722b6867df4952ddcbe398e57bd718c1ccd337f32c80ca0053dd01"
+    sha256 cellar: :any_skip_relocation, all: "69730bb206d6999c4dbea470ec658a4b9c700e9d5788154d9785d1572f4e5422"
+  end
+
   uses_from_macos "python"
 
   on_linux do
