@@ -69,7 +69,7 @@ class Terraformer < Formula
     (testpath/"network.json").write <<~JSON
       {"version":1,"provider":"aws","account":"111111111111","region":"us-east-1","collections":[
         {"type":"aws_vpc","status":"complete","resources":[{"id":"vpc-12345678","ownership":"account",
-         "evidence":["caller-account"],"config":{"cidr":"10.0.0.0/16","tenancy":"default"}}]}]}
+         "evidence":["caller-account"],"config":{"cidr":"10.0.0.0/16","tenancy":"default","secondary_cidrs":"(not set)"}}]}]}
     JSON
     (testpath/"empty.tfstate").write '{"version":4,"resources":[]}'
     review = shell_output("#{bin}/terraformer adopt --inventory network.json --state empty.tfstate " \
@@ -121,5 +121,19 @@ class Terraformer < Formula
     changes = JSON.parse(shell_output(diff, 3)).fetch("events").map { |event| event.fetch("kind") }
     assert_includes changes, "policy_changed"
     assert_includes changes, "freshness_unverified"
+
+    # One redacted verdict for CI. A gate without enough evidence must fail.
+    (testpath/"assess.json").write JSON.generate(
+      version: 1, mapping: "pairs.json",
+      source: { inventory: "network.json", states: ["east.tfstate"], bindings: ["1:aws:111111111111:us-east-1"] },
+      destination: { inventory: "west.json", states: ["west.tfstate"], bindings: ["1:aws:222222222222:us-west-2"] }
+    )
+    assess = "#{bin}/terraformer assess --manifest assess.json"
+    verdict = shell_output("#{assess} --fail-on blockers --private-report private.json")
+    assert_equal "review", JSON.parse(verdict).fetch("readiness")
+    assert_equal 0600, (testpath/"private.json").stat.mode & 0777
+    stale = shell_output("#{assess} --max-age 24h --fail-on stale-evidence", 7)
+    assert_equal "incomplete", JSON.parse(stale).fetch("readiness")
+    refute_match(/111111111111|vpc-12345678|east\.tfstate/, verdict + stale)
   end
 end
