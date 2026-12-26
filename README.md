@@ -1035,6 +1035,7 @@ brew install --cask <tool>
 - `sloop`
 - `sls`
 - `smassh`
+- `sncli`
 - `snip`
 - `snipt`
 - `snitch`
