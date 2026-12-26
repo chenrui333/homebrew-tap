@@ -6,6 +6,15 @@ class Netop < Formula
   license "MIT"
   head "https://github.com/ZingerLittleBee/netop.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "1e4a80486e12c7079a003c747a8950f0b53e340b3be98e7174198c5e0415b9ca"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d90bc1f280ded8d993d5ffc51c1800a94ae9aa225f536927107162db708a8022"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "481d59c68b7d67e6e85bb16af8e6d7d5245e6be3fbae919e94d43cc8564de4b7"
+    sha256 cellar: :any,                 arm64_linux:   "165744993bba8a2de264b1d54ddfdd33e69c7e81783891ac0e5dc82e724c1d83"
+    sha256 cellar: :any,                 x86_64_linux:  "f76b654251fc14bf6f9e6b4db14c439c339fc2d6ab2e48169c0482562c95cf9c"
+  end
+
   depends_on "rust" => :build
 
   uses_from_macos "libpcap"
