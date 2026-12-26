@@ -8,6 +8,15 @@ class Vignore < Formula
   license "Unlicense"
   head "https://github.com/James4Ever0/vignore.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "80fae562609dee679c450ea421c7acc893a2de395216560005cfca1baada875f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "eeaa9531ee79e4f3f4c43080b492aec47ffa200def1cb41bc1d5ad131ca7acbc"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "803d8e4c1d7e1669fb763ca4ea71c66569c6c677b4a5808f81596e216f185557"
+    sha256 cellar: :any,                 arm64_linux:   "2a28dee569e6c3b395db5f3eb218359a5e6767eba6dddf2c9479dafe4fccd464"
+    sha256 cellar: :any,                 x86_64_linux:  "6772d09a3f667567debcdc56a5f121cb2013e73e2786f814863634fc0c0425f9"
+  end
+
   depends_on "python-setuptools" => :build
   depends_on "fd"
   depends_on "numpy" => :no_linkage
