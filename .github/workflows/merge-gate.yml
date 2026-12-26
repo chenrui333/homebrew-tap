@@ -5,6 +5,7 @@ on:
     paths:
       - .github/workflows/**
       - .github/actionlint.yaml
+      - .github/actions/test-bot-without-test/test-bot.rb
       - cmd/brew-close-superseded-prs
       - .github/scripts/**
   merge_group:
