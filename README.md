@@ -666,6 +666,7 @@ brew install --cask <tool>
 - `labcoat`
 - `lacquer`
 - `laser`
+- `late-sh`
 - `lathe`
 - `layerx`
 - `lazycelery`
@@ -889,6 +890,7 @@ brew install --cask <tool>
 - `paperai`
 - `papr`
 - `paq`
+- `para-cada`
 - `parm`
 - `parqv`
 - `paseo`
