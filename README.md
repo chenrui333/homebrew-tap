@@ -1010,6 +1010,7 @@ brew install --cask <tool>
 - `rdmatop`
 - `rdrview`
 - `rds-command-line-tools`
+- `reader-cli`
 - `readmeai`
 - `reasonix`
 - `recall`
@@ -1106,6 +1107,7 @@ brew install --cask <tool>
 - `siltide`
 - `silver-surfer`
 - `simdjzon`
+- `simtool`
 - `simutil`
 - `sipnab`
 - `sish`
