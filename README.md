@@ -459,6 +459,7 @@ brew install --cask <tool>
 - `gitact`
 - `gitagent`
 - `gitcredits`
+- `gitframe`
 - `gitid`
 - `gitlabform`
 - `gitman`
