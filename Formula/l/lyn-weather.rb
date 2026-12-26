@@ -6,6 +6,15 @@ class LynWeather < Formula
   license "GPL-3.0-only"
   head "https://src.timharek.no/tim/lyn.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "6cd8f484cee4a90e781cde8efcf6f54b0cd709843a6fd043a8822dcb82881da6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f661024681ce36357ddd487d072ebdc5a47c1f5409d17f2dd02b0654fe6beb18"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "f661024681ce36357ddd487d072ebdc5a47c1f5409d17f2dd02b0654fe6beb18"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "34ab1c5a9831f354c0945bebdcbd670280dfdf2f078a78feeae4fab76c24b315"
+    sha256 cellar: :any,                 x86_64_linux:  "69cd0ba31d40e43cf61a21a3171598bad663ff62ddcbac830fc3ff5d8bb16da9"
+  end
+
   depends_on "go" => :build
 
   deny_network_access!
