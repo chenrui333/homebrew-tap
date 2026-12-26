@@ -562,6 +562,7 @@ brew install --cask <tool>
 - `iris-disasm`
 - `isd`
 - `jaggr`
+- `jellex`
 - `jelly`
 - `jetzig`
 - `jiggy`
