@@ -1144,6 +1144,7 @@ brew install --cask <tool>
 - `terrawiz`
 - `testronaut`
 - `tetrigo`
+- `texo`
 - `tfjournal`
 - `tfreveal`
 - `tftarget`
@@ -1222,6 +1223,7 @@ brew install --cask <tool>
 - `vapi-mcp-server`
 - `vaults3`
 - `vectorize-mcp-server`
+- `vectro`
 - `venom`
 - `vento`
 - `vercel-serve`
