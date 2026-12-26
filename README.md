@@ -151,6 +151,7 @@ brew install --cask <tool>
 - `brotab`
 - `brows`
 - `browserbase-mcp-server`
+- `browsr`
 - `brunette`
 - `bsky-cli`
 - `bt`
@@ -474,6 +475,7 @@ brew install --cask <tool>
 - `gocovsh`
 - `gofakeit`
 - `goimports-reviser`
+- `goji`
 - `gokin`
 - `golazo`
 - `gommit`
@@ -1277,6 +1279,7 @@ brew install --cask <tool>
 - `werk`
 - `wg-cmd`
 - `wiki-tui`
+- `wiper`
 - `wiremix`
 - `wisu`
 - `wolfpack`
