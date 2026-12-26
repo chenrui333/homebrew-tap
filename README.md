@@ -177,6 +177,7 @@ brew install --cask <tool>
 - `cargo-deadlinks`
 - `cargo-dephell`
 - `cargo-readme`
+- `cargo-seek`
 - `cartography`
 - `carton`
 - `cashd`
@@ -455,6 +456,7 @@ brew install --cask <tool>
 - `git-ai`
 - `git-cc`
 - `git-chglog`
+- `git-igitt`
 - `git-surgeon`
 - `git-vain`
 - `git-x`
@@ -550,6 +552,7 @@ brew install --cask <tool>
 - `holo`
 - `horusec`
 - `hostctl`
+- `hostkeep`
 - `hours`
 - `howto`
 - `ht-mcp`
@@ -1142,6 +1145,7 @@ brew install --cask <tool>
 - `squads-cli`
 - `squall`
 - `ssh-list`
+- `ssh-para`
 - `sshclick`
 - `sshmail`
 - `ssl-checker`
@@ -1223,6 +1227,7 @@ brew install --cask <tool>
 - `tetrigo`
 - `tewi`
 - `texo`
+- `textual-paint`
 - `tfjournal`
 - `tfreveal`
 - `tftarget`
