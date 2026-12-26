@@ -351,6 +351,7 @@ brew install --cask <tool>
 - `dqy`
 - `dragoman`
 - `drft`
+- `dte`
 - `dtop`
 - `dumper`
 - `dupehound`
@@ -494,6 +495,7 @@ brew install --cask <tool>
 - `gorae`
 - `gotip`
 - `goto-ssh-manager`
+- `gotp`
 - `gowebly`
 - `gptop`
 - `grafatui`
@@ -539,6 +541,7 @@ brew install --cask <tool>
 - `heyagent`
 - `hf`
 - `hielo`
+- `hike`
 - `hindsight-control-plane`
 - `holo-cli`
 - `holo`
@@ -1125,6 +1128,7 @@ brew install --cask <tool>
 - `squads-cli`
 - `squall`
 - `ssh-list`
+- `sshclick`
 - `sshmail`
 - `ssl-checker`
 - `ssm`
