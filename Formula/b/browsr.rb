@@ -8,6 +8,15 @@ class Browsr < Formula
   license "MIT"
   head "https://github.com/juftin/browsr.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "f221acbc35096a8dd36969be800d5981646afdd13d21fbb2024f971e1d7165c9"
+    sha256 cellar: :any, arm64_tahoe:   "a17837a2c2d90522a35c1950cec32fd9d6a723ae7dcf46565e1ab63aa66c080b"
+    sha256 cellar: :any, arm64_sequoia: "98ee2a380c9ed7ce4336992173adeb7a100559405cdacda4e4666245e15294d1"
+    sha256 cellar: :any, arm64_linux:   "72c9280fe80c086943930bdd86e96e9ca21200337abb2e5d33b4f6ab9b5ed746"
+    sha256 cellar: :any, x86_64_linux:  "60b44f216336bdac8e3982fe1738991c40f3718ef84b4e72d6d69a604ec75be4"
+  end
+
   depends_on "cython" => :build
   depends_on "maturin" => :build
   depends_on "ninja" => :build
