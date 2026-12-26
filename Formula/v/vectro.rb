@@ -6,6 +6,15 @@ class Vectro < Formula
   license "MIT"
   head "https://github.com/gurgeous/vectro.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "11b47957f732b1b52bc34835c3c01a9a56e85366246712fdaddf00ade9999892"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "2d057d7a3c740936fcece412de7fe994b8e8164fb19ece25a12d7efcf2f10645"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2d057d7a3c740936fcece412de7fe994b8e8164fb19ece25a12d7efcf2f10645"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "9b1c789264659af8c082d832caa720bee12e3803a97231062deae6a683d77fcf"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "2309aab6fb9fd04b2a0a68211331d17fb140eed91487e7f374b87bcff7352f23"
+  end
+
   depends_on "go" => :build
 
   deny_network_access!
