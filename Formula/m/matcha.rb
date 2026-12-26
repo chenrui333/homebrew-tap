@@ -1,8 +1,8 @@
 class Matcha < Formula
   desc "Terminal email client built with Bubble Tea"
   homepage "https://matcha.email/"
-  url "https://github.com/floatpane/matcha/archive/refs/tags/v1.8.1.tar.gz"
-  sha256 "30351d34587eaf6c41d524876633161400722077dbfa9bea3e6e3d63dab5e0f0"
+  url "https://github.com/floatpane/matcha/archive/refs/tags/v1.9.0.tar.gz"
+  sha256 "ff5c55f6b443528f5174d91a6f832aabae38925bb5523dee1bcddb5b3c81711f"
   license "MIT"
   head "https://github.com/floatpane/matcha.git", branch: "master"
 
@@ -35,10 +35,12 @@ class Matcha < Formula
 
   def install
     ENV["CGO_ENABLED"] = "1" if OS.linux? && Hardware::CPU.arm?
-    system "go", "build", *std_go_args
+    system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}")
   end
 
   test do
+    assert_match version.to_s, shell_output("#{bin}/matcha --version")
+
     output_file = testpath/"matcha-test.log"
     pid = fork do
       Process.setsid
