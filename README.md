@@ -459,6 +459,7 @@ brew install --cask <tool>
 - `glab-tui`
 - `gloomberb`
 - `glsl-analyzer`
+- `glues`
 - `gnat`
 - `gno`
 - `go-eagle`
@@ -613,6 +614,7 @@ brew install --cask <tool>
 - `kilocode-cli`
 - `kimiflare`
 - `kite-tui`
+- `kl`
 - `klein`
 - `klepto`
 - `kmon`
@@ -675,6 +677,7 @@ brew install --cask <tool>
 - `logfire-mcp`
 - `logira`
 - `logria`
+- `logss`
 - `lola`
 - `loom-ai`
 - `lssh`
@@ -879,6 +882,7 @@ brew install --cask <tool>
 - `pik`
 - `pike`
 - `pikpaktui`
+- `pillager`
 - `pingu`
 - `pinme`
 - `pipeform`
@@ -957,10 +961,12 @@ brew install --cask <tool>
 - `readmeai`
 - `reasonix`
 - `recall`
+- `redthread`
 - `reeve`
 - `reformat-gherkin`
 - `refurb`
 - `regexplain`
+- `regname`
 - `relay`
 - `remark-cli`
 - `rendy`
