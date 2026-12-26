@@ -6,6 +6,15 @@ class Tuistash < Formula
   license "Apache-2.0"
   head "https://github.com/edmocosta/tuistash.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "28aebc6f89bfe708bc31668d12577a37661a89c75e51b3b60160c1e3d580510c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "afbdbccff58b6943e37f40ec3f54daa14bd23e719de0d62dd91e00f53a174876"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "dc6ad55cd9146417367576e0c7ad7d9fc12fd0380b9bdd79c1ba244d0057a7b3"
+    sha256 cellar: :any,                 arm64_linux:   "2488354e6c2a3999d580cdf0ca0e197250b9190c97f5ce7debe546bff0d57f6d"
+    sha256 cellar: :any,                 x86_64_linux:  "86a3d87a1447db086f0b82dcb76415304cbad4e7cc026b3dc3eb7445c684987d"
+  end
+
   depends_on "rust" => :build
 
   deny_network_access!
