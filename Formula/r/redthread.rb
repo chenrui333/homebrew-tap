@@ -6,6 +6,15 @@ class Redthread < Formula
   license "MIT"
   head "https://github.com/B33pBeeps/redthread.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "4e580b90195b43a89b69fdc73c9e12c8c91ba92707c70d158eb01f94379675ee"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "a4b4b3a204b41f384e8b80ab485894d7145eeb75e4bba2c3ed097eda87112a74"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a4b4b3a204b41f384e8b80ab485894d7145eeb75e4bba2c3ed097eda87112a74"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "4d7cd4dfe52026e21f213b256d8753cd57dd01908dcf68bf85524295c9ddb90f"
+    sha256 cellar: :any,                 x86_64_linux:  "a54dc78e48b73bfe65d4a93bf8a61eed664943b2868c9512e4fc1ad5137315f5"
+  end
+
   depends_on "go" => :build
 
   deny_network_access!
