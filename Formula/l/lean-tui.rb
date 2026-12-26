@@ -10,6 +10,15 @@ class LeanTui < Formula
     regex(/^(?:lean-tui[._-])?v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "e1e96c978a1d30771a58f785e19d98e8579210ee2e93f3bdb8571dc3d88f49d9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d6702ccf9d10e8a04c33cc847a2ad563ae94e2533216cf32dcda1a7a48159082"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "33942bfef9857392658c409976f22053778dc989ceb23f8c42ad390dd1cfa546"
+    sha256 cellar: :any,                 arm64_linux:   "379e07374af7623eeef59f6af37f9731929fc76150a38a9903a32621c2afaef9"
+    sha256 cellar: :any,                 x86_64_linux:  "1c1389bb84199211fbe1cc71cc1ba82cfff2ad5adaec830f0568dc9b37df01f4"
+  end
+
   depends_on "rust" => :build
 
   # The build generates the protocol types from the schema of the Lean-Prism back end.
