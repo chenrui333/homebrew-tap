@@ -12,6 +12,15 @@ class Sizeof < Formula
     skip "no tagged releases"
   end
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "59f6aae885c9be1d033aab0021c8dd7a97aef38e7759d8ee8df7404e293e4353"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "16f2fdb7b2ae9d6166d7660dc19586fbd03c6b04ba6ed28410227b31f477ec4e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "16f2fdb7b2ae9d6166d7660dc19586fbd03c6b04ba6ed28410227b31f477ec4e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "3bb6cc408fa321a847e02cc09730d28f70bd02436becbedadb9f0730906dc888"
+    sha256 cellar: :any,                 x86_64_linux:  "f5a8681ee7292f5b92ba5c89af60474697a73e4e326a9dd021a9eb82e1d4691e"
+  end
+
   depends_on "go" => :build
 
   deny_network_access!
