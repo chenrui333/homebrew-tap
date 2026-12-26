@@ -6,6 +6,15 @@ class Lssh < Formula
   license "MIT"
   head "https://github.com/blacknon/lssh.git", branch: "master"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "24983921d3c8eb0b7daada974e904339a15be2a12532d0ca2832062e7b25c978"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "71de78d1bf2b60eb500236c7ee49aad3467af24cb2b73d52fd7f3cd13ae70f58"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ac98c055e2c9e25344f5f37772ce82f00f54d7b8bfa1a60d16c62adbde9c2c0d"
+    sha256 cellar: :any,                 arm64_linux:   "272fb4dec3c90bccb684ff355c9092d79fcfe261e209459f66389e5db860bf18"
+    sha256 cellar: :any,                 x86_64_linux:  "96a3fca62d5c28199e9aae0de8c8c0ad57ae4d5716b7f8c5182dc5a2a456ee87"
+  end
+
   depends_on "go" => :build
 
   conflicts_with "patchutils", because: "both install `lsdiff` binaries"
