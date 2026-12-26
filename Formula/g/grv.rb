@@ -6,6 +6,15 @@ class Grv < Formula
   license "GPL-3.0-only"
   head "https://github.com/r4d1um/grv.git", branch: "master"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "ffcd3a04ef98d1866c18f9929d5c6325cbfe49012557d8efd8044b5d35d793d8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "1ecc391243ff6efdbad8a4a878ef4f6035eb03803e19bcc9d2aa20a55abec68f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "d2fb7ce024bf16960ef95ac63ba0b4018a33d60e53711afa25ee5110808f8fe9"
+    sha256 cellar: :any,                 arm64_linux:   "06f90732a224387725af21b90e7a8bfbdf11a6a2c0b597ac1b951fa380844ccc"
+    sha256 cellar: :any,                 x86_64_linux:  "ea133ccf41b2c96cb76ec29a05cfecbaac1e2a1c0bb3186f748056e5e14c14e0"
+  end
+
   depends_on "go" => :build
   depends_on "pkgconf" => :build
   depends_on "libgit2"
