@@ -7,6 +7,15 @@ class Otti < Formula
   license "AGPL-3.0-only"
   head "https://forge.dnaka91.rocks/dnaka91/otti.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "9205589a9450227b098ddc062cfd2f2b3972bb5e2b9662200cfeda79f8aa848a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "6f54598afca6bb5279b995f210b6af7846cab5db752a836ff6b731daf33300d5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "f4f1dd02e4e9546a081e78011c7a7c7341f90fd9f629bd7d12a13b0e33c691a9"
+    sha256 cellar: :any,                 arm64_linux:   "479d7d0f2f57d970ecb5a50fcd493665df3d1e3be4d4d0af77a52f85992575e3"
+    sha256 cellar: :any,                 x86_64_linux:  "b804c2ae1ef982e696a8ce7a7fd8eb6918d514d9e29ac3cf35a15f6f520e1b74"
+  end
+
   depends_on "rust" => :build
 
   deny_network_access!
