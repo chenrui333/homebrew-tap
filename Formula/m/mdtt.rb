@@ -6,6 +6,15 @@ class Mdtt < Formula
   license "MIT"
   head "https://github.com/szktkfm/mdtt.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "45b79aa6eb849f5a0277d10e2cf8ef9714a1b9c8f566c0167e7c9abd3a376230"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "2694328db80fcf4e6c58ec26831a406fd3e7f6fa6bae0585da2f904935d53a3e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2694328db80fcf4e6c58ec26831a406fd3e7f6fa6bae0585da2f904935d53a3e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "d52381c2497999c449b6db609ea7cc0a3b2e512a3fbc1bfc07611a10c6383ad8"
+    sha256 cellar: :any,                 x86_64_linux:  "cc49406fd5d5fa1837a05cf65b8c813233d9317d9cbaf2e1c8eaa10646c5e261"
+  end
+
   depends_on "go" => :build
 
   deny_network_access!
