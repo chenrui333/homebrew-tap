@@ -1172,6 +1172,7 @@ brew install --cask <tool>
 - `togomak`
 - `token-cli`
 - `tokscale`
+- `tokui`
 - `toml-f`
 - `tonguetyped`
 - `toofan`
