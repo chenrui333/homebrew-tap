@@ -6,6 +6,15 @@ class Basilk < Formula
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/GabAlpha/basilk.git", branch: "master"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "33e01b5138994466b80f38d95c5be4a6e128fb88e3c13cbd4eb72c5ec792adaf"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "849a325f359bfd7d7cbbd49f3276abd45d6cb194c6f80feddcf72d47a7d74ea3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "4543347f9bdff3a10a31d77bccdb79f592302a2f5a73a783cd5a8fa254d85b27"
+    sha256 cellar: :any,                 arm64_linux:   "e5e78b2c987bb43e2f9759c9c4f484438c28c11ac9c5a31dc65176025f4e2617"
+    sha256 cellar: :any,                 x86_64_linux:  "1647d217ba0478594d8b0282f86a94d2dd03f13d9019427ad654a075e82894cb"
+  end
+
   depends_on "rust" => :build
 
   deny_network_access!
