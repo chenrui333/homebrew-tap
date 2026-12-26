@@ -8,6 +8,12 @@ class Bkp < Formula
   license "MIT"
   head "https://github.com/gergelyk/bkp.git", branch: "master"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "af9cd2e85226ac027683deabeb574fc89a6019f994cff2a726674b8c761b8b6e"
+    sha256 cellar: :any_skip_relocation, all: "d6ce930261283abd10a09a0e51d303319555a97edb0e22f674ad10d866a0cb34"
+  end
+
   # Python 3.14 and newer extract archives with a filter that misplaces absolute paths.
   # TODO: Use the latest Python once bkp passes an explicit filter to `tar.extract` in bkp/tarop.py.
   depends_on "python@3.13"
