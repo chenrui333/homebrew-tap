@@ -731,6 +731,7 @@ brew install --cask <tool>
 - `mdns-scanner`
 - `mdsf`
 - `mdslw`
+- `mdtt`
 - `memora`
 - `memtui`
 - `menyoki`
