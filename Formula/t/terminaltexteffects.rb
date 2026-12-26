@@ -8,6 +8,12 @@ class Terminaltexteffects < Formula
   license "MIT"
   head "https://github.com/ChrisBuilds/terminaltexteffects.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "77b198ccb4c942e39eee87b2317e5cbab49150efa02712936ca979f6b846e35f"
+    sha256 cellar: :any_skip_relocation, all: "f5cea8e4ea1f0842ee5ee960fbf91ab1efbe9d5d2942c765900002ad485b6928"
+  end
+
   depends_on "python-setuptools" => :build
   depends_on "python@3.15"
 
