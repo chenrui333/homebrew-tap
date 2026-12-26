@@ -677,6 +677,7 @@ brew install --cask <tool>
 - `lazytilt`
 - `lazyworktree`
 - `lean-ctx`
+- `lean-tui`
 - `lemonade`
 - `lemurs`
 - `leveldb-cli`
