@@ -6,6 +6,15 @@ class Sqly < Formula
   license "MIT"
   head "https://github.com/nao1215/sqly.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "85f5c975bdf44bbeae1e424c8b7a3867f28430f6f224d7a41e8e522e19d2ee5a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e4d18671bebb853ba1caf51c094b6b2a01a59413e50a5427b7bd2e5b5a393bcf"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e4d18671bebb853ba1caf51c094b6b2a01a59413e50a5427b7bd2e5b5a393bcf"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "97494ef3a87d7597aa54d44c7eebfc742225fb62f3d5f089965feaf39b768dbd"
+    sha256 cellar: :any,                 x86_64_linux:  "7c86cdf0611ae5488ab0ad83de01a1f876687d7afb2144d5aba44f685f3723f1"
+  end
+
   depends_on "go" => :build
 
   deny_network_access!
