@@ -5,6 +5,15 @@ class Planor < Formula
   sha256 "504a4d5e3f5562e5950ccc8bec334f774778c0642298945082157f1a623f0a8c"
   license "GPL-3.0-only"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "389a132de6c131d6f5c04cb5dcea2389b909ecb8a04367b74f2b40bae0d5a02a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "5d74587f2466e83d333810db9f59e1b8ddc59a7950dd0bdfe2fd1f2f1b8125db"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "5d74587f2466e83d333810db9f59e1b8ddc59a7950dd0bdfe2fd1f2f1b8125db"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "33bd9d7684a7f44a5f430a5f39ba0af57d274cebb714260d48b9f07f03956364"
+    sha256 cellar: :any,                 x86_64_linux:  "11005009552fd1f2ae1a4dfeb399d699174f7b6ce0971ec648ff67c7cddab61c"
+  end
+
   depends_on "go" => :build
 
   deny_network_access!
