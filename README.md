@@ -82,6 +82,7 @@ brew install --cask <tool>
 - `aptui`
 - `apw`
 - `arduino-language-server`
+- `aria2tui`
 - `artui`
 - `arxiv-mcp-server`
 - `ash-ai`
@@ -302,6 +303,7 @@ brew install --cask <tool>
 - `cull`
 - `curlconverter`
 - `curlmin`
+- `cy`
 - `cyclonedx-yarn`
 - `daff`
 - `darya`
@@ -1297,6 +1299,7 @@ brew install --cask <tool>
 - `vi-mongo`
 - `vibe-log-cli`
 - `vibekit`
+- `vignore`
 - `vimalender`
 - `vitepress`
 - `viwo`
