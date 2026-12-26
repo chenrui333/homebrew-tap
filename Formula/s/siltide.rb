@@ -12,6 +12,15 @@ class Siltide < Formula
     strategy :github_latest
   end
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "718781eb27ab38eb4d7ec91065fb661ad4e4fdb7e4a538aaed1c593571bf046e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "73da41f7623cb218eb1207c450937163615fafd82714845f4b96e0aa8187966f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "6dca3b04d9fda8a347211255a212d19125161fc78349baa3c8867be6164a799a"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "12fcf6d7a0b7aa97da4cd26292503fe89fb679f794bea3f7185b85da7958d4c2"
+    sha256 cellar: :any,                 x86_64_linux:  "b98c98bea3377e4879035dbab3f5d8b46c1dd9bfbf97179aef85e85821766c50"
+  end
+
   depends_on "go" => :build
 
   deny_network_access!
