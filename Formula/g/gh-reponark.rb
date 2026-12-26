@@ -6,6 +6,15 @@ class GhReponark < Formula
   license "MIT"
   head "https://github.com/admcpr/gh-reponark.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "0764f932beaa5e64544e476bcf3cd03fdbae713c6d46cc8f3b263b040e52ea3d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b6be61f1fe4b790aa9725101ae5860b2134d7a785f73d46e81831203b7d96a3e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "b6be61f1fe4b790aa9725101ae5860b2134d7a785f73d46e81831203b7d96a3e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "880d4708e8d148b5c73bb3131a49e0101790ba8534aaea0949f4cd2b31473174"
+    sha256 cellar: :any,                 x86_64_linux:  "a58869860826de104ec310c5a8292ae967ef26b92c1f67a41cfd9e86fa2bdb36"
+  end
+
   depends_on "go" => :build
   depends_on "gh"
 
