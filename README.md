@@ -831,6 +831,7 @@ brew install --cask <tool>
 - `no-mistakes`
 - `nocc`
 - `nosy`
+- `notox`
 - `npkill`
 - `npm-np`
 - `nucleus-container`
