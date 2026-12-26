@@ -6,6 +6,15 @@ class Lumon < Formula
   license "MIT"
   head "https://github.com/terminaltrove/lumon.git", branch: "master"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "778cad083f25a92c9c74e4d7f64bb3c4dbb3a88a308c9de6529ad8676935dd2e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "70389ecf3945206183b286e61d6bd2b151cae0ee716a5aabcbe787a63cfca9da"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "70389ecf3945206183b286e61d6bd2b151cae0ee716a5aabcbe787a63cfca9da"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "5999513509dbf732171a2f8ff6752e82623c9ef20ba6afd53cc6a61534eb6c46"
+    sha256 cellar: :any,                 x86_64_linux:  "fc78e9368358619fc7d12a32f2d36bf781fe0fa540cc1e2e77e7318945437f1c"
+  end
+
   depends_on "go" => :build
 
   deny_network_access!
