@@ -6,6 +6,15 @@ class Puffin < Formula
   license "MIT"
   head "https://github.com/siddhantac/puffin.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "8bbc4bb08f993d3328f1dcfae84889bb29dd0f5b96e0fcea3a0cf576161ca3f1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c04750be7b64d39328ab74f17c8e6a9c6ca7ed8ac2adb4da0bbea43f5ca2b953"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "c04750be7b64d39328ab74f17c8e6a9c6ca7ed8ac2adb4da0bbea43f5ca2b953"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "cf705fb4b54ea7780cfd65967557563a72ff6b837717d2da42af2eafe439da58"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "1c330c96e085982408b153a05b7572a13a7ba97a971511fe08642c0328bb7d0f"
+  end
+
   depends_on "go" => :build
   depends_on "hledger"
 
