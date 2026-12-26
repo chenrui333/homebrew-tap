@@ -20,11 +20,14 @@ function coolingDown(log, now) {
     const [, time, subject] = line.match(/^(\d+) (.*)$/) ?? []
     const formula = subject?.match(VERSION_BUMP)?.[1]
     if (!formula || Number(time) <= now - WINDOW_DAYS * 24 * HOUR) continue
-    bumps.set(formula, [...(bumps.get(formula) ?? []), Number(time)])
+    // A fix on the same PR can repeat the bump subject without introducing a new release.
+    if (!bumps.has(formula)) bumps.set(formula, new Map())
+    const releases = bumps.get(formula)
+    releases.set(subject, Math.min(releases.get(subject) ?? Infinity, Number(time)))
   }
   return [...bumps]
-    .filter(([, times]) => times.length >= FREQUENT_BUMPS)
-    .map(([formula, times]) => [formula, Math.ceil(COOLDOWN_HOURS - (now - Math.max(...times)) / HOUR)])
+    .filter(([, releases]) => releases.size >= FREQUENT_BUMPS)
+    .map(([formula, releases]) => [formula, Math.ceil(COOLDOWN_HOURS - (now - Math.max(...releases.values())) / HOUR)])
     .filter(([, hoursLeft]) => hoursLeft > 0)
 }
 
