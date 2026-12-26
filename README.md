@@ -178,6 +178,7 @@ brew install --cask <tool>
 - `cargo-dephell`
 - `cargo-readme`
 - `cargo-seek`
+- `cargo-selector`
 - `cartography`
 - `carton`
 - `cashd`
@@ -1105,6 +1106,7 @@ brew install --cask <tool>
 - `silver-surfer`
 - `simdjzon`
 - `simutil`
+- `sipnab`
 - `sish`
 - `sleepytoken`
 - `sloctl`
@@ -1287,8 +1289,11 @@ brew install --cask <tool>
 - `ttyper`
 - `tufw`
 - `tui-banner`
+- `tui-journal`
 - `tui-test`
 - `tuime`
+- `tuistash`
+- `tukai`
 - `tunnelto`
 - `tuono`
 - `tuptime`
