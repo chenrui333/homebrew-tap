@@ -12,6 +12,15 @@ class LateSh < Formula
     regex(/^v?(\d+(?:\.\d+)+)-cli$/i)
   end
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "e9f239ffb85265bdd3fc78aea958b87243c66e18bdfdf47aa61ccb88a79774ff"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e190b6e35afb5e7bc6b3a39a3ce834514bd08ad28568cf02aa610498b22a199f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "597c66cee1f8baab2914b80b2adfd92bc827b23903a50f113befafa4ac4a4019"
+    sha256 cellar: :any,                 arm64_linux:   "219605207c3461b61283d189572c9b22e58b86cc10389b502ef1a93bf5db3145"
+    sha256 cellar: :any,                 x86_64_linux:  "fe26ed808b0a0e312ca0c6cf9eb21a992d1f62b01ae35dffebd629c9850d5fc7"
+  end
+
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
