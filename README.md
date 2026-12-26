@@ -890,6 +890,7 @@ brew install --cask <tool>
 - `osintui`
 - `osmar`
 - `otelgen`
+- `otti`
 - `otto`
 - `oui`
 - `outside`
