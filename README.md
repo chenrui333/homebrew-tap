@@ -951,6 +951,7 @@ brew install --cask <tool>
 - `putzen`
 - `pvw`
 - `pwdsafety`
+- `pwndbg`
 - `pygitzen`
 - `pyink`
 - `pyment`
