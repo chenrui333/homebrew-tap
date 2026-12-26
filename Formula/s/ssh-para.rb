@@ -8,6 +8,12 @@ class SshPara < Formula
   license "MIT"
   head "https://github.com/joknarf/ssh-para.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "f14cb836389ae5a2ee049cf715045d6a2a2f60565ab9636f4c3874ab21b80452"
+    sha256 cellar: :any_skip_relocation, all: "a34c7ad06aee7d5e8eff6eb5236f6845dc97d78538b8ba1d1dbae8d30b62f531"
+  end
+
   depends_on "python-setuptools" => :build
   depends_on "python@3.15"
 
