@@ -6,6 +6,15 @@ class Tuime < Formula
   license "GPL-3.0-only"
   head "https://github.com/nthnd/tuime.git", branch: "master"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "60040dc974ced8ef11424a5cfcadb44f0c9048c77768f704519eb341ec78ff56"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "ce1bc4463d3e7533fcc8f2b74882aca70dcb5847477c95ea501e75eccf83d084"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "f9732c3eea6af570a804886ff36c709776a6e4d027e639eb59f653379ff6e9ad"
+    sha256 cellar: :any,                 arm64_linux:   "a33c66d6c986bf172ab321897131d2a17d3a46ff9731e5bd070e6ac4f1b269f1"
+    sha256 cellar: :any,                 x86_64_linux:  "d460cec11130a7a7b32fc716b3fb0253afc6202f2d5041098f1a243eb53d8abf"
+  end
+
   depends_on "rust" => :build
 
   deny_network_access!
