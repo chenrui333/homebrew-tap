@@ -8,6 +8,15 @@ class Pqviewer < Formula
   license "MIT"
   head "https://github.com/thread53/pqviewer.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "2db5d6447feeb7d5d1f32a8ae0db515d414106cb30baf2b30f65ffb8e4f3ea3c"
+    sha256 cellar: :any, arm64_tahoe:   "10efe2c887a2e825bfd5ab6ea32c454fe0703d598bba2e4abcca53c2c9228026"
+    sha256 cellar: :any, arm64_sequoia: "0d49c543913b267196eefcde0894bfa132fb46f323480a1c7a58de79d2c0f96e"
+    sha256 cellar: :any, arm64_linux:   "ddd77a7c896a6b32e7eb4a33a3c312755a4044a9de367c02996457df69ab9312"
+    sha256 cellar: :any, x86_64_linux:  "f14c8ec1c82eb0572a121b6cfa3be52a198d76cadf211c3bb541bb502134448e"
+  end
+
   depends_on "cmake" => :build # for pyarrow
   depends_on "cython" => :build
   depends_on "ninja" => :build # for pyarrow
