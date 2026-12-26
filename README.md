@@ -427,6 +427,7 @@ brew install --cask <tool>
 - `gf2`
 - `gh-dash`
 - `gh-repo-man`
+- `gh-reponark`
 - `gh-unpushed`
 - `ghfetch`
 - `ghgrab`
@@ -474,6 +475,7 @@ brew install --cask <tool>
 - `gommit`
 - `gomuks`
 - `gorae`
+- `gotip`
 - `goto-ssh-manager`
 - `gowebly`
 - `gptop`
@@ -1144,6 +1146,7 @@ brew install --cask <tool>
 - `terrawiz`
 - `testronaut`
 - `tetrigo`
+- `tewi`
 - `texo`
 - `tfjournal`
 - `tfreveal`
@@ -1205,6 +1208,7 @@ brew install --cask <tool>
 - `twig`
 - `twiggy`
 - `twilio-mcp-server`
+- `twitch-tui`
 - `typeui-sh`
 - `tzupdate`
 - `ugdb`
@@ -1279,6 +1283,7 @@ brew install --cask <tool>
 - `ytunnel`
 - `zaly`
 - `zat`
+- `zeitfetch`
 - `zero`
 - `zerobrew`
 - `zerofs`
