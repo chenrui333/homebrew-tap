@@ -6,6 +6,15 @@ class Sou < Formula
   license "Apache-2.0"
   head "https://github.com/knqyf263/sou.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "ad9a27a1cc5733800cc13f5bdb6edd7908c98d38dea119c952f9c37ac4d90597"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "bad8d98e2feac0162793dea875485720c4e5260869864c678a592cab2a09b1fb"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "bad8d98e2feac0162793dea875485720c4e5260869864c678a592cab2a09b1fb"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "e3524e38d09a4ced33e4db2a84a6032d3de5de860dccf296934092e9f4f792d5"
+    sha256 cellar: :any,                 x86_64_linux:  "7e8b2df9190b6154016b6e8f00261d3fb90f51364b4a715c19143791396b5b76"
+  end
+
   depends_on "go" => :build
 
   deny_network_access!
