@@ -984,6 +984,7 @@ brew install --cask <tool>
 - `rustlens`
 - `rustormy`
 - `rwx`
+- `s-tui`
 - `sakimori`
 - `sandbox-runtime`
 - `sato`
