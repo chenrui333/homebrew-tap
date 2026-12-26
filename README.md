@@ -340,6 +340,7 @@ brew install --cask <tool>
 - `dominds`
 - `dory-cli`
 - `dotbins`
+- `dotenvhub`
 - `dotr`
 - `dotstate`
 - `dqy`
@@ -636,6 +637,7 @@ brew install --cask <tool>
 - `krr`
 - `krs`
 - `kt`
+- `ktool`
 - `ktx`
 - `kube-role-gen`
 - `kube2pulumi`
@@ -1036,6 +1038,7 @@ brew install --cask <tool>
 - `scanify`
 - `schema`
 - `scholar`
+- `scli`
 - `scope`
 - `screenshotone-mcp-server`
 - `scrt`
@@ -1105,6 +1108,7 @@ brew install --cask <tool>
 - `sprofile`
 - `sqd`
 - `sqlit`
+- `sqly`
 - `squads-cli`
 - `squall`
 - `ssh-list`
