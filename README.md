@@ -273,6 +273,7 @@ brew install --cask <tool>
 - `codstts`
 - `cohctl`
 - `collie`
+- `colorstorm`
 - `comchan`
 - `comhad`
 - `conan-mcp`
