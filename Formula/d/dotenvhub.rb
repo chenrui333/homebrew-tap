@@ -8,6 +8,12 @@ class Dotenvhub < Formula
   license "MIT"
   head "https://github.com/Zaloog/dotenvhub.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "5a3f8f23128a26fcb16de52a0fe11a470c2bfad3fcd3c342ed42b8967f7112ba"
+    sha256 cellar: :any_skip_relocation, all: "8fa65279767a04ef63214b036777cb9f5245d5d1db8de46be1ce5b7d96def3fd"
+  end
+
   depends_on "python-setuptools" => :build
   depends_on "python@3.15"
 
