@@ -6,6 +6,15 @@ class RedisPane < Formula
   license "MIT"
   head "https://github.com/redis-pane/redis-pane.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "bcbe4d85e6d353a01ca89a82bee04c654a949973333edb711d60588fc732fedb"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "a687d7d8c57f0cab7d48ef73110ad59f2f8053f7df42fa6a586b0c738469c332"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "acdc9bd965bac26b318caf3d83cdf30d191d04144b58f18250d1989d2208b608"
+    sha256 cellar: :any,                 arm64_linux:   "0cea4555818222b31889126e0e874eb02e46c68f55138a015bbc7357c0f33322"
+    sha256 cellar: :any,                 x86_64_linux:  "d00cea4fc287c63978c9d9e26b1a27e8717099cb4882e8aff2e42f853d81c6bd"
+  end
+
   depends_on "rust" => :build
 
   deny_network_access!
