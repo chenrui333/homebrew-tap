@@ -764,6 +764,7 @@ brew install --cask <tool>
 - `needs`
 - `neoss`
 - `nest-cli`
+- `netop`
 - `netperf`
 - `newsjack`
 - `newsnow-mcp-server`
@@ -791,6 +792,7 @@ brew install --cask <tool>
 - `obelisk`
 - `oceanbase-mcp-server`
 - `octelium`
+- `octocov`
 - `octoscope`
 - `octotype`
 - `oeis-tui`
@@ -801,6 +803,7 @@ brew install --cask <tool>
 - `ohy`
 - `olla`
 - `olltop`
+- `omm`
 - `omni-cache`
 - `omnictl`
 - `omo-ai`
@@ -854,6 +857,7 @@ brew install --cask <tool>
 - `pdfsyntax`
 - `pdfvision`
 - `pencode`
+- `peplum`
 - `perch`
 - `percollate`
 - `perfops`
@@ -865,6 +869,7 @@ brew install --cask <tool>
 - `phpinsights`
 - `pi-acp`
 - `picoclaw-afjcjsbx`
+- `pik`
 - `pike`
 - `pikpaktui`
 - `pingu`
