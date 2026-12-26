@@ -7,6 +7,15 @@ class Spiel < Formula
   sha256 "d02864fa5b175d804d753b75e870626f4871d1107fe23e92bdb16d6a9d9da215"
   license "MIT"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "6ded339c9674540d89d0b0e1cbba6591a3037a6f64bc20acd1690f484a243c91"
+    sha256 cellar: :any, arm64_tahoe:   "024cb903da3fb938aee128650e5e26d777e41e6bef6a1802df300fe5313dd0b8"
+    sha256 cellar: :any, arm64_sequoia: "bfc2a35033d68534794005578f35db4af76d23ba6134bca73486e95cef959fe6"
+    sha256 cellar: :any, arm64_linux:   "b1296713afaf290d5d66cd983b3456762079fb0b806249841086c61a5a6a3f40"
+    sha256 cellar: :any, x86_64_linux:  "5d11291b5c956a2d8ddb08632ebf39e0451a92fa0e160f44ef3e73b1ed140edb"
+  end
+
   depends_on "maturin" => :build
   depends_on "python-setuptools" => :build
   depends_on "rust" => :build
