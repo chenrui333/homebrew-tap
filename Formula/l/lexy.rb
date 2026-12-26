@@ -8,6 +8,12 @@ class Lexy < Formula
   license "Apache-2.0"
   head "https://github.com/antoniorodr/lexy.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "33129769944ac108c0f89615c6bbd49e209b073af8186e2f765181e89e53ef6a"
+    sha256 cellar: :any_skip_relocation, all: "ac07ebb5f010ba4e8a2eecfd4a34661fd7cdf12fd43fcf00ff2d0a0fa68642b5"
+  end
+
   depends_on "python-setuptools" => :build
   depends_on "bat"
   depends_on "certifi" => :no_linkage
