@@ -6,6 +6,15 @@ class Logria < Formula
   license "GPL-3.0-or-later"
   head "https://github.com/ReagentX/Logria.git", branch: "develop"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "2447b77a5700dad7ac9ed70c094211f09b731fe14a3d4463dfb4051ce5323d2b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c47b7d90269ded4cebb1b8edef1652bf9f7a4d70ceacf8131d2bdeb1d93c2ecb"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "6a79451255fe2b556d839fe9c485158451d33dcee50ba1089b6884fd244b74f2"
+    sha256 cellar: :any,                 arm64_linux:   "fee3839b9633aeee43feb77de12d39cf604b61999d2feb76dc106f419c391131"
+    sha256 cellar: :any,                 x86_64_linux:  "b68ae59983b869d079dc37b795990c333a22d0d8bd7b4069bf812b53b3b2cda2"
+  end
+
   depends_on "rust" => :build
 
   deny_network_access!
