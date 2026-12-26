@@ -8,6 +8,15 @@ class Dirsearch < Formula
   license "GPL-2.0-only"
   head "https://github.com/maurosoria/dirsearch.git", branch: "master"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "11150cc5c3af9e59e9fe013a335b740e7200c30235eb1cbf52e7dbff7ad32a33"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "5ddb0aad87ba6b2f8235c99a0f2197c74f5738740808e9a249e5db8f73cc4ddd"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "b640a8f30dda3f5f6a4bf4bbaf195537340660e4c734c4a235d362d25b717882"
+    sha256 cellar: :any,                 arm64_linux:   "0ca3f83f1c8cadbc829cfdfc9a9e260b9dc670ec3f5b8b65313547eafd233c3c"
+    sha256 cellar: :any,                 x86_64_linux:  "65f0a55d95cfb36663a8aa625600e0e869dad7e6bbefc79a07cb2c73a0acc34b"
+  end
+
   depends_on "python-setuptools" => :build
   depends_on "certifi" => :no_linkage
   depends_on "cryptography" => :no_linkage
