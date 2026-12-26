@@ -5,6 +5,15 @@ class Pathos < Formula
   sha256 "9b3e3f87f812d1e7b57fef454c518a043cc212b58e06ca6fe83590b7cf591d80"
   license "MIT"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "cdbd51be21c6f456dd4b4a860302535af2eb770dc112c2d061ffe45df8dd2753"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "bb6dc60c14b01b4f1d517b0084e9244b9971baf540a8df6281b8b19b7846ef40"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "bb6dc60c14b01b4f1d517b0084e9244b9971baf540a8df6281b8b19b7846ef40"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "58a40c96c24280e851480edbab40299f5b860cd4c1dd994584e97280c0440f31"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "dc2f062cd8d06805b3f1766934a57428d8e37c4394f2ac90df9a59c8e6dfa0a2"
+  end
+
   depends_on "go" => :build
 
   deny_network_access!
