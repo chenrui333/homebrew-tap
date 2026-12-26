@@ -668,6 +668,7 @@ brew install --cask <tool>
 - `logira`
 - `lola`
 - `loom-ai`
+- `lssh`
 - `lstags`
 - `lsv`
 - `luaformatter`
