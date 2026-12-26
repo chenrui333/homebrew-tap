@@ -961,6 +961,7 @@ brew install --cask <tool>
 - `readmeai`
 - `reasonix`
 - `recall`
+- `redis-pane`
 - `redthread`
 - `reeve`
 - `reformat-gherkin`
@@ -1145,6 +1146,7 @@ brew install --cask <tool>
 - `termide`
 - `terminal-mcp`
 - `terminal-use`
+- `termpicker`
 - `termtastic`
 - `termtunnel`
 - `terra-code-cli`
