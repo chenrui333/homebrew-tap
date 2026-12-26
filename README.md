@@ -471,6 +471,7 @@ brew install --cask <tool>
 - `gokin`
 - `golazo`
 - `gommit`
+- `gomuks`
 - `gorae`
 - `goto-ssh-manager`
 - `gowebly`
@@ -596,6 +597,7 @@ brew install --cask <tool>
 - `kcl`
 - `kctx`
 - `kernwatch`
+- `keyb`
 - `keyhunter`
 - `keyward`
 - `khaos-cli`
