@@ -11,6 +11,15 @@ class TwitchTui < Formula
     strategy :github_latest
   end
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "d5d1a9c30c5d51eee9695f015f091ba7319ea3d91fdd5f34c7a36f65f766a462"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "4edf49bfc54067ac4ae1c4f479364e2e3c93806c727824747b2a31c7889cfbc9"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "9006e6f567ff02f45450d383c77c11ef61e6057e6aa54a3dda5aaef535f872e6"
+    sha256 cellar: :any,                 arm64_linux:   "6824874234ce807677bc2cb463607e07218deb23e440e5bf1a393e0860e95b14"
+    sha256 cellar: :any,                 x86_64_linux:  "460224499ae031ce49e3ab63e4951aef06ee69da8455abde6e091cb93ff82b8e"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
