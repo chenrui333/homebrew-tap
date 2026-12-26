@@ -8,6 +8,12 @@ class Rexi < Formula
   license "MIT"
   head "https://github.com/royreznik/rexi.git", branch: "master"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "88d8c01e6f9801567c7bd8a60c6cf6bb50074d04b02137efafbc37ed17f91bb8"
+    sha256 cellar: :any_skip_relocation, all: "ebe82d3a66e8f06f6aa33230f5e859eb54fe925a1df296cd4dbce04331b1f568"
+  end
+
   depends_on "python-setuptools" => :build
   depends_on "pydantic" => :no_linkage
   depends_on "python@3.15"
