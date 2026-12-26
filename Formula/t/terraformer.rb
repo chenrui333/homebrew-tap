@@ -1,8 +1,8 @@
 class Terraformer < Formula
   desc "CLI tool to generate terraform files from existing infrastructure"
   homepage "https://github.com/chenrui333/terraformer"
-  url "https://github.com/chenrui333/terraformer/archive/refs/tags/v0.19.0.tar.gz"
-  sha256 "6eb3bd10c5319655bc45d625e84fad494ceec7e7d228bc248daf5b1bf107d775"
+  url "https://github.com/chenrui333/terraformer/archive/refs/tags/v0.20.0.tar.gz"
+  sha256 "160eee011bf0bd747d7001f37211823b09f477c110d06849dd704043fffa7ae0"
   license "Apache-2.0"
   head "https://github.com/chenrui333/terraformer.git", branch: "main"
 
@@ -13,11 +13,11 @@ class Terraformer < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "0593eb8d180aa774125ab71de3bd777e70a4dbd7c10c0ba9553ff62385344297"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "8071efa0f9f7cffe03358087ebd7055c67dd29815fec19926997f012cd9fd55f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "8071efa0f9f7cffe03358087ebd7055c67dd29815fec19926997f012cd9fd55f"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "7485687124e29bc2c6db3fe230dd71086f3a0b2c5bb9f6440d2ee38468225754"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "b7614b7a1b0ba4c394b04f24e0a13d66aeea9b42b32b941e54fb3d77d2f4b15b"
+    manifest_sha256 "4623015333c9a3992e9ed026582d7ae3046747b21ae30941bb46b96892a20f32"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "113c821649725a44794ee1031d18c7bda43ec466b4784715048d909da6eb6506"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "113c821649725a44794ee1031d18c7bda43ec466b4784715048d909da6eb6506"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "47123a0d5856de43a5365862a401b9872574b059256329f63c1e7494b67c452d"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "9da312d9b340c75f99ba4242984b3b14be68802946dd9bc99ce88c92d76732aa"
   end
 
   depends_on "go" => :build
@@ -69,7 +69,7 @@ class Terraformer < Formula
     (testpath/"network.json").write <<~JSON
       {"version":1,"provider":"aws","account":"111111111111","region":"us-east-1","collections":[
         {"type":"aws_vpc","status":"complete","resources":[{"id":"vpc-12345678","ownership":"account",
-         "evidence":["caller-account"],"config":{"cidr":"10.0.0.0/16","tenancy":"default"}}]}]}
+         "evidence":["caller-account"],"config":{"cidr":"10.0.0.0/16","tenancy":"default","secondary_cidrs":"(not set)"}}]}]}
     JSON
     (testpath/"empty.tfstate").write '{"version":4,"resources":[]}'
     review = shell_output("#{bin}/terraformer adopt --inventory network.json --state empty.tfstate " \
@@ -121,5 +121,19 @@ class Terraformer < Formula
     changes = JSON.parse(shell_output(diff, 3)).fetch("events").map { |event| event.fetch("kind") }
     assert_includes changes, "policy_changed"
     assert_includes changes, "freshness_unverified"
+
+    # One redacted verdict for CI. A gate without enough evidence must fail.
+    (testpath/"assess.json").write JSON.generate(
+      version: 1, mapping: "pairs.json",
+      source: { inventory: "network.json", states: ["east.tfstate"], bindings: ["1:aws:111111111111:us-east-1"] },
+      destination: { inventory: "west.json", states: ["west.tfstate"], bindings: ["1:aws:222222222222:us-west-2"] }
+    )
+    assess = "#{bin}/terraformer assess --manifest assess.json"
+    verdict = shell_output("#{assess} --fail-on blockers --private-report private.json")
+    assert_equal "review", JSON.parse(verdict).fetch("readiness")
+    assert_equal 0600, (testpath/"private.json").stat.mode & 0777
+    stale = shell_output("#{assess} --max-age 24h --fail-on stale-evidence", 7)
+    assert_equal "incomplete", JSON.parse(stale).fetch("readiness")
+    refute_match(/111111111111|vpc-12345678|east\.tfstate/, verdict + stale)
   end
 end
