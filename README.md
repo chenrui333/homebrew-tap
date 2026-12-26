@@ -438,6 +438,7 @@ brew install --cask <tool>
 - `fuck-u-code`
 - `funes`
 - `fuzpad`
+- `fztea`
 - `g1c`
 - `gdbf`
 - `gecit`
