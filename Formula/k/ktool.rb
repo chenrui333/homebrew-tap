@@ -8,6 +8,12 @@ class Ktool < Formula
   license "MIT"
   head "https://github.com/0cyn/ktool.git", branch: "master"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "73c32f87fa9b9883df9e991a2f82d928cef07d77308c7bec729ef37a713100e0"
+    sha256 cellar: :any_skip_relocation, all: "098a3483be9f083c0bb8d960211aea2f3c5728dfaac80f7c08432b987ca23c6d"
+  end
+
   depends_on "python-setuptools" => :build
   depends_on "python@3.15"
 
