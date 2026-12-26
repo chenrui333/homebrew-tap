@@ -6,6 +6,15 @@ class Kl < Formula
   license "MIT"
   head "https://github.com/robinovitch61/kl.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "9cf562d8f2147d82637da66f6a302035eb4d9342ab54874ef1e47e7b95a25b1c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "04d3bb906ac5dfcba9c79f88b63c0da48a707e13def1e0fb72a8225cff1f8479"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "04d3bb906ac5dfcba9c79f88b63c0da48a707e13def1e0fb72a8225cff1f8479"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "34723cae0bd162a161cc28b809c09425e869b15a4fcdba3a63619fc95fa36dc5"
+    sha256 cellar: :any,                 x86_64_linux:  "af7d737050166713bc91f199ee883a3c7621be7246ae5a9c5fad04e0fd095158"
+  end
+
   depends_on "go" => :build
 
   deny_network_access!
