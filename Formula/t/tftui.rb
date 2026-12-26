@@ -8,6 +8,12 @@ class Tftui < Formula
   license "Apache-2.0"
   head "https://github.com/idoavrah/terraform-tui.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "2ddb7d0d284f6d817515664145e838b1d3f6e23610ede4d659b4a0561ec9a8c1"
+    sha256 cellar: :any_skip_relocation, all: "ccf13017e40ce367e485f7d8d3b10c70fd7752c6a7c9897f080f9aa02de53eb4"
+  end
+
   depends_on "python-setuptools" => :build
   depends_on "certifi" => :no_linkage
   depends_on "python@3.15"
