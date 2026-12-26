@@ -8,6 +8,15 @@ class Celerator < Formula
   license "MIT"
   head "https://github.com/f4rih/celerator.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "dee8a76b8dbff98db32b6bf7f5a71a5feeaadc7b042856f20e73d2d9e7e56885"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b543ba52a31dcf6d6a78c1b96144d4575dd1e868ad47a5e5f20da683167fb500"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "115b21dcbeb1371cef5fee7d22e3a347c60c38fc552228751258815c16c0a61b"
+    sha256 cellar: :any,                 arm64_linux:   "241322ddc0581b880614bba9347c933edf9e897dacd16da29bcab7f65636819e"
+    sha256 cellar: :any,                 x86_64_linux:  "34cd54a08451c0604eb6c7e1e4aed8ae99b7acda15be9522e4d5c89f92275736"
+  end
+
   depends_on "python-setuptools" => :build
   depends_on "python@3.15"
 
