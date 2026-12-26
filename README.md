@@ -1048,6 +1048,7 @@ brew install --cask <tool>
 - `rslocal`
 - `rt`
 - `rtop`
+- `rucola`
 - `rulc`
 - `ruler`
 - `rum`
