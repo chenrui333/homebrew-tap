@@ -907,6 +907,7 @@ brew install --cask <tool>
 - `pgboxdb`
 - `pgdog`
 - `pgterm`
+- `pgtree`
 - `phetch`
 - `pho`
 - `phpinsights`
@@ -1073,6 +1074,7 @@ brew install --cask <tool>
 - `seednaut`
 - `seetui`
 - `semaphore`
+- `sen`
 - `sephera`
 - `servitor`
 - `sflowtool`
