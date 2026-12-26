@@ -6,6 +6,13 @@ class Simtool < Formula
   license "MIT"
   head "https://github.com/azizuysal/simtool.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "02b7f16576d4cfad491eef4ad7632af53d7413cb9da3ce903e3d69a31a8529e3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "0485989b5f3217ac5ed5a249b7fa50e29212617b746d3aa0813a1b8951b9cfbf"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "0a8069ffb107c24e8b9ed26766f7c3eac65cbe9e6eb9cb1d6b8b151697f9e7cb"
+  end
+
   depends_on "go" => :build
   depends_on :macos
 
