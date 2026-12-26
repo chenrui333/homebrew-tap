@@ -6,6 +6,15 @@ class Fm < Formula
   license "MIT"
   head "https://github.com/mistakenelf/fm.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "56dbc37fa6d0c19b1b114add74b6a958816d8f5c1a48f0b8c3b6394daca6c995"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "698c904a8f4a556797b6389543702acc5f34f3a28e43a4d68bab296fa7dcf31d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "698c904a8f4a556797b6389543702acc5f34f3a28e43a4d68bab296fa7dcf31d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "8cb30fd2a43a3d124a5c541a10d3add1c7418b16f65ddb3bd2d08627ca4eca01"
+    sha256 cellar: :any,                 x86_64_linux:  "ee9e8b9a3efce2e7acdc8cebe3cd9b3a147859bd5dc153f2824bd653c4b42978"
+  end
+
   depends_on "go" => :build
 
   deny_network_access!
