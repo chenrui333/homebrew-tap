@@ -1262,6 +1262,7 @@ brew install --cask <tool>
 - `viwo`
 - `voxtype`
 - `vsg`
+- `vy`
 - `wakey`
 - `wallust`
 - `watchfiles`
