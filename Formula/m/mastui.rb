@@ -8,6 +8,12 @@ class Mastui < Formula
   license "MIT"
   head "https://github.com/kimusan/mastui.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "732a3596dbe6ee9dfc8f5fcc46f08356c5cb674f185d1e4734bd97f5ebcbbed2"
+    sha256 cellar: :any_skip_relocation, all: "5438f008a3738d585c906877b9533c2a8395ec963d687d393f37b9d54ff4ed26"
+  end
+
   depends_on "python-setuptools" => :build
   depends_on "certifi" => :no_linkage
   depends_on "pillow" => :no_linkage
