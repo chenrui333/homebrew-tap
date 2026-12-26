@@ -8,6 +8,15 @@ class Aria2tui < Formula
   license "MIT"
   head "https://github.com/grimandgreedy/aria2tui.git", branch: "master"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "216cf1cdcccd1f1c52d3dd34d3ccd7d9b43aaed80ad7b90b0e4201ad66dd5de9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d916a011c625f7d9caeac2722c39a8c412863e15325dae4b8f0650d8bc4d92cc"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a80b34e1ad72acb0534420abf354a562b20e44c348081330cadfdeae816578fa"
+    sha256 cellar: :any,                 arm64_linux:   "6eb484f19faaa4572dee260103c65e732fe5c080e5da63edf0b29d616e9c15c8"
+    sha256 cellar: :any,                 x86_64_linux:  "2bca97ada9ae76556fd45572e4e66ee7b325031adf67f59709c843c7618f0cbe"
+  end
+
   depends_on "python-setuptools" => :build
   depends_on "aria2"
   depends_on "certifi" => :no_linkage
