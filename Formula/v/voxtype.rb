@@ -1,8 +1,8 @@
 class Voxtype < Formula
   desc "Push-to-talk local voice transcription for Linux and macOS"
   homepage "https://voxtype.io/"
-  url "https://github.com/peteonrails/voxtype/archive/refs/tags/v1.4.0.tar.gz"
-  sha256 "a10aaf2259bf36078c45c90ef0ca6bfec7f59a7e4ee9c4c2e8215bccd0526f90"
+  url "https://github.com/peteonrails/voxtype/archive/refs/tags/v1.4.1.tar.gz"
+  sha256 "f14c2ac68dec1d191ddc0fc079935ff156d8479bee384c46c3037174536b3a7f"
   license "MIT"
   head "https://github.com/peteonrails/voxtype.git", branch: "dev"
 
