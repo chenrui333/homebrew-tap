@@ -6,6 +6,15 @@ class Menyoki < Formula
   license "GPL-3.0-only"
   head "https://github.com/orhun/menyoki.git", branch: "master"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "a8dd2888232ceb2b3370aadf285f7fe42cd0908ebc01f181662de4e0f734ff53"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "8af0eb09ad78d77fdaee2b5a3b990a4bd86bfa03c227a94bd62e9ecc5dba4924"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "4a08af22ddccf707b2c9d6cc799c2c39cc989893cecfe5edf0a1be6e9f2c3b59"
+    sha256 cellar: :any,                 arm64_linux:   "8395594140a0250ca2a2591edcc3d6e27b78a91ad5f4507090f48ef16a0511ec"
+    sha256 cellar: :any,                 x86_64_linux:  "d513888798774e587e9094a9c8c92540fcc1268b1eb525d4bd10e4dcfb3eac46"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
