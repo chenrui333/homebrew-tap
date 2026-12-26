@@ -918,6 +918,7 @@ brew install --cask <tool>
 - `pubmed-mcp-server`
 - `purple`
 - `putzen`
+- `pvw`
 - `pwdsafety`
 - `pygitzen`
 - `pyink`
