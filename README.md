@@ -1204,6 +1204,7 @@ brew install --cask <tool>
 - `tftarget`
 - `tftargets`
 - `tftree`
+- `tftui`
 - `tfui`
 - `tgrab`
 - `thanks-stars`
