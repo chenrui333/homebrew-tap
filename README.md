@@ -1000,6 +1000,7 @@ brew install --cask <tool>
 - `resinator`
 - `resto`
 - `revanced-cli`
+- `rexi`
 - `rfc_reader`
 - `rgx`
 - `rip`
@@ -1086,6 +1087,7 @@ brew install --cask <tool>
 - `snip`
 - `snipt`
 - `snitch`
+- `snowmachine`
 - `solfmt`
 - `sonar`
 - `sonarqube-lts`
@@ -1177,6 +1179,7 @@ brew install --cask <tool>
 - `termide`
 - `terminal-mcp`
 - `terminal-use`
+- `terminaltexteffects`
 - `termpicker`
 - `termtastic`
 - `termtunnel`
