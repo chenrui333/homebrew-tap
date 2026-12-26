@@ -1,0 +1,31 @@
+name: Terraformer strict audit
+on:
+  push:
+    branches: [verify-formula-019]
+permissions:
+  contents: read
+jobs:
+  strict:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    container:
+      image: ghcr.io/homebrew/ubuntu24.04:main@sha256:0fe1abd29c2ea92309a537cb5fcd2c6e0491eedf20ac56c21cb3b013dda581bf
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: 1
+      HOMEBREW_NO_INSTALL_FROM_API: 1
+      HOMEBREW_DEVELOPER: 1
+      FORMULA_SHA: 111a9d08c06ac191861043763d02f740b69c4bcb
+    steps:
+      - uses: Homebrew/actions/setup-homebrew@1e34f2e2acaa766b7efacb8c26352e6abbb023f9
+        with:
+          core: true
+          cask: false
+      - name: Audit the exact formula commit
+        shell: bash
+        run: |
+          cd "$(brew --repository chenrui333/tap)"
+          git fetch origin "$FORMULA_SHA"
+          git checkout --detach "$FORMULA_SHA"
+          test "$(git rev-parse HEAD)" = "$FORMULA_SHA"
+          brew audit --strict chenrui333/tap/terraformer
+          brew style chenrui333/tap/terraformer
