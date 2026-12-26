@@ -1154,6 +1154,7 @@ brew install --cask <tool>
 - `spectatui`
 - `speedscope`
 - `speedtest`
+- `spiel`
 - `spiffe-spike`
 - `splashboard`
 - `spok`
