@@ -6,6 +6,15 @@ class Runal < Formula
   license "MIT"
   head "https://github.com/emprcl/runal.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "6975d9426072fac9ecf50d7e0887234c5a1f5a6ab255cbae56bb4cb9cef7dda4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d692cf824ec3694d696b3d17b4ccaf75efe6278b48063bb121fb5c92df2d6033"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "d692cf824ec3694d696b3d17b4ccaf75efe6278b48063bb121fb5c92df2d6033"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "944623ddb819bad2b07aa43e58f57266b128c64b708948e0496de24fd4931475"
+    sha256 cellar: :any,                 x86_64_linux:  "69b0650d1a34ecbcf4aa19381b0951ede807bc204fa34da9e590edf71cd71336"
+  end
+
   depends_on "go" => :build
 
   deny_network_access!
