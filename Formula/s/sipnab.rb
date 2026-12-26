@@ -6,6 +6,15 @@ class Sipnab < Formula
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/NormB/sipnab.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "8decd1d1d3221aa072928ec68df87a9d595597d97a6d1dbe6de5ad5c2d502093"
+    sha256 cellar: :any, arm64_tahoe:   "1a93a2d7073226723e2b4b94ed520ce25a5ae8a45189e5a56e12f1d5ea65fdc6"
+    sha256 cellar: :any, arm64_sequoia: "60067b3a2056505629cfe20d86dcb03bd3489fa6513bce4e12c5728b0d7eeb0e"
+    sha256 cellar: :any, arm64_linux:   "210639cad70bb0c810c1a8b8cfab75e2a1ee45b87f3491392b851dd4857df76e"
+    sha256 cellar: :any, x86_64_linux:  "e59b9f35a4952e1c3cf33a71f6305d5d9fc6ba52447dd651cfacfdb321f26b3c"
+  end
+
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
