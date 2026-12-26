@@ -1,10 +1,16 @@
 class Rucola < Formula
   desc "Terminal-based Markdown note manager"
   homepage "https://github.com/Linus-Mussmaecher/rucola"
-  url "https://github.com/Linus-Mussmaecher/rucola/archive/refs/tags/v0.10.0.tar.gz"
-  sha256 "afe89fbd51832fa69851b3f0a775f470326f3d583224c2b229a2e0ee49accbf8"
   license "GPL-3.0-only"
   head "https://github.com/Linus-Mussmaecher/rucola.git", branch: "main"
+
+  stable do
+    url "https://github.com/Linus-Mussmaecher/rucola/archive/refs/tags/v0.10.0.tar.gz"
+    sha256 "afe89fbd51832fa69851b3f0a775f470326f3d583224c2b229a2e0ee49accbf8"
+
+    # Use Rust bindings that support OpenSSL 4 (rust-openssl/rust-openssl#2591).
+    patch :DATA
+  end
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
@@ -25,9 +31,6 @@ class Rucola < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
-
-  # Use Rust bindings that support OpenSSL 4 (rust-openssl/rust-openssl#2591).
-  patch :DATA
 
   deny_network_access!
 
