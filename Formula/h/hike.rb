@@ -8,6 +8,12 @@ class Hike < Formula
   license "GPL-3.0-or-later"
   head "https://github.com/davep/hike.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "44535caf422284f466119eea2c217a2d35c27c812ff92227d2768dd812a6cb56"
+    sha256 cellar: :any_skip_relocation, all: "562f539cb96392c6fa9c8b04ed2a05613562d21d467c44859d2afaaf864b0e94"
+  end
+
   depends_on "python-setuptools" => :build
   depends_on "certifi" => :no_linkage
   depends_on "python@3.15"
