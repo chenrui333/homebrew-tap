@@ -8,6 +8,15 @@ class Parllama < Formula
   license "MIT"
   head "https://github.com/paulrobello/parllama.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "75f9b9528492cf6b617fcdf9edced7cf9d5456f2d7a879a0bb938a10f377fbb8"
+    sha256 cellar: :any, arm64_tahoe:   "f30360172445ac4256cbf3724c2e683302e82f35c98a00ffb5e83da493e88040"
+    sha256 cellar: :any, arm64_sequoia: "b5e1c300eb51e44f2a0a86831cd90929911ade74b58935bd759b73500b955081"
+    sha256 cellar: :any, arm64_linux:   "2d94f0b8982d83b46ee61ef2af4fe3161f1db8c4af57cbcf9650de6caba3a835"
+    sha256 cellar: :any, x86_64_linux:  "7a2e304ba3f6e6c07d9f9be4202ace317517f405904583a2f7b77bf0022eb020"
+  end
+
   depends_on "cmake" => :build # for aws-lc-sys
   depends_on "cython" => :build
   depends_on "maturin" => :build
