@@ -6,6 +6,15 @@ class Smartcat < Formula
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/efugier/smartcat.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "75b214fb766c90a6edb547e2943ee12b08eba2ae67e50bcda28621c353db26b7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "7e78eaf7d8025ba289a7db13fec231c17a4d3273e67dbd9fd836915088f5e3d5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "c3de700ccdb65b697ddafdfd43a5674cbf7e2b26b4be0408a22bf8c980be02e3"
+    sha256 cellar: :any,                 arm64_linux:   "ae83030b9b1a6c317b310d06ea256724fb69e772461e8d70ef0fdd453c69e4cc"
+    sha256 cellar: :any,                 x86_64_linux:  "8b38f2076f2d4f3fcb65cbb7a906c3a6ce9092bfe0e6e010d03c925d92ea8331"
+  end
+
   depends_on "rust" => :build
 
   deny_network_access!
