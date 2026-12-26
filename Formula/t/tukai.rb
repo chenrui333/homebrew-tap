@@ -6,6 +6,15 @@ class Tukai < Formula
   license "MIT"
   head "https://github.com/hlsxx/tukai.git", branch: "master"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "507ce3028a33ba5ba51f975ca3668499f1e13865eec532cffb658555ecf3148c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "488680698f1b37798c0dfbaa6b2fb1853032bd98fc4986adb7ea546fe3aecf1c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "b612fae620c8e7728f7e26ad813a4c65776dc0de65cce1c86e3653fed7c056b3"
+    sha256 cellar: :any,                 arm64_linux:   "40393dc558cfbec0ab469e244d431b94c2133991035a45614be820ca046d5156"
+    sha256 cellar: :any,                 x86_64_linux:  "629b44e91e63d0ad133fdf53c82999d2a5de79456df6bd67fad69d6d1f1ce75e"
+  end
+
   depends_on "rust" => :build
 
   deny_network_access!
