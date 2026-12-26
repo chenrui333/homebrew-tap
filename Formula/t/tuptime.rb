@@ -8,6 +8,12 @@ class Tuptime < Formula
   license "GPL-2.0-or-later"
   head "https://github.com/rfmoz/tuptime.git", branch: "master"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "9af6befaae61686940fe15834244a60c53f221e98134d4d270e21d998e6f8893"
+    sha256 cellar: :any_skip_relocation, all: "cd8f33c167e97da8f76e1679d2ac111eb19bafdaed090761b1e0e63d2f634ce3"
+  end
+
   depends_on "python@3.15"
 
   deny_network_access!
