@@ -1,8 +1,8 @@
 class Terraformer < Formula
   desc "CLI tool to generate terraform files from existing infrastructure"
   homepage "https://github.com/chenrui333/terraformer"
-  url "https://github.com/chenrui333/terraformer/archive/refs/tags/v0.18.0.tar.gz"
-  sha256 "6cc14f590470fc51c39736f69175361512586530bd735199c54d93f9c41d95ee"
+  url "https://github.com/chenrui333/terraformer/archive/refs/tags/v0.19.0.tar.gz"
+  sha256 "6eb3bd10c5319655bc45d625e84fad494ceec7e7d228bc248daf5b1bf107d775"
   license "Apache-2.0"
   head "https://github.com/chenrui333/terraformer.git", branch: "main"
 
@@ -13,11 +13,11 @@ class Terraformer < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "e39fdda4bdd36ffafa04a2bbb8d074e0c8635ef2659579bc51b26c079160b9b7"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "41dc1bc2c4043aae72cdec755a60664fead9dd83405bd960c753c2f8c1514c01"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "41dc1bc2c4043aae72cdec755a60664fead9dd83405bd960c753c2f8c1514c01"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "4f3c554ac73e5eac51ae4903a52cd7082bb8cd9514d8c165112c610d76c0d346"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "b65a7c1df3916c14398a6fde5bc06c123073c6e85d429357b9e69d905bd2706a"
+    manifest_sha256 "0593eb8d180aa774125ab71de3bd777e70a4dbd7c10c0ba9553ff62385344297"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "8071efa0f9f7cffe03358087ebd7055c67dd29815fec19926997f012cd9fd55f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "8071efa0f9f7cffe03358087ebd7055c67dd29815fec19926997f012cd9fd55f"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "7485687124e29bc2c6db3fe230dd71086f3a0b2c5bb9f6440d2ee38468225754"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "b7614b7a1b0ba4c394b04f24e0a13d66aeea9b42b32b941e54fb3d77d2f4b15b"
   end
 
   depends_on "go" => :build
@@ -86,5 +86,40 @@ class Terraformer < Formula
                              "--destination network.json --format json --detailed-exitcode", 3)
     assert_includes JSON.parse(migration).fetch("reasons"), "state_not_supplied"
     refute_match "vpc-12345678", migration
+
+    # A mapped review of both sides, a recorded decision and the change between them.
+    west = { "111111111111" => "222222222222", "us-east-1" => "us-west-2", "vpc-12345678" => "vpc-87654321" }
+    (testpath/"west.json").write (testpath/"network.json").read.gsub(Regexp.union(west.keys), west)
+    { "east" => "vpc-12345678", "west" => "vpc-87654321" }.each do |side, id|
+      (testpath/"#{side}.tfstate").write JSON.generate(
+        version: 4, serial: 1, lineage: side,
+        resources: [{ mode: "managed", type: "aws_vpc", name: "main",
+                      provider: 'provider["registry.terraform.io/hashicorp/aws"]',
+                      instances: [{ attributes: { id: } }] }]
+      )
+    end
+    (testpath/"pairs.json").write <<~JSON
+      {"left":{"account":"111111111111","region":"us-east-1"},"right":{"account":"222222222222","region":"us-west-2"},
+       "pairs":[{"logical_id":"network","type":"aws_vpc","left":"vpc-12345678","right":"vpc-87654321"}]}
+    JSON
+    (testpath/"policy.json").write <<~JSON
+      {"version":1,"declarations":[{"side":"source","partition":"aws",
+       "key":"aws/111111111111/us-east-1/aws_vpc/vpc-12345678","classification":"shared_network",
+       "reason":"Still in use","owner":"network-team","expires":"2099-12-31"}]}
+    JSON
+    bilateral = "#{bin}/terraformer migration-review --source network.json --destination west.json " \
+                "--mapping pairs.json --state east.tfstate --bind 1:aws:111111111111:us-east-1 " \
+                "--destination-state west.tfstate --destination-bind 1:aws:222222222222:us-west-2 --format json"
+    assert_empty JSON.parse(shell_output("#{bilateral} --detailed-exitcode")).fetch("reasons")
+    retained = shell_output("#{bilateral} --policy policy.json --detailed-exitcode", 6)
+    assert_equal ["policy_active"], JSON.parse(retained).fetch("reasons")
+    refute_match(/vpc-12345678|network-team/, retained)
+
+    (testpath/"before.json").write shell_output("#{bilateral} --show-identities")
+    (testpath/"after.json").write shell_output("#{bilateral} --policy policy.json --show-identities")
+    diff = "#{bin}/terraformer migration-diff --before before.json --after after.json --detailed-exitcode"
+    changes = JSON.parse(shell_output(diff, 3)).fetch("events").map { |event| event.fetch("kind") }
+    assert_includes changes, "policy_changed"
+    assert_includes changes, "freshness_unverified"
   end
 end
