@@ -850,6 +850,7 @@ brew install --cask <tool>
 - `paseo`
 - `pass-cli`
 - `passepartui`
+- `patch-hub`
 - `pdfsyntax`
 - `pdfvision`
 - `pencode`
@@ -859,6 +860,7 @@ brew install --cask <tool>
 - `pgboxdb`
 - `pgdog`
 - `pgterm`
+- `phetch`
 - `pho`
 - `phpinsights`
 - `pi-acp`
