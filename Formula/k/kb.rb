@@ -8,6 +8,12 @@ class Kb < Formula
   license "GPL-3.0-or-later"
   head "https://github.com/gnebbia/kb.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "42a684e5ee22daa3d0e4692a91e987e0ad6a9f53c9034b82294d4ce7b3030af8"
+    sha256 cellar: :any_skip_relocation, all: "0a0e59067fdf25bb5b2ad801c678b36c14df901a1316caf85767b5f445b73948"
+  end
+
   depends_on "python-setuptools" => :build
   depends_on "python@3.15"
 
