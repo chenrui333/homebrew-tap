@@ -6,6 +6,15 @@ class Ttyper < Formula
   license "MIT"
   head "https://github.com/max-niederman/ttyper.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "0b5069c56714f5b92f37b7d5f4fbda428b8b41c5355c61713f67d977ef4aeccb"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "5f5d15151eb2bd16739c85ba6b5f7c7f11b5f1eee2796f27c3aa66bea7497e19"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ca6858ee9de7b82048330d75f453cf634d1fdc551929148405c62c51894237f1"
+    sha256 cellar: :any,                 arm64_linux:   "b57317669d638973a830c96d40c40e3efa362b2be299a7de8e2068f8291012f9"
+    sha256 cellar: :any,                 x86_64_linux:  "45e3b1b5598d59f76fab9a87ec3170a125bff68b5bd6eb8f34c56a6c3a9ac7d9"
+  end
+
   depends_on "rust" => :build
 
   deny_network_access!
