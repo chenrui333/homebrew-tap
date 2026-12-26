@@ -6,6 +6,15 @@ class ImgcatGo < Formula
   license "MIT"
   head "https://github.com/danielgatis/imgcat.git", branch: "master"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "f0506ac172f895dbb47ad55a933fc8ea83798ef1268fe83b45145d83404dfbb0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "abb3918bb4487a0aa5b87698613243d25b927466c659acd4c522c3b63d7027a7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "abb3918bb4487a0aa5b87698613243d25b927466c659acd4c522c3b63d7027a7"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "339329fb3b8b5644c0e403a777400b44dbdc5475e9caf5acc18d17f6cc8606dd"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "3ebf1c3d58f3b6aea774657453549524901ad7627fcc1c426849e25ab48b6aed"
+  end
+
   depends_on "go" => :build
 
   deny_network_access!
