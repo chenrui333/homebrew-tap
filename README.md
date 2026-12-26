@@ -984,6 +984,7 @@ brew install --cask <tool>
 - `rkik`
 - `roc`
 - `rogallo`
+- `roumon`
 - `rovr`
 - `rs-poker`
 - `rshell`
@@ -1042,6 +1043,7 @@ brew install --cask <tool>
 - `sidecar`
 - `sig`
 - `siggy`
+- `sigrs`
 - `sigye`
 - `siltide`
 - `silver-surfer`
