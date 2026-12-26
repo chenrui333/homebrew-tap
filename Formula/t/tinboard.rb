@@ -8,6 +8,12 @@ class Tinboard < Formula
   license "GPL-3.0-or-later"
   head "https://github.com/davep/tinboard.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "b8279a51ad08b99b8106b84b4d0c1a6ef32e7eb2a3cb5ad0dd366ead11389329"
+    sha256 cellar: :any_skip_relocation, all: "99e93ac82f8c17377cc84c6e97821dadac8a3b4c7f38b7602d561209261a62eb"
+  end
+
   depends_on "python-setuptools" => :build
   depends_on "certifi" => :no_linkage
   depends_on "python@3.12"
