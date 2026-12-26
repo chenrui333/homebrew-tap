@@ -10,6 +10,15 @@ class Donacord < Formula
   # Do not patch Donacord itself in this formula.
   license :cannot_represent
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "023946b5cce1fbd808894d3734e03d80de79209089671568183c36e8c2962e4b"
+    sha256 cellar: :any, arm64_tahoe:   "0e3d637475005c68b94c31de737242ab9f16633e2d072593c8411b2b9da05216"
+    sha256 cellar: :any, arm64_sequoia: "2df6362c8468e666e6e965b244276905597d40567cd532c19756af6539109b27"
+    sha256 cellar: :any, arm64_linux:   "064264b7d32c648054c599384be5f05754d2272a50747eb536fc82cd82f44178"
+    sha256 cellar: :any, x86_64_linux:  "6d668ef1b7acb412f6e182b83abc1b1cf77f1982025f4552db28d11287377997"
+  end
+
   depends_on "cython" => :build
   depends_on "maturin" => :build
   depends_on "python-setuptools" => :build
