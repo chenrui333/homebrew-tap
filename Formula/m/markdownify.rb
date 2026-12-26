@@ -10,8 +10,8 @@ class Markdownify < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, all: "76ec187267029ea603460ef59b669389974443b957730bd6903afc5646def510"
+    manifest_sha256 "b60b85f19538513fde28b7a34309a8f1ff1f9544beeef2e600b6d92fadfddf45"
+    sha256 cellar: :any_skip_relocation, all: "464ccb7cc548980448efd92e5a9060f485b17b4a6d979ce9ad3ce26b6ce62c2b"
   end
 
   depends_on "python@3.14"
