@@ -8,6 +8,15 @@ class Pocker < Formula
   license "MIT"
   head "https://github.com/pommee/Pocker.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "13ee81d5633d84ec2c3ee3fbb9af3282dce139334e26dd9155169494b52e40a5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f74dc41b5631126cf561c66a871df8413cc7ab2bd834f7706cd59035ed8e4d82"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "af4de28cb5a6eee07d8e1b927cf5aec2999869ef471a9dfd1b34de02c773d0eb"
+    sha256 cellar: :any,                 arm64_linux:   "1f7c44705901a56777f5f21a3b5a25e4e2e4e719490a7ba4375d4e01c2fd1ca1"
+    sha256 cellar: :any,                 x86_64_linux:  "52d44a297aa88f6fdc11c560436bc96377c4a8c0eaedb5e4a52647d88b738c48"
+  end
+
   depends_on "cython" => :build
   depends_on "python-setuptools" => :build
   depends_on "certifi" => :no_linkage
