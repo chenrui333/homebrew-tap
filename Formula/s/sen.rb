@@ -8,6 +8,15 @@ class Sen < Formula
   license "MIT"
   head "https://github.com/TomasTomecek/sen.git", branch: "master"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "d56d5b9b7bf876d703778c75d8c1ad47769a6a4f3800b01600fe8e3dabaf9a0d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d687fd554fc3f12943dbfbe39db68b29dab6aa6c02be39eccd95fb1333c64455"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "f047572ecb71b7100808692a1af584594aa6cc14fe3e4b3ad42e94436c7c129b"
+    sha256 cellar: :any,                 arm64_linux:   "752e0543f2a12e945d64ab2c40d063623da957ebb3b8f5b67bc63d9008b055c4"
+    sha256 cellar: :any,                 x86_64_linux:  "b4c6105d795eb9c4d8a1000a45c18bd5bb7e9c4f85d036d8308c035b0142fc05"
+  end
+
   depends_on "python-setuptools" => :build
   depends_on "certifi" => :no_linkage
   depends_on "python@3.15"
