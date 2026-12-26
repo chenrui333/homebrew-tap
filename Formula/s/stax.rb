@@ -6,6 +6,15 @@ class Stax < Formula
   license "MIT"
   head "https://github.com/cesarferreira/stax.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "5863de07f0e35589ecb710f8447a09ff9572e418ad37cc4f6f929efd5aaef140"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "cdf1060bd95b3b88d567c82102158d32507c5ac05924cd3c559fd1ef661ccbcf"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "778034a24d13a525da9b10915d1c174b7a1a300f50ad139b5d587adac2d7c953"
+    sha256 cellar: :any,                 arm64_linux:   "b59364dbd06a2aeff74c2a221c7fd1037983509da8e3c32fbbeb0027fe58360e"
+    sha256 cellar: :any,                 x86_64_linux:  "3c10ce4ad9c209d75b5e3a8f17c6a598f244c7b5c34656c3206270bce1a75437"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   # libgit2 is bundled because upstream requires its experimental SHA-256 ABI.
