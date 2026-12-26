@@ -8,6 +8,12 @@ class Snowmachine < Formula
   license "BSD-3-Clause"
   head "https://github.com/sontek/snowmachine.git", branch: "master"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "a57a2b214ffb2e89d2f92754f11d78e07502d1f3dc0db4f2b965efaf0d5ca3a9"
+    sha256 cellar: :any_skip_relocation, all: "9ac69d2434efa43cf5c5385e509ade251e713dafd3ba8c7d67543c5985058b30"
+  end
+
   depends_on "python-setuptools" => :build
   depends_on "python@3.15"
 
