@@ -8,6 +8,15 @@ class Euporie < Formula
   license "MIT"
   head "https://github.com/joouha/euporie.git", branch: "dev"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "d55dd7bf05154089f885e9c31e05496ebb8cd3aa370302faa1ac98fe18b294a0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d30f7366c0a8d40a43f7bd7061de9e065f320a2eba986b2791ca78ef81b107c2"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "5028f9277e0a7936e5f405c6e11b7eda82009873471b9b8551ee8bfcb65bbb70"
+    sha256 cellar: :any,                 arm64_linux:   "bb7d5bfd6476db9e2c99a5c16bde3da82e5e6c48abbcd3cac2be3f0fce269e9f"
+    sha256 cellar: :any,                 x86_64_linux:  "e4f55f37a96040524e4e59fdb69e3d9b6a806c9f81b27d29fd6460c48d2f280c"
+  end
+
   depends_on "cmake" => :build # for pyzmq
   depends_on "cython" => :build
   depends_on "ninja" => :build # for pyzmq
