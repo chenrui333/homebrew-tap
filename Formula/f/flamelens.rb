@@ -6,6 +6,15 @@ class Flamelens < Formula
   license "MIT"
   head "https://github.com/YS-L/flamelens.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "4a96d47a7094a97db5611ce0bbaec6a2eaa83fa005e1533904fffac73682d0ff"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "dbcb74b02561ebe27eb198dc5609906f3677b6c849fe39f5081716ca70ba5df0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "dc19a2c22d5992609f52d238288c991d67ab59e18615d4844e19b862e6ab7604"
+    sha256 cellar: :any,                 arm64_linux:   "d0737a43bf5fdc4abbdd03283db1c1fb91625f72e1ca9657748269ec9158a6ca"
+    sha256 cellar: :any,                 x86_64_linux:  "3c89cb99fab21736fa8ef241a80648201c75337506d69142b85cf760cd51ce59"
+  end
+
   depends_on "rust" => :build
 
   deny_network_access!
