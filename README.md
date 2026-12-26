@@ -116,6 +116,7 @@ brew install --cask <tool>
 - `basalt`
 - `base-mcp-server`
 - `bash-script-tools`
+- `basilk`
 - `batctl`
 - `bb-app`
 - `bearer`
@@ -513,6 +514,7 @@ brew install --cask <tool>
 - `hello`
 - `herald`
 - `herdr-core`
+- `heretek`
 - `hermes-hud`
 - `hexabyte`
 - `hexora`
@@ -525,6 +527,7 @@ brew install --cask <tool>
 - `holo`
 - `horusec`
 - `hostctl`
+- `hours`
 - `howto`
 - `ht-mcp`
 - `httpreplay`
@@ -1199,6 +1202,7 @@ brew install --cask <tool>
 - `trieve-cli`
 - `tsuki`
 - `ttt-editor`
+- `ttyper`
 - `tufw`
 - `tui-banner`
 - `tui-test`
