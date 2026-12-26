@@ -538,6 +538,7 @@ brew install --cask <tool>
 - `hours`
 - `howto`
 - `ht-mcp`
+- `httpmonitor`
 - `httpreplay`
 - `httptap`
 - `htvend`
@@ -559,6 +560,7 @@ brew install --cask <tool>
 - `iflow-cli`
 - `ifstate`
 - `iftree`
+- `imgcat-go`
 - `imgcat`
 - `impala`
 - `inbucket`
@@ -946,6 +948,7 @@ brew install --cask <tool>
 - `pysentation`
 - `qmassa`
 - `qmd`
+- `qq-cli`
 - `que`
 - `quicssh-rs`
 - `quokka`
