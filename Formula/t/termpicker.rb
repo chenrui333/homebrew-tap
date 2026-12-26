@@ -6,6 +6,15 @@ class Termpicker < Formula
   license "Beerware"
   head "https://github.com/ChausseBenjamin/termpicker.git", branch: "master"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "877224df711ea2262bd6a9c5dbb3a8dd05a1ccfa4739761ccf4a52b9908a5311"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b9bacbc88b6b18a60bd58c240953d10a26398cd521ed45cd0cb2e8a4595fc411"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "b9bacbc88b6b18a60bd58c240953d10a26398cd521ed45cd0cb2e8a4595fc411"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "8e9710b6a5ba10597a70031ab597a0750d3886627fe1f0a06bb529d211729235"
+    sha256 cellar: :any,                 x86_64_linux:  "b44d8a437bec5755213f42722f47d525d534812cf1eaabd9ae0b82b745d60902"
+  end
+
   depends_on "go" => :build
 
   deny_network_access!
