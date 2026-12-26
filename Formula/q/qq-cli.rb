@@ -6,6 +6,15 @@ class QqCli < Formula
   license "MIT"
   head "https://github.com/JFryy/qq.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "8c3bccbf2b83b9b1db720d5b825511f8ddfad89108915201bca8e927afb3db61"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "8eae04126bf69f256d8ad9239c01d731cd47173123b8328c02784f641b359986"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "8eae04126bf69f256d8ad9239c01d731cd47173123b8328c02784f641b359986"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "e555ac04ed199464bd2ee45d7a7e2a2d116427f6164559eaba3bf65a6371126c"
+    sha256 cellar: :any,                 x86_64_linux:  "79986b9dd01f3b134d3294eaccdf6e3414ed156f390132fc43a869b36efaad8b"
+  end
+
   depends_on "go" => :build
 
   conflicts_with "qqqa", because: "both install `qq` binaries"
