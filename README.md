@@ -718,6 +718,7 @@ brew install --cask <tool>
 - `lumen`
 - `lumon`
 - `luvus`
+- `lyn-weather`
 - `macfan`
 - `macime`
 - `magic-mcp-server`
@@ -917,6 +918,7 @@ brew install --cask <tool>
 - `pike`
 - `pikpaktui`
 - `pillager`
+- `pingtop`
 - `pingu`
 - `pinme`
 - `pipeform`
@@ -936,6 +938,7 @@ brew install --cask <tool>
 - `pluralith`
 - `plutov-oq`
 - `pmx`
+- `pocker`
 - `podcli`
 - `polymaster`
 - `pom`
@@ -1252,6 +1255,7 @@ brew install --cask <tool>
 - `toofan`
 - `tooka`
 - `toolctl`
+- `toolong`
 - `toon`
 - `tori`
 - `tornado`
