@@ -8,6 +8,15 @@ class Pwndbg < Formula
   license "MIT"
   head "https://github.com/pwndbg/pwndbg.git", branch: "dev"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "e5074e1ec70c061ba143b68c2bc325c646ba4801d9d2f9b68d8e897414eb4699"
+    sha256 cellar: :any, arm64_tahoe:   "d728be170ad53dbfbee2c373aaa7cd1d1c6cf49ebef37d7ffedf05390e45dbd0"
+    sha256 cellar: :any, arm64_sequoia: "38da526e2b801b48622059dbab52e0eb2a14f6f2add2c08f25f08ec84bb8cd6d"
+    sha256 cellar: :any, arm64_linux:   "2ea795fb068f075dabfcf7abebf027e0b90c358b33c6fd0f41f5e0b69691cad1"
+    sha256 cellar: :any, x86_64_linux:  "7af9ed661c0bd631b62b3a991a6dc379d1c5b6bd0d9ca7fafd03582aa909d7b0"
+  end
+
   depends_on "cmake" => :build # for capstone6pwndbg
   depends_on "pkgconf" => :build
   depends_on "python-setuptools" => :build
