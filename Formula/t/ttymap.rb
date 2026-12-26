@@ -16,6 +16,15 @@ class Ttymap < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "caa2a37180056256178da42fa68440adbf250479b44a12d3ba9ef60a344a792d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "06be04ef8939afef9eb59f8a6b3deda23ace08567c3c43dfaea78dcfdc066b6d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "cbf430fc26e9d88dd29c3f415873972a6ccc647734e4249d69ebd05daed7c8a8"
+    sha256 cellar: :any,                 arm64_linux:   "c1bae4edd28874b285512be577699ef9a416254c01f3b920ff33d0787ac8b143"
+    sha256 cellar: :any,                 x86_64_linux:  "66333235f8fd29120f34df2abb2ac8b3a773b0e9ddd51bbb216b36858844d81c"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
