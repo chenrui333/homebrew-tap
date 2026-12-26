@@ -911,6 +911,7 @@ brew install --cask <tool>
 - `pass-cli`
 - `passepartui`
 - `patch-hub`
+- `pathos`
 - `pdfsyntax`
 - `pdfvision`
 - `pencode`
