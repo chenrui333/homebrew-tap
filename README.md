@@ -1282,6 +1282,7 @@ brew install --cask <tool>
 - `wg-cmd`
 - `wiki-tui`
 - `wiper`
+- `wireman`
 - `wiremix`
 - `wisu`
 - `wolfpack`
