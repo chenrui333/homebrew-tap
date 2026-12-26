@@ -6,6 +6,15 @@ class Sigrs < Formula
   license "MIT"
   head "https://github.com/ynqa/sig.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "6d7e0fd22514f25c317d2f5aea682ff517903e1ec68379f8786422d4e9a23774"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "9b40adcfccc540ea7c01b4bc87a4619119fbe973bafafd25162d29602878de2b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "fa2cedbac75243ecf742d83ba9dfb7dfd7c31465f03cf214dca201b1179e2d3e"
+    sha256 cellar: :any,                 arm64_linux:   "19b0c237e1e856406aec64d7527d5cfdffa4657f67d68b5ef113174eea4be292"
+    sha256 cellar: :any,                 x86_64_linux:  "b0ae5c3283b13127f3c71b2e8416c99bee421ebd7b8bdbfd6719c29797d74e9f"
+  end
+
   depends_on "rust" => :build
 
   deny_network_access!
