@@ -86,5 +86,40 @@ class Terraformer < Formula
                              "--destination network.json --format json --detailed-exitcode", 3)
     assert_includes JSON.parse(migration).fetch("reasons"), "state_not_supplied"
     refute_match "vpc-12345678", migration
+
+    # A mapped review of both sides, a recorded decision and the change between them.
+    west = { "111111111111" => "222222222222", "us-east-1" => "us-west-2", "vpc-12345678" => "vpc-87654321" }
+    (testpath/"west.json").write (testpath/"network.json").read.gsub(Regexp.union(west.keys), west)
+    { "east" => "vpc-12345678", "west" => "vpc-87654321" }.each do |side, id|
+      (testpath/"#{side}.tfstate").write JSON.generate(
+        version: 4, serial: 1, lineage: side,
+        resources: [{ mode: "managed", type: "aws_vpc", name: "main",
+                      provider: 'provider["registry.terraform.io/hashicorp/aws"]',
+                      instances: [{ attributes: { id: } }] }]
+      )
+    end
+    (testpath/"pairs.json").write <<~JSON
+      {"left":{"account":"111111111111","region":"us-east-1"},"right":{"account":"222222222222","region":"us-west-2"},
+       "pairs":[{"logical_id":"network","type":"aws_vpc","left":"vpc-12345678","right":"vpc-87654321"}]}
+    JSON
+    (testpath/"policy.json").write <<~JSON
+      {"version":1,"declarations":[{"side":"source","partition":"aws",
+       "key":"aws/111111111111/us-east-1/aws_vpc/vpc-12345678","classification":"shared_network",
+       "reason":"Still in use","owner":"network-team","expires":"2099-12-31"}]}
+    JSON
+    bilateral = "#{bin}/terraformer migration-review --source network.json --destination west.json " \
+                "--mapping pairs.json --state east.tfstate --bind 1:aws:111111111111:us-east-1 " \
+                "--destination-state west.tfstate --destination-bind 1:aws:222222222222:us-west-2 --format json"
+    assert_empty JSON.parse(shell_output("#{bilateral} --detailed-exitcode")).fetch("reasons")
+    retained = shell_output("#{bilateral} --policy policy.json --detailed-exitcode", 6)
+    assert_equal ["policy_active"], JSON.parse(retained).fetch("reasons")
+    refute_match(/vpc-12345678|network-team/, retained)
+
+    (testpath/"before.json").write shell_output("#{bilateral} --show-identities")
+    (testpath/"after.json").write shell_output("#{bilateral} --policy policy.json --show-identities")
+    diff = "#{bin}/terraformer migration-diff --before before.json --after after.json --detailed-exitcode"
+    changes = JSON.parse(shell_output(diff, 3)).fetch("events").map { |event| event.fetch("kind") }
+    assert_includes changes, "policy_changed"
+    assert_includes changes, "freshness_unverified"
   end
 end
