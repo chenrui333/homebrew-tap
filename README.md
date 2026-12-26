@@ -345,6 +345,7 @@ brew install --cask <tool>
 - `dloom`
 - `dns53`
 - `dnsforwarder`
+- `docfd`
 - `dogwood`
 - `doit`
 - `dominds`
