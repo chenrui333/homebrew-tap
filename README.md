@@ -976,6 +976,7 @@ brew install --cask <tool>
 - `public-ollama-finder`
 - `pubmed-mcp-server`
 - `puffin`
+- `pumas`
 - `purple`
 - `putzen`
 - `pvw`
