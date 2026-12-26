@@ -351,6 +351,7 @@ brew install --cask <tool>
 - `dogwood`
 - `doit`
 - `dominds`
+- `donacord`
 - `dory-cli`
 - `dotbins`
 - `dotenvhub`
