@@ -135,6 +135,7 @@ brew install --cask <tool>
 - `bluetui`
 - `blueutil-tui`
 - `blush`
+- `bmm`
 - `bombadil`
 - `bomtique`
 - `bootvine`
@@ -409,6 +410,7 @@ brew install --cask <tool>
 - `fission-cli`
 - `fixjson`
 - `fkill-cli`
+- `flamelens`
 - `flameshow`
 - `fli`
 - `flint-cli`
@@ -781,6 +783,7 @@ brew install --cask <tool>
 - `molotov`
 - `moltbook-tui`
 - `moltis`
+- `moneyterm`
 - `mongodb-mcp-server`
 - `monitui`
 - `motus`
