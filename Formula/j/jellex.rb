@@ -8,6 +8,15 @@ class Jellex < Formula
   license "MIT"
   head "https://github.com/kellyjonbrazil/jellex.git", branch: "master"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "cb97cad152e87ded119934eb110a89bf5ece63d912f1fa709432a477ad71b857"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "1ae937b372eeec99db499fa6a2d90731809e37a18503d9f4eb3be3931e723a30"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "76f9507a4128b087f9754dbb58ec0267518c4ad659fe906c1c7bf2c2b43c8087"
+    sha256 cellar: :any,                 arm64_linux:   "27edb3dbeabc5767d276a969bff6e5cf824c52ab03b1e024fe2f566ad656b718"
+    sha256 cellar: :any,                 x86_64_linux:  "6908df7056ab1f089564c4aed9c1c6bb057828f82ec9fa189320f9ba5977673c"
+  end
+
   depends_on "python-setuptools" => :build
   depends_on "python@3.15"
 
