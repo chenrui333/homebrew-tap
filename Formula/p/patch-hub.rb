@@ -11,6 +11,15 @@ class PatchHub < Formula
     strategy :github_latest
   end
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "6c56b0bb007b488cbf3a4341fef5e117aaefadfa12c67dd90b3013c2a0f66aaa"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "1b00d20e0629ba14038bb8ba26dc6d0da37d340e2d9d3b65b9928fd004d25c64"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "41e50bdb5014041872c3fd1b4cf4bed81586e5bdd49f9487cafd57cb16da7a14"
+    sha256 cellar: :any,                 arm64_linux:   "7ef0cd00a5b72f4b16c533a89c6151d1d8e281807f36aad08fe12d436a3f4b72"
+    sha256 cellar: :any,                 x86_64_linux:  "d1c02cf8b8eb17eeafb1a6161aec603de12f12639d6f1d74aa7294166c0a2290"
+  end
+
   depends_on "rust" => :build
   depends_on "b4"
 
