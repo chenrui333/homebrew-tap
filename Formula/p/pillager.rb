@@ -6,6 +6,15 @@ class Pillager < Formula
   license "MIT"
   head "https://github.com/brittonhayes/pillager.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "a4357ba824ca80c229cf3e4eb7d14de87bfbc7c0cc59c020457e078aad1562e0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "6d6d58557e7b3a7f1d2fbae20bdaf00df717f2710e597dfbcb4db4c4b92cd17c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "6d6d58557e7b3a7f1d2fbae20bdaf00df717f2710e597dfbcb4db4c4b92cd17c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "5e8e7f40d0a010aca208a6981396c4f024d394245d7c17fd32b2d02bb552085f"
+    sha256 cellar: :any,                 x86_64_linux:  "4465d7b6fa2099e2e9c9b29e6626e99d8288a55557693810adf304ca4a45f47f"
+  end
+
   depends_on "go" => :build
 
   deny_network_access!
