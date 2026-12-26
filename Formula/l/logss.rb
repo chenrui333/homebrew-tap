@@ -12,6 +12,15 @@ class Logss < Formula
     strategy :github_latest
   end
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "111821d1213f69d3248c1e0171cf4a9b4ec434b214b202554bb613c2b6d853b3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c88b677d4f9d13178773303b72124dc60ca0f8e1c3a4691bdcea2ebbf8abae70"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "736019bcdbade65c2dc210172d630af9e7e8670393fa619f337d58114123cea7"
+    sha256 cellar: :any,                 arm64_linux:   "1d60a3d007969c6bdc31542375a8f210a167f478ff76b6f4df1be02b300acb37"
+    sha256 cellar: :any,                 x86_64_linux:  "86b9a6307ddf15e1051cb682c666dc71c58e87cadd661a335e56ae71bb90e998"
+  end
+
   depends_on "rust" => :build
 
   deny_network_access!
