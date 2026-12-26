@@ -1055,6 +1055,7 @@ brew install --cask <tool>
 - `sloctl`
 - `sloop`
 - `sls`
+- `smartcat`
 - `smassh`
 - `sncli`
 - `snip`
