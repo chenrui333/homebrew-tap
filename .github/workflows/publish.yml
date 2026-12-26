@@ -157,57 +157,104 @@ jobs:
             fi
           fi
 
-          # A previous attempt can push bottle commits and then fail before recording the status. Recover only an
-          # exact chain of BrewTestBot bottle commits on top of a source head that passed tests on this PR branch.
-          recovered_bottle_commit=false
-          if [[ "$published_status" != true && -z "$legacy_marker_author" ]]; then
-            candidate="$expected_head"
-            bottle_commits=0
-            reached_source_head=false
-            while (( bottle_commits < 20 )); do
-              commit_data="$(gh_read "repos/$GITHUB_REPOSITORY/commits/$candidate")"
-              if ! jq -e --arg email "1589480+BrewTestBot@users.noreply.github.com" '
-                  .commit.author.name == "BrewTestBot" and .commit.author.email == $email and
-                  .commit.committer.name == "BrewTestBot" and .commit.committer.email == $email and
-                  (.parents | length) == 1 and
-                  (.commit.message | test("^[^\\s:]+: (add|update) \\S+ bottle\\.$")) and
-                  (.files | length) == 1 and .files[0].status == "modified" and
-                  (.files[0].filename | test("^Formula/.+\\.rb$"))' > /dev/null <<< "$commit_data"; then
-                reached_source_head=true
-                break
-              fi
-              bottle_commits=$((bottle_commits + 1))
-              candidate="$(jq -r '.parents[0].sha' <<< "$commit_data")"
-            done
-
-            if [[ "$reached_source_head" == true ]] && (( bottle_commits > 0 )); then
-              source_tested="$(gh_read "repos/$GITHUB_REPOSITORY/actions/workflows/tests.yml/runs?head_sha=$candidate&event=pull_request&status=success" | \
-                jq -r --arg sha "$candidate" --arg repo "$GITHUB_REPOSITORY" --arg branch "$head_branch" '
-                  [.workflow_runs[] | select(.head_sha == $sha and .head_repository.full_name == $repo and .head_branch == $branch)] |
-                  length > 0')"
-              if [[ "$source_tested" == true ]]; then
-                echo "::warning::PR head $expected_head is $bottle_commits BrewTestBot bottle commit(s) on tested source head $candidate without a published-bottle status; reconciling."
-                recovered_bottle_commit=true
-              fi
-            fi
-          fi
-
-          if [[ "$published_status" == true || -n "$legacy_marker_author" || "$recovered_bottle_commit" == true ]]; then
+          if [[ "$published_status" == true || -n "$legacy_marker_author" ]]; then
             echo "Published bottle commit already matches the current PR head; publication is a no-op."
             {
               echo "publish=false"
               echo "published_head=$expected_head"
               echo "legacy_marker_author=$legacy_marker_author"
-              echo "recovered_bottle_commit=$recovered_bottle_commit"
             } >> "$GITHUB_OUTPUT"
           else
+            # A push can succeed before its status is recorded. A bottle subject selects recovery,
+            # never fresh publication, even if the commit fails verification or its own CI is green.
+            source_head="$expected_head"
+            bottles='[]'
+            while true; do
+              commit="$(gh_read "repos/$GITHUB_REPOSITORY/commits/$source_head")"
+              message="$(jq -er --arg sha "$source_head" 'select(.sha == $sha) | .commit.message | strings' <<< "$commit")"
+              # BrewTestBot also authors ordinary autobumps ("formula version").
+              if [[ ! "$message" =~ ^[^[:space:]:]+:\ (add|update)\ [^[:space:]]+\ bottle ]] &&
+                 ! jq -e '.commit.author.name == "BrewTestBot" and (.commit.message | test("^\\S+: "))' > /dev/null <<< "$commit"; then
+                break
+              fi
+              file="$(jq -er --arg email "1589480+BrewTestBot@users.noreply.github.com" '
+                select(all(.commit.author, .commit.committer; .name == "BrewTestBot" and .email == $email) and
+                  (.parents | length) == 1 and (.parents[0].sha | test("\\A[0-9a-f]{40}\\z")) and
+                  (.files | length) == 1 and .files[0].status == "modified") |
+                .files[0].filename | select(test("\\AFormula/((lib|[a-z0-9])/)?[a-z0-9][a-z0-9+_.-]*(@[a-z0-9][a-z0-9+_.-]*)?\\.rb\\z"))
+              ' <<< "$commit")" || reject "Unexpected bottle commit $source_head."
+              jq -e --arg file "$file" 'length < 20 and all(.[]; .file != $file)' <<< "$bottles" > /dev/null ||
+                reject "Ambiguous bottle commit chain."
+              parent="$(jq -r '.parents[0].sha' <<< "$commit")"
+              before="$(gh_read "repos/$GITHUB_REPOSITORY/contents/$file?ref=$parent")"
+              after="$(gh_read "repos/$GITHUB_REPOSITORY/contents/$file?ref=$source_head")"
+              # Compare complete blobs, not a potentially truncated patch. Never evaluate the Ruby.
+              bottle="$(python3 - "$file" "$message" 3<<< "$before" 4<<< "$after" <<'PY'
+          import base64, json, os, re, sys
+          file, message = sys.argv[1:]
+          def recipe(fd):
+              entry = json.load(os.fdopen(fd))
+              text = base64.b64decode(entry["content"].replace("\n", ""), validate=True)
+              if (entry["path"], entry["type"], entry["encoding"], entry["size"]) != (file, "file", "base64", len(text)) or not text:
+                  sys.exit("Incomplete formula content")
+              return text.decode()
+
+          old, new = recipe(3), recipe(4)
+          start = "\n  bottle do\n"
+          end = "\n  end\n"
+          if new.count(start) != 1 or old.count(start) > 1:
+              sys.exit("Missing or ambiguous bottle block")
+          prefix, body = new.split(start)
+          block, close, suffix = body.partition(end)
+          if not close or not suffix.startswith("\n"):
+              sys.exit("Malformed bottle block")
+          action = "update" if start in old else "add"
+          if action == "update":
+              left, rest = old.split(start)
+              previous, closed, right = rest.partition(end)
+              if not closed or (left, right) != (prefix, suffix) or previous == block:
+                  sys.exit("Not a bottle-only update")
+          elif old != prefix + suffix:
+              sys.exit("Not a bottle-only addition")
+
+          name = os.path.basename(file)[:-3]
+          subject = re.fullmatch(re.escape(name) + ": " + action + r" (\S+) bottle\.", message)
+          lines = block.split("\n")
+          if not subject or lines.pop(0) != '    root_url "https://ghcr.io/v2/chenrui333/tap"':
+              sys.exit("Invalid bottle subject or root")
+          version = subject[1]
+          digest = rebuild = None
+          tags = {}
+          for line in lines:
+              pin = re.fullmatch(r'    manifest_sha256 "([0-9a-f]{64})"', line)
+              count = re.fullmatch(r'    rebuild ([1-9][0-9]*)', line)
+              tag = re.fullmatch(r'    sha256 +(?:cellar: :any(?:_skip_relocation)?, +)?([a-z0-9_]+): +"([0-9a-f]{64})"', line)
+              if pin and not digest:
+                  digest = pin[1]
+              elif count and not rebuild:
+                  rebuild = count[1]
+              elif tag and tag[1] not in tags:
+                  tags[tag[1]] = tag[2]
+              else:
+                  sys.exit("Unexpected bottle content")
+          if not digest or not tags:
+              sys.exit("Missing pinned bottle metadata")
+          refs = [[version + "." + key + ("." + rebuild if rebuild else ""), sha] for key, sha in tags.items()]
+          print(json.dumps(dict(file=file, digest=digest, refs=refs)))
+          PY
+              )" || reject "Cannot verify bottle-only changes in $source_head."
+              bottles="$(jq -c --argjson bottle "$bottle" --argjson date "$(jq -er '.commit.committer.date | fromdateiso8601' <<< "$commit")" \
+                '. + [$bottle + {date: $date}]' <<< "$bottles")"
+              source_head="$parent"
+            done
+
             # Homebrew uses the newest tests.yml check suite, regardless of its conclusion/event.
             # Never let an older PR success hide a newer failure, rerun, or non-PR artifact source.
             # gh pagination alone is insufficient if an API response silently omits a page or collection.
             delays=(5 10 20 30 60 60 60 60 60 60 60 60)
             for (( attempt = 0; attempt <= ${#delays[@]}; attempt++ )); do
-              runs="$(gh_read --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/workflows/tests.yml/runs?head_sha=$expected_head&per_page=100")"
-              run="$(jq -ce --arg sha "$expected_head" --arg repo "$GITHUB_REPOSITORY" --arg branch "$head_branch" '
+              runs="$(gh_read --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/workflows/tests.yml/runs?head_sha=$source_head&per_page=100")"
+              run="$(jq -ce --arg sha "$source_head" --arg repo "$GITHUB_REPOSITORY" --arg branch "$head_branch" '
                 if length == 0 or
                    any(.[]; (.total_count | type) != "number" or (.workflow_runs | type) != "array")
                 then error("Incomplete workflow run response") else . end |
@@ -230,8 +277,9 @@ jobs:
                 error("Newest tests run does not match the source PR")
               ' <<< "$runs")"
               run_id="$(jq -er '.id | select(type == "number" and . > 0 and . == floor)' <<< "$run")"
+              listed_run="$run"
               run="$(gh_read "repos/$GITHUB_REPOSITORY/actions/runs/$run_id")"
-              jq -e --argjson id "$run_id" --arg sha "$expected_head" --arg repo "$GITHUB_REPOSITORY" --arg branch "$head_branch" '
+              jq -e --argjson id "$run_id" --arg sha "$source_head" --arg repo "$GITHUB_REPOSITORY" --arg branch "$head_branch" '
                 .id == $id and .head_sha == $sha and .head_repository.full_name == $repo and
                 .repository.full_name == $repo and .head_branch == $branch and
                 .event == "pull_request" and .path == ".github/workflows/tests.yml" and
@@ -239,6 +287,14 @@ jobs:
                 (.workflow_id | type == "number" and . > 0 and . == floor)
               ' > /dev/null <<< "$run" || reject "Tests run $run_id no longer matches the source PR head."
               run_attempt="$(jq -r '.run_attempt' <<< "$run")"
+              if [[ "$source_head" != "$expected_head" ]]; then
+                # A newer green rerun cannot retroactively qualify bottles already committed.
+                jq -e --argjson listed "$listed_run" --argjson bottles "$bottles" '
+                  .run_attempt == $listed.run_attempt and .status == "completed" and .conclusion == "success" and
+                  $listed.status == .status and $listed.conclusion == .conclusion and
+                  (.updated_at | fromdateiso8601) <= ($bottles | map(.date) | min)
+                ' > /dev/null <<< "$run" || reject "Source CI is stale or changed since the bottle commit."
+              fi
 
               # label-pr adds pr-pull before its job/workflow can report terminal success. Wait only
               # for that reporting tail, never an unfinished matrix behind a stale admission label.
@@ -294,7 +350,7 @@ jobs:
             artifacts="$(gh_read --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/artifacts?per_page=100")"
             # Artifacts are run-scoped, not attempt-scoped. Homebrew selects the newest artifact of
             # each name, including retained successful platforms from a failed-jobs-only rerun.
-            artifacts="$(jq -ce --argjson run "$run_id" --arg sha "$expected_head" --arg branch "$head_branch" '
+            artifacts="$(jq -ce --argjson run "$run_id" --arg sha "$source_head" --arg branch "$head_branch" '
               if length == 0 or
                  any(.[]; (.total_count | type) != "number" or (.artifacts | type) != "array")
               then error("Incomplete artifact response") else . end |
@@ -325,7 +381,7 @@ jobs:
             if jq -e 'any(.[]; .name | startswith("failed-bottles"))' > /dev/null <<< "$artifacts"; then
               for (( previous_attempt = 2; previous_attempt <= run_attempt; previous_attempt++ )); do
                 attempt_data="$(gh_read "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/attempts/$previous_attempt")"
-                started="$(jq -er --argjson run "$run_id" --argjson attempt "$previous_attempt" --arg sha "$expected_head" '
+                started="$(jq -er --argjson run "$run_id" --argjson attempt "$previous_attempt" --arg sha "$source_head" '
                   select(.id == $run and .run_attempt == $attempt and .head_sha == $sha) |
                   .run_started_at | fromdateiso8601
                 ' <<< "$attempt_data")" ||
@@ -344,7 +400,15 @@ jobs:
             {
               echo "qualified_run_id=$run_id"
               echo "qualified_run_attempt=$run_attempt"
-              echo "publish=true"
+              if [[ "$source_head" == "$expected_head" ]]; then
+                echo "publish=true"
+              else
+                echo "publish=false"
+                echo "published_head=$expected_head"
+                echo "recovery_source=$source_head"
+                echo "recovery_bottles=$bottles"
+                echo "build_window=$(jq -c '[.created_at, .updated_at] | map(fromdateiso8601)' <<< "$run")"
+              fi
             } >> "$GITHUB_OUTPUT"
           fi
 
@@ -356,13 +420,79 @@ jobs:
           VERIFIED_PUBLISHED_HEAD: ${{ steps.pr-details.outputs.published_head }}
           LEGACY_MARKER_AUTHOR: ${{ steps.pr-details.outputs.legacy_marker_author }}
           HEAD_BRANCH: ${{ steps.pr-details.outputs.head_branch }}
-          RECOVERED_BOTTLE_COMMIT: ${{ steps.pr-details.outputs.recovered_bottle_commit }}
+          RECOVERY_SOURCE: ${{ steps.pr-details.outputs.recovery_source }}
+          RECOVERY_BOTTLES: ${{ steps.pr-details.outputs.recovery_bottles }}
+          BUILD_WINDOW: ${{ steps.pr-details.outputs.build_window }}
+          QUALIFIED_RUN_ID: ${{ steps.pr-details.outputs.qualified_run_id }}
+          QUALIFIED_RUN_ATTEMPT: ${{ steps.pr-details.outputs.qualified_run_attempt }}
         run: |
           set -euo pipefail
+          if [[ -n "$RECOVERY_SOURCE" ]]; then
+            # A bottle commit alone does not prove upload. Authenticate only to GHCR (including
+            # private first publications), pin the index bytes and verify every platform digest.
+            [[ "$GITHUB_REPOSITORY_OWNER" =~ ^[a-zA-Z0-9-]+$ && "$GH_TOKEN" =~ ^[a-zA-Z0-9_]+$ ]]
+            manifest="$(mktemp)"
+            trap 'rm -f "$manifest"' EXIT
+            entries="$(jq -ce 'select(length > 0)[]' <<< "$RECOVERY_BOTTLES")"
+            while read -r bottle; do
+              file="$(jq -r '.file' <<< "$bottle")"
+              digest="$(jq -r '.digest' <<< "$bottle")"
+              name="${file##*/}"
+              name="${name%.rb}"
+              name="${name//+/x}"
+              package="chenrui333/tap/${name//@//}"
+              token="$(printf 'user = "%s:%s"\n' "$GITHUB_REPOSITORY_OWNER" "$GH_TOKEN" | \
+                curl --disable --config - --fail --silent --show-error --max-time 20 --get \
+                  --data-urlencode service=ghcr.io --data-urlencode "scope=repository:$package:pull" \
+                  https://ghcr.io/token | jq -er '.token | select(type == "string" and test("\\A[A-Za-z0-9._~+/=-]+\\z"))')"
+              printf 'header = "Authorization: Bearer %s"\n' "$token" | \
+                curl --disable --config - --fail --silent --show-error --max-time 20 \
+                  -H 'Accept: application/vnd.oci.image.index.v1+json' \
+                  -o "$manifest" "https://ghcr.io/v2/$package/manifests/sha256:$digest"
+              [[ "$(sha256sum "$manifest" | cut -d ' ' -f 1)" == "$digest" ]]
+              # A replacement run on the same source SHA cannot claim an older upload. Retained
+              # successful platforms can come from any attempt of this run, not just the last.
+              revision="$(jq -er --argjson bottle "$bottle" --argjson window "$BUILD_WINDOW" --arg repo "$GITHUB_REPOSITORY" '
+                .annotations["org.opencontainers.image.revision"] as $rev |
+                (.annotations["org.opencontainers.image.created"] | fromdateiso8601) as $built |
+                select(($rev | test("\\A[0-9a-f]{40}\\z")) and .schemaVersion == 2 and
+                  $window[0] <= $built and $built <= $window[1] and
+                  .annotations["org.opencontainers.image.source"] == "https://github.com/\($repo)/blob/\($rev)/\($bottle.file)" and
+                  ([.manifests[].annotations | [.["org.opencontainers.image.ref.name"], .["sh.brew.bottle.digest"]]] | sort)
+                    == ($bottle.refs | sort)) | $rev
+              ' "$manifest")" || { echo "::error::Uploaded manifest does not match $file."; exit 1; }
+              # pull_request jobs normally build GitHub's synthetic merge, not the bare PR tip.
+              if [[ "$revision" != "$RECOVERY_SOURCE" ]]; then
+                gh api "repos/$GITHUB_REPOSITORY/git/commits/$revision" | \
+                  jq -e --arg sha "$revision" --arg source "$RECOVERY_SOURCE" '
+                    .sha == $sha and (.parents | length) == 2 and .parents[1].sha == $source
+                  ' > /dev/null || { echo "::error::Bottle was built from a different source."; exit 1; }
+              fi
+            done <<< "$entries"
+
+            # Recheck after registry reads, before touching the PR or recording success.
+            runs="$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/workflows/tests.yml/runs?head_sha=$RECOVERY_SOURCE&per_page=100")"
+            current="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$QUALIFIED_RUN_ID")"
+            jq -e --argjson id "$QUALIFIED_RUN_ID" --argjson attempt "$QUALIFIED_RUN_ATTEMPT" --argjson current "$current" \
+              --arg sha "$RECOVERY_SOURCE" --arg repo "$GITHUB_REPOSITORY" --arg branch "$HEAD_BRANCH" '
+              .[0].total_count as $total |
+              all(.[]; .total_count == $total and (.workflow_runs | type) == "array") and
+              ([.[].workflow_runs[]] | length == $total and (map(.id) | unique | length) == $total and
+                all(.[]; (.created_at | fromdateiso8601) > 0 and (.id | type) == "number") and
+                all((sort_by(.created_at, .id) | last), $current;
+                  .id == $id and .run_attempt == $attempt and .status == "completed" and .conclusion == "success" and
+                  .head_sha == $sha and .head_repository.full_name == $repo and .repository.full_name == $repo and
+                  .head_branch == $branch and .event == "pull_request" and .path == ".github/workflows/tests.yml"))
+            ' > /dev/null <<< "$runs" || { echo "::error::Source CI changed during bottle recovery."; exit 1; }
+          fi
           pr_data="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR")"
           if jq -e 'any(.labels[]; .name == "in progress")' > /dev/null <<< "$pr_data"; then
             echo "PR is intentionally held; skipping reconciliation."
             exit 0
+          fi
+          if [[ -n "$RECOVERY_SOURCE" ]]; then
+            jq -e 'any(.labels[]; .name == "pr-pull") and all(.labels[]; .name != "CI-no-bottles")' \
+              > /dev/null <<< "$pr_data" || { echo "::error::PR labels changed during recovery."; exit 1; }
           fi
           current_head_repo="$(jq -r '.head.repo.full_name // empty' <<< "$pr_data")"
           current_head_branch="$(jq -r '.head.ref // empty' <<< "$pr_data")"
@@ -393,7 +523,7 @@ jobs:
             echo "Migrating the verified legacy comment marker from $LEGACY_MARKER_AUTHOR to a commit status."
             GH_TOKEN="$BOT_TOKEN" gh api --method POST --silent "repos/$GITHUB_REPOSITORY/statuses/$VERIFIED_PUBLISHED_HEAD" \
               -f state=success -f context="$PUBLISHED_HEAD_CONTEXT" -f description="Bottle commit published"
-          elif [[ "$RECOVERED_BOTTLE_COMMIT" == true ]]; then
+          elif [[ -n "$RECOVERY_SOURCE" ]]; then
             echo "Recording the published-bottle status for bottle commits pushed by a previous attempt."
             GH_TOKEN="$BOT_TOKEN" gh api --method POST --silent "repos/$GITHUB_REPOSITORY/statuses/$VERIFIED_PUBLISHED_HEAD" \
               -f state=success -f context="$PUBLISHED_HEAD_CONTEXT" -f description="Bottle commit published"
