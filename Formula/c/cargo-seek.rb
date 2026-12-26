@@ -6,6 +6,15 @@ class CargoSeek < Formula
   license "MIT"
   head "https://github.com/tareqimbasher/cargo-seek.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "5b330a317bab4581b90ccb0fe7eb5a6ad064079bb18c41051f8eff964230c22d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e15b49b359015e90e1e53de8abc56ebab9a9f8703e04f0cd907e3c12cbc27ffc"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "9a39a571ddebe707da2fcd4531d080b8852f93f82cb50e7fa088cd129cc0544b"
+    sha256 cellar: :any,                 arm64_linux:   "a317c07934563c69819e0b406551d18974a4dd3c2d5826e1ff8cb819224a86e9"
+    sha256 cellar: :any,                 x86_64_linux:  "c26dda90fea7d7e08d8876e66111e685545ae4177a38e791011b81ce346e8588"
+  end
+
   depends_on "rust" => :build
 
   deny_network_access!
