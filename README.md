@@ -493,6 +493,7 @@ brew install --cask <tool>
 - `graphlit-mcp-server`
 - `graphtage`
 - `grcov`
+- `gri`
 - `gritql`
 - `grmon`
 - `grut`
