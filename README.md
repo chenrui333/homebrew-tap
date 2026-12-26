@@ -403,6 +403,7 @@ brew install --cask <tool>
 - `flow-network`
 - `flowgger`
 - `floww`
+- `fm`
 - `fnc`
 - `fnug`
 - `fontliberator`
@@ -707,6 +708,7 @@ brew install --cask <tool>
 - `mdslw`
 - `memora`
 - `memtui`
+- `menyoki`
 - `mercat`
 - `metal2vulkan`
 - `meteor`
