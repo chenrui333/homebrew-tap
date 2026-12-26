@@ -8,6 +8,12 @@ class Pingtop < Formula
   license "MIT"
   head "https://github.com/laixintao/pingtop.git", branch: "master"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "2bc59ded46ccb4d911d5f989c7b4160526356c7252348233839172dcc715d1ce"
+    sha256 cellar: :any_skip_relocation, all: "2dff1050ef3e3750b74d28327195bc9a66c59dab36587c4d271960ee7dd9dd60"
+  end
+
   depends_on "python-setuptools" => :build
   depends_on "python@3.15"
 
