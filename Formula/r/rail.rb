@@ -6,6 +6,15 @@ class Rail < Formula
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/vitosans/rail.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "737f5918192722ddba6f2b884b8c171d60af7e728b0e82b1c46a2065d0c2c36a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "9659e1e663b68768867cfb02e401204a7c54f8775ddf798551d1aa3aef6f0fa6"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "70a3852273aa0a3e4e1167cd83d6f9ce274c14fab87d5b3e5de7843f320b87a8"
+    sha256 cellar: :any,                 arm64_linux:   "d16b253caa04c94009cebb84e7ecb88a3a9c360f1249af08972b4690f636a138"
+    sha256 cellar: :any,                 x86_64_linux:  "216834b2a1f58ae41a6a7701f157d98df5e3bbc713495701eee33e1f7fafde7b"
+  end
+
   depends_on "rust" => :build
 
   deny_network_access!
