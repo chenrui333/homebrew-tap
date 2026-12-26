@@ -1280,6 +1280,7 @@ brew install --cask <tool>
 - `tuime`
 - `tunnelto`
 - `tuono`
+- `tuptime`
 - `turm`
 - `twig`
 - `twiggy`
