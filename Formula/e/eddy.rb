@@ -6,6 +6,15 @@ class Eddy < Formula
   license "MIT"
   head "https://github.com/70sh1/eddy.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "928578c0a42237cd8d42e0a34a46e53e34a970cb12baf1bc8c3aa20982c07d1e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b34eeee5daf31b8099ba83bab781993d0c3435fa46a186651aab8e32e2235f20"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "b34eeee5daf31b8099ba83bab781993d0c3435fa46a186651aab8e32e2235f20"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "1fd69ebcec84124364ef00247ba5928407cf1747d979e0d08cfcaa7cec48df89"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "6f8f116ede0c51c25dbeeaf9b6cb4d45e318147e7bbef9323627d84dcd3b063e"
+  end
+
   depends_on "go" => :build
 
   deny_network_access!
