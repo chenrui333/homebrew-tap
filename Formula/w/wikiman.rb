@@ -6,6 +6,15 @@ class Wikiman < Formula
   license "MIT"
   head "https://github.com/filiparag/wikiman.git", branch: "master"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "8ea3445cd12eff11292a8b0437b24796519bee7d89610fbab3574f388da78452"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b5ed214f699696360540d352e26443d779fabf4a26f423d3c7ad9730e9c9de95"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "b5ed214f699696360540d352e26443d779fabf4a26f423d3c7ad9730e9c9de95"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "c436e225474eab06b140e02e897805160fb71d148a85c93ba8b6b9b15815d728"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "c436e225474eab06b140e02e897805160fb71d148a85c93ba8b6b9b15815d728"
+  end
+
   depends_on "fzf"
   depends_on "gawk"
   depends_on "parallel"
