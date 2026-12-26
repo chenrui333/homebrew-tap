@@ -8,6 +8,15 @@ class Gri < Formula
   license "MIT"
   head "https://github.com/pycontribs/gri.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "6d6e10099e66e1cfb9f798db8ed625696cd4d447b9d8032b338996fc49f133ee"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f795f6a6b636de8750edb17cd46f40a78d67d2586848fd35383c4ebdba8851e0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "80a79e620c999aed25fa4ce465c3c6aa33fc167b07ecdd18e72b9afba5f118c7"
+    sha256 cellar: :any,                 arm64_linux:   "4615533b6c914e47325738b1b5d198826068ea97d9699217fb4b1b876c85a38b"
+    sha256 cellar: :any,                 x86_64_linux:  "4221ad24ed09bf24e56e67e4b40f7e06ff88072c790f26b68c1a95c5219427af"
+  end
+
   depends_on "cython" => :build
   depends_on "python-setuptools" => :build
   depends_on "certifi" => :no_linkage
