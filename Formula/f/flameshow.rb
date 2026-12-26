@@ -8,6 +8,15 @@ class Flameshow < Formula
   license "MIT"
   head "https://github.com/laixintao/flameshow.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "e6d8a17b83cf67d57955dd01478cca2cee7396a958be6d63e0ff64fd26cdb69d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "ad7a80e6e1c6f795154686f98debe790b288ad3b2a2a4aa5532c752fa919af20"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "d2951e3a3f6c45ed08a2ea3d48d123dbbc86ca2e5f5329b8780ada7760d4e08b"
+    sha256 cellar: :any,                 arm64_linux:   "2ba04e9e7946dc8146c9153b9d4aa2e10cefc9e25258c48aae8ce13ca1cdbe13"
+    sha256 cellar: :any,                 x86_64_linux:  "acb6fb9af0564087fcd2c2339c0edc1e03fe50bc4ba1000488ca898471a139ab"
+  end
+
   # The native parser in protobuf 4 cannot be loaded by Python 3.14 or newer.
   # TODO: Use the latest Python once flameshow and flamegraph-textual allow protobuf 5 or newer.
   depends_on "python@3.13"
