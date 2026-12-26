@@ -8,6 +8,12 @@ class Tewi < Formula
   sha256 "08b2287291fd2983dee15a68adff41aaee2461d8841e06056dc8acd36db7491e"
   license "GPL-3.0-or-later"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "0cc11fa6e8e6e7c7f531f59272f26c425ffd0c7df55a4e69e649755320f258a7"
+    sha256 cellar: :any_skip_relocation, all: "eea2c525c15f67074348d77115009c7c871425baa6a6c2acfe91c59902be486c"
+  end
+
   depends_on "python-setuptools" => :build
   depends_on "certifi" => :no_linkage
   depends_on "python@3.15"
