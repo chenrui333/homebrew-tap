@@ -8,6 +8,12 @@ class Hexabyte < Formula
   license "GPL-3.0-only"
   head "https://github.com/thetacom/hexabyte.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "e7ac489967f3b3c44be2193e225aeabd17ca6a2c4b286aaa47f52fe502bccdab"
+    sha256 cellar: :any_skip_relocation, all: "893fd154a1c42e6e0f8798b4086f5ffca526cb0506c22ce9a16f5083b3d7b37e"
+  end
+
   depends_on "python-setuptools" => :build
   depends_on "numpy" => :no_linkage
   depends_on "python@3.15"
