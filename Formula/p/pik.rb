@@ -6,6 +6,15 @@ class Pik < Formula
   license "MIT"
   head "https://github.com/jacek-kurlit/pik.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "43834607825a67aedbe1618de2ed5a5b1bfc708dcddd32ba98e43571de928b03"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "1bc2ff33dc51e5e245cc0add42f5f45a01cb50f52104b6afdcce236c86ea4f6a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "bae91842e743799479a16dec000c2766fed61a6212ae1903996a76db6d3fb392"
+    sha256 cellar: :any,                 arm64_linux:   "9ccd61f637298e5399bdf21feba1b2de6439151b745c3e54283c79e2b5923de8"
+    sha256 cellar: :any,                 x86_64_linux:  "2127e60ac728af1ad2d16d7bcc80707d5d57635a129baeed8f9752bbd628fe7a"
+  end
+
   depends_on "rust" => :build
 
   deny_network_access!
