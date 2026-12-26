@@ -458,8 +458,20 @@ test("deferred macOS builds skip the test of a formula without platform-specific
     {test: "true", dependents: "true"})
 })
 
+test("comments and bottle tags do not require repeating portable tests", async (t) => {
+  const alpha = `  # uses_from_macos, RUBY_PLATFORM, on_ventura
+  bottle do
+    sha256 arm64_ventura: "${"a".repeat(64)}"
+    sha256 x86_64_linux: "${"b".repeat(64)}"
+  end
+  depends_on "xz"`
+  assert.equal((await macosSkips(t, {alpha})).test, "true")
+})
+
 for (const code of ["  on_macos do\n  end", "  bin.install \"x\" if OS.mac?", "    return if OS.linux? && ENV[\"CI\"]",
   "  odie if MacOS.version < 15", "  depends_on macos: :sonoma", "  on_linux do\n  end", "  rm_r other unless OS.kernel_name",
+  '  uses_from_macos "xz"', '  return if RUBY_PLATFORM.include?("linux")',
+  "  on_ventura :or_newer do\n  end", "  on_big_sur :or_older do\n  end",
   "    if sys.platform == \"darwin\":"]) {
   test(`a formula with "${code.trim().split("\n")[0]}" keeps its macOS test`, async (t) => {
     assert.equal((await macosSkips(t, {alpha: code})).test, "false")
@@ -503,6 +515,47 @@ test("the test-bot wrapper is where tests.yml runs it and cask CI accepts Ruby f
   assert.ok(existsSync(join(__dirname, "../..", wrapper)))
   // `brew generate-cask-ci-matrix` fails on a changed Ruby file anywhere else outside Casks and Formula.
   assert.match(wrapper, /^\.github\/actions\//)
+})
+
+test("the macOS wrapper reports omitted tests and propagates linkage failures", (t) => {
+  const cwd = mkdtempSync(join(tmpdir(), "test-bot-"))
+  t.after(() => rmSync(cwd, {recursive: true, force: true}))
+  // Supply only the test-bot interfaces the wrapper calls, without invoking brew.
+  mkdirSync(join(cwd, "dev-cmd"))
+  mkdirSync(join(cwd, "test_bot"))
+  writeFileSync(join(cwd, "dev-cmd/test-bot.rb"), `
+    module Homebrew
+      def self.failed? = ARGV.include?("--fail-linkage")
+      module Cmd
+        class TestBotCmd < Struct.new(:args)
+          def run
+            formulae = Homebrew::TestBot::Formulae.new
+            formulae.test("brew", "test", "--verbose", named_args: ["alpha"])
+            formulae.test("brew", "linkage", "--test", named_args: ["alpha"])
+          end
+        end
+      end
+    end
+  `)
+  writeFileSync(join(cwd, "test_bot/formulae.rb"), `
+    module Homebrew::TestBot
+      class Formulae
+        def test(*args, named_args:)
+          puts "RUN: #{[*args, *named_args].join(" ")}"
+        end
+      end
+    end
+  `)
+  const wrapper = join(__dirname, "../actions/test-bot-without-test/test-bot.rb")
+  for (const fail of [false, true]) {
+    writeFileSync(join(cwd, "steps_output.txt"), "Build complete\n")
+    const result = spawnSync("ruby", ["-I.", wrapper, ...(fail ? ["--fail-linkage"] : [])], {cwd, encoding: "utf8"})
+    assert.equal(result.status, fail ? 1 : 0, result.stderr)
+    assert.match(result.stdout, /^RUN: brew linkage --test alpha$/m)
+    assert.doesNotMatch(result.stdout, /^RUN: brew test/m)
+    assert.match(result.stdout, /^==> NOT RUN: brew test --verbose alpha$/m)
+    assert.match(readFileSync(join(cwd, "steps_output.txt"), "utf8"), /^Build complete\s+NOT RUN here, passed on Linux: brew test --verbose alpha/)
+  }
 })
 
 const portable = "Formula/w/watchfiles.rb"

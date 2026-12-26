@@ -22,8 +22,12 @@ const BOTTLE_COMMIT_MESSAGE = /^[^\s:]+: (?:add|update) \S+ bottle\.$/
 
 // Linux runs every formula's test; set this to false to repeat it on macOS as well.
 const SKIP_MACOS_TESTS = true
-// Formulae that behave differently on macOS keep their macOS test.
-const PLATFORM_SPECIFIC = /\bon_(?:macos|linux|system|sonoma|sequoia|tahoe|golden_gate)\b|\bOS\.(?:mac\?|linux\?|kernel_name\b)|\bMacOS\b|\bmacos\b|[Dd]arwin|DARWIN/
+// Treat Homebrew's on_* guards as platform-specific without maintaining a list of macOS releases.
+const PLATFORM_SPECIFIC = [
+    /\b(?:on_[a-z_]+|uses_from_macos)\b/,
+    /\bOS\.(?:mac\?|linux\?|kernel_name\b)/,
+    /\b(?:RUBY_PLATFORM|macos)\b|darwin/i,
+]
 
 module.exports = async ({github, context, core}, formula_detect, {
     sleep = ms => new Promise(resolve => setTimeout(resolve, ms)),
@@ -218,7 +222,7 @@ module.exports = async ({github, context, core}, formula_detect, {
             const formula_path = path.join(workspace, file)
             if (!fs.existsSync(formula_path)) return false
             const code = fs.readFileSync(formula_path, 'utf8').replace(/^\s*#.*$/gm, '')
-            return !PLATFORM_SPECIFIC.test(code)
+            return !PLATFORM_SPECIFIC.some(pattern => pattern.test(code))
         })
     }
 
