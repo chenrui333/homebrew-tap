@@ -8,6 +8,15 @@ class Tiptop < Formula
   license "MIT"
   head "https://github.com/nschloe/tiptop.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "272a9c1a8e8062fb4bafd02b08f5cea2713e904e22fc8f90ea2b6d69bd0f323f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b4bcee16cf3d2bc43e059e62e95f6e0daca511a0074a5f4befcb40a3de1a7bef"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "977beef22f8ba7acc36cf99a6ff9e8f5aa376bdc8b1a07a1e8fb1f9435ecc4e7"
+    sha256 cellar: :any,                 arm64_linux:   "b023a9b3debff0650e41544ae5360f53841dddc1783877f5b3c0b4a8b5dec490"
+    sha256 cellar: :any,                 x86_64_linux:  "184bc9483ea6e5ccd5e20c79bf76e8377d3a00437ce0ec37ddba8b64c7f0f6b9"
+  end
+
   depends_on "python-setuptools" => :build
   depends_on "python@3.15"
 
