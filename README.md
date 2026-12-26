@@ -664,6 +664,7 @@ brew install --cask <tool>
 - `kyushu`
 - `labcoat`
 - `lacquer`
+- `laser`
 - `lathe`
 - `layerx`
 - `lazycelery`
