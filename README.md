@@ -558,6 +558,7 @@ brew install --cask <tool>
 - `hielo`
 - `hike`
 - `hindsight-control-plane`
+- `hoard`
 - `holo-cli`
 - `holo`
 - `horusec`
@@ -1105,6 +1106,7 @@ brew install --cask <tool>
 - `secco`
 - `seednaut`
 - `seetui`
+- `sektron`
 - `semaphore`
 - `sen`
 - `sephera`
