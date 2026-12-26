@@ -6,6 +6,15 @@ class Vy < Formula
   license "MIT"
   head "https://github.com/ynqa/vy.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "61a65e0b2d88d0989214de57c6a237770c7c9b49386e30dc106fcfadf4427e10"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "979098be2f7c8c071bbfebdec4a6ba1ff1c058e5dfb79e14e2ba16fae0717c73"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "11fd0c8a328dcb1488f47aeb9d0c526bf4cb3fe77ec8f7434cdf0dd9e9e94eef"
+    sha256 cellar: :any,                 arm64_linux:   "266cfdab1cae9711cb07aba00e66221bbb7d0ffb2cc75cde47dd684996096a2f"
+    sha256 cellar: :any,                 x86_64_linux:  "61cc107df22bb58d4b6bcb6bf111f14b40f81442e17c6d4a9f49b937bb1ce7f0"
+  end
+
   depends_on "rust" => :build
 
   deny_network_access!
