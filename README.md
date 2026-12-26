@@ -685,6 +685,7 @@ brew install --cask <tool>
 - `localports`
 - `locport`
 - `logfire-mcp`
+- `loggo`
 - `logira`
 - `logria`
 - `logss`
@@ -938,6 +939,7 @@ brew install --cask <tool>
 - `psq`
 - `public-ollama-finder`
 - `pubmed-mcp-server`
+- `puffin`
 - `purple`
 - `putzen`
 - `pvw`
@@ -949,6 +951,7 @@ brew install --cask <tool>
 - `qmassa`
 - `qmd`
 - `qq-cli`
+- `qrc`
 - `que`
 - `quicssh-rs`
 - `quokka`
