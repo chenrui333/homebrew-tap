@@ -6,6 +6,15 @@ class Fztea < Formula
   license "MIT"
   head "https://github.com/jon4hz/fztea.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "ceaa3fae50522778187c85d6d5ab57987e3ef70d6332f0303a23c8007556292c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b612d66abe654bb1856ad01581807ce434e1f992160b40004149e2a73b287a07"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "812678833e9b62944c709e8d925a67807a84d552be474fc1753cbca2b0107993"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "9829d5c16d8cb4196b16ec2b5b72a986fa33c95a6a803c109317721d199b4100"
+    sha256 cellar: :any,                 x86_64_linux:  "b2fb6281093bac1d4a42fb362e87c9e8942b7743a9cae090fd464f8c73512857"
+  end
+
   depends_on "go" => :build
 
   deny_network_access!
