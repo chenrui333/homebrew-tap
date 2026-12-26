@@ -61,6 +61,10 @@ function classify({ pull, repository, published, runs, dispatches, now }) {
   if (now - Date.parse(tests.updated_at) < GRACE_MS) return none("CI finished recently")
 
   const workflow = bottled || labels.has("CI-no-bottles") ? MERGE : PUBLISH
+  // Before publication this is an instruction to the publisher, not a hold on source CI.
+  if (workflow === MERGE && labels.has(PUBLISHED_LABEL) && labels.has("CI-hold-published-head")) {
+    return none("published head held for review")
+  }
   const retries = dispatches.filter(run => run.path === workflow &&
     run.display_title === `${DISPATCH_TITLE[workflow]} #${pull.number}` && run.created_at >= tests.created_at)
   // formula-merge runs on every PR event and succeeds when it declines, so only a live one is evidence.

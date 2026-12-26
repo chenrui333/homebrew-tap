@@ -124,6 +124,16 @@ test("a published head with green CI and no merge is handed back to formula-merg
   assert.deepEqual([result.action, result.workflow], ["dispatch", "formula-merge.yml"])
 })
 
+test("the review hold allows source publication but prevents dispatching a published head for merge", () => {
+  const hold = "CI-hold-published-head"
+  assert.equal(decide({ labels: ["pr-pull", hold] }).workflow, "publish.yml")
+  assert.equal(decide({ labels: [...publishedLabels, hold], published: false }).workflow, "publish.yml")
+  assert.equal(decide({ labels: ["pr-pull", "CI-no-bottles", hold] }).workflow, "formula-merge.yml")
+  for (const labels of [[...publishedLabels, hold], [...publishedLabels, hold, "CI-no-bottles"]]) {
+    assert.equal(decide({ labels, published: true }).action, "none")
+  }
+})
+
 test("a formula-merge run still waiting on the head owns the merge", () => {
   const runs = [run(TESTS), run(MERGE, { status: "in_progress", conclusion: null })]
   assert.equal(decide({ labels: publishedLabels, published: true, runs }).action, "none")

@@ -60,6 +60,8 @@ for (const [name, event] of [
   ["pr-pull reaches a no-bottles PR", pullEvent("labeled", noBottles, { label: "pr-pull" })],
   ["an eligible PR gets a new head", pullEvent("synchronize", published)],
   ["a hold is removed", pullEvent("unlabeled", published, { label: "in progress" })],
+  ["the final published-head hold is removed", pullEvent("unlabeled", published, { label: "CI-hold-published-head" })],
+  ["a no-bottles PR has no published head to hold", pullEvent("synchronize", [...noBottles, "CI-hold-published-head"])],
   ["an eligible draft becomes ready", pullEvent("ready_for_review", published)],
   ["an eligible PR is reopened", pullEvent("reopened", published)],
   ["an eligible PR is retargeted to main", pullEvent("edited", published)],
@@ -75,6 +77,7 @@ for (const [name, event] of [
   ["a PR without pr-pull changes", pullEvent("synchronize", ["CI-no-bottles"])],
   ["pr-pull starts a publication", pullEvent("labeled", ["pr-pull"], { label: "pr-pull" })],
   ["a held PR is labeled", pullEvent("labeled", [...published, "in progress"], { label: "in progress" })],
+  ["only in progress was removed", pullEvent("unlabeled", [...published, "CI-hold-published-head"], { label: "in progress" })],
   ["an eligible PR becomes a draft", pullEvent("converted_to_draft", published, { draft: true })],
   ["a merged PR is labeled", pullEvent("labeled", published, { state: "closed" })],
   ["a fork is labeled", pullEvent("labeled", published, { head: { ref: "bump-demo-1.0", repo: { full_name: "fork/homebrew-tap" } } })],
@@ -96,6 +99,9 @@ test("a change to a PR with auto-merge on always disables it", () => {
     assert.deepEqual(formulaJobs(pullEvent(action, [], { auto_merge })), ["cancel"], action)
   }
   assert.deepEqual(formulaJobs(pullEvent("labeled", [...published, "in progress"], { label: "in progress", auto_merge })), ["cancel"])
+  for (const label of ["CI-hold-published-head", "CI-published-bottle-commits"]) {
+    assert.deepEqual(formulaJobs(pullEvent("labeled", [...published, "CI-hold-published-head"], { label, auto_merge })), ["cancel"])
+  }
   assert.deepEqual(formulaJobs(pullEvent("synchronize", published, { auto_merge })), ["cancel", "merge"])
   assert.deepEqual(formulaJobs(pullEvent("labeled", ["go"], { label: "go", auto_merge })), [])
 })

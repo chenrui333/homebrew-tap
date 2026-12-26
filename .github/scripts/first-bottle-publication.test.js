@@ -34,11 +34,26 @@ const f = JSON.parse(readFileSync("fixture.json"))
 const argv = process.argv.slice(2)
 if (basename(process.argv[1]) === "gh") {
   const endpoint = argv.find(arg => arg.startsWith("repos/"))
-  if (endpoint.endsWith("/pulls/1")) console.log(JSON.stringify({state:f.state,draft:false,base:{ref:"main"},head:{sha:f.head,repo:{full_name:f.owner}},labels:f.labels.map(name=>({name}))}))
+  if (argv[1] === "checks") {
+    if (f.holdDuringChecks) {
+      f.labels.push("CI-hold-published-head")
+      writeFileSync("fixture.json", JSON.stringify(f))
+    }
+    console.log(JSON.stringify(["tap-syntax", "formula-conclusion"].map(name => ({name, bucket:"pass"}))))
+  } else if (argv[1] === "merge") {
+    appendFileSync("requests", "merge " + argv[argv.indexOf("--match-head-commit") + 1] + "\\n")
+    if (f.holdDuringRetry) {
+      console.error("GraphQL: Base branch was modified.")
+      process.exit(1)
+    }
+  } else if (endpoint.endsWith("/pulls/1")) console.log(JSON.stringify({state:f.state,draft:false,base:{ref:"main"},head:{sha:f.head,repo:{full_name:f.owner}},labels:f.labels.map(name=>({name}))}))
   else if (endpoint.endsWith("/files")) console.log(JSON.stringify([[{ filename: f.filename, status: f.status }]]))
   else if (endpoint.endsWith("/statuses")) console.log(JSON.stringify([f.published ? [{ context:"homebrew-tap/published-bottle-head", creator:{login:"github-actions[bot]"},state:"success" }] : []]))
   else if (endpoint.endsWith("/contents/" + f.filename + "?ref=" + f.head)) console.log(Buffer.from(f.recipe).toString("base64"))
   else process.exit(2)
+} else if (basename(process.argv[1]) === "sleep" && f.holdDuringRetry) {
+  f.labels.push("CI-hold-published-head")
+  writeFileSync("fixture.json", JSON.stringify(f))
 } else if (basename(process.argv[1]) === "curl") {
   const endpoint = argv.at(-1)
   const config = readFileSync(0,"utf8").trim()
@@ -82,6 +97,17 @@ test("normalizes plus signs and version suffixes in GHCR package names", (t) => 
   assert.match(result.requests, /fooxbar\/2\/manifests\/sha256:/)
 })
 
+test("the lib shard qualifies lib formulae without admitting other nested or mismatched paths", t => {
+  const result = qualify(t, { filename: "Formula/lib/lib-x.rb", package: "lib-x" })
+  assert.match(result.output, /available=true/)
+  assert.match(result.requests, /lib-x\/manifests\/sha256:/)
+  for (const filename of ["Formula/lib/foo.rb", "Formula/lib/extra/lib-x.rb", "Formula/other/lib-x.rb"]) {
+    const rejected = qualify(t, { filename })
+    assert.doesNotMatch(rejected.output, /available=true/)
+    assert.equal(rejected.requests, "")
+  }
+})
+
 test("failed registry authentication, missing upload or mismatched bytes cannot qualify", (t) => {
   for (const options of [{ denied: true }, { missing: true }, { manifest: '{"schemaVersion":2}' }]) {
     assert.doesNotMatch(qualify(t, options).output, /available=true/)
@@ -106,9 +132,20 @@ test("source-only, unreported upload, fork, or explicitly held PR cannot enter t
   const step = "Resolve and validate formula PR"
   assert.match(qualify(t, {}, step).output, /eligible=true/)
   for (const options of [{ labels: ["new formula"] }, { labels: ["pr-pull"] }, { published: false },
-    { owner: "other/tap" }, { labels: ["pr-pull", "CI-published-bottle-commits", "in progress"] }]) {
+    { owner: "other/tap" }, { labels: ["pr-pull", "CI-published-bottle-commits", "in progress"] },
+    { labels: ["pr-pull", "CI-published-bottle-commits", "CI-hold-published-head"] }]) {
     assert.doesNotMatch(qualify(t, options, step).output, /eligible=true/)
   }
+})
+
+test("the merge controller respects review holds added during checks or retry backoff", t => {
+  const step = "Merge formula PR with a merge commit"
+  const labels = ["pr-pull", "CI-published-bottle-commits", "CI-no-fail-fast"]
+  assert.equal(qualify(t, { labels }, step).requests, `merge ${head}\n`)
+  assert.equal(qualify(t, { labels, holdDuringChecks: true }, step).requests, "")
+  assert.equal(qualify(t, { labels, holdDuringRetry: true }, step).requests, `merge ${head}\n`)
+  const noBottles = ["pr-pull", "CI-no-bottles", "CI-no-fail-fast", "CI-hold-published-head"]
+  assert.equal(qualify(t, { labels: noBottles, published: false }, step).requests, `merge ${head}\n`)
 })
 
 test("first-publication gate still controls the normal exact-head merge", () => {
