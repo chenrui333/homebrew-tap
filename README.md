@@ -609,6 +609,7 @@ brew install --cask <tool>
 - `karmor`
 - `kat`
 - `kaydet`
+- `kb`
 - `kbst`
 - `kcl-kafka`
 - `kcl`
@@ -1011,6 +1012,7 @@ brew install --cask <tool>
 - `ruler`
 - `rum`
 - `run`
+- `runal`
 - `rustel`
 - `rustfilt`
 - `rusticon`
@@ -1048,6 +1050,7 @@ brew install --cask <tool>
 - `seetui`
 - `semaphore`
 - `sephera`
+- `servitor`
 - `sflowtool`
 - `sgpt`
 - `shadcn-ui-mcp-server`
@@ -1081,6 +1084,7 @@ brew install --cask <tool>
 - `sonarqube-lts`
 - `sonarqube`
 - `sot`
+- `sou`
 - `soundscope`
 - `sourcerer-mcp`
 - `spacelift-intent`
