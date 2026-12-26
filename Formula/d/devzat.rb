@@ -12,6 +12,15 @@ class Devzat < Formula
     skip "releases are named after commits"
   end
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "8909fad1fda64cb760089de36fb3df734ae07e871174ab995cd44e098dee3b31"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "0c2ffc62d4f571989462c6fa11e2038fc1d24e15a6d2caf7b92581baa4a024cd"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "0c2ffc62d4f571989462c6fa11e2038fc1d24e15a6d2caf7b92581baa4a024cd"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "c6128fca168dee309d7d886dc83ded8d9226448fec73fd286bf391d0a9d4f8da"
+    sha256 cellar: :any,                 x86_64_linux:  "f0e0808e1dea852b8779c347dfa5bd6ae5d0ce9c3b0e078c0e9ab11e08b9fd14"
+  end
+
   depends_on "go" => :build
 
   on_linux do
