@@ -8,6 +8,12 @@ class ParaCada < Formula
   license "MIT"
   head "https://github.com/gergelyk/para-cada.git", branch: "master"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "293a7265d4d9dfa3eff494317962f249a9d3f6d3bcb08ce3e759b98131037c43"
+    sha256 cellar: :any_skip_relocation, all: "61c448bcab6fa74f51a242934af530e6f334bb8e35ba0c653d40a9d700cbc998"
+  end
+
   depends_on "python-setuptools" => :build
   depends_on "python@3.15"
 
