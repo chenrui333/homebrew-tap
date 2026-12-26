@@ -1220,6 +1220,7 @@ brew install --cask <tool>
 - `tufw`
 - `tui-banner`
 - `tui-test`
+- `tuime`
 - `tunnelto`
 - `tuono`
 - `turm`
@@ -1244,6 +1245,7 @@ brew install --cask <tool>
 - `urlsup`
 - `user-scanner`
 - `usort`
+- `uuinfo`
 - `vapi-mcp-server`
 - `vaults3`
 - `vectorize-mcp-server`
