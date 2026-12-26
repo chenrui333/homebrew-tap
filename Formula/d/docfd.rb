@@ -6,6 +6,15 @@ class Docfd < Formula
   license "MIT"
   head "https://github.com/darrenldl/docfd.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "bc530a3962e179ed99ff91ef1495c17fc5135551ade5aaa01b62475c28eab75e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "bac1d46bfc6eca4976cd342e67194bca3c490b84bf97fbfa7bd9b6149f0d39ed"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a8a30d89fca3c96dbcc4e1b22cce26e918df76bf768c8ad3a62076b3bd43b6de"
+    sha256                               arm64_linux:   "ad5450ad8cf286b92338e185ba9ea2376ec82e969d5e9d1c518e7ea22cecb1ed"
+    sha256                               x86_64_linux:  "8a996266e690b6077bbf9e23b311fe03302a2aafef99eba81fcfde9e84e9716c"
+  end
+
   depends_on "ocaml" => :build
   depends_on "opam" => :build
   depends_on "pkgconf" => :build
