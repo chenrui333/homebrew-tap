@@ -8,6 +8,15 @@ class HwinfoTui < Formula
   license "MIT"
   head "https://github.com/JuanjoFuchs/hwinfo-tui.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "5f5b06d8ef355a6d9d4758d98cbab1530ef17c2a67cad2ed61621d72ca6e8c99"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "9a6e6059737d72c92a55575a78c2420d8d665a20c4c4d1e4c77339b24ad09b6a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "9d40f7999a7391ad04ee96b55233d7e451f8e3a7e44d351420b4e5e6fbdef9ef"
+    sha256 cellar: :any,                 arm64_linux:   "485164a905183383a58b4f8d7d328db24367def8dee02aa43785acac2dea1f85"
+    sha256 cellar: :any,                 x86_64_linux:  "57d101c695354343cf37ba522df8084b00c356a953f75db1684e236ba149e11f"
+  end
+
   depends_on "cython" => :build
   depends_on "ninja" => :build
   depends_on "python-setuptools" => :build
