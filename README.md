@@ -1285,6 +1285,7 @@ brew install --cask <tool>
 - `twiggy`
 - `twilio-mcp-server`
 - `twitch-tui`
+- `typeinc`
 - `typeui-sh`
 - `tzupdate`
 - `ugdb`
