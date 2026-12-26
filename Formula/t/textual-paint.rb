@@ -8,6 +8,12 @@ class TextualPaint < Formula
   license "MIT"
   head "https://github.com/1j01/textual-paint.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "4e827d7890e9411d9459624d7ac78f451c132c2bda97d4202ef3e9bdab06c98f"
+    sha256 cellar: :any_skip_relocation, all: "c187b1cc59626ed9c78175b8d0c991ef96f7b949af861c59afed566aa10a64bb"
+  end
+
   depends_on "python-setuptools" => :build
   depends_on "pillow" => :no_linkage
   depends_on "python@3.15"
