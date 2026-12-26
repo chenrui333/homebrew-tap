@@ -6,6 +6,15 @@ class Phetch < Formula
   license "MIT"
   head "https://github.com/xvxx/phetch.git", branch: "master"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "a15df38d6f66884aeee4a722844b6b391e1b175cae7c713ea9fba5b7a06e8d13"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "ea052077a351e28c88bf44bbfcd5f222ac7116442b67679ef5642a19a5f7e205"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "61bd1d68c74079d99955e03ad4a698af403dd1279b1e5a0576687bf719ffc468"
+    sha256 cellar: :any,                 arm64_linux:   "9c5ac49ee804cd1156c816064f297a4517269107de1e37ffc94166b993524dea"
+    sha256 cellar: :any,                 x86_64_linux:  "fa68348a6cfdc07ad0320986384835b4737384aebe810bf98880caf3fc4bacb4"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
