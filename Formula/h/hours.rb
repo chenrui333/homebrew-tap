@@ -6,6 +6,15 @@ class Hours < Formula
   license "MIT"
   head "https://github.com/dhth/hours.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "b65ea06fd3245509ba3dc569d3fc57091ef20cc7b0628f6a799b2d9e2ce34c1b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "baa1706325a35355351f59b131396780505120efa4471dd37b8bfa55a5b20e8e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "baa1706325a35355351f59b131396780505120efa4471dd37b8bfa55a5b20e8e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "df4ed3056cfbd81f2f04a786856098929034273b3fd3774089616e6152f9f1be"
+    sha256 cellar: :any,                 x86_64_linux:  "f481f7492dc09568646dad75dec884bf242db0d70b6b83d631919446d69a4987"
+  end
+
   depends_on "go" => :build
 
   uses_from_macos "sqlite" => :test
