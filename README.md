@@ -433,6 +433,7 @@ brew install --cask <tool>
 - `giq`
 - `gistui`
 - `git-ai`
+- `git-cc`
 - `git-chglog`
 - `git-surgeon`
 - `git-vain`
@@ -471,6 +472,7 @@ brew install --cask <tool>
 - `golazo`
 - `gommit`
 - `gorae`
+- `goto-ssh-manager`
 - `gowebly`
 - `gptop`
 - `graphjin`
