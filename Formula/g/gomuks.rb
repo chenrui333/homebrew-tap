@@ -6,6 +6,15 @@ class Gomuks < Formula
   license "AGPL-3.0-or-later"
   head "https://github.com/gomuks/gomuks.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "962d4a6b3f221bf45a81aa96de19a12592c9a09551eff88550403a671e232669"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "a8736c9288b2351d6e1cc493baec2a58947df05bf9f958fc586ba299db41d608"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "871f28da2bf71753913f5c3137dcca374c8685b62e590f9e75ff43a6cd71f589"
+    sha256 cellar: :any,                 arm64_linux:   "1334edc0f73d1e92e483a775d98848d852b5c30a68b2f21a4d014883abfb97c0"
+    sha256 cellar: :any,                 x86_64_linux:  "a7dfac4533a22405e4740db7aa825beba615d176b502399d0fb76b988a55edaa"
+  end
+
   depends_on "go" => :build
   depends_on "node" => :build
 
