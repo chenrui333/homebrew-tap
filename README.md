@@ -597,6 +597,7 @@ brew install --cask <tool>
 - `kcl-kafka`
 - `kcl`
 - `kctx`
+- `keep-alive`
 - `kernwatch`
 - `keyb`
 - `keyhunter`
@@ -685,6 +686,7 @@ brew install --cask <tool>
 - `markdownify`
 - `markmark`
 - `markpdf`
+- `mastui`
 - `matcha`
 - `matterhorn`
 - `mcdu`
@@ -693,6 +695,7 @@ brew install --cask <tool>
 - `mcp-gsuite`
 - `mcp-manager`
 - `mcp-obsidian`
+- `mcp-probe`
 - `mcp-reasoner`
 - `mcp-server-airbnb`
 - `mcp-server-cloudflare`
