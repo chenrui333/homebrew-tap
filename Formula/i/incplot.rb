@@ -11,6 +11,15 @@ class Incplot < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "0f9c3aeaeba4d80cdcfd9c2af3fefdf4da5313f42c05ce2e73fca461c0995681"
+    sha256 arm64_tahoe:   "57bc27392e9fd7eef0705931767936dc21731fdff54c889e199dc2e136df5517"
+    sha256 arm64_sequoia: "23ef8bbc0d36daecfead61103cb8702b2ed458f32dbc0624c67aef33bfa6f331"
+    sha256 arm64_linux:   "f8cfddef9d1934245f15c64b895ea20256e58d3b423575cd5ab17704a48c246c"
+    sha256 x86_64_linux:  "32b3c4362a8027dec1bfc0129f9696817319d277b9d37f2476b0028c1ffefff6"
+  end
+
   depends_on "argparse" => :build
   depends_on "cmake" => :build
   depends_on "indicators" => :build
