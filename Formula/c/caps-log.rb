@@ -5,6 +5,15 @@ class CapsLog < Formula
   sha256 "10090ffc24ae28b7c466999d47c46c649daacbac86107d909d78bafef0e012d7"
   license "MIT"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "03f1b3267b77cee15251e6ec090f6f94f885b3670de435b7600a8559f130ac81"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "a13b3db4ed786ca31bbb4c82f7b80454061c4f93be48c032fcb3b6ec7fa895c4"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "04adc77c139439cde1402c6d28a6e8c508d727332c0ab35e38c7584679e3fd34"
+    sha256 cellar: :any,                 arm64_linux:   "4e6fe4cd7d44388d58628e0e62d3a2785c1409e920200af58d1652acc0de0d1c"
+    sha256 cellar: :any,                 x86_64_linux:  "130da4e522f871e8cda3c92fa90d1a9dc2893a10d54fe22b0677493006c62090"
+  end
+
   depends_on "cmake" => :build
   depends_on "boost"
   depends_on "fmt"
