@@ -6,6 +6,13 @@ class Pumas < Formula
   license "MIT"
   head "https://github.com/graelo/pumas.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "a9fb29a4ccaf8994485b6e4ce28b766dd7a5494b451be5210da494f7e1dc9c81"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "5c4199e7b664ede954fd8467b2e4aa7264d59884e09b01116c7a6b8f211e3eb3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "c3603cebc7806059940837086a9d6c1eee0b09709c49bfe95b7a79c99ca8a0ae"
+  end
+
   depends_on "rust" => :build
   depends_on arch: :arm64
   depends_on :macos
