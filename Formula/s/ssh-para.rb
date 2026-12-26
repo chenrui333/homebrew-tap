@@ -17,6 +17,10 @@ class SshPara < Formula
   depends_on "python-setuptools" => :build
   depends_on "python@3.15"
 
+  on_linux do
+    depends_on "openssh"
+  end
+
   pypi_packages package_name:     "ssh-para",
                 exclude_packages: "setuptools",
                 extra_packages:   %w[
