@@ -4,6 +4,7 @@ class CapsLog < Formula
   url "https://github.com/nikoladucak/caps-log/archive/refs/tags/1.2.1.tar.gz"
   sha256 "10090ffc24ae28b7c466999d47c46c649daacbac86107d909d78bafef0e012d7"
   license "MIT"
+  revision 1
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
@@ -50,6 +51,7 @@ class CapsLog < Formula
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
+    doc.install "ftxui/LICENSE" => "LICENSE.ftxui"
   end
 
   test do
