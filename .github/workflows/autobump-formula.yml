@@ -37,7 +37,8 @@ jobs:
       - name: Preserve autobump helpers
         run: >-
           cp .github/scripts/autobump-formula-failure.js .github/scripts/autobump-pr-number.jq
-          .github/scripts/autobump-cooldown.js .github/scripts/macos-demand.js "$RUNNER_TEMP/"
+          .github/scripts/autobump-cooldown.js .github/scripts/macos-demand.js .github/scripts/clone-taps.sh
+          "$RUNNER_TEMP/"
 
       - name: Set up Homebrew
         id: set-up-homebrew
@@ -45,6 +46,11 @@ jobs:
         with:
           core: false
           cask: false
+
+      # brew bump does not use the API, so without homebrew/core it cannot find the Python that
+      # updates PyPI resources.
+      - name: Clone homebrew/core
+        run: '"$RUNNER_TEMP/clone-taps.sh" homebrew/core'
 
       - name: Trust tap
         run: brew trust --tap chenrui333/tap
@@ -80,6 +86,7 @@ jobs:
       - name: Bump formulae
         env:
           HOMEBREW_DEVELOPER: 1
+          HOMEBREW_NO_AUTO_UPDATE: 1 # brew update rejects the shallow homebrew/core clone
           HOMEBREW_GITHUB_API_TOKEN: ${{ secrets.HOMEBREW_GITHUB_API_TOKEN }}
           GH_TOKEN: ${{ secrets.HOMEBREW_GITHUB_API_TOKEN }}
           HOMEBREW_TEST_BOT_AUTOBUMP: 1
