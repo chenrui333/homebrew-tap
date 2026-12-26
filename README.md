@@ -913,6 +913,7 @@ brew install --cask <tool>
 - `protodot`
 - `protolock`
 - `prpm`
+- `prs-tui`
 - `psq`
 - `public-ollama-finder`
 - `pubmed-mcp-server`
@@ -986,6 +987,7 @@ brew install --cask <tool>
 - `rustormy`
 - `rwx`
 - `s-tui`
+- `sake`
 - `sakimori`
 - `sandbox-runtime`
 - `sato`
@@ -1027,6 +1029,7 @@ brew install --cask <tool>
 - `sig`
 - `siggy`
 - `sigye`
+- `siltide`
 - `silver-surfer`
 - `simdjzon`
 - `simutil`
