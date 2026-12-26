@@ -6,6 +6,15 @@ class Sunbeam < Formula
   license "MIT"
   head "https://github.com/pomdtr/sunbeam.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "258563d59a8f35644f26d0fdc8fec5f1396068b2c5add9f27837b25c6f086656"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "72d41b87aeefd06e812cff574d26c3cff66389093b325cc3772fabd2dfe651cc"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "72d41b87aeefd06e812cff574d26c3cff66389093b325cc3772fabd2dfe651cc"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "afe61442387e4edace33bdad8a31fd1e076c7975953ada07ff5ddc86e4878476"
+    sha256 cellar: :any,                 x86_64_linux:  "31d4932ad87af18048f062675213fe900b8333e6ea3fafa9d3ff9e69ffaf5608"
+  end
+
   depends_on "go" => :build
 
   deny_network_access!
