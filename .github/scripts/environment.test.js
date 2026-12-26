@@ -1,6 +1,7 @@
 const assert = require("node:assert/strict")
 const {spawnSync} = require("node:child_process")
-const {readFileSync} = require("node:fs")
+const {existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} = require("node:fs")
+const {tmpdir} = require("node:os")
 const {join} = require("node:path")
 const test = require("node:test")
 
@@ -204,23 +205,15 @@ test("pull request with no detected formulae does not build the full tap", async
 })
 
 test("manual dispatch builds on Linux unless it asks for macOS", async () => {
-  const runners = async (inputs) => {
+  const waves = async (inputs) => {
     const {outputs, apiCalls} = await runEnvironment({eventName: "workflow_dispatch", inputs})
     assert.deepEqual(apiCalls, [])
-    assert.equal(outputs.get("macos-matrix"), "[]")
-    return JSON.parse(outputs.get("build-matrix")).map(({runner}) => runner)
+    return [runners(outputs, "build-matrix"), runners(outputs, "macos-matrix")]
   }
 
-  assert.deepEqual(await runners({formulae: "chenrui333/tap/hello", macos: "false"}), [
-    "ubuntu-24.04",
-    "ubuntu-24.04-arm",
-  ])
-  assert.deepEqual(await runners({formulae: "chenrui333/tap/hello", macos: "true"}), [
-    "macos-26",
-    "macos-15",
-    "ubuntu-24.04",
-    "ubuntu-24.04-arm",
-  ])
+  const linux = ["ubuntu-24.04", "ubuntu-24.04-arm"]
+  assert.deepEqual(await waves({formulae: "chenrui333/tap/hello", macos: "false"}), [linux, []])
+  assert.deepEqual(await waves({formulae: "chenrui333/tap/hello", macos: "true"}), [linux, ["macos-26", "macos-15"]])
 })
 
 function publishedStatus({state = "success", login = "github-actions[bot]", context = "homebrew-tap/published-bottle-head"} = {}) {
@@ -440,6 +433,77 @@ async function formulaCi(formulaFile, build, macos, options = {}) {
   needs["build-formula-macos"] = {result: ranMacos ? macos : "skipped"}
   return {built, ranMacos, green: conclude(needs), labeled: jobRuns("label-pr", needs)}
 }
+
+// Computes the macOS skips for changes to the first formula of a small tap.
+async function macosSkips(t, tap, options = {}) {
+  const workspace = mkdtempSync(join(tmpdir(), "environment-"))
+  t.after(() => rmSync(workspace, {recursive: true, force: true}))
+  for (const [name, body] of Object.entries(tap)) {
+    const directory = join(workspace, "Formula", name[0])
+    mkdirSync(directory, {recursive: true})
+    writeFileSync(join(directory, `${name}.rb`), `class X < Formula\n${body}\nend\n`)
+  }
+  const [name] = Object.keys(tap)
+  const previous = process.env.GITHUB_WORKSPACE
+  process.env.GITHUB_WORKSPACE = workspace
+  const {outputs} = await runEnvironment({formulaFile: `Formula/${name[0]}/${name}.rb`, ...options}).finally(() => {
+    if (previous === undefined) delete process.env.GITHUB_WORKSPACE
+    else process.env.GITHUB_WORKSPACE = previous
+  })
+  return {test: outputs.get("macos-skip-test"), dependents: outputs.get("macos-skip-dependents")}
+}
+
+test("deferred macOS builds skip the test of a formula without platform-specific code", async (t) => {
+  assert.deepEqual(await macosSkips(t, {alpha: "  # OS.mac? is only mentioned here", beta: '  depends_on "go" => :build'}),
+    {test: "true", dependents: "true"})
+})
+
+for (const code of ["  on_macos do\n  end", "  bin.install \"x\" if OS.mac?", "    return if OS.linux? && ENV[\"CI\"]",
+  "  odie if MacOS.version < 15", "  depends_on macos: :sonoma", "  on_linux do\n  end", "  rm_r other unless OS.kernel_name",
+  "    if sys.platform == \"darwin\":"]) {
+  test(`a formula with "${code.trim().split("\n")[0]}" keeps its macOS test`, async (t) => {
+    assert.equal((await macosSkips(t, {alpha: code})).test, "false")
+  })
+}
+
+test("dependents are looked for only when a formula in this tap has the changed one as a dependency", async (t) => {
+  for (const name of ["alpha", "chenrui333/tap/alpha"]) {
+    assert.equal((await macosSkips(t, {alpha: "", beta: `  depends_on "${name}" => :test`})).dependents, "false")
+  }
+})
+
+test("a manual dispatch skips the same work, and an unknown formula nothing", async (t) => {
+  const dispatch = (formulae) => ({eventName: "workflow_dispatch", inputs: {formulae, macos: "true"}})
+  assert.deepEqual(await macosSkips(t, {alpha: "", beta: ""}, dispatch("chenrui333/tap/alpha,chenrui333/tap/beta")),
+    {test: "true", dependents: "true"})
+  assert.equal((await macosSkips(t, {alpha: ""}, dispatch("chenrui333/tap/alpha, chenrui333/tap/missing"))).test, "false")
+})
+
+test("the macOS test is skipped only after every Linux build passed and tested every formula", () => {
+  const expression = jobText("build-formula-macos").match(/SKIP_BREW_TEST: \$\{\{ (.*) \}\}/)[1]
+    .replace(/needs\.[\w-]+\.(?:outputs\.)?([\w-]+)/g, 'need("$1")')
+  const skips = (outputs) => new Function("need", `return ${expression}`)((key) => outputs[key] ?? "")
+  assert.equal(skips({"macos-skip-test": "true", result: "success"}), true)
+  assert.equal(skips({"macos-skip-test": "true", result: "success", untested: "true"}), false)
+  assert.equal(skips({"macos-skip-test": "true", result: "failure"}), false)
+  assert.equal(skips({"macos-skip-test": "false", result: "success"}), false)
+})
+
+test("a Linux build that skipped a formula or ignored its failure reports it as untested", () => {
+  const expression = jobText("build-formula").match(/untested: \$\{\{ (.*) \}\}/)[1]
+    .replace(/steps\.[\w-]+\.(?:outputs\.)?([\w-]+)/g, 'step("$1")')
+  const untested = (values) => new Function("step", `return ${expression}`)((key) => values[key] ?? "")
+  assert.equal(untested({outcome: "success"}), "")
+  assert.equal(untested({outcome: "success", skipped_or_failed_formulae: "chenrui333/tap/hello"}), "true")
+  assert.equal(untested({outcome: "failure"}), "true")
+})
+
+test("the test-bot wrapper is where tests.yml runs it and cask CI accepts Ruby files", () => {
+  const wrapper = jobText("build-formula").match(/\$GITHUB_WORKSPACE\/(\S+\.rb)"/)[1]
+  assert.ok(existsSync(join(__dirname, "../..", wrapper)))
+  // `brew generate-cask-ci-matrix` fails on a changed Ruby file anywhere else outside Casks and Formula.
+  assert.match(wrapper, /^\.github\/actions\//)
+})
 
 const portable = "Formula/w/watchfiles.rb"
 const passing = {result: "success", passed: "true"}

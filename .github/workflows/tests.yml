@@ -139,6 +139,8 @@ jobs:
       container: ${{ steps.check-labels.outputs.container }}
       build-matrix: ${{ steps.check-labels.outputs.build-matrix }}
       macos-matrix: ${{ steps.check-labels.outputs.macos-matrix }}
+      macos-skip-test: ${{ steps.check-labels.outputs.macos-skip-test }}
+      macos-skip-dependents: ${{ steps.check-labels.outputs.macos-skip-dependents }}
       test-bot-formulae-args: ${{ steps.check-labels.outputs.test-bot-formulae-args }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -183,6 +185,9 @@ jobs:
       # One passing build sets this for the whole matrix: the empty value of a failed build is never
       # stored. A rerun of other jobs keeps it.
       passed: ${{ steps.brew-test-bot-formulae.outcome == 'success' && 'true' || '' }}
+      # Set when any build did not test every formula. test-bot passes after skipping a formula it cannot
+      # build here, or ignoring its failed test, and then lists it in this output.
+      untested: ${{ (steps.brew-test-bot-formulae.outcome != 'success' || steps.brew-test-bot-formulae.outputs.skipped_or_failed_formulae != '') && 'true' || '' }}
     strategy:
       matrix:
         include: ${{ fromJson(needs.set-environment.outputs.build-matrix) }}
@@ -200,7 +205,7 @@ jobs:
     # request labels, check suites and artifacts of earlier runs, audit lookups).
     permissions: &build-permissions
       contents: read
-    env: &build-env
+    env:
       GITHUB_TOKEN: ${{ github.token }}
       HOMEBREW_GITHUB_API_TOKEN: ${{ github.token }}
       BOTTLES_DIR: ${{matrix.workdir || github.workspace}}/bottles
@@ -254,11 +259,20 @@ jobs:
             export PATH="/home/linuxbrew/.linuxbrew/bin:$PATH"
           fi
 
+          # Only build-formula-macos sets these two.
+          test_bot=(brew test-bot)
+          if [[ "${SKIP_BREW_TEST:-}" == "true" ]]; then
+            test_bot=(brew ruby -- "$GITHUB_WORKSPACE/.github/actions/test-bot-without-test/test-bot.rb")
+          fi
+          if [[ "${SKIP_DEPENDENTS:-}" == "true" ]]; then
+            test_bot+=(--skip-dependents)
+          fi
+
           # Pull requests and merge groups test the detected formulae; a manual dispatch names them.
           if [[ "${{ github.event_name }}" == "pull_request" || "${{ github.event_name }}" == "merge_group" ]]; then
-            brew test-bot ${{ needs.set-environment.outputs.test-bot-formulae-args }}
+            "${test_bot[@]}" ${{ needs.set-environment.outputs.test-bot-formulae-args }}
           else
-            brew test-bot --only-formulae --root-url="https://ghcr.io/v2/chenrui333/tap" \
+            "${test_bot[@]}" --only-formulae --root-url="https://ghcr.io/v2/chenrui333/tap" \
               --testing-formulae="$DISPATCH_FORMULAE"
           fi
 
@@ -271,7 +285,7 @@ jobs:
           bottles-directory: ${{ env.BOTTLES_DIR }}
           logs-directory: ${{ format('{0}/logs', env.BOTTLES_DIR) }}
 
-  # macOS runners are scarce, so a pull request that builds on both platforms asks for them only
+  # macOS runners are scarce, so a pull request or manual dispatch that builds on both platforms asks for them only
   # after its Linux builds, and only if one of those passed: a failure there may be Linux-specific.
   # macos-matrix is empty whenever build-formula already has every build.
   build-formula-macos:
@@ -285,12 +299,18 @@ jobs:
     strategy:
       matrix:
         include: ${{ fromJson(needs.set-environment.outputs.macos-matrix) }}
-      fail-fast: ${{ fromJson(needs.set-environment.outputs.fail-fast) }}
+      fail-fast: ${{ github.event_name == 'pull_request' && fromJson(needs.set-environment.outputs.fail-fast) || false }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: ${{ fromJson(needs.set-environment.outputs.timeout-minutes) }}
     defaults: *build-defaults
     permissions: *build-permissions
-    env: *build-env
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+      HOMEBREW_GITHUB_API_TOKEN: ${{ github.token }}
+      BOTTLES_DIR: ${{ github.workspace }}/bottles
+      # Every Linux build must have passed, and tested every formula.
+      SKIP_BREW_TEST: ${{ needs.set-environment.outputs.macos-skip-test == 'true' && needs.build-formula.result == 'success' && needs.build-formula.outputs.untested != 'true' }}
+      SKIP_DEPENDENTS: ${{ needs.set-environment.outputs.macos-skip-dependents }}
     steps: *build-steps
 
   conclusion:
