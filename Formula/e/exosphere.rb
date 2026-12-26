@@ -8,6 +8,15 @@ class Exosphere < Formula
   license "MIT"
   head "https://github.com/mrdaemon/exosphere.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "5e50557094fa3ba251d71bceda6d5287fcff8b65dd90ee42f7f3db12c125564f"
+    sha256 cellar: :any, arm64_tahoe:   "5d61a2ba166f529d90b25daaf7b083a8e2dfd9afa1c5b61f97402f25efbed097"
+    sha256 cellar: :any, arm64_sequoia: "5abe55b898538e843e766e137b02468d91bd50c39aef4a4e102714f579fcf689"
+    sha256 cellar: :any, arm64_linux:   "40fc14a4854c9a8929e1646ad8898f925975fc7410879f9cdeffee5310dd70d8"
+    sha256 cellar: :any, x86_64_linux:  "7a9b6925c50862ccf4831f8040ea17a5044146d50bff50b41b952fa65663dd70"
+  end
+
   depends_on "cython" => :build
   depends_on "pkgconf" => :build
   depends_on "python-setuptools" => :build
