@@ -6,6 +6,15 @@ class Roumon < Formula
   license "MIT"
   head "https://github.com/becheran/roumon.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "0c62d9ad865d242e176785eea1e97ac937a858ea61888f93398c054c539d1ae6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "6e66c79521de3ffb4b45dfce9981660b22c2dbd3e39c3193d670d40b317eb309"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "6e66c79521de3ffb4b45dfce9981660b22c2dbd3e39c3193d670d40b317eb309"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "27a9c4db05046554a10c9b0c89602889c424063a029c2a256c039fdecac744d6"
+    sha256 cellar: :any,                 x86_64_linux:  "aee6e0e9b842bbbd282f28571476238641bb88c9529385da343f0e24f0fa2751"
+  end
+
   depends_on "go" => :build
 
   # The test serves a goroutine dump to roumon over a loopback HTTP socket.
