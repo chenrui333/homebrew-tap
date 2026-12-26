@@ -6,6 +6,15 @@ class WgCmd < Formula
   license "MIT"
   head "https://github.com/AndrianBdn/wg-cmd.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "3cf428cb333b9a24157bdb37982be0955e31bbcd269a163831454803fc290ca9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "bce35413b8d07f5bdcc3ba5fe60b58ca83f5cd9463ec6595cabc9627b12777bd"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "bce35413b8d07f5bdcc3ba5fe60b58ca83f5cd9463ec6595cabc9627b12777bd"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "39f1f9887b3a6e04bce5127fe2a4e5d10cb55be08e63517ea44003baaab9293d"
+    sha256 cellar: :any,                 x86_64_linux:  "52428f7f9032f0037f511780f4551dada1a0bdcb5f4c0fea297c6dd484891dc1"
+  end
+
   depends_on "go" => :build
   depends_on "wireguard-tools"
 
