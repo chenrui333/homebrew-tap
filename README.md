@@ -905,6 +905,7 @@ brew install --cask <tool>
 - `papr`
 - `paq`
 - `para-cada`
+- `parllama`
 - `parm`
 - `parqv`
 - `paseo`
