@@ -1,8 +1,8 @@
 class Claumon < Formula
   desc "Claude Code dashboard with live rate-limit gauges and usage forecasts"
   homepage "https://github.com/fabioconcina/claumon"
-  url "https://github.com/fabioconcina/claumon/archive/refs/tags/v0.22.1.tar.gz"
-  sha256 "019867949a3a9b1464dd2c44e21f3178863211494d40d8fea1c289370d41e327"
+  url "https://github.com/fabioconcina/claumon/archive/refs/tags/v0.23.0.tar.gz"
+  sha256 "6bbc15cc769bd2a5b3a6ed9601df8d81d0cd44ac4f3f01c362a0d02c912b9db3"
   license "MIT"
   head "https://github.com/fabioconcina/claumon.git", branch: "main"
 
