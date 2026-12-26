@@ -8,6 +8,12 @@ class Daff < Formula
   license "MIT"
   head "https://github.com/paulfitz/daff.git", branch: "master"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "a399fd43afd59183b448103efa244655b10ee70cab4c62d7e258366b3082335b"
+    sha256 cellar: :any_skip_relocation, all: "ab140b3c3238ca351bf8c5d5d903e844eb89f77b1dc309f5ae0f28175e4372a7"
+  end
+
   depends_on "haxe" => :build
   depends_on "node"
 
