@@ -328,6 +328,7 @@ brew install --cask <tool>
 - `di-tui`
 - `diffcat`
 - `diffyml`
+- `dirsearch`
 - `discordo`
 - `diskbloom`
 - `distill`
@@ -399,6 +400,7 @@ brew install --cask <tool>
 - `fission-cli`
 - `fixjson`
 - `fkill-cli`
+- `flameshow`
 - `fli`
 - `flint-cli`
 - `flipt`
