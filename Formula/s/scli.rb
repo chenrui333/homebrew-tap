@@ -20,6 +20,15 @@ class Scli < Formula
     end
   end
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "bf563fd3b6ea278e6f6350a74dab82ea7866a4d44433453f6d73128bc4d67fdb"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "a0163ce2a60d27f9ba967c9bc9fa574fb0ecadaf17b5f05984fa266014eac0f0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "b192ae6c49d2833d9d82a230a3e5496e1f9a75456d1d5078888574753ae68a1b"
+    sha256 cellar: :any,                 arm64_linux:   "a51839dded23b809402c68794b9f4e42e7f8f72b7821f882c8a96e393a5d2099"
+    sha256 cellar: :any,                 x86_64_linux:  "088b48bb4b52204fe76b7b5ed1e050888a91dfea2c9b8b5e1c8fc437807b26d2"
+  end
+
   depends_on "python-setuptools" => :build
   depends_on "dbus"
   depends_on "python@3.15"
