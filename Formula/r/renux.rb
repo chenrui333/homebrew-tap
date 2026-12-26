@@ -10,11 +10,8 @@ class Renux < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "3ede75d582db54343953c7abb1aaf20bf5baf70c2c739223a3f51e8e3eb9be55"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "68177aca8b7280a8d818bb7c60ad2a3eb7647eaa6d9b0249adc9b80297698a0d"
-    sha256 cellar: :any,                 arm64_linux:   "9233cc45fb9f1008ef3e7824c2ac8a547dc3cc35291da672c2409287611fc3e3"
-    sha256 cellar: :any,                 x86_64_linux:  "9cb69343de5878e93c2dc7af3eec3e41517521d02b7273fdcf96a92f5ecb1a1a"
+    manifest_sha256 "7ebf53d458264bb5796e18429a8ace76e32bafcf910c6f32ac22c1f3a67b994f"
+    sha256 cellar: :any_skip_relocation, all: "e3afba07efabe6ec6afe64387bb46a4732cc7a5f9a3eb76afc6bbb9e533ee12b"
   end
 
   depends_on "pillow" => :no_linkage
