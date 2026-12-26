@@ -201,6 +201,7 @@ brew install --cask <tool>
 - `certok`
 - `cf-vault`
 - `cf2pulumi`
+- `cfait`
 - `cgpu`
 - `chainlink`
 - `chalet`
@@ -302,6 +303,7 @@ brew install --cask <tool>
 - `curlconverter`
 - `curlmin`
 - `cyclonedx-yarn`
+- `daff`
 - `darya`
 - `datacmd`
 - `datadog-mcp-server`
@@ -1215,6 +1217,7 @@ brew install --cask <tool>
 - `tiki`
 - `tilia`
 - `timetrace`
+- `tinboard`
 - `tincan`
 - `tinhorn`
 - `tinifier`
