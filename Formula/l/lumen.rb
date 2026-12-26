@@ -6,6 +6,12 @@ class Lumen < Formula
   license "MIT"
   head "https://github.com/jnsahaj/lumen.git", branch: "main"
 
+  # Ignore tags like `untagged-c1642d74625a23dfc315`.
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+  end
+
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
     manifest_sha256 "9a4cd6cef4b602213c123c01a6257936e9cc4ab75b8d4c4c1c6b0f8d35ec8c00"
