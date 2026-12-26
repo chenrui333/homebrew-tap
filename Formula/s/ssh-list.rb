@@ -17,6 +17,10 @@ class SshList < Formula
 
   depends_on "rust" => :build
 
+  on_linux do
+    depends_on "openssh"
+  end
+
   deny_network_access!
 
   def fetch
@@ -33,41 +37,52 @@ class SshList < Formula
 
     assert_match version.to_s, shell_output("#{bin}/ssh-list --version")
 
-    (testpath/".ssh/ssh-list.json").write <<~JSON
-      [
-        {
-          "server_name": "brew-server",
-          "group_name": "Work",
-          "username": "brew",
-          "hostname": "ssh.example.com",
-          "port": "2222",
-          "options": ""
-        }
-      ]
-    JSON
+    (testpath/".ssh/config").write <<~CONFIG
+      Host brew-server
+        HostName ssh.example.com
+        User brew
+        Port 2222
+    CONFIG
+
+    # OpenSSH normally looks up the user's home directory rather than using HOME.
+    (testpath/"bin/ssh").write <<~SH
+      #!/bin/sh
+      exec "#{which("ssh")}" -F "$HOME/.ssh/config" "$@"
+    SH
+    chmod 0755, testpath/"bin/ssh"
+    ENV.prepend_path "PATH", testpath/"bin"
 
     output = +""
     PTY.spawn("/bin/sh", "-c", "stty cols 120 rows 40; exec #{bin}/ssh-list") do |r, w, pid|
-      Timeout.timeout(30) do
-        loop do
-          output << r.readpartial(4096)
-          next unless output.include?("brew-server")
-
-          w.write "\e"
-          break
-        end
-
-        loop { output << r.readpartial(4096) }
-      rescue EOFError, Errno::EIO
-        nil
-      ensure
+      status = Timeout.timeout(30) do
+        output << r.readpartial(4096) until output.include?("connections")
+        w.write "i"
+        output << r.readpartial(4096) until output.include?("brew-server")
+        w.write "\e"
         begin
-          Process.kill("TERM", pid)
+          loop { output << r.readpartial(4096) }
+        rescue EOFError, Errno::EIO
+          # The PTY closes on exit.
+        end
+        Process.wait2(pid).last
+      end
+      assert_predicate status, :success?
+    ensure
+      unless status
+        begin
+          Process.kill("KILL", pid)
         rescue Errno::ESRCH
           nil
         end
       end
+      r.close
+      w.close
+      Process.wait(pid) unless status
     end
     assert_match "ssh.example.com", output
+    connections = JSON.parse((testpath/".ssh/ssh-list.json").read)
+    server = connections.find { |connection| connection["server_name"] == "brew-server" }
+    assert_equal "brew", server.fetch("username")
+    assert_equal "2222", server.fetch("port")
   end
 end
