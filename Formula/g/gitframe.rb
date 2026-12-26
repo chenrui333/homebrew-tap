@@ -6,6 +6,15 @@ class Gitframe < Formula
   license "MIT"
   head "https://github.com/hiroaqii/gitframe.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "e3fb718229d53c1bd1c9e3b3b78006a84b3e1f8f2eae78e91bd7bb81b1f8700e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "3f6cef3e86166d99347b24aeb23219f33ea5ba5ac81b1a47bf94612ae4454d91"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "504e7707a2878d400e252a10995775818d880010e4d065d693278013fb29f6b6"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "bdd2e8364d59fbefbb18ef0169884ec307f29884c1fe0c65385f896f84234478"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "abce2836ea4c7879a740593bd5cdeb87b83faed8fbbbeba93f2a096f467deabd"
+  end
+
   depends_on "zig" => :build
 
   deny_network_access!
