@@ -1126,6 +1126,7 @@ brew install --cask <tool>
 - `sub2api`
 - `sudocode`
 - `summon`
+- `sunbeam`
 - `superclaude`
 - `superstarryeyes-bit`
 - `surge`
