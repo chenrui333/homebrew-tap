@@ -359,6 +359,7 @@ brew install --cask <tool>
 - `eca`
 - `ecscope`
 - `edamame`
+- `eddy`
 - `editly`
 - `edma`
 - `eilmeldung`
@@ -627,6 +628,7 @@ brew install --cask <tool>
 - `knip`
 - `konfigo`
 - `kplane`
+- `kplay`
 - `krr`
 - `krs`
 - `kt`
