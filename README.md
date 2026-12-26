@@ -606,6 +606,7 @@ brew install --cask <tool>
 - `k8sql`
 - `kafka`
 - `kaluma-cli`
+- `kanban-tui`
 - `kandc`
 - `kanha`
 - `kaniko`
