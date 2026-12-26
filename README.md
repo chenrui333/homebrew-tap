@@ -183,6 +183,7 @@ brew install --cask <tool>
 - `cartography`
 - `carton`
 - `cashd`
+- `castero`
 - `castor`
 - `catree`
 - `caveman-code`
@@ -524,6 +525,7 @@ brew install --cask <tool>
 - `gtts`
 - `guardian-runtime`
 - `gwm-cli`
+- `h5ui`
 - `hackernews-tui`
 - `haloy`
 - `hapi`
