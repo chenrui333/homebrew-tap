@@ -1335,6 +1335,7 @@ brew install --cask <tool>
 - `werk`
 - `wg-cmd`
 - `wiki-tui`
+- `wikiman`
 - `wiper`
 - `wireman`
 - `wiremix`
