@@ -6,6 +6,15 @@ class Cy < Formula
   license "MIT"
   head "https://github.com/cfoust/cy.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "405c6bad05112ecbcf468987f4600e0d3289a17d6cfc10360f7522b421157c33"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d9b4c2728e6fee10b71460df3374902251314cfe88c84e585e50585bf5ecf866"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "30547d3204896f222450bed175c3d7bba4f4ebe4b6351509350c41d6076b316c"
+    sha256 cellar: :any,                 arm64_linux:   "97acb8f9eea299ee1c3bcda79a3c1ea866712b71b832a070d4d181c79eb36fe3"
+    sha256 cellar: :any,                 x86_64_linux:  "b40a1442d5b6ea198ec565efe8c77e7d31a63ef042d2116303cc802848a98c39"
+  end
+
   depends_on "go" => :build
 
   deny_network_access!
