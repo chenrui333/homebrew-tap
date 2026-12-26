@@ -514,6 +514,7 @@ brew install --cask <tool>
 - `gritql`
 - `grmon`
 - `grut`
+- `grv`
 - `gsh`
 - `gsty`
 - `gtts`
@@ -785,6 +786,7 @@ brew install --cask <tool>
 - `mnamer`
 - `mnemo`
 - `mockgen`
+- `moe-nim`
 - `moji`
 - `molotov`
 - `moltbook-tui`
