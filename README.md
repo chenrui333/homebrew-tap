@@ -384,6 +384,7 @@ brew install --cask <tool>
 - `erldash`
 - `every-code`
 - `excise`
+- `exosphere`
 - `fabrika`
 - `fairyglade-ly`
 - `faq`
