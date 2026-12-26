@@ -10,6 +10,15 @@ class ReaderCli < Formula
     skip "0.6.0 is the last GPL-licensed release"
   end
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "82788c7a56f97283ba53f759407fcd9cb3ce2bf5db7c73635bd88795997e8978"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "3c6bd577a3632cdc02fc63e9ad35f63c7835d5a8e996175df5fb9be46b64d955"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "3c6bd577a3632cdc02fc63e9ad35f63c7835d5a8e996175df5fb9be46b64d955"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "d2f077223f07cb1edb48282f5acb908fefb34af849ed47678ce2ecb8bd6dfba0"
+    sha256 cellar: :any,                 x86_64_linux:  "2f7f6bd6c2d311c4e238131c53c5ab1d99407eced38901ecd1cfac614bdbf32d"
+  end
+
   depends_on "go" => :build
 
   deny_network_access!
