@@ -565,6 +565,7 @@ brew install --cask <tool>
 - `hulak`
 - `humanlayer`
 - `humioctl`
+- `hwinfo-tui`
 - `hygg`
 - `hyperbolic`
 - `hyperspec`
@@ -940,6 +941,7 @@ brew install --cask <tool>
 - `plandex`
 - `plannotator-tui`
 - `plannotator`
+- `planor`
 - `play`
 - `playerctl`
 - `pls`
@@ -1163,6 +1165,7 @@ brew install --cask <tool>
 - `statoscope`
 - `stax`
 - `steamfetch`
+- `stew`
 - `strace-tui`
 - `streamtop`
 - `stree`
