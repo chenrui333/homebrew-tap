@@ -12,6 +12,15 @@ class Tinhorn < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "0bec614c0c458ae02b9100d4147accfbebc60eb0b0a5d3ce87ea5219f09da434"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "ebd7a2c10f5f7f3d55c18e09f4992070949ac760dd7a1f0390dc60b9efda2b18"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "5f28a39335d50d31e7a8ae992fdce5ebbf2adc3b5da6f8f1321cf422608777fc"
+    sha256 cellar: :any,                 arm64_linux:   "8ebb84837525d34940ec0b1085945da3c641945cdc6f4b438e01cfceced5ddd1"
+    sha256 cellar: :any,                 x86_64_linux:  "ff8528d9ab9608813fd2132169650ec799b4fd73f1287889f93bfe6b466a8799"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
