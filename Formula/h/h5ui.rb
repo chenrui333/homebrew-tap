@@ -7,6 +7,15 @@ class H5ui < Formula
   sha256 "ac3c7e446d164766a0e0e687cb3978d3a5d605e9ecc4641b8eae641b31e9e3de"
   license "MIT"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "87c3a8ea8f693b96b1af62cc55d529ca1b874fe260720b92ea3b6b0f10087b22"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b9316681d086ff2d68378c9185cdf80152fedce250ea516b212369109fd7a90d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2f41c71c010ced851a4abc1b516ad1977a9125ece56bcc7f4d63e21f7a9cc382"
+    sha256 cellar: :any,                 arm64_linux:   "0ecfd6096497190ca2b347a70f382ef826969a35184227a3bc35504195176d7e"
+    sha256 cellar: :any,                 x86_64_linux:  "d28bb43c9106f5243beece8be9bec5c74afd014c369b64e242ed4adcb124f82c"
+  end
+
   depends_on "python-setuptools" => :build
   depends_on "hdf5"
   depends_on "numpy" => :no_linkage
