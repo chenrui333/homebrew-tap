@@ -6,6 +6,15 @@ class Hostkeep < Formula
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/volodymyr-malishevskyi/hostkeep.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "9a84514e95cdc2618ef7312c5e95d662b506ee015f7ead147a0aae8456708a01"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "6b4c50aa87a86fb3d537a5f86533957d78679bbcad707cc5aabc92bbe4766979"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "cdf5a05e3fe09c1ed4dcca7b4f05b1167bd984637c1ac9ce87e595f23d5dbfc0"
+    sha256 cellar: :any,                 arm64_linux:   "d6266738c39f831c815f9c6afc8fac4599f5fdcc50a83fcfa82e13f505f65808"
+    sha256 cellar: :any,                 x86_64_linux:  "2eee01d4cd5be72d3ce0d9a4d169e7c450d2f6c494fad9d55a2724aa7cc30cf3"
+  end
+
   depends_on "rust" => :build
 
   deny_network_access!
