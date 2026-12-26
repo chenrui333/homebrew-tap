@@ -1096,6 +1096,7 @@ brew install --cask <tool>
 - `starlit`
 - `starpls`
 - `statoscope`
+- `stax`
 - `steamfetch`
 - `strace-tui`
 - `streamtop`
