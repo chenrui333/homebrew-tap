@@ -8,6 +8,12 @@ class KanbanTui < Formula
   license "MIT"
   head "https://github.com/Zaloog/kanban-tui.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "26727fa653020e226cce75138b1b994089f4de6e31ae5803b81dee3583a62b9a"
+    sha256 cellar: :any_skip_relocation, all: "cf605328f7728122f8505b4f816a21186703a9fef66868f155d8dcc7b8295880"
+  end
+
   depends_on "python-setuptools" => :build
   depends_on "pydantic" => :no_linkage
   depends_on "python@3.15"
