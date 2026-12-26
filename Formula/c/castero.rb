@@ -7,6 +7,15 @@ class Castero < Formula
   sha256 "0615e8809e66e51f87a7e4e7e8ce3ab5542e7fdd68b22df31ec2cdd5f8e103a9"
   license "MIT"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "e5d1b95297966594f26bebe73b299317f73e023285b5e4aef0a1499da57aeff0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "9abdf351f854ca0e47cc9da329712a35c7b0784a40755b2464d19fff8b267df9"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "3d9e0e059efd976c19ab8e365e33eda89f42a8550082b6527a030c6bea811407"
+    sha256 cellar: :any,                 arm64_linux:   "155457404a89c82579f73bf43328da20a00bb8cc32241709881018705a0ab8e4"
+    sha256 cellar: :any,                 x86_64_linux:  "b3d15673bb28a53407f6a26b55de79e23cd23679c9ea9e01a77bb53040d74e6a"
+  end
+
   depends_on "cython" => :build
   depends_on "python-setuptools" => :build
   depends_on "certifi" => :no_linkage
