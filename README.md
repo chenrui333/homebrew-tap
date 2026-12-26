@@ -153,6 +153,7 @@ brew install --cask <tool>
 - `browserbase-mcp-server`
 - `brunette`
 - `bsky-cli`
+- `bt`
 - `btczee`
 - `budgetclaw`
 - `bufisk`
