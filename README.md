@@ -475,6 +475,7 @@ brew install --cask <tool>
 - `goto-ssh-manager`
 - `gowebly`
 - `gptop`
+- `grafatui`
 - `graphjin`
 - `graphlit-mcp-server`
 - `graphtage`
@@ -509,6 +510,7 @@ brew install --cask <tool>
 - `herald`
 - `herdr-core`
 - `hermes-hud`
+- `hexabyte`
 - `hexora`
 - `hexowl`
 - `heyagent`
