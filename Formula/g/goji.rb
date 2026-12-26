@@ -6,6 +6,15 @@ class Goji < Formula
   license "Apache-2.0"
   head "https://github.com/muandane/goji.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "64a5e21af0ac7ec112ac6f025240044ff5cb96c22e76583b2918b5d84e49a9b4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "83e6c4c37c231577a89fa9c9eddbe0722ca4c28e132dd40071d48d4220019fd9"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "83e6c4c37c231577a89fa9c9eddbe0722ca4c28e132dd40071d48d4220019fd9"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "94d07affe88268b57ecf00bf88046425d12ffecbfb48c0ae5308679a63a0127e"
+    sha256 cellar: :any,                 x86_64_linux:  "be7965a33cf017b7a5bb0e2c6914df5fb7805de1ab67b05e9d0cb56ed493ee7a"
+  end
+
   depends_on "go" => :build
 
   deny_network_access!
