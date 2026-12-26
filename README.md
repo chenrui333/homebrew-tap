@@ -928,6 +928,7 @@ brew install --cask <tool>
 - `poop`
 - `pphack`
 - `pproftui`
+- `pqviewer`
 - `pr-desc-cli`
 - `praxis`
 - `precompress`
@@ -1267,6 +1268,7 @@ brew install --cask <tool>
 - `unsloth`
 - `untether`
 - `unused-deps`
+- `updo`
 - `uplift`
 - `urlhunter`
 - `urlsup`
