@@ -393,6 +393,7 @@ brew install --cask <tool>
 - `ereandel`
 - `ergo`
 - `erldash`
+- `euporie`
 - `every-code`
 - `excise`
 - `exosphere`
@@ -548,6 +549,7 @@ brew install --cask <tool>
 - `hexabyte`
 - `hexora`
 - `hexowl`
+- `hexpatch`
 - `heyagent`
 - `hf`
 - `hielo`
@@ -959,6 +961,7 @@ brew install --cask <tool>
 - `pmx`
 - `pocker`
 - `podcli`
+- `podliner`
 - `polymaster`
 - `pom`
 - `pomo`
@@ -1400,6 +1403,7 @@ brew install --cask <tool>
 - `ytunnel`
 - `zaly`
 - `zat`
+- `zeit`
 - `zeitfetch`
 - `zero`
 - `zerobrew`
