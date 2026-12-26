@@ -6,6 +6,15 @@ class Bmm < Formula
   license "MIT"
   head "https://github.com/dhth/bmm.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "fd19732feaad001bdffa17a681412ca5ecb886fe3be2b3dbebce34d5e9d42394"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f013f138cdda0b4d9e8df6d7f925a9bef38126dd159e670b603489cdcd6a2c86"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "5595498939b3a8497bb6ef324899ca7dac71a2f3226db18632d75578023484b1"
+    sha256 cellar: :any,                 arm64_linux:   "d98f1c6c0fddde973d625f7eb8d0147bee2adff20da1d62fef4ce5f774b86961"
+    sha256 cellar: :any,                 x86_64_linux:  "461033ac19b45b98ebcf4ca612b7ced2e2b84a92be7b937f9d60a00b6e1d2706"
+  end
+
   depends_on "rust" => :build
 
   deny_network_access!
