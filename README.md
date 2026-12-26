@@ -1070,6 +1070,7 @@ brew install --cask <tool>
 - `sqlit`
 - `squads-cli`
 - `squall`
+- `ssh-list`
 - `sshmail`
 - `ssl-checker`
 - `ssm`
