@@ -332,6 +332,7 @@ brew install --cask <tool>
 - `defaults-rs`
 - `dela`
 - `deletor`
+- `devzat`
 - `dg`
 - `dgen`
 - `dgop`
@@ -567,6 +568,7 @@ brew install --cask <tool>
 - `hours`
 - `howto`
 - `ht-mcp`
+- `httplab`
 - `httpmonitor`
 - `httpreplay`
 - `httptap`
