@@ -669,6 +669,7 @@ brew install --cask <tool>
 - `lemonade`
 - `lemurs`
 - `leveldb-cli`
+- `lexy`
 - `lib-x`
 - `librarian-mcp`
 - `license-scanner`
