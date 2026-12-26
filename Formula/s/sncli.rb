@@ -8,6 +8,15 @@ class Sncli < Formula
   license "MIT"
   head "https://github.com/insanum/sncli.git", branch: "master"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "168a9c0ccb3534e350bec462be8f965d48b59286343513f6d0f73aba2be2f2f5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "3f629a22c5df7e75834a086b04c9ad0523058d84fde49587a4f370fc0b38d6c8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "1e99b07e1aa3080b1fa08d5963ed7b47a370d35865bb25e98f251c35b31696e2"
+    sha256 cellar: :any,                 arm64_linux:   "ff97370a5ede497505955a9e94f7310883bf3d2998c93d6d05455e41a720b06f"
+    sha256 cellar: :any,                 x86_64_linux:  "970bdcd3a940a96494cdee756621d82ab6b4035620d1b92ec45855a86747a978"
+  end
+
   depends_on "python-setuptools" => :build
   depends_on "certifi" => :no_linkage
   depends_on "python@3.15"
