@@ -8,6 +8,12 @@ class Typeinc < Formula
   license "Apache-2.0"
   head "https://github.com/AnirudhG07/Typeinc.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "3dcaaa0ec5db4455edf2f6a8d7ead312cb1196ad8a502618b13a53d8fce6d00f"
+    sha256 cellar: :any_skip_relocation, all: "ee7051c2d1e40e2126d6620c71bf730207c85d9d11cd6e2ddd12e283a102c0b5"
+  end
+
   depends_on "python-setuptools" => :build
   depends_on "python@3.15"
 
