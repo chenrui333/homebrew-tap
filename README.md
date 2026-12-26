@@ -1126,6 +1126,7 @@ brew install --cask <tool>
 - `simutil`
 - `sipnab`
 - `sish`
+- `sizeof`
 - `sleepytoken`
 - `sloctl`
 - `sloop`
