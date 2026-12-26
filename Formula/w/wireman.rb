@@ -6,6 +6,15 @@ class Wireman < Formula
   license "MIT"
   head "https://github.com/preiter93/wireman.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "37c213afa035e17ea36f2632f3c964bea19d9fbb1be66b4de16e892292ec6e52"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b9ea307a768f3fb85b9c86cbc8ce8bde855890a30f69ea361a957879b8832c81"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "4bd20f326fd7253ab60ecd277fd53eeff781f77e4505981d1733c225d23e5224"
+    sha256 cellar: :any,                 arm64_linux:   "1723e67059290fb22ffe9e4e227a0fb95ae3e097b9b9f17aa48b4ac2fa8fed94"
+    sha256 cellar: :any,                 x86_64_linux:  "9aad51ca153fa39c7b6f38c405c332a6570b22fcaa277465a952eaf956eaf14d"
+  end
+
   depends_on "rust" => :build
 
   deny_network_access!
