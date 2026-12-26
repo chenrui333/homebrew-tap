@@ -6,6 +6,15 @@ class Hoard < Formula
   license "MIT"
   head "https://github.com/Hyde46/hoard.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "15ebd8b060a5e4dc80a42a225ae01469f365ac050f6a58636348482a61fa8f11"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "438b9a76900d7e043c1df519ea869e392a29b2e59835f8b32b66f0fcd5268008"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "230489cd1c6c43aec329dc30c2d9841f8a093a0673ddb6b4ea7828410a415dbd"
+    sha256 cellar: :any,                 arm64_linux:   "bb23e19808bd4ba8a8cf61c4a0445ee6ad42fc5efef005b55c32f5c598ae415d"
+    sha256 cellar: :any,                 x86_64_linux:  "5fdc9eb65a68e8dc8b14db8be8f83232c68002f1b41e9922cf4f1e786e57dc68"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
