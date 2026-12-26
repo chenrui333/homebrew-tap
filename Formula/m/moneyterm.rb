@@ -8,6 +8,12 @@ class Moneyterm < Formula
   license "MIT"
   head "https://github.com/ChrisBuilds/moneyterm.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "a04334add5d81ffc6dcc572f83a16afd0dadbd36eb1e691c2510c6cb36b4c578"
+    sha256 cellar: :any_skip_relocation, all: "cd46face27cc183686a27ecaf806d14b8320c4dc40c34d899afb26f93f47267e"
+  end
+
   depends_on "python-setuptools" => :build
   depends_on "python@3.15"
 
