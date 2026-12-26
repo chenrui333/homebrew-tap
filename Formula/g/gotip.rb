@@ -6,6 +6,15 @@ class Gotip < Formula
   license "MIT"
   head "https://github.com/lusingander/gotip.git", branch: "master"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "a48f7480a2db06e06ba9d510d0b9af02c00ffbe7b74aaabbe1416455df4d8e14"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "a47499ae539fc2e9a2864e8fd40b2b6c04eb4db51f2e5f4c4297eb9424175fbe"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a47499ae539fc2e9a2864e8fd40b2b6c04eb4db51f2e5f4c4297eb9424175fbe"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "8bac4c9a1c98e49fb47a6913a2714ed922a6fc03159bb7a7d1f590790b38f7fa"
+    sha256 cellar: :any,                 x86_64_linux:  "1cce5196c8ab5cb9a9282eda25ab2e6ee461f28f266eb2d532d8a7152da21db4"
+  end
+
   depends_on "go"
 
   deny_network_access!
