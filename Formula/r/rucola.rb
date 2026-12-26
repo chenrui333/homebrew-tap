@@ -6,6 +6,15 @@ class Rucola < Formula
   license "GPL-3.0-only"
   head "https://github.com/Linus-Mussmaecher/rucola.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "c350c23030025b9796b34f7c0bedd611162b168796554869f89f6c1880eb2f7c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "1d9189fd63cef2c8fb7ea7db47c434736fe031edf046611c31c9fc6462051a2e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "9f5716bd94904ffb92bbb6f535ae13596c857093aeef089b8d8731079a070ef6"
+    sha256 cellar: :any,                 arm64_linux:   "f6bd3abe7091c734933c774e36898b109e5cd50aa5b918e84e82969d3fededa0"
+    sha256 cellar: :any,                 x86_64_linux:  "1e40b5bad91d585e0f604153835c3813f13f5c51a01c7a378aa299657918404d"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "libgit2"
