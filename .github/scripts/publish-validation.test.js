@@ -68,14 +68,21 @@ if (args[0] === "pr" && args[1] === "checkout") {
 } else if (path.includes("/commits/") && path.endsWith("/statuses")) {
   const sha = path.split("/commits/")[1].split("/")[0]
   reply("statuses", [data.statuses[sha] || []])
+} else if (path.includes("/contents/")) {
+  const [file, sha] = path.split("/contents/")[1].split("?ref=")
+  const text = data.recipes?.[sha]?.[file]
+  reply("recipe:" + sha, text && {
+    type: "file", encoding: "base64", path: file, size: Buffer.byteLength(text), content: Buffer.from(text).toString("base64")
+  })
 } else if (path.includes("/commits/")) {
   const sha = path.split("/commits/")[1]
-  reply("commit:" + sha, data.commits[sha] || {commit: {author: {name: "Rui Chen"}}, parents: []})
+  reply("commit:" + sha, {sha, ...data.commits[sha] || {commit: {author: {name: "Rui Chen"}, message: "example 1.0"}, parents: []}})
 } else if (path.includes("/issues/11999/comments")) {
   reply("comments", [data.comments])
 } else if (path.includes("/actions/workflows/tests.yml/runs")) {
-  if (path.includes("status=success")) reply("recovery", {workflow_runs: data.runs})
-  else reply("runs", [{total_count: data.sourceRuns.length, workflow_runs: data.sourceRuns}])
+  const bottleHead = data.headRuns && path.includes("head_sha=" + data.pr.head.sha)
+  const runs = bottleHead ? data.headRuns : data.sourceRuns
+  reply(bottleHead ? "bottle-head-runs" : "runs", [{total_count: runs.length, workflow_runs: runs}])
 } else {
   const match = path.match(/\\/actions\\/runs\\/(\\d+)(.*)/)
   if (!match) { console.error("Unexpected GitHub call: " + args.join(" ")); process.exit(99) }
@@ -84,6 +91,24 @@ if (args[0] === "pr" && args[1] === "checkout") {
   else if (suffix.startsWith("/jobs")) reply("jobs:" + id, [{total_count: data.jobs.length, jobs: data.jobs}])
   else if (suffix.startsWith("/attempts/")) reply("attempt:" + id + ":" + suffix.split("/")[2], data.attempts[suffix.split("/")[2]] || null)
   else reply("run:" + id, data.sourceRuns.find(run => String(run.id) === id) || null)
+}
+`
+const fakeCurl = `#!/usr/bin/env node
+const {readFileSync, writeFileSync} = require("node:fs")
+const data = JSON.parse(readFileSync(process.env.PUBLISH_TEST_DIR + "/fixture.json"))
+const args = process.argv.slice(2)
+const url = args.at(-1)
+const config = readFileSync(0, "utf8").trim()
+if (!args.includes("--config") || args.some(a => a.includes("fixture_token") || a.includes("registry-token"))) process.exit(2)
+if (url === "https://ghcr.io/token") {
+  if (config !== 'user = "chenrui333:fixture_token"' || data.denied) process.exit(22)
+  const scope = args.find(a => a.startsWith("scope=repository:chenrui333/tap/"))
+  if (!scope?.endsWith(":pull")) process.exit(2)
+  console.log(JSON.stringify({token: "registry-token-" + scope.split(":")[1]}))
+} else {
+  const [package, digest] = url.split("https://ghcr.io/v2/")[1].split("/manifests/sha256:")
+  if (config !== 'header = "Authorization: Bearer registry-token-' + package + '"' || !data.uploads[package]?.[digest]) process.exit(22)
+  writeFileSync(args[args.indexOf("-o") + 1], data.uploads[package][digest])
 }
 `
 const fakeGit = `#!/usr/bin/env node
@@ -208,7 +233,7 @@ function publicationFixture(overrides, options, execute) {
         user: {type: "User"},
         ...overrides,
       },
-      statuses: {}, comments: [], commits: {}, runs: [],
+      statuses: {}, comments: [], commits: {},
       sourceRuns: [sourceRun()], artifacts: [bottleArtifact()], jobs: [], attempts: {},
       responses: {}, consumer: consumerResponse(), pushedSha: "b".repeat(40),
       rivals: rivalPages([ownPull, rivalPull(12000, "Formula/o/other.rb")]),
@@ -230,7 +255,7 @@ function publicationFixture(overrides, options, execute) {
     writeFileSync(join(directory, "fixture.json"), JSON.stringify(data))
     writeFileSync(join(directory, "state.json"), JSON.stringify({calls: {}, writeErrors: options.writeErrors}))
     for (const file of ["calls", "effects", "sleeps", "upload-flags", "uploaded-files"]) writeFileSync(join(directory, file), "")
-    for (const [file, source] of [["gh", fakeGh], ["git", fakeGit], ["brew", fakeBrew], ["sleep", fakeSleep]]) {
+    for (const [file, source] of [["gh", fakeGh], ["git", fakeGit], ["brew", fakeBrew], ["sleep", fakeSleep], ["curl", fakeCurl]]) {
       writeFileSync(join(directory, file), source, {mode: 0o755})
     }
     const outputs = {}
@@ -262,7 +287,7 @@ function publicationFixture(overrides, options, execute) {
         .replace(/inputs\.repair/g, String(options.eventName === "workflow_dispatch" ? options.repair ?? true : null))
       const result = spawnSync("bash", ["-e", "-c", stepScript(name) || "git push"], {
         encoding: "utf8",
-        timeout: 5000,
+        timeout: 12000,
         cwd: definition.includes("working-directory: ${{ steps.pr-pull.outputs.bottle_path }}")
           ? outputs["pr-pull"].bottle_path : directory,
         env: {
@@ -282,11 +307,14 @@ function publicationFixture(overrides, options, execute) {
           HOLD_PUBLISHED_HEAD: outputs["push-admission"]?.hold_published_head || "",
           VERIFIED_PUBLISHED_HEAD: details.published_head || "",
           LEGACY_MARKER_AUTHOR: details.legacy_marker_author || "",
-          RECOVERED_BOTTLE_COMMIT: details.recovered_bottle_commit || "",
+          RECOVERY_SOURCE: details.recovery_source || "",
+          RECOVERY_BOTTLES: details.recovery_bottles || "",
+          BUILD_WINDOW: details.build_window || "",
           REPAIR_UPLOAD: repairUpload ? Function(`return (${repairUpload})`)() : "",
-          GH_TOKEN: "fixture-token", BOT_TOKEN: "fixture-bot-token",
+          GH_TOKEN: "fixture_token", BOT_TOKEN: "fixture-bot-token",
         },
       })
+      assert.ifError(result.error)
       const text = readFileSync(output, "utf8")
       const id = definition.match(/^        id: (.*)$/m)?.[1]
       if (id) outputs[id] = parseOutputs(text)
@@ -360,18 +388,18 @@ const legacyMarker = (login, sha = headSha) =>
 function publishOutputs(result) {
   assert.equal(result.status, 0, result.stderr + result.stdout)
   const outputs = Object.fromEntries(result.output.trim().split("\n").map((line) => line.split(/=(.*)/s).slice(0, 2)))
-  return {publish: outputs.publish, publishedHead: outputs.published_head, legacyAuthor: outputs.legacy_marker_author, recovered: outputs.recovered_bottle_commit}
+  return {publish: outputs.publish, publishedHead: outputs.published_head, legacyAuthor: outputs.legacy_marker_author, recoverySource: outputs.recovery_source}
 }
 
 test("a published-bottle status on the current head makes publication a no-op without reading comments", () => {
   const result = validate(bottlePr, {statuses: {[headSha]: [publishedStatus()]}, comments: "not-json-if-read"})
-  assert.deepEqual(publishOutputs(result), {publish: "false", publishedHead: headSha, legacyAuthor: "", recovered: "false"})
+  assert.deepEqual(publishOutputs(result), {publish: "false", publishedHead: headSha, legacyAuthor: "", recoverySource: undefined})
 })
 
 for (const author of ["github-actions[bot]", "chenrui333"]) {
   test(`a legacy ${author} comment marker on the current head is handed to reconcile for migration`, () => {
     const result = validate(bottlePr, {comments: [legacyMarker(author)]})
-    assert.deepEqual(publishOutputs(result), {publish: "false", publishedHead: headSha, legacyAuthor: author, recovered: "false"})
+    assert.deepEqual(publishOutputs(result), {publish: "false", publishedHead: headSha, legacyAuthor: author, recoverySource: undefined})
   })
 }
 
@@ -385,7 +413,7 @@ for (const [name, data] of [
 ]) {
   test(`publishes bottles with ${name}`, () => {
     const result = validate(bottlePr, data)
-    assert.deepEqual(publishOutputs(result), {publish: "true", publishedHead: undefined, legacyAuthor: undefined, recovered: undefined})
+    assert.deepEqual(publishOutputs(result), {publish: "true", publishedHead: undefined, legacyAuthor: undefined, recoverySource: undefined})
   })
 }
 
@@ -394,43 +422,132 @@ const botEmail = "1589480+BrewTestBot@users.noreply.github.com"
 const bottleCommit = (parent, overrides = {}) => ({
   commit: {
     author: {name: "BrewTestBot", email: botEmail},
-    committer: {name: "BrewTestBot", email: botEmail},
+    committer: {name: "BrewTestBot", email: botEmail, date: "2026-11-08T00:15:00Z"},
     message: "example: update 1.0.0 bottle.",
   },
   parents: [{sha: parent}],
   files: [{filename: "Formula/e/example.rb", status: "modified"}],
   ...overrides,
 })
-const sourceCommit = {commit: {author: {name: "Rui Chen", email: "rui@example.com"}}, parents: [{sha: "d".repeat(40)}]}
-const testedRun = (overrides = {}) =>
-  ({head_sha: sourceSha, head_branch: "network-sandbox/example", head_repository: {full_name: repository}, ...overrides})
+const sourceCommit = {commit: {...bottleCommit(sourceSha).commit, message: "example 1.0.0"}, parents: [{sha: "d".repeat(40)}]}
+const testedRun = (overrides = {}) => sourceRun({head_sha: sourceSha, updated_at: "2026-11-08T00:10:00Z", ...overrides})
+const mergeSha = "f".repeat(40)
+const example = "Formula/e/example.rb"
+const artifact = bottleArtifact({workflow_run: {...bottleArtifact().workflow_run, head_sha: sourceSha}})
+const manifest = (file, revision = mergeSha) => JSON.stringify({
+  schemaVersion: 2,
+  annotations: {
+    "org.opencontainers.image.revision": revision,
+    "org.opencontainers.image.created": "2026-11-08T00:02:00Z",
+    "org.opencontainers.image.source": `https://github.com/${repository}/blob/${revision}/${file}`,
+  },
+  manifests: [{annotations: {
+    "org.opencontainers.image.ref.name": "1.0.0.arm64_tahoe",
+    "sh.brew.bottle.digest": digest(bottleBytes),
+  }}],
+})
+const recipe = index => `class Example < Formula
+  desc "Old"
 
-test("bottle commits pushed by an earlier attempt on a tested source head are reconciled", () => {
-  const result = validate(bottlePr, {commits: {[headSha]: bottleCommit(sourceSha), [sourceSha]: sourceCommit}, runs: [testedRun()]})
-  assert.deepEqual(publishOutputs(result), {publish: "false", publishedHead: headSha, legacyAuthor: "", recovered: "true"})
+${index ? `  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "${digest(index)}"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "${digest(bottleBytes)}"
+  end
+
+` : ""}  def install
+    bin.install "example"
+  end
+end
+`
+const original = recipe("old")
+const index = manifest(example)
+const updated = recipe(index)
+const recovery = {
+  commits: {
+    [headSha]: bottleCommit(sourceSha), [sourceSha]: sourceCommit,
+    [mergeSha]: {parents: [{sha: "d".repeat(40)}, {sha: sourceSha}]},
+  },
+  recipes: {[sourceSha]: {[example]: original}, [headSha]: {[example]: updated}},
+  sourceRuns: [testedRun()], artifacts: [artifact], headRuns: [sourceRun()],
+  uploads: {"chenrui333/tap/example": {[digest(index)]: index}},
+}
+
+test("a pinned upload from the tested PR merge recovers without publishing a second time", () => {
+  const result = publish(bottlePr, recovery)
+  assert.equal(result.status, 0, result.stderr + result.stdout)
+  assert.deepEqual(result.effects, ["status", "label"])
 })
 
-test("a chain of per-formula bottle commits is reconciled down to the tested source head", () => {
-  const middleSha = "e".repeat(40)
-  const result = validate(bottlePr, {
-    commits: {[headSha]: bottleCommit(middleSha), [middleSha]: bottleCommit(sourceSha), [sourceSha]: sourceCommit},
-    runs: [testedRun()],
-  })
-  assert.deepEqual(publishOutputs(result), {publish: "false", publishedHead: headSha, legacyAuthor: "", recovered: "true"})
+test("a normal BrewTestBot version bump still publishes as a source", () => {
+  assert.equal(publishOutputs(validate(bottlePr, {commits: {[headSha]: sourceCommit}})).publish, "true")
 })
 
-for (const [name, commit, runs] of [
-  ["an untested source head", bottleCommit(sourceSha), []],
-  ["a tested run on another branch", bottleCommit(sourceSha), [testedRun({head_branch: "other"})]],
-  ["a tested run from a fork", bottleCommit(sourceSha), [testedRun({head_repository: {full_name: "other/tap"}})]],
-  ["a non-bot committer", bottleCommit(sourceSha, {commit: {...bottleCommit(sourceSha).commit, committer: {name: "Rui Chen", email: "rui@example.com"}}}), [testedRun()]],
-  ["a non-bottle commit message", bottleCommit(sourceSha, {commit: {...bottleCommit(sourceSha).commit, message: "example: tweak"}}), [testedRun()]],
-  ["extra changed files", bottleCommit(sourceSha, {files: [{filename: "Formula/e/example.rb", status: "modified"}, {filename: ".github/workflows/publish.yml", status: "modified"}]}), [testedRun()]],
-  ["a merge commit", bottleCommit(sourceSha, {parents: [{sha: sourceSha}, {sha: "f".repeat(40)}]}), [testedRun()]],
+test("recovery verifies every updated and newly bottled formula down to the same source head", () => {
+  const middle = "e".repeat(40)
+  const lib = "Formula/lib/lib-x+cli@2.rb"
+  const second = manifest(lib, sourceSha)
+  const chain = {
+    ...recovery,
+    commits: {...recovery.commits, [middle]: bottleCommit(sourceSha), [headSha]: bottleCommit(middle, {
+      commit: {...bottleCommit(middle).commit, message: "lib-x+cli@2: add 1.0.0 bottle."},
+      files: [{filename: lib, status: "modified"}],
+    })},
+    recipes: {...recovery.recipes, [middle]: {[example]: updated, [lib]: recipe()}, [headSha]: {[lib]: recipe(second)}},
+    uploads: {...recovery.uploads, "chenrui333/tap/lib-xxcli/2": {[digest(second)]: second}},
+  }
+  const result = publish(bottlePr, chain)
+  assert.equal(result.status, 0, result.stderr + result.stdout)
+  assert.deepEqual(result.effects, ["status", "label"])
+  assertNotPublished(publish(bottlePr, {...chain, uploads: recovery.uploads}))
+})
+
+for (const [name, commit] of [
+  ["a non-bot committer", bottleCommit(sourceSha, {commit: {...bottleCommit(sourceSha).commit, committer: {name: "Rui Chen", email: "rui@example.com"}}})],
+  ["a non-bottle commit message", bottleCommit(sourceSha, {commit: {...bottleCommit(sourceSha).commit, message: "example: tweak"}})],
+  ["extra changed files", bottleCommit(sourceSha, {files: [{filename: example, status: "modified"}, {filename: ".github/workflows/publish.yml", status: "modified"}]})],
+  ["a merge commit", bottleCommit(sourceSha, {parents: [{sha: sourceSha}, {sha: mergeSha}]})],
 ]) {
-  test(`does not reconcile a bottle-like head with ${name}`, () => {
-    const result = validate(bottlePr, {commits: {[headSha]: commit, [sourceSha]: sourceCommit}, runs})
-    assert.deepEqual(publishOutputs(result), {publish: "true", publishedHead: undefined, legacyAuthor: undefined, recovered: undefined})
+  test(`a bottle-like head with ${name} cannot fall back to publishing its own green run`, () => {
+    assertNotPublished(publish(bottlePr, {...recovery, commits: {...recovery.commits, [headSha]: commit}}))
+  })
+}
+
+for (const [name, text] of [
+  ["only the description changed", original.replace("Old", "New")],
+  ["hidden change before the bottle block", updated.replace("Old", "New")],
+  ["hidden change after the bottle block", updated.replace("bin.install", "system")],
+  ["executable code inside the block", updated.replace("  end", '    system "false"\n  end')],
+  ["ambiguous bottle blocks", updated + updated],
+  ["a missing manifest pin", updated.replace(/^    manifest_sha256 .*\n/m, "")],
+  ["a different registry", updated.replace("ghcr.io", "example.org")],
+  ["a platform checksum not in the uploaded manifest", updated.replace(digest(bottleBytes), digest(otherBottleBytes))],
+  ["missing formula content", null],
+]) {
+  test(`recovery refuses ${name} even with successful head CI`, () => {
+    assertNotPublished(publish(bottlePr, {...recovery, recipes: {...recovery.recipes, [headSha]: {[example]: text}}}))
+  })
+}
+
+for (const [name, options] of [
+  ["an untested source head", {sourceRuns: []}],
+  ["a tested run on another branch", {sourceRuns: [testedRun({head_branch: "other"})]}],
+  ["a tested run from a fork", {sourceRuns: [testedRun({head_repository: {full_name: "other/tap"}})]}],
+  ["a newer failed run", {sourceRuns: [testedRun(), testedRun({id: 43, conclusion: "failure"})]}],
+  ["a newer in-progress rerun", {responses: {"run:42": [testedRun({run_attempt: 2, status: "in_progress", conclusion: null})]}}],
+  ["a later green rerun", {sourceRuns: [testedRun({run_attempt: 2, updated_at: "2026-11-08T00:20:00Z"})]}],
+  ["a green replacement run newer than the upload", {sourceRuns: [testedRun({created_at: "2026-11-08T00:04:00Z"})]}],
+  ["an expired source artifact", {artifacts: [{...artifact, expired: true}]}],
+  ["an artifact built for another head", {artifacts: [bottleArtifact()]}],
+  ["a replacement after qualification", {responses: {runs: [runPages([testedRun()]), runPages([testedRun({id: 43})])]}}],
+  ["a new attempt during recovery", {responses: {"run:42": [testedRun(), testedRun({run_attempt: 2})]}}],
+  ["a rejected registry credential", {denied: true}],
+  ["no uploaded manifest", {uploads: {}}],
+  ["mismatched manifest bytes", {uploads: {"chenrui333/tap/example": {[digest(index)]: index + "\n"}}}],
+  ["a merge built against a different PR head", {commits: {...recovery.commits, [mergeSha]: {parents: [{sha: sourceSha}, {sha: headSha}]}}}],
+]) {
+  test(`recovery fails closed without mutation for ${name}`, () => {
+    assertNotPublished(publish(bottlePr, {...recovery, ...options}))
   })
 }
 
@@ -511,12 +628,18 @@ for (const [name, prs, options] of [
 
 function assertNotPublished(result) {
   assert.notEqual(result.status, 0, result.stderr + result.stdout)
+  assert.ok(!result.calls.includes("bottle-head-runs"), "a rejected bottle must never be qualified as a fresh source")
   assert.notEqual(result.outputs["pr-details"]?.publish, "true")
   assert.deepEqual(result.effects, [])
 }
 const bottleSourcePr = (overrides = {}) => ({
   ...prAt(headSha), merged_at: null, title: "example: update 1.0.0",
   user: {type: "User"}, labels: [{name: "pr-pull"}], ...overrides,
+})
+
+test("withdrawn publication admission during recovery prevents status and label writes", () => {
+  const responses = {pr: [bottleSourcePr(), bottleSourcePr({labels: []})]}
+  assertNotPublished(publish(bottlePr, {...recovery, responses}))
 })
 
 test("a qualified current source head reaches upload, push, label and status publication", () => {
@@ -1102,20 +1225,13 @@ test("the pre-push review requirement survives lagging labels after the push", (
 })
 
 test("a recovered bottle head is held before its missing published status is restored", () => {
-  const result = publish(reviewHoldPr, {
-    commits: {[headSha]: bottleCommit(sourceSha), [sourceSha]: sourceCommit},
-    runs: [testedRun()],
-  })
+  const result = publish(reviewHoldPr, recovery)
   assert.equal(result.status, 0, result.stderr + result.stdout)
   assert.deepEqual(result.effects, ["review-hold", "status", "label"])
 })
 
 test("a failed recovery review hold cannot restore the published status or label", () => {
-  const result = publish(reviewHoldPr, {
-    commits: {[headSha]: bottleCommit(sourceSha), [sourceSha]: sourceCommit},
-    runs: [testedRun()],
-    reviewHoldError: true,
-  })
+  const result = publish(reviewHoldPr, {...recovery, reviewHoldError: true})
   assert.notEqual(result.status, 0, result.stderr + result.stdout)
   assert.deepEqual(result.effects, [])
 })
