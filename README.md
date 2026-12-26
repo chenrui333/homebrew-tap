@@ -933,6 +933,7 @@ brew install --cask <tool>
 - `qwe`
 - `r2md`
 - `rabbitmq-message-ops`
+- `rail`
 - `rails-new`
 - `railway-mcp-server`
 - `raiz`
@@ -1160,6 +1161,7 @@ brew install --cask <tool>
 - `tinifier`
 - `tinmop`
 - `tinybird-mcp-server`
+- `tiptop`
 - `tlint`
 - `tmmpr`
 - `toast`
