@@ -6,6 +6,15 @@ class CargoSelector < Formula
   license "MIT"
   head "https://github.com/lusingander/cargo-selector.git", branch: "master"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "98ac2288aca34dec6fc726dc66b822e1a193c4cd08873849954b6feb205c6be3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "652ead5f6cd0678f9e72c383cf0eecfd4494c872ab538a05c5985a1cf3d207c3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "97dc931d2423cce150ae6361990a54bc6300445c7d8de0cfedd5cfd64df78f52"
+    sha256 cellar: :any,                 arm64_linux:   "fda2255c17245f3834f3a52e9d9435492efd64b9f2238a4fed12cc4d3491ef9d"
+    sha256 cellar: :any,                 x86_64_linux:  "e6c9d603753d19a296cd1a85ec59e18539c73822d755b6c24487ad6592114f53"
+  end
+
   depends_on "rust" => [:build, :test]
 
   deny_network_access!
