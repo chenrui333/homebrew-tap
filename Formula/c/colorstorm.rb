@@ -5,6 +5,15 @@ class Colorstorm < Formula
   sha256 "49cd30ad2d0680f9f027633fafb691730fce21a9ab337cc9407e0186d00d8964"
   license "MIT"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "0744ea4511b2d4e422ff0874420b37ef1a0d93ee86fe8295f3935ff4b4ae976c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "450654e63c2a91fd0e0f4c74a83aae7f774e4a74d5375e7c39710fbe8dba81a3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "450654e63c2a91fd0e0f4c74a83aae7f774e4a74d5375e7c39710fbe8dba81a3"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "bc7afafcef844c53f2912a181b7eae824651eed85de036dbb63511bbfed43ab9"
+    sha256 cellar: :any,                 x86_64_linux:  "56f7debcbcaaa6d45e461dbdd7f32a2f78de460983529c2ea8e1327bc4e580bd"
+  end
+
   depends_on "go" => :build
 
   deny_network_access!
