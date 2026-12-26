@@ -707,6 +707,7 @@ brew install --cask <tool>
 - `logfire-mcp`
 - `loggo`
 - `logira`
+- `logmerger`
 - `logria`
 - `logss`
 - `lola`
