@@ -6,6 +6,15 @@ class Bt < Formula
   license "MIT"
   head "https://github.com/LeperGnome/bt.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "d5ebabe89864ae4cbbfa5ef0df4786892b28bbe9aa05c87d4f1db996142af1c2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "de2e395370519231988493cc5b8e1e7e8a5859e164b282cd7df3ecdd6c14606b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "de2e395370519231988493cc5b8e1e7e8a5859e164b282cd7df3ecdd6c14606b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "5f11e1a2e98ae0c4856677114afd877a87364844744a4a8c00a006bfcafef114"
+    sha256 cellar: :any,                 x86_64_linux:  "f027d7cef8d7bd2c47a0adc45d20e21dc311054bb20927b328f7e61ea654eb0d"
+  end
+
   depends_on "go" => :build
 
   conflicts_with "bootterm", because: "both install `bt` binaries"
