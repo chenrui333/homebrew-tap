@@ -19,6 +19,18 @@ test("the wait ends after the cooldown even if the formula stays frequent", () =
   assert.deepEqual(coolingDown(bumps("busy", FREQUENT_BUMPS + 3, COOLDOWN_HOURS - 0.1).join("\n"), now), [["busy", 1]])
 })
 
+test("repeated subjects neither trigger nor extend the cooldown", () => {
+  const normal = bumps("normal", FREQUENT_BUMPS - 1, 5)
+  const busy = bumps("busy", FREQUENT_BUMPS, 5)
+  const log = [
+    commit(1, `normal 1.0.${FREQUENT_BUMPS - 1}`),
+    ...normal,
+    ...busy,
+    commit(1, `busy 1.0.${FREQUENT_BUMPS}`),
+  ]
+  assert.deepEqual(coolingDown(log.join("\n"), now), [["busy", COOLDOWN_HOURS - 5]])
+})
+
 test("bumps older than the window no longer count", () => {
   const log = [...bumps("slower", FREQUENT_BUMPS - 1, 1), commit(WINDOW_DAYS * 24, "slower 0.9.0")]
   assert.deepEqual(coolingDown(log.join("\n"), now), [])

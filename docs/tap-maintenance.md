@@ -6,6 +6,12 @@ For a new tap, start with Homebrew’s [tap creation guide](https://docs.brew.sh
 
 For this repository, configure `HOMEBREW_GITHUB_API_TOKEN` as a GitHub Actions repository secret. The workflows that use it need a bot identity authorized to read Actions artifacts, maintain PR and branch state, and publish to this tap’s GHCR packages. For GHCR authentication from outside a package's linked workflow, see [GitHub Packages authentication](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry#authenticating-to-the-container-registry). Do not copy the secret into Git, local recipe files, or logs. Do not grant a fork or untrusted PR access to the publisher credential.
 
+## Scheduled formula updates
+
+Scheduled runs rotate the starting formula and reduce the number of new PRs when macOS runners are busy. A formula with at least seven distinct version bumps in the last 14 days waits 24 hours from its latest bump. The next eligible check looks for the latest release, not each intermediate version.
+
+For an urgent security or compatibility update, dispatch [Bump formulae on schedule or request](https://github.com/chenrui333/homebrew-tap/actions/workflows/autobump-formula.yml) with the specific formula names in `formulae`. An explicit list bypasses scheduling limits, not duplicate-PR checks or validation.
+
 ## Validate the formula publication path
 
 1. Open one formula PR. [Build and Test Formulae](https://github.com/chenrui333/homebrew-tap/actions/workflows/tests.yml) tests the source head for its supported platforms. Check both the workflow conclusion and the actual build/test results, including uploaded failure artifacts if present.
