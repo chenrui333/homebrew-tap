@@ -5,6 +5,7 @@ class GitCc < Formula
   sha256 "91888a0adb2bc6c4e26b3a95fff239732bec109d8dbe5a04cad81716eb63f15b"
   # Also available under Polyform-Free-Trial-1.0.0, which has no SPDX identifier, or a commercial license
   license "PolyForm-Noncommercial-1.0.0"
+  revision 1
   head "https://github.com/SKalt/git-cc.git", branch: "master"
 
   # Release candidates are not marked as pre-releases
@@ -32,6 +33,8 @@ class GitCc < Formula
 
   def install
     system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}")
+    # LICENSE.md links to the full terms by relative path.
+    (prefix/"licenses").install "licenses/PolyForm-Noncommercial-1.0.0.md", "licenses/PolyForm-Free-Trial-1.0.0.md"
 
     generate_completions_from_executable(bin/"git-cc", "--generate-shell-completion",
                                          shells: [:bash, :zsh, :fish, :pwsh])
