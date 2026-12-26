@@ -1160,6 +1160,7 @@ brew install --cask <tool>
 - `tilia`
 - `timetrace`
 - `tincan`
+- `tinhorn`
 - `tinifier`
 - `tinmop`
 - `tinybird-mcp-server`
@@ -1253,6 +1254,7 @@ brew install --cask <tool>
 - `wozz`
 - `wpscan`
 - `wut-cli`
+- `wuzz`
 - `xcpkg`
 - `xdgctl`
 - `xerj`
