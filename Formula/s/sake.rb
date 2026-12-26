@@ -6,6 +6,15 @@ class Sake < Formula
   license "MIT"
   head "https://github.com/alajmo/sake.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "a4121a5541042d7df2f825402699a5b2cbab20e2ccebebd71fb9eac4007feae0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b124339c01c4c0e9d86793e18c0efd90ef8491f24ad23706be8f0cfbbb4bc3b7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "b124339c01c4c0e9d86793e18c0efd90ef8491f24ad23706be8f0cfbbb4bc3b7"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "e5a1c423be3dcbe39075dca8993894bc186b90211e467e563ed303348af2ea39"
+    sha256 cellar: :any,                 x86_64_linux:  "3b904855a93d51748c346d1e5d08a6f131839688719a4885bc6ec0eb139d60f5"
+  end
+
   depends_on "go" => :build
 
   deny_network_access!
