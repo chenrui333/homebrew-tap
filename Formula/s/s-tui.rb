@@ -8,6 +8,15 @@ class STui < Formula
   license "GPL-2.0-or-later"
   head "https://github.com/amanusk/s-tui.git", branch: "master"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "34e04f16aede6999b37294a6a6f3755ae1e769369de322f6e8b8f879760962f7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "0e4d81deaa6e9dc927e288c022efd2c9379c47dd5be963e974ea140918f54c26"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "c4e34aa4ba02f04044fd5daf1c030419d335054fd52c1b423345d954f22e7535"
+    sha256 cellar: :any,                 arm64_linux:   "f25a8c4eaf56beb8473f23b08519db74db181c810d2fd82b746c37a65ca79dbc"
+    sha256 cellar: :any,                 x86_64_linux:  "d32503b6be90e079eedc6c7d546b7cfcec5854a4e12ea5227c64c7fb3a6cec0f"
+  end
+
   depends_on "python-setuptools" => :build
   depends_on "python@3.15"
 
