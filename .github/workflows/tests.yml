@@ -361,75 +361,14 @@ jobs:
     permissions:
       pull-requests: write
     steps:
-      - name: Check if PR has 'in progress' label
-        id: check-label
-        run: |
-          # Every command here can be repeated safely; do not fail green CI over a quota or gateway error.
-          retry() {
-            local delay output
-            for delay in 15 45 120; do
-              if output="$("$@")"; then
-                printf '%s\n' "$output"
-                return
-              fi
-              sleep "$delay"
-            done
-            "$@"
-          }
-          LABELS=$(retry gh pr view "${{ github.event.pull_request.number }}" --repo "${{ github.repository }}" --json labels --jq '.labels[].name')
-          if grep -qx 'in progress' <<< "$LABELS"; then
-            echo "skip_label=true" >> "$GITHUB_ENV"
-          else
-            echo "skip_label=false" >> "$GITHUB_ENV"
-          fi
-        env:
-          GH_TOKEN: ${{ secrets.HOMEBREW_GITHUB_API_TOKEN }}
-
-      - name: Check for bottle JSON artifacts
-        if: env.skip_label == 'false'
-        run: |
-          # Every command here can be repeated safely; do not fail green CI over a quota or gateway error.
-          retry() {
-            local delay output
-            for delay in 15 45 120; do
-              if output="$("$@")"; then
-                printf '%s\n' "$output"
-                return
-              fi
-              sleep "$delay"
-            done
-            "$@"
-          }
-          temp_dir="$(mktemp -d)"
-          trap 'rm -rf "$temp_dir"' EXIT
-
-          found=false
-          while IFS= read -r artifact_name; do
-            [ -n "$artifact_name" ] || continue
-            rm -rf "${temp_dir:?}"/*
-            retry gh run download "${{ github.run_id }}" \
-              --repo "${{ github.repository }}" \
-              --name "$artifact_name" \
-              --dir "$temp_dir"
-            if [[ -n "$(find "$temp_dir" -type f -name '*.bottle.json' -print -quit)" ]]; then
-              found=true
-              break
-            fi
-          done < <(
-            retry gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts" \
-              --jq '.artifacts[] | select(.name | startswith("bottles_")) | .name'
-          )
-
-          echo "has_bottle_json=$found" >> "$GITHUB_ENV"
-        env:
-          GH_TOKEN: ${{ secrets.HOMEBREW_GITHUB_API_TOKEN }}
-
       - name: Label the PR with 'pr-pull'
-        if: >-
-          env.skip_label == 'false' &&
-          (env.has_bottle_json == 'true' ||
-           contains(github.event.pull_request.labels.*.name, 'CI-no-bottles'))
+        env:
+          GH_TOKEN: ${{ secrets.HOMEBREW_GITHUB_API_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          EXPECTED_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        shell: bash
         run: |
+          set -euo pipefail
           # Every command here can be repeated safely; do not fail green CI over a quota or gateway error.
           retry() {
             local delay output
@@ -442,19 +381,55 @@ jobs:
             done
             "$@"
           }
-          LABELS=$(retry gh pr view "${{ github.event.pull_request.number }}" --repo "${{ github.repository }}" --json labels --jq '.labels[].name')
-          # Re-adding the label is what emits the labeled event that starts publishing.
-          if grep -qx 'pr-pull' <<< "$LABELS"; then
-            retry gh pr edit "${{ github.event.pull_request.number }}" --remove-label 'pr-pull' --repo "${{ github.repository }}"
-          fi
-          retry gh pr edit "${{ github.event.pull_request.number }}" --add-label 'pr-pull' --repo "${{ github.repository }}"
-        env:
-          GH_TOKEN: ${{ secrets.HOMEBREW_GITHUB_API_TOKEN }}
 
-      - name: Skip 'pr-pull' label without bottle artifacts
-        if: >-
-          env.skip_label == 'false' && env.has_bottle_json != 'true' &&
-          !contains(github.event.pull_request.labels.*.name, 'CI-no-bottles')
-        run: echo "No bottle JSON artifacts were produced in this run; skipping pr-pull label."
-        env:
-          GH_TOKEN: ${{ secrets.HOMEBREW_GITHUB_API_TOKEN }}
+          read_pr() {
+            local pr
+            pr="$(retry gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER")"
+            if ! jq -e '
+              .state == "open" and .base.ref == "main" and
+              .head.repo.full_name == env.GITHUB_REPOSITORY and .head.sha == env.EXPECTED_HEAD_SHA and
+              all(.labels[]; .name != "in progress")
+            ' > /dev/null <<< "$pr"; then
+              echo "PR is stale, held or no longer eligible; skipping pr-pull."
+              exit 0
+            fi
+            labels="$(jq -r '.labels[].name' <<< "$pr")"
+          }
+
+          read_pr
+          found=false
+          if ! grep -Fxq 'CI-no-bottles' <<< "$labels"; then
+            artifact_names="$(retry gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" \
+              --jq '.artifacts[] | select(.name | startswith("bottles_")) | .name')"
+            temp_dir="$(mktemp -d)"
+            trap 'rm -rf "$temp_dir"' EXIT
+            while IFS= read -r artifact_name; do
+              [[ -n "$artifact_name" ]] || continue
+              rm -rf "${temp_dir:?}"/*
+              retry gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" \
+                --name "$artifact_name" --dir "$temp_dir"
+              if [[ -n "$(find "$temp_dir" -type f -name '*.bottle.json' -print -quit)" ]]; then
+                found=true
+                break
+              fi
+            done <<< "$artifact_names"
+          fi
+
+          # Re-adding pr-pull starts publication. Revalidate before each write, including retries.
+          for edit in --remove-label --add-label; do
+            for delay in 15 45 120 ""; do
+              read_pr
+              if [[ "$found" != true ]] && ! grep -Fxq 'CI-no-bottles' <<< "$labels"; then
+                echo "No bottle JSON artifacts were produced in this run; skipping pr-pull label."
+                exit 0
+              fi
+              if [[ "$edit" == --remove-label ]] && ! grep -Fxq 'pr-pull' <<< "$labels"; then
+                break
+              fi
+              if gh pr edit "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" "$edit" pr-pull; then
+                break
+              fi
+              [[ -n "$delay" ]] || exit 1
+              sleep "$delay"
+            done
+          done

@@ -49,7 +49,10 @@ concurrency:
       (github.event_name == 'pull_request_target' &&
       ((github.event.pull_request.auto_merge &&
       (contains(fromJSON('["synchronize", "unlabeled", "converted_to_draft", "edited"]'), github.event.action) ||
-      (github.event.action == 'labeled' && github.event.label.name == 'in progress'))) ||
+      (github.event.action == 'labeled' &&
+      (github.event.label.name == 'in progress' ||
+      (contains(github.event.pull_request.labels.*.name, 'CI-published-bottle-commits') &&
+      contains(github.event.pull_request.labels.*.name, 'CI-hold-published-head')))))) ||
       (github.event.pull_request.state == 'open' &&
       !github.event.pull_request.draft &&
       github.event.pull_request.base.ref == 'main' &&
@@ -57,7 +60,9 @@ concurrency:
       contains(github.event.pull_request.labels.*.name, 'pr-pull') &&
       (contains(github.event.pull_request.labels.*.name, 'CI-published-bottle-commits') ||
       contains(github.event.pull_request.labels.*.name, 'CI-no-bottles')) &&
-      !contains(github.event.pull_request.labels.*.name, 'in progress'))))) &&
+      !contains(github.event.pull_request.labels.*.name, 'in progress') &&
+      !(contains(github.event.pull_request.labels.*.name, 'CI-published-bottle-commits') &&
+      contains(github.event.pull_request.labels.*.name, 'CI-hold-published-head')))))) &&
       format('formula-merge-{0}', github.event.pull_request.head.ref || github.event.workflow_run.head_branch || github.run_id) ||
       format('formula-merge-skip-{0}', github.run_id)
     }}
@@ -70,7 +75,10 @@ jobs:
       github.event_name == 'pull_request_target' &&
       github.event.pull_request.auto_merge &&
       (contains(fromJSON('["synchronize", "unlabeled", "converted_to_draft", "edited"]'), github.event.action) ||
-      (github.event.action == 'labeled' && github.event.label.name == 'in progress'))
+      (github.event.action == 'labeled' &&
+      (github.event.label.name == 'in progress' ||
+      (contains(github.event.pull_request.labels.*.name, 'CI-published-bottle-commits') &&
+      contains(github.event.pull_request.labels.*.name, 'CI-hold-published-head')))))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -109,7 +117,9 @@ jobs:
       contains(github.event.pull_request.labels.*.name, 'pr-pull') &&
       (contains(github.event.pull_request.labels.*.name, 'CI-published-bottle-commits') ||
       contains(github.event.pull_request.labels.*.name, 'CI-no-bottles')) &&
-      !contains(github.event.pull_request.labels.*.name, 'in progress')))
+      !contains(github.event.pull_request.labels.*.name, 'in progress') &&
+      !(contains(github.event.pull_request.labels.*.name, 'CI-published-bottle-commits') &&
+      contains(github.event.pull_request.labels.*.name, 'CI-hold-published-head'))))
     # ubuntu-slim jobs have a 15-minute maximum runtime.
     runs-on: ubuntu-latest
     timeout-minutes: 240
@@ -172,8 +182,10 @@ jobs:
             exit 0
           fi
 
-          if grep -Fxq 'in progress' <<< "$labels"; then
-            echo "PR is intentionally held with the in progress label; skipping."
+          if grep -Fxq 'in progress' <<< "$labels" ||
+             { grep -Fxq 'CI-published-bottle-commits' <<< "$labels" &&
+               grep -Fxq 'CI-hold-published-head' <<< "$labels"; }; then
+            echo "PR is intentionally held; skipping."
             exit 0
           fi
 
@@ -312,7 +324,7 @@ jobs:
           echo "new_formula=true" >> "$GITHUB_OUTPUT"
 
           file="$(jq -er '.[0].filename' <<< "$files")"
-          if [[ ! "$file" =~ ^Formula/([a-z0-9]/)?[a-z0-9][a-z0-9+_.-]*(@[a-z0-9][a-z0-9+_.-]*)?\.rb$ ]]; then
+          if [[ ! "$file" =~ ^Formula/(([a-z0-9]/)?[a-z0-9]|lib/lib)[a-z0-9+_.-]*(@[a-z0-9][a-z0-9+_.-]*)?\.rb$ ]]; then
             echo "::warning::Unexpected first-publish formula path; leaving the PR open."
             exit 0
           fi
@@ -367,117 +379,20 @@ jobs:
         run: |
           set -euo pipefail
 
-          pr_data="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER")"
-          current_head="$(jq -r '.head.sha' <<< "$pr_data")"
-          labels="$(jq -r '[.labels[].name] | join("\n")' <<< "$pr_data")"
-          state="$(jq -r '.state' <<< "$pr_data")"
-          draft="$(jq -r '.draft' <<< "$pr_data")"
-          base_branch="$(jq -r '.base.ref' <<< "$pr_data")"
-          head_repo="$(jq -r '.head.repo.full_name // empty' <<< "$pr_data")"
-          no_bottles=false
-          if grep -Fxq 'CI-no-bottles' <<< "$labels"; then
-            no_bottles=true
-          fi
           files="$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/files" | \
             jq -r '[.[][] | .filename] | unique | .[]')"
           file_count="$(awk 'NF { count++ } END { print count + 0 }' <<< "$files")"
+          if [[ "$file_count" -ne 1 || ! "$files" =~ ^Formula/.+\.rb$ ]]; then
+            echo "PR no longer changes exactly one formula; leaving it open."
+            exit 0
+          fi
           published="$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/commits/$EXPECTED_HEAD_SHA/statuses" | \
             jq -r --arg context "$PUBLISHED_HEAD_CONTEXT" '
               [.[][] | select(.context == $context and .creator.login == "github-actions[bot]")] |
               first | .state == "success"')"
-          if [[ "$state" != open || "$draft" != false || "$base_branch" != main ||
-                "$head_repo" != "$GITHUB_REPOSITORY" ||
-                "$current_head" != "$EXPECTED_HEAD_SHA" ||
-                "$file_count" -ne 1 || ! "$files" =~ ^Formula/.+\.rb$ ]] ||
-             grep -Fxq 'in progress' <<< "$labels" ||
-             ! grep -Fxq 'pr-pull' <<< "$labels" ||
-             ! grep -Fxq 'CI-no-fail-fast' <<< "$labels" ||
-             { [[ "$NEW_FORMULA" == true && "$no_bottles" == true ]]; } ||
-             { [[ "$no_bottles" != true ]] &&
-               { [[ "$published" != true ]] ||
-                 ! grep -Fxq 'CI-published-bottle-commits' <<< "$labels"; }; }; then
-            echo "PR changed or became ineligible after CI; refusing to enable auto-merge."
-            exit 0
-          fi
-
-          if ! grep -Fxq 'CI-no-fail-fast' <<< "$labels"; then
-            echo "CI-no-fail-fast label was not applied after successful checks; refusing to merge."
-            exit 0
-          fi
-
-          checks="$(gh pr checks "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" \
-            --json name,bucket,workflow 2>/dev/null || true)"
-          summary="$(jq -cer '
-            map(select(.workflow != "brew formula-merge" and .name != "merge-ready")) as $checks |
-            {
-              pending: [$checks[] | select(.bucket == "pending") | .name],
-              failed: [$checks[] | select(.bucket == "fail" or .bucket == "cancel") | .name],
-              unsupported: [$checks[] | select(.bucket != "pass" and .bucket != "skipping" and
-                .bucket != "pending" and .bucket != "fail" and .bucket != "cancel") | .name],
-              missing: (["tap-syntax", "formula-conclusion"] as $expected |
-                [$expected[] as $name | select([$checks[] | select(.name == $name and .bucket == "pass")] | length == 0) | $name])
-            }
-          ' <<< "$checks")"
-          if [[ "$(jq '(.failed | length) + (.unsupported | length) + (.pending | length) + (.missing | length)' <<< "$summary")" -gt 0 ]]; then
-            jq -r '"Checks are no longer merge-ready: " + ((.failed + .unsupported + .pending + .missing) | join(", "))' <<< "$summary"
-            exit 0
-          fi
 
           max_attempts=4
           for attempt in $(seq 1 "$max_attempts"); do
-            if merge_output="$(gh pr merge "$PR_NUMBER" \
-              --repo "$GITHUB_REPOSITORY" \
-              --merge \
-              --match-head-commit "$EXPECTED_HEAD_SHA" 2>&1)"; then
-              printf '%s\n' "$merge_output"
-              exit 0
-            else
-              merge_status=$?
-            fi
-
-            printf '%s\n' "$merge_output" >&2
-            pr_data="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER")"
-            state="$(jq -r '.state' <<< "$pr_data")"
-            current_head="$(jq -r '.head.sha' <<< "$pr_data")"
-            labels="$(jq -r '[.labels[].name] | join("\n")' <<< "$pr_data")"
-            if [[ "$state" != "open" ]]; then
-              merged="$(jq -r '.merged_at != null' <<< "$pr_data")"
-              if [[ "$merged" == "true" ]]; then
-                echo "PR #$PR_NUMBER was merged concurrently; treating the verified merged state as success."
-                exit 0
-              fi
-              echo "PR #$PR_NUMBER is no longer open; leaving it to its current state."
-              exit 0
-            fi
-
-            if [[ "$current_head" != "$EXPECTED_HEAD_SHA" ]]; then
-              echo "PR head changed during the merge retry; the current-head workflow owns it."
-              exit 0
-            fi
-
-            if ! grep -Fxq 'pr-pull' <<< "$labels" ||
-               { ! grep -Fxq 'CI-no-bottles' <<< "$labels" &&
-                 ! grep -Fxq 'CI-published-bottle-commits' <<< "$labels"; } ||
-               ! grep -Fxq 'CI-no-fail-fast' <<< "$labels" ||
-               grep -Fxq 'in progress' <<< "$labels" ||
-               { [[ "$NEW_FORMULA" == true ]] && grep -Fxq 'CI-no-bottles' <<< "$labels"; }; then
-              echo "PR #$PR_NUMBER became ineligible during the merge retry; leaving it open."
-              exit 0
-            fi
-
-            if ! grep -Fq 'GraphQL: Base branch was modified.' <<< "$merge_output"; then
-              echo "GitHub merge failed for PR #$PR_NUMBER; not retrying this error."
-              exit "$merge_status"
-            fi
-
-            if [[ "$attempt" -eq "$max_attempts" ]]; then
-              break
-            fi
-
-            delay=$((attempt * 5 + PR_NUMBER % 7))
-            echo "Base branch changed during the merge; retrying attempt $((attempt + 1)) in ${delay}s."
-            sleep "$delay"
-
             checks="$(gh pr checks "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" \
               --json name,bucket,workflow 2>/dev/null || true)"
             summary="$(jq -cer '
@@ -495,6 +410,65 @@ jobs:
               jq -r '"Checks are no longer merge-ready: " + ((.failed + .unsupported + .pending + .missing) | join(", "))' <<< "$summary"
               exit 0
             fi
+
+            # A hold can arrive during checks or the retry delay. Read the PR last on every attempt.
+            pr_data="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER")"
+            if ! jq -e --argjson published "$published" '
+              [.labels[].name] as $labels |
+              def has_label($name): $labels | index($name) != null;
+              .state == "open" and .draft == false and .base.ref == "main" and
+              .head.repo.full_name == env.GITHUB_REPOSITORY and .head.sha == env.EXPECTED_HEAD_SHA and
+              has_label("pr-pull") and has_label("CI-no-fail-fast") and
+              (has_label("in progress") | not) and
+              ((has_label("CI-published-bottle-commits") and has_label("CI-hold-published-head")) | not) and
+              (if has_label("CI-no-bottles") then env.NEW_FORMULA != "true"
+               else $published and has_label("CI-published-bottle-commits") end)
+            ' > /dev/null <<< "$pr_data"; then
+              echo "PR changed or became ineligible after CI; refusing to merge."
+              exit 0
+            fi
+
+            if merge_output="$(gh pr merge "$PR_NUMBER" \
+              --repo "$GITHUB_REPOSITORY" \
+              --merge \
+              --match-head-commit "$EXPECTED_HEAD_SHA" 2>&1)"; then
+              printf '%s\n' "$merge_output"
+              exit 0
+            else
+              merge_status=$?
+            fi
+
+            printf '%s\n' "$merge_output" >&2
+            pr_data="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER")"
+            state="$(jq -r '.state' <<< "$pr_data")"
+            current_head="$(jq -r '.head.sha' <<< "$pr_data")"
+            if [[ "$state" != "open" ]]; then
+              merged="$(jq -r '.merged_at != null' <<< "$pr_data")"
+              if [[ "$merged" == "true" ]]; then
+                echo "PR #$PR_NUMBER was merged concurrently; treating the verified merged state as success."
+                exit 0
+              fi
+              echo "PR #$PR_NUMBER is no longer open; leaving it to its current state."
+              exit 0
+            fi
+
+            if [[ "$current_head" != "$EXPECTED_HEAD_SHA" ]]; then
+              echo "PR head changed during the merge retry; the current-head workflow owns it."
+              exit 0
+            fi
+
+            if ! grep -Fq 'GraphQL: Base branch was modified.' <<< "$merge_output"; then
+              echo "GitHub merge failed for PR #$PR_NUMBER; not retrying this error."
+              exit "$merge_status"
+            fi
+
+            if [[ "$attempt" -eq "$max_attempts" ]]; then
+              break
+            fi
+
+            delay=$((attempt * 5 + PR_NUMBER % 7))
+            echo "Base branch changed during the merge; retrying attempt $((attempt + 1)) in ${delay}s."
+            sleep "$delay"
           done
 
           echo "GitHub could not merge PR #$PR_NUMBER after $max_attempts attempts because the base branch kept changing."
