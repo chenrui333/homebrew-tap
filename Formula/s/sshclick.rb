@@ -8,6 +8,12 @@ class Sshclick < Formula
   license "MIT"
   head "https://github.com/karlot/sshclick.git", branch: "master"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "0ecca679fb7f3bf7db5e3fe70ab72d4ec1949752824e436aeb2f46c8a4813f15"
+    sha256 cellar: :any_skip_relocation, all: "4843ed5289465439fea1a7fa02468f35463e18ec2cfa19118d7ee7bbd9eb6ae7"
+  end
+
   depends_on "python-setuptools" => :build
   depends_on "python@3.15"
 
