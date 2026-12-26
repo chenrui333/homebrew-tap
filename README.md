@@ -195,6 +195,7 @@ brew install --cask <tool>
 - `ccql`
 - `ccstatusline`
 - `cdx`
+- `celerator`
 - `cello`
 - `cerbos`
 - `certok`
