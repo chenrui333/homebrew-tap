@@ -42,9 +42,10 @@ class Nvitop < Formula
   test do
     assert_match version.to_s, shell_output("#{bin}/nvitop --version")
 
-    # The NVML library comes with the NVIDIA driver, which test machines do not have.
-    output = shell_output("#{bin}/nvitop --once 2>&1", 1)
-    assert_match "NVIDIA Management Library (NVML) not found", output
+    # Interval validation runs before NVML probes the host's GPUs.
+    output = shell_output("#{bin}/nvitop --interval 0.1 2>&1", 2)
+    assert_match "the interval 0.1s is too short", output
+    assert_match "Expected 1/4 or higher.", output
     refute_match "Traceback", output
 
     (testpath/"host.py").write <<~PYTHON
