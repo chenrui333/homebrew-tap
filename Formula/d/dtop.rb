@@ -23,9 +23,9 @@ class Dtop < Formula
 
   pypi_packages exclude_packages: "certifi",
                 extra_packages:   %w[
-                  aiohttp cython~=3.1.0 expandvars flit-core hatch-fancy-pypi-readme hatch-vcs hatchling packaging
-                  pathspec
-                  pkgconfig pluggy poetry-core setuptools setuptools-scm trove-classifiers wheel
+                  aiohttp calver cython expandvars flit-core hatch-fancy-pypi-readme hatch-vcs hatchling
+                  packaging pathspec pkgconfig pluggy poetry-core setuptools setuptools-scm tomlkit
+                  trove-classifiers wheel
                 ]
 
   resource "aiohappyeyeballs" do
