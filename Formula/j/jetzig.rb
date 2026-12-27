@@ -4,6 +4,7 @@ class Jetzig < Formula
   url "https://github.com/jetzig-framework/jetzig/archive/refs/tags/v0.14.1.tar.gz"
   sha256 "e9b147b6fff693f382ec558d137639bb7b474b4cefe68e26724bc08ee1f8273d"
   license "MIT"
+  revision 1
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
@@ -49,23 +50,9 @@ class Jetzig < Formula
   def install
     ENV["ZIG_GLOBAL_CACHE_DIR"] = buildpath/"zig-cache"
 
-    # Fix illegal instruction errors when using bottles on older CPUs.
-    # https://github.com/Homebrew/homebrew-core/issues/92282
-    cpu = case Hardware.oldest_cpu
-    when :arm_vortex_tempest then "apple_m1" # See `zig targets`.
-    else Hardware.oldest_cpu
-    end
-
-    args = %W[
-      --prefix #{prefix}
-      -Doptimize=ReleaseSafe
-    ]
-
-    args << "-Dcpu=#{cpu}" if build.bottle?
-
     cd "cli" do
       with_env(zig_env) do
-        system "zig", "build", *args
+        system "zig", "build", *std_zig_args(release_mode: :safe)
       end
     end
   end
