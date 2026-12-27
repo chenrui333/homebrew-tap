@@ -4,7 +4,7 @@ class ArduinoLanguageServer < Formula
   url "https://github.com/arduino/arduino-language-server/archive/refs/tags/0.7.7.tar.gz"
   sha256 "ac9e63e3bd971ba85cdd33e19d736effde804114156b4bf3c0a969ba2d7395c3"
   license "AGPL-3.0-only"
-  revision 1
+  revision 2
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
@@ -43,22 +43,23 @@ class ArduinoLanguageServer < Formula
     YAML
     ENV["ARDUINO_CLI_CONFIG"] = arduino_config
 
-    json = <<~JSON
-      {
-        "jsonrpc": "2.0",
-        "id": 1,
-        "method": "initialize",
-        "params": {
-          "rootUri": null,
-          "capabilities": {}
-        }
-      }
-    JSON
-
-    input = "Content-Length: #{json.bytesize}\r\n\r\n#{json}"
+    # `processId` is required: without it, the server never answers.
+    request = JSON.generate(
+      jsonrpc: "2.0", id: 1, method: "initialize",
+      params: { processId: nil, rootUri: "file://#{testpath}", capabilities: {} }
+    )
     arduino_cli_exe = formula_opt_bin("arduino-cli")/"arduino-cli"
-    output = pipe_output("#{bin}/arduino-language-server -cli " \
-                         "#{arduino_cli_exe} -cli-config #{arduino_config} 2>&1", input, 0)
-    assert_match "Initial board configuration", output
+    server = IO.popen([bin/"arduino-language-server", "-cli", arduino_cli_exe, "-cli-config", arduino_config]
+                      .map(&:to_s), "r+")
+    begin
+      # Keep stdin open until the reply: the server can hang when it closes during startup.
+      server.write "Content-Length: #{request.bytesize}\r\n\r\n#{request}"
+      length = server.gets("\r\n\r\n")[/Content-Length: (\d+)/i, 1].to_i
+      info = JSON.parse(server.read(length)).dig("result", "serverInfo")
+    ensure
+      Process.kill "KILL", server.pid
+      server.close
+    end
+    assert_equal({ "name" => "arduino-language-server", "version" => version.to_s }, info)
   end
 end
