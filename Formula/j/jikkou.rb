@@ -6,6 +6,12 @@ class Jikkou < Formula
   license "Apache-2.0"
   head "https://github.com/streamthoughts/jikkou.git", branch: "main"
 
+  # Upstream also tags `early-access` builds.
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+  end
+
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
     rebuild 1
