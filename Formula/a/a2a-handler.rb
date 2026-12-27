@@ -10,10 +10,11 @@ class A2aHandler < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "a432e5394ac826307ecb23743ce9ad92d9a1059c65e077c5decccc367151f7af"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "422f901269ef94ad9aba9386d9cf419ab76a9e2a9d0f19f538e6b4d4ba7d26ca"
-    sha256 cellar: :any,                 arm64_linux:   "2b531624630afe47e76dc2997d0ea186c42facb916101a672e0fe3b98009f808"
-    sha256 cellar: :any,                 x86_64_linux:  "15cd38a26490973d8aec4f9b6959762d7f5f718830162ac31675d86aab2dbcf6"
+    manifest_sha256 "41e0bf58cd492029f3b1ac729a2e6c54a449c8f98cbd7813fb5a4c5b4dc66c1c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "4bc5eb7cbfce0056686a2ec7119b1c7ba1aeec8b9149962d62c6e095bd8ed12b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "47409e0aa2a432f6d29dcf3f317bf91b94be33de01e4feeb91dda366d61093ea"
+    sha256 cellar: :any,                 arm64_linux:   "ae38d0fc31a016093d802f38fc92c0740fdc52ea3bd58492023664215c434a7e"
+    sha256 cellar: :any,                 x86_64_linux:  "6947f78f9ccedc50798a274368a3f65459ad36c6a8b7b6b03fdc85b97717f7d0"
   end
 
   depends_on "cython" => :build
