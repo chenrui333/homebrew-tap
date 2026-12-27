@@ -6,6 +6,7 @@ class Telert < Formula
   url "https://files.pythonhosted.org/packages/8b/e5/f59424f60525d2d5011b17e98892684fcf948b8b148b4766aea47b3f24ed/telert-0.2.9.tar.gz"
   sha256 "3e629699feb370e52bf5127322d4ea199dcbb8e1721eccee8037c41dba831182"
   license "MIT"
+  revision 1
   head "https://github.com/navig-me/telert.git", branch: "main"
 
   bottle do
@@ -20,10 +21,11 @@ class Telert < Formula
   depends_on "certifi"
   depends_on "python@3.13"
 
-  pypi_packages extra_packages: %w[
-    calver flit-core hatch-vcs hatchling packaging pathspec pluggy poetry-core setuptools setuptools-scm tomlkit
-    trove-classifiers vcs-versioning wheel
-  ]
+  pypi_packages exclude_packages: "certifi",
+                extra_packages:   %w[
+                  calver flit-core hatch-vcs hatchling packaging pathspec pluggy poetry-core setuptools
+                  setuptools-scm tomlkit trove-classifiers vcs-versioning wheel
+                ]
 
   resource "beautifulsoup4" do
     url "https://files.pythonhosted.org/packages/43/65/318323f98dbee45d42dff61d8f047181bc6f2268a9068cfad035a46be5af/beautifulsoup4-4.15.0.tar.gz"
@@ -33,11 +35,6 @@ class Telert < Formula
   resource "calver" do
     url "https://files.pythonhosted.org/packages/4a/96/0c57e3e228ffc54074867406b659b197678674f1f0bf600d114965289834/calver-2025.10.20.tar.gz"
     sha256 "c98b376c2424642224d456b2f70c51402343e008c63d204634665e1a2a2835f5"
-  end
-
-  resource "certifi" do
-    url "https://files.pythonhosted.org/packages/a3/c2/24167ea9858356b47a87a50d39908bfdb72ceeefe0041586e704e5376b3a/certifi-2026.7.22.tar.gz"
-    sha256 "741e2c3b351ddf169a738da9f2c048608ff7f2c5cc02f1ebc6b118bb090d5d55"
   end
 
   resource "charset-normalizer" do
