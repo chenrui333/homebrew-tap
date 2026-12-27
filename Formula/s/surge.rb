@@ -1,18 +1,24 @@
 class Surge < Formula
   desc "Blazing fast TUI download manager"
-  homepage "https://github.com/surge-downloader/Surge"
-  url "https://github.com/surge-downloader/Surge/archive/refs/tags/v0.8.0.tar.gz"
-  sha256 "317183ecc2589a407baae10e3e892be4df21171c1bdf0bbc41053f8be910f771"
+  homepage "https://github.com/SurgeDM/Surge"
+  url "https://github.com/SurgeDM/Surge/archive/refs/tags/v0.13.1.tar.gz"
+  sha256 "94e7dba82edd832bdcf3811ccf9d78a4c8f6fdb1a600f96bf2598d70c1bb348e"
   license "MIT"
-  head "https://github.com/surge-downloader/Surge.git", branch: "main"
+  head "https://github.com/SurgeDM/Surge.git", branch: "main"
+
+  # Upstream also has browser extension tags such as `ext-v2.1.4`.
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+  end
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f90c6d77dd1ed33b6f578b7511984b553f9dc42b1ff7f8d2d408951beb2049e8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "f90c6d77dd1ed33b6f578b7511984b553f9dc42b1ff7f8d2d408951beb2049e8"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "f5348cb9724c842292dc7934f720ceec348b221b3d946baef7309b9026f5eb86"
-    sha256 cellar: :any,                 x86_64_linux:  "234394c65550af51b64d0513158e31caee6c128fe3601401f80b95d37abd7af4"
+    manifest_sha256 "5b0e941249db4fccb2a8054a7225fff9184fccc12b9901dfb00472e5a66833d0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "9849ce8ea99f1795c922140af638731c340d8d7505c99106a1c1749e7ff7c526"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "53dd799b744c05033e95d5e069c7a7fe2e93ba767d65b04c44ebe08aeecd46f8"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "a9d1d94caac47059b1d30073f53863a5300beaf75879eeafb167cda8dc7142fc"
+    sha256 cellar: :any,                 x86_64_linux:  "3dda0a555eef2c39e1644277122c1bf6fed30363fc1d3795b393480ffa68901a"
   end
 
   depends_on "go" => :build
