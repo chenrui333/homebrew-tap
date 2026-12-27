@@ -6,6 +6,12 @@ class Gitnexus < Formula
   license "PolyForm-Noncommercial-1.0.0"
   head "https://github.com/abhigyanpatwari/GitNexus.git", branch: "main"
 
+  # Upstream also tags release candidates by commit, such as `rc/e33f7ab00a4386154ed3f86dd48dcb0c8ed82d8d`.
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+  end
+
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
     sha256 cellar: :any, arm64_tahoe:   "23a03f7d9d6c0aa6b880b5befe5eabf0f406f3207a3f9881b8464b02325e4b3b"
