@@ -2,7 +2,7 @@ class RfcReader < Formula
   desc "RFC viewer with TUI"
   homepage "https://github.com/ozan2003/rfc_reader"
   license "MIT"
-  revision 1
+  revision 2
   head "https://github.com/ozan2003/rfc_reader.git", branch: "master"
 
   stable do
@@ -39,6 +39,9 @@ class RfcReader < Formula
   end
 
   def install
+    # Build for the CPU that Homebrew selects instead of the build machine.
+    inreplace ".cargo/config.toml", 'rustflags = ["-C", "target-cpu=native"]', ""
+
     system "cargo", "install", *std_cargo_args
   end
 
