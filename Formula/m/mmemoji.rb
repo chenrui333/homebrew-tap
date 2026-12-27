@@ -10,11 +10,11 @@ class Mmemoji < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 2
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d81e608ed9996a0cf16c72b9cdad6a84d199ce2ffd7305566867cb6c3a5f345c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "37b2c67718ccd3b88c05a9041d6cd993b576e3d2ca0bb92f6c0c227989bd3245"
-    sha256 cellar: :any,                 arm64_linux:   "da72e41e044af0a4f0bfd51ffb6b5822302736e37ff44cc6a113cf86466d94fe"
-    sha256 cellar: :any,                 x86_64_linux:  "b44318258d6fa09ba9f5ecbd35888a446ae28c4c1e698481d39b9a564e436b18"
+    manifest_sha256 "39c0c8036becf83f794779f3e50cda429cd8afa38c2c43c558523aef9f72082b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "1f806f091c8653e2f04f85289bd419fd931a7c64dd140c7edd0085f3e9df193e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ccf824f7380c6edb8a791eec093174c8508b37d497af48f81cce5f8d4e76d76d"
+    sha256 cellar: :any,                 arm64_linux:   "38a5b2a8c27fcf88077b521c7054a727251d4eb01692d309e12d073ac073efe6"
+    sha256 cellar: :any,                 x86_64_linux:  "9abe1e60139786def3a6741be8ae7d61619ea80ff2c444e5949e6f1e603a97f2"
   end
 
   depends_on "certifi" => :no_linkage
