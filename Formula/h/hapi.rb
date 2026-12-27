@@ -13,10 +13,11 @@ class Hapi < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 arm64_tahoe:   "f7aa0d0c96ab85ffdb9bcb9bcc2c5d1c1abb30f4fdce89af794ee88921260447"
-    sha256 arm64_sequoia: "11c9d24be1accc26291433a26cb3fe60dc1be4121055b1683eef4400705a1931"
-    sha256 arm64_linux:   "4b3426838e13fc1bf62fab5fdd0a542d33d9278967f8181c5a261161e3106248"
-    sha256 x86_64_linux:  "021a343b35827ff35d0c5ba89be84cac421a432a3f2e4d39d84b5d69efd68dd3"
+    manifest_sha256 "6afd6d14fd5cd61936270ebe25917171fae640fec507c910e71935ed64fdde80"
+    sha256 arm64_tahoe:   "96da09637af7d024b1ad70bf41544265fa05c91b9e8c878fd71e43b59145b94c"
+    sha256 arm64_sequoia: "cfd77693bcd75782202428fc80d6e3be4dd431327465e6e3aa1fb6e36194c096"
+    sha256 arm64_linux:   "3f64d66f7c5ed9c62c342b4e8349ae6d881b799730f7638749dfc977e19c283c"
+    sha256 x86_64_linux:  "9cbb6e7c1f313291a08798a1c991d7b12f5a3970469d3950ac20ae80b7efafc8"
   end
 
   depends_on "bun" => :build
