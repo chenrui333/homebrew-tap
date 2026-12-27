@@ -6,6 +6,12 @@ class HdfCli < Formula
   license "Apache-2.0"
   head "https://github.com/mitre/hdf-libs.git", branch: "main"
 
+  # Upstream also tags nightly snapshots such as `hdf-cli/v3.9.0-next.48329022454.1`.
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+  end
+
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f87249061526924c80d731f7ab805b07017bbe8dfd06f46cc4cf410d3710acae"
