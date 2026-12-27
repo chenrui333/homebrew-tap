@@ -7,10 +7,11 @@ class Curlconverter < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "6e6025e372e704399cbbb68aa31eb1e28f8d39988640c173238baa8173486527"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "26fe355a83146814a36d30594eef2561a361c9c3f0f4923819fbf75502b6fab7"
-    sha256 cellar: :any,                 arm64_linux:   "794d68693a95310003c0e001335c8d167de4a7340d9b3c99690a52d97495c2ad"
-    sha256 cellar: :any,                 x86_64_linux:  "5672818660902cd8e8e01bb3e81f1f09feb6f45c9c61c23fb6e1926220f42f82"
+    manifest_sha256 "d6fb452bca7ad54ea237f39efbbc41fe16a16b409577df0ed84fe65b8ceaec57"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "2bfa91254eda149ee3b32c1e15d47ec4dc5077e9541dbdde911b1462d419809f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "8d6d8d828a6b439bdd4eb8cf64b5a441bafa7ce6db80d92adc377aee60866d65"
+    sha256 cellar: :any,                 arm64_linux:   "835d88704e78b0f887dc572783f1bc077da02c530086e6d910c917ef9949f0b3"
+    sha256 cellar: :any,                 x86_64_linux:  "ac98bab234ab072447356493a3053dc4d65c0b395eb741da28680b0d94f4cd78"
   end
 
   depends_on "python@3.14" => :build
