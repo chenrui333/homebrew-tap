@@ -13,9 +13,11 @@ cask "amp-cli" do
   desc "Coding agent for your terminal and editor"
   homepage "https://ampcode.com/"
 
+  # Upstream publishes several builds a day.
   livecheck do
     url "https://static.ampcode.com/cli/cli-version.txt"
     regex(/^v?(\d+(?:\.\d+)+-g\h+)$/i)
+    throttle days: 1
   end
 
   binary "amp-#{os}-#{arch}", target: "amp"
