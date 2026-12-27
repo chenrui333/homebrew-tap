@@ -16,6 +16,9 @@ class RalliesCli < Formula
     sha256 cellar: :any, x86_64_linux:  "b2a4decd927f6da77aebe5a6472f6d567018b953987fcce09c7bb923c2ecadc3"
   end
 
+  # Version 2 of the package is only a client library.
+  deprecate! date: "2026-12-27", because: "lost its command-line program in version 2"
+
   depends_on "maturin" => :build
   depends_on "rust" => :build # for jiter and tiktoken
   depends_on "certifi" => :no_linkage
