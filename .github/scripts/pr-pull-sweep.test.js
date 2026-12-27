@@ -490,7 +490,7 @@ for (const [path, title] of Object.entries(DISPATCH_TITLE)) {
 }
 
 // A sweep over one green pr-pull PR whose publish run failed, with every attempt's jobs of that run.
-const UPLOAD_STEP = "Upload bottles"
+const UPLOAD_STEP = "Upload bottles", NOTHING_UPLOADED_STEP = "Fail a publication that uploaded nothing"
 function failedPublication(publishJobs) {
   const state = fixture([pull()])
   const { actions } = state.github.rest
@@ -515,6 +515,10 @@ for (const [name, publishJobs, dispatched] of [
   ["failed during the upload", [publishJob([UPLOAD_STEP, "failure"])], 0],
   ["failed after the upload", [publishJob([UPLOAD_STEP, "success"], ["Push commits", "skipped"])], 0],
   ["was cancelled during the upload", [publishJob([UPLOAD_STEP, "cancelled"])], 0],
+  ["gave up before its first upload", [publishJob([UPLOAD_STEP, "success"], [NOTHING_UPLOADED_STEP, "failure"])], 1],
+  ["uploaded and then failed", [publishJob([UPLOAD_STEP, "success"], [NOTHING_UPLOADED_STEP, "skipped"], ["Push commits", "failure"])], 0],
+  ["uploaded before an attempt that did not",
+    [publishJob([UPLOAD_STEP, "failure"]), publishJob([UPLOAD_STEP, "success"], [NOTHING_UPLOADED_STEP, "failure"])], 0],
   ["uploaded in an earlier attempt",
     [publishJob([UPLOAD_STEP, "success"]), publishJob(["Validate PR", "failure"], [UPLOAD_STEP, "skipped"])], 0],
   ["has no job record", [], 0],
@@ -602,6 +606,7 @@ test("the sweep reruns the whole cancelled run, unless it was rerun since or thi
 test("the sweep looks for the upload step publish.yml really has", () => {
   const steps = readFileSync(PUBLISH, "utf8").split(`      - name: ${UPLOAD_STEP}\n`)
   assert.equal(steps.length, 2)
+  assert.match(steps[1], new RegExp(`\\n      - name: ${NOTHING_UPLOADED_STEP}\\n        if: steps\\.pr-upload\\.outputs\\.nothing_uploaded == 'true'\\n`))
   // Nothing before it may push, label, set a status or upload while publishing.
   const publishing = steps[0].split("      - name: Set up Homebrew\n")[1]
   assert.doesNotMatch(publishing, /brew pr-upload|git push|git-try-push|gh pr edit|--method POST/)

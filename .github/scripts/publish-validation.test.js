@@ -337,6 +337,7 @@ function publish(overrides = {}, options = {}) {
     let result
     for (const name of ["Validate PR", "Reconcile published bottle label", "Pull bottles",
       "Qualify retained bottles before publication", "Generate build provenance", "Upload bottles",
+      "Fail a publication that uploaded nothing",
       "Verify PR branch unchanged before push", "Push commits", "Verify pushed bottle commit",
       "Mark PR with published bottle commits", "Record published bottle head"]) {
       const next = run(name)
@@ -1276,10 +1277,25 @@ test("an upload that keeps failing before the bottle commit gives up", () => {
   const result = publish(bottlePr, {uploadErrors: ["before", "before", "before"]})
   assert.equal(result.status, 1, result.stderr + result.stdout)
   assert.ok(!result.effects.includes("upload") && !result.effects.includes("push"))
+  assert.match(result.stdout, /before it uploaded anything/)
+  assert.deepEqual(result.outputs["pr-upload"], {nothing_uploaded: "true"})
+})
+
+test("each refused schema download is retried for two minutes", () => {
+  // curl waits 1, 2, 4, ... seconds between its retries.
+  const retries = Number(stepDefinition("Upload bottles").match(/^          HOMEBREW_CURL_RETRIES: (\d+)$/m)[1])
+  assert.ok(2 ** retries - 1 >= 120 && 2 ** retries - 1 <= 300)
 })
 
 test("an upload that failed after the bottle commit is never repeated", () => {
   const result = publish(bottlePr, {uploadErrors: ["commits"]})
   assert.equal(result.status, 1, result.stderr + result.stdout)
   assert.deepEqual(result.effects, ["pull", "attest", "upload-failed"])
+  assert.deepEqual(result.outputs["pr-upload"], {})
+})
+
+test("a failure after the bottle commit of the last try is not reported as clean", () => {
+  const result = publish(bottlePr, {uploadErrors: ["before", "before", "commits"]})
+  assert.equal(result.status, 1, result.stderr + result.stdout)
+  assert.deepEqual(result.outputs["pr-upload"], {})
 })
