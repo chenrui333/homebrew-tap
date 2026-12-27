@@ -15,11 +15,11 @@ class Zookeeper < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "73b01d21964492954a2617e0c1abb4043e46c274fc2ed3ce9a4ad97f5f4fc465"
-    sha256 cellar: :any, arm64_tahoe:   "6be50f9a6d731523bdac0d9a4a66c9fac251071718e237059377af5372113a87"
-    sha256 cellar: :any, arm64_sequoia: "fe6e5ba9634e5e2f3f99683237338c18f26bf12709f85b2e27a7e6ce0a2349ce"
-    sha256 cellar: :any, arm64_linux:   "3ec204b7ab3ab94cf3a8a740053c2aa66b661efa84a6f471e202b1331b0ac5a0"
-    sha256 cellar: :any, x86_64_linux:  "cd70923495c13cd695c6071b530eadb2adfe8097db03061b8aeb0db3b18302ac"
+    manifest_sha256 "95faa2abaf251407551368640d4a042883790802750f57674fc10197e33dee0d"
+    sha256 cellar: :any, arm64_tahoe:   "765a0124c88641c1a696d110343bdadb95b88e66228f08ca0de1e188115a0aab"
+    sha256 cellar: :any, arm64_sequoia: "e7016ce92c5db18b0997f7d0aca48b04803a609fa3c05d1ec550adee84c2781f"
+    sha256 cellar: :any, arm64_linux:   "792d4ac819190c011604245a21f622a51af1c86266469be442ffef607f825711"
+    sha256 cellar: :any, x86_64_linux:  "58d9c55d97ee01c9699acc4ef01c256668aac63748d42ef62a82d9ae55bee822"
   end
 
   depends_on "autoconf" => :build
