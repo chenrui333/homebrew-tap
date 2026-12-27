@@ -14,10 +14,11 @@ class HindsightControlPlane < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any, arm64_tahoe:   "c52dddd2ea224efec44275ccc23c38573ae545c94aeb4f3189d4f7b98acf1ebf"
-    sha256 cellar: :any, arm64_sequoia: "787d2a89b7e8ff105d80d9d9c07bf76b2489cabc77c89bee50b7bc5ba5ee8ef2"
-    sha256 cellar: :any, arm64_linux:   "e02ecb48cd5244fba04288612ba4ebb3c42bc27c17c2769215deb0bfde6c2ce0"
-    sha256 cellar: :any, x86_64_linux:  "b66a0484516df21300f98be0fb47f5fa1093197a7edb598085bba85b6c2d5e96"
+    manifest_sha256 "11d122193d4cd8a2bd080c86e4e17ac4a99ad72e02ebeefd2fc882d4f6d9a8a9"
+    sha256 cellar: :any, arm64_tahoe:   "03b5f2f2a0b1761c5d4e27866d62bfbe3ec3cb2fc80b8ee99522f01bf4e3c065"
+    sha256 cellar: :any, arm64_sequoia: "abb486f76d5eee4037f643a77934b35a474e6202b8e39e3bc4508bf61deed00f"
+    sha256 cellar: :any, arm64_linux:   "fed1d0f824db3d41a325d252a0125f7a4031ad01cb06312038e89c0d98a80c0f"
+    sha256 cellar: :any, x86_64_linux:  "876d0ce9ed43e67ab3afec91d9d61c483523c355e73fbb0c8d6536b2f2afbd0f"
   end
 
   depends_on "node"
