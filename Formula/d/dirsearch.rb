@@ -6,6 +6,7 @@ class Dirsearch < Formula
   url "https://github.com/maurosoria/dirsearch/archive/refs/tags/v0.5.0.tar.gz"
   sha256 "105630d99f4c7af687890c108ae9e9b173bcdf0206e9e1202aca5a7deb76b73c"
   license "GPL-2.0-only"
+  revision 1
   head "https://github.com/maurosoria/dirsearch.git", branch: "master"
 
   bottle do
@@ -199,6 +200,16 @@ class Dirsearch < Formula
     sha256 "22e9159288e2d8bca2fa6f6c31c34c9c66aec157f60e9e526f5d160d2516d60f"
   end
 
+  # Upstream names the license only in README.md, but GPL-2.0 requires shipping its text.
+  resource "license" do
+    url "https://raw.githubusercontent.com/spdx/license-list-data/d46e94e2c78ceede1cfc63cfa0396472d2798d4c/text/GPL-2.0-only.txt"
+    sha256 "aaf135472f81c5b4a0dca9367e5bb5e9750032b5bebe5442b36e4c0a47430df3"
+
+    livecheck do
+      skip "License text, not a package"
+    end
+  end
+
   deny_network_access!
 
   def install
@@ -211,10 +222,16 @@ class Dirsearch < Formula
     build_resources.each do |name|
       venv.pip_install resource(name), build_isolation: false
     end
-    venv.pip_install resources.reject { |r| build_resources.include?(r.name) }, build_isolation: false
+    packages = resources.reject { |r| [*build_resources, "license"].include?(r.name) }
+    venv.pip_install packages, build_isolation: false
+
+    # Upstream saves sessions next to its code, where an upgrade deletes them. Use the directory of its own binaries.
+    inreplace "lib/core/settings.py", 'FileUtils.build_path(SCRIPT_PATH, "sessions")',
+                                      'FileUtils.build_path(os.path.expanduser("~"), ".dirsearch", "sessions")'
     venv.pip_install buildpath, build_isolation: false
     # Do not link `dirsearch-build-native`, which needs pip inside the virtualenv.
     bin.install_symlink libexec/"bin/dirsearch"
+    resource("license").stage { prefix.install "GPL-2.0-only.txt" => "LICENSE" }
   end
 
   test do
@@ -224,5 +241,8 @@ class Dirsearch < Formula
     output = shell_output("#{bin}/dirsearch --wordlists words.txt --extensions php,html --wordlist-status")
     assert_match "Generated entries: 3", output
     assert_match "URL target is missing", shell_output("#{bin}/dirsearch --extensions php", 1)
+
+    assert_match "No resumable sessions found in #{testpath}/.dirsearch/sessions",
+                 shell_output("#{bin}/dirsearch --list-sessions")
   end
 end
