@@ -42,7 +42,7 @@ class Vectro < Formula
     YAML
     output = +""
     PTY.spawn({ "TERM" => "screen-256color", "XDG_CONFIG_HOME" => "#{testpath}/config" }, "/bin/sh", "-c",
-              "stty cols 120 rows 40; exec #{bin}/vectro") do |reader, writer, _pid|
+              "stty cols 120 rows 40; exec #{bin}/vectro") do |reader, writer, pid|
       Timeout.timeout(30) do
         output << reader.readpartial(4096) until output.include?("history")
         writer.write "+"
@@ -53,6 +53,15 @@ class Vectro < Formula
       end
     rescue EOFError, Errno::EIO
       nil
+    ensure
+      begin
+        Process.kill("KILL", pid)
+      rescue Errno::ESRCH
+        nil
+      end
+      reader.close
+      writer.close
+      Process.wait(pid)
     end
     saved = YAML.safe_load(state.read)
     assert_equal ["5"], saved["stack"]
