@@ -8,11 +8,11 @@ class TaskMasterAi < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256               arm64_tahoe:   "aa669277784e88080ceb6498a82a1e3041f8940853e07b5f1b45ea924336fd8b"
-    sha256               arm64_sequoia: "aa669277784e88080ceb6498a82a1e3041f8940853e07b5f1b45ea924336fd8b"
-    sha256 cellar: :any, arm64_linux:   "9d89b707d4dc8552e897ed7cfec5ee0782e302e8487226a3e59555e2a7e42d51"
-    sha256 cellar: :any, x86_64_linux:  "5486f2c93146d1cc62c8c38497f162b0220720df940ca576ae0d3a4de7624275"
+    manifest_sha256 "8e51cba853470ce9e10e34ec89a39f5ba6eafda34bffda22f750582ca3fd4e1f"
+    sha256               arm64_tahoe:   "1d9c3f276d4c4376b55f9519a07ba8cddbf7d4e5ed189600f8aa79b305e30672"
+    sha256               arm64_sequoia: "f0be0e51e7db3eca37c544cc0bb471beb49af4f6a0bd5e46f02e6051376f0dd1"
+    sha256 cellar: :any, arm64_linux:   "e248ba2be45b36b1e1bc4faf634109935d428eb4363f3285ac10cb1e27c29e48"
+    sha256 cellar: :any, x86_64_linux:  "c5373cf0cb8b4c050b82add720be3d21c5e50c5a242368803f33edc59b2381b5"
   end
 
   depends_on "node"
