@@ -8,9 +8,9 @@ class OpensnitchTui < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any, arm64_linux:  "94c8c965e24af22fc9f6fd9489500774661dde79d542c48e199116bbefd6ac32"
-    sha256 cellar: :any, x86_64_linux: "936a5de80749ab4dbff2af9385bd7d0e554e9cf2a9b8cef504c962f2c8961ace"
+    manifest_sha256 "b6cb1944b974db79f46914446d76a071009ed688a43c78a646f1fcc38c06f123"
+    sha256 cellar: :any, arm64_linux:  "f2aaae863a80399933583e38b9287070e938c0399b715b837077fa3bf1967aef"
+    sha256 cellar: :any, x86_64_linux: "26aefbbec662cd88654b0d8fbb7858a653aa617e6f65f67fc34f64827e000c3b"
   end
 
   depends_on "protobuf" => :build
