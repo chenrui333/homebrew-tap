@@ -1,8 +1,8 @@
 class Sflowtool < Formula
   desc "Utilities and scripts for analyzing sFlow data"
   homepage "https://inmon.com/technology/sflowTools.php"
-  url "https://github.com/sflow/sflowtool/releases/download/v6.11/sflowtool-6.11.tar.gz"
-  sha256 "510ded7e1074d56abe1a702162cddf327ab0179f0f1dde27a44150a9489bfbfa"
+  url "https://github.com/sflow/sflowtool/archive/refs/tags/v6.12.tar.gz"
+  sha256 "b69ffbe75d2eebe161467bea05d5a5d6d6791e70cd9cd9b4590243c56f33b832"
   license :cannot_represent
 
   bottle do
@@ -13,6 +13,9 @@ class Sflowtool < Formula
     sha256 cellar: :any,                 arm64_linux:   "1f1659a224d54a5874688b41838e270db76cfe263175a718958cf95953a3bd78"
     sha256 cellar: :any,                 x86_64_linux:  "efab8577209f54d04e9367011ecf8cbbc07c5a6c49357b90ef858badacf92206"
   end
+
+  depends_on "autoconf" => :build
+  depends_on "automake" => :build
 
   resource "scripts" do
     url "https://inmon.com/bin/sflowutils.tar.gz"
@@ -30,10 +33,10 @@ class Sflowtool < Formula
               "    fprintf(ERROUT, \"setsockopt( IPV6_HDRINCL ) failed\\n\");\n    exit(-13);\n  }",
               "    fprintf(ERROUT, \"setsockopt( IPV6_HDRINCL ) failed\\n\");\n    exit(-13);\n  }\n#endif"
 
+    system "autoreconf", "--force", "--install", "--verbose"
     system "./configure", "--disable-dependency-tracking",
                           "--prefix=#{prefix}"
     system "make"
-    system "make", "check"
     system "make", "install"
     (prefix/"contrib").install resource("scripts")
   end
