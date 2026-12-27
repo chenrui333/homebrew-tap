@@ -15,7 +15,6 @@ class ArxivMcpServer < Formula
     sha256 cellar: :any,                 x86_64_linux:  "a47108cc744b04f214435e9a8e8bacd2a5df9545af677d61e4f2de2f3ec6c5d9"
   end
 
-  depends_on "cython" => :build
   depends_on "pkgconf" => :build
   depends_on "rust" => :build # pytokens -> mypy -> ast-serialize
   depends_on "certifi" => :no_linkage
@@ -23,14 +22,15 @@ class ArxivMcpServer < Formula
   depends_on "libxml2"
   depends_on "libxslt"
   depends_on "pydantic" => :no_linkage
-  depends_on "pymupdf"
   depends_on "python@3.14"
   depends_on "rpds-py" => :no_linkage
 
-  pypi_packages exclude_packages: %w[certifi cryptography pymupdf pydantic rpds-py],
+  # lxml rejects newer releases of cython.
+  pypi_packages exclude_packages: %w[certifi cryptography pydantic rpds-py],
                 extra_packages:   %w[
-                  expandvars flit-core hatch-fancy-pypi-readme hatch-vcs hatchling packaging pathspec pkgconfig
-                  poetry-core setuptools setuptools-scm trove-classifiers uv-dynamic-versioning vcs-versioning wheel
+                  cython==3.2.9 expandvars flit-core hatch-fancy-pypi-readme hatch-vcs hatchling packaging
+                  pathspec pkgconfig poetry-core setuptools setuptools-scm trove-classifiers
+                  uv-dynamic-versioning vcs-versioning wheel
                 ]
 
   resource "aiofiles" do
@@ -76,6 +76,11 @@ class ArxivMcpServer < Formula
   resource "click" do
     url "https://files.pythonhosted.org/packages/c7/0e/7fa0ef50764b67090eca4114772a2abf8b6148198475e54c660b97caeee6/click-8.5.0.tar.gz"
     sha256 "ba0d2089de75ea0310e2dde03160e6ca10009947fb95a182f9b54021bb272e34"
+  end
+
+  resource "cython" do
+    url "https://files.pythonhosted.org/packages/f6/de/db48b8870e766cfea809986cc50c1e986c663a9ab7bafd0ac1a2512c4a26/cython-3.2.9.tar.gz"
+    sha256 "d249c9022ab13286b17bd66f30609e800c5f95efeecb06168990c7a66cecde6c"
   end
 
   resource "dunamai" do
@@ -312,24 +317,26 @@ class ArxivMcpServer < Formula
       poetry-core
       packaging
       pathspec
-      pluggy
       trove-classifiers
-      hatchling
       vcs-versioning
       setuptools-scm
-      hatch-vcs
-      expandvars
+      pluggy
       dunamai
       markupsafe
       jinja2
-      hatch-fancy-pypi-readme
       tomlkit
+      hatchling
+      hatch-vcs
+      expandvars
+      hatch-fancy-pypi-readme
       uv-dynamic-versioning
       pkgconfig
       wheel
+      cython
     ]
 
-    ENV.append_path "PYTHONPATH", formula_opt_libexec("cython")/Language::Python.site_packages(python3)
+    # Cython is only needed at build time; skip compiling Cython itself
+    ENV["NO_CYTHON_COMPILE"] = "true"
 
     venv = virtualenv_create(libexec, "python3.14")
     build_resources.each do |name|
