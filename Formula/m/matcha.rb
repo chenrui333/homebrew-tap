@@ -4,6 +4,7 @@ class Matcha < Formula
   url "https://github.com/floatpane/matcha/archive/refs/tags/v1.9.0.tar.gz"
   sha256 "ff5c55f6b443528f5174d91a6f832aabae38925bb5523dee1bcddb5b3c81711f"
   license "MIT"
+  revision 1
   head "https://github.com/floatpane/matcha.git", branch: "master"
 
   livecheck do
@@ -34,6 +35,10 @@ class Matcha < Formula
   end
 
   def install
+    # Linux resolves the executable to the path of the installed version, which disappears on upgrade.
+    # The desktop entries for `mailto:` and `matcha:` links record it.
+    inreplace "cli/integration.go", "os.Executable()", "\"#{opt_bin}/matcha\", error(nil)" if OS.linux?
+
     ENV["CGO_ENABLED"] = "1" if OS.linux? && Hardware::CPU.arm?
     system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}")
   end
@@ -54,5 +59,13 @@ class Matcha < Formula
     output = output_file.read
     assert_match "Alas, there's been an error", output
     assert_match "/dev/tty", output
+
+    if OS.linux?
+      (testpath/"bin/xdg-mime").write "#!/bin/sh\n"
+      chmod 0755, testpath/"bin/xdg-mime"
+      ENV.prepend_path "PATH", testpath/"bin"
+      assert_match "Successfully registered", shell_output("#{bin}/matcha setup-mailto")
+      assert_match "Exec=#{opt_bin}/matcha %u", (testpath/".local/share/applications/matcha.desktop").read
+    end
   end
 end
