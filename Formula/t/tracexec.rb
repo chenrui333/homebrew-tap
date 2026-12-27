@@ -4,6 +4,7 @@ class Tracexec < Formula
   url "https://github.com/kxxt/tracexec/archive/refs/tags/v1.0.0.tar.gz"
   sha256 "966b76722ccc7304be7f48f89b546e3dc6653f72d58aeb1ed647e7062f389852"
   license "GPL-2.0-or-later"
+  revision 1
   head "https://github.com/kxxt/tracexec.git", branch: "main"
 
   bottle do
@@ -38,9 +39,14 @@ class Tracexec < Formula
     system "cargo", "install", "--bin=tracexec", "--no-default-features",
                                *std_cargo_args(features: "recommended")
     generate_completions_from_executable(bin/"tracexec", "generate-completions")
+    # `tracexec` looks for themes in `../share/tracexec/themes`, relative to its executable.
+    pkgshare.install "themes"
   end
 
   test do
+    require "pty"
+    require "timeout"
+
     assert_match version.to_s, shell_output("#{bin}/tracexec --version")
 
     system bin/"tracexec", "collect", "--no-foreground", "--format", "json", "--output", "trace.json",
@@ -48,5 +54,25 @@ class Tracexec < Formula
     events = JSON.parse((testpath/"trace.json").read).fetch("events")
     assert_equal ["/bin/sh", "/bin/echo"], events.map { |event| event.fetch("filename") }
     assert_equal ["/bin/echo", "homebrew"], events.last.dig("argv", "value")
+
+    # Look for the title color of the bundled Nord theme.
+    title_color = "38;2;236;239;244"
+    output = +""
+    r, w, pid = PTY.spawn({ "TERM" => "xterm-256color" }, "/bin/sh", "-c",
+                          "stty rows 40 cols 120; exec #{bin}/tracexec tui --theme nord.toml -- /bin/echo homebrew")
+    begin
+      Timeout.timeout(30) do
+        output << r.readpartial(4096) until output.include?(title_color)
+      end
+    rescue EOFError, Errno::EIO, Timeout::Error
+      nil
+    ensure
+      Process.kill "KILL", pid
+      r.close
+      w.close
+      Process.wait pid
+    end
+    refute_match "Theme file 'nord.toml' not found", output
+    assert_match title_color, output
   end
 end
