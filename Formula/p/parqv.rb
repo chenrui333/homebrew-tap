@@ -6,6 +6,7 @@ class Parqv < Formula
   url "https://files.pythonhosted.org/packages/07/f6/5f96e7d0d808b6eeac264fd11b233fb9cb4f9f9444e218d12397620eb6c6/parqv-0.3.0.tar.gz"
   sha256 "28599e3050eeac98080849cd925363c1b9fa29a40bb5342846da24a3e4de1dab"
   license "Apache-2.0"
+  revision 1
   head "https://github.com/sanspareilsmyn/parqv.git", branch: "main"
 
   bottle do
@@ -18,7 +19,6 @@ class Parqv < Formula
   end
 
   depends_on "cmake" => :build # for pyarrow
-  depends_on "cython" => :build
   depends_on "ninja" => :build # for pyarrow
   depends_on "apache-arrow"
   depends_on "numpy"
@@ -30,14 +30,19 @@ class Parqv < Formula
 
   pypi_packages exclude_packages: "numpy",
                 extra_packages:   %w[
-                  calver flit-core hatch-vcs hatchling meson meson-python packaging pathspec pluggy poetry-core
-                  pybind11 pyproject-metadata scikit-build-core setuptools setuptools-scm tomlkit trove-classifiers
-                  vcs-versioning versioneer wheel
+                  calver cython flit-core hatch-vcs hatchling meson meson-python packaging pathspec pluggy
+                  poetry-core pybind11 pyproject-metadata scikit-build-core setuptools setuptools-scm tomlkit
+                  trove-classifiers vcs-versioning versioneer wheel
                 ]
 
   resource "calver" do
     url "https://files.pythonhosted.org/packages/4a/96/0c57e3e228ffc54074867406b659b197678674f1f0bf600d114965289834/calver-2025.10.20.tar.gz"
     sha256 "c98b376c2424642224d456b2f70c51402343e008c63d204634665e1a2a2835f5"
+  end
+
+  resource "cython" do
+    url "https://files.pythonhosted.org/packages/98/de/dff7f5fcfd06a947b16bbd66568e3e8f291cd9a17c35fd04b43b5a7ad3bf/cython-3.3.2.tar.gz"
+    sha256 "e789d9fd939b74fb8c572fc2b689e3b14bd141ba95243693a546064c8179a1d3"
   end
 
   resource "duckdb" do
@@ -121,8 +126,8 @@ class Parqv < Formula
   end
 
   resource "pyarrow" do
-    url "https://files.pythonhosted.org/packages/3d/e3/27f57f80141379d60defe6703eb50a707325706f07fedfd1312c7a751995/pyarrow-25.0.1.tar.gz"
-    sha256 "9150a83248bfed9813ea3c3af74c3856c1984d444aa28e58bf7733b9750ddf6a"
+    url "https://files.pythonhosted.org/packages/11/9a/a023d0eb0160adc7f84df95a81fc262a22dd59e07baaa2aa5e295dfd158b/pyarrow-27.0.0.tar.gz"
+    sha256 "5566bb16fb1806a440641c263b24cbd1c64fcda29f5f0d4ee625aee3201c27e1"
   end
 
   resource "pybind11" do
@@ -230,6 +235,7 @@ class Parqv < Formula
       poetry-core
       pyproject-metadata
       setuptools
+      cython
       calver
       meson
       meson-python
@@ -246,7 +252,8 @@ class Parqv < Formula
       wheel
     ]
 
-    ENV.append_path "PYTHONPATH", formula_opt_libexec("cython")/Language::Python.site_packages("python3.14")
+    # Cython is only a build tool here; skip compiling Cython itself.
+    ENV["NO_CYTHON_COMPILE"] = "true"
 
     venv = virtualenv_create(libexec, "python3.14")
     # meson-python runs `meson` from PATH; use the venv copy so pandas' version script sees versioneer
@@ -263,5 +270,14 @@ class Parqv < Formula
 
     assert_match "File not found or is not a regular file", output
     assert_match ".parquet, .json, .ndjson, .csv", output
+
+    system libexec/"bin/python", "-c", <<~PYTHON
+      import pandas
+      import pyarrow.parquet as pq
+
+      frame = pandas.DataFrame({"name": ["brew"], "count": [42]})
+      frame.to_parquet("test.parquet", engine="pyarrow")
+      assert pq.read_table("test.parquet").to_pylist() == [{"name": "brew", "count": 42}]
+    PYTHON
   end
 end
