@@ -2,18 +2,23 @@ class Chock < Formula
   desc "Sandbox-first AI coding harness"
   homepage "https://chock.ws"
   # Pin the snapshot commit rather than relying on retention of nightly tags.
-  url "https://github.com/LilithSemi/chock/archive/ab0600ebb870421d9838855d12e6cdeb683a0f8f.tar.gz"
-  version "0.1.0-unstable-20261031-ab0600e"
-  sha256 "efc4f71a1383a4e27d9e77094cfdeb8040e500243b0bfc64acbb425e949568ff"
+  url "https://github.com/LilithSemi/chock/archive/99814ea06a7c3dcfcb038507c4c6cc3294854ba6.tar.gz"
+  version "0.1.0-unstable-20261220-99814ea"
+  sha256 "07394c14e00bd25ca8d12983f4ab47d827bcf318dfde002afa25c85f1aefcba2"
   license "Apache-2.0"
   head "https://github.com/LilithSemi/chock.git", branch: "master"
 
+  livecheck do
+    skip "Nightly tags are pruned, so each snapshot is pinned to its commit"
+  end
+
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "978a528e2255bd85ca2c176dd2a6f4eeae334522a9590e8c959caee8263cbf3c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "425f4c53b0ea32da3f16b517c3c99be5975f860c6fdd680bc13e922e3d919742"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "aee5eea97763398b32d38c1b187f095690da3b4112a8b75dd302fcbfa6927a85"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "d9df17ec22fcfef2b9a624458002ec172119ceb1623d931febde4365428578f0"
+    manifest_sha256 "06954be2246bc6ea8de4523b923c9b96b380471261e1fc2cbc5c7bbc06420a11"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "1ad517ff8bc49771b21bdb67bc5c0df51799f04dffb905a7abb53355dd0447af"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "65a02ff918437646826cc24ed41d12f0fefd43b7d0973f1890ad598131140d44"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "1c477257df64a294700c4987dec6dddfe5746e652075f9b4bd8bd820ed1f0fad"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "7f026ea6db99307deeeab34a5aa539ac5cef81eb343557cbb0bee6b96affb137"
   end
 
   depends_on "typescript" => :build
@@ -56,12 +61,17 @@ class Chock < Formula
       port = free_port
       pid = spawn bin/"chock", "serve", "--daemon", "unix:#{daemon_socket}",
                   "--project", (testpath/"project").to_s, "--host", "127.0.0.1", "--port", port.to_s,
+                  "--external-url", "http://127.0.0.1:#{port}",
                   out: (testpath/"serve.log").to_s, err: (testpath/"serve.log").to_s
+      # A new daemon has no account yet, so the start page redirects to the setup page.
       output = shell_output(
-        "curl --compressed --fail --silent --retry 10 --retry-connrefused --retry-delay 1 --max-time 1 " \
+        "curl --location --compressed --fail --silent --retry 10 --retry-connrefused --retry-delay 1 --max-time 5 " \
         "http://127.0.0.1:#{port}/",
       )
       assert_match "<html", output
+      system "curl", "--compressed", "--fail", "--silent", "--output", "chock-web.wasm",
+             "http://127.0.0.1:#{port}/chock-web.wasm"
+      assert_equal "\0asm", (testpath/"chock-web.wasm").binread(4)
     ensure
       [pid, daemon_pid].compact.each do |owned_pid|
         Process.kill("TERM", owned_pid)
