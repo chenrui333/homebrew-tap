@@ -6,15 +6,16 @@ class Codeflash < Formula
   url "https://files.pythonhosted.org/packages/2d/bc/d86b03b88cf254f4581162a33c8f296092d1f1c46bd7c3478802dd8b9c23/codeflash-0.20.6.tar.gz"
   sha256 "411202748597aff5ebb3fd8bceb510da209b3253a86fe49783238113076bba55"
   license "BUSL-1.1"
-  revision 2
+  revision 3
   head "https://github.com/codeflash-ai/codeflash.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any, arm64_tahoe:   "49c9b19eaf5c4447922f5593489d3ec7a53e875c417adc721681122ba41746f0"
-    sha256 cellar: :any, arm64_sequoia: "11933f90e427d866fad87c02cc7cb2ec97005668da055919310a653b939dbce0"
-    sha256 cellar: :any, arm64_linux:   "0687c3fc094864230c5c9f6acd2797987273c613ace05c8da41c554d82b23721"
-    sha256 cellar: :any, x86_64_linux:  "f242a77c4fc370f68fc451b38dc850950d3f4d59b54c128c3c82fe649ceab302"
+    manifest_sha256 "a6a46b997e0fc9173c2fcbb9b82a0546123dd38561f7cf11ced178621cb6eb1b"
+    sha256 cellar: :any, arm64_tahoe:   "655e91d55fb5a422557cc4ef9183c1d59331307eb4c16355a94216e2f7f9ffe6"
+    sha256 cellar: :any, arm64_sequoia: "6370dd740ac2542dc9282d54fe571ec1fda426198ee76262bfc48e52c1d96db6"
+    sha256 cellar: :any, arm64_linux:   "c3e4917bc0115a451d4b936abecb2ed31df277ae9491759bb275537cedeb1aaf"
+    sha256 cellar: :any, x86_64_linux:  "71aa68fd8d20018883448d05ea5f4ff77cc4c325870297dabf29761d57decb33"
   end
 
   depends_on "cmake" => :build
@@ -125,8 +126,8 @@ class Codeflash < Formula
   end
 
   resource "gitpython" do
-    url "https://files.pythonhosted.org/packages/33/f6/354ae6491228b5eb40e10d89c4d13c651fe1cf7556e35ebdded50cff57ce/gitpython-3.1.50.tar.gz"
-    sha256 "80da2d12504d52e1f998772dc5baf6e553f8d2fcfe1fcc226c9d9a2ee3372dcc"
+    url "https://files.pythonhosted.org/packages/c0/ff/fee293f1ec3e1b64db6eb270e00964f29c086d769201474cedb8d1608930/gitpython-3.2.1.tar.gz"
+    sha256 "0f1229ec5c057bdabdeeda8bda4f17bda679ab33dbccc00f24e6a480553c8613"
   end
 
   resource "humanize" do
@@ -401,8 +402,8 @@ class Codeflash < Formula
   end
 
   resource "urllib3" do
-    url "https://files.pythonhosted.org/packages/53/0c/06f8b233b8fd13b9e5ee11424ef85419ba0d8ba0b3138bf360be2ff56953/urllib3-2.7.0.tar.gz"
-    sha256 "231e0ec3b63ceb14667c67be60f2f2c40a518cb38b03af60abc813da26505f4c"
+    url "https://files.pythonhosted.org/packages/d4/a4/bbf89623456fed491a6620fb1983795ae40d3bdd29baa3816895f4047240/urllib3-2.8.1.tar.gz"
+    sha256 "e7d3300530d62cdca7358781619e2d9ec169098e948ec0a2c5bef45b652f6b95"
   end
 
   resource "wcwidth" do
