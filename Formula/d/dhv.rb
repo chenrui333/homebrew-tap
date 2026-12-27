@@ -6,7 +6,7 @@ class Dhv < Formula
   url "https://files.pythonhosted.org/packages/12/87/235a0f94d2cc4124e840d733b956dff1a16ff2bd4e6dca6492aa1f40e916/dhv-1.0.0.tar.gz"
   sha256 "46f5d8aa731dbd4cd648e0e77b9216f4b05460f49c734b669810439e3b8daaa2"
   license "GPL-3.0-or-later"
-  revision 1
+  revision 2
   head "https://github.com/davep/dhv.git", branch: "main"
 
   bottle do
@@ -23,7 +23,11 @@ class Dhv < Formula
   depends_on "python@3.14"
   depends_on "tree-sitter"
 
-  # pypi_packages exclude_packages: "tree-sitter"
+  # dhv requires uv-build <0.9.
+  pypi_packages extra_packages: %w[
+    calver flit-core hatch-vcs hatchling packaging pathspec pluggy poetry-core setuptools setuptools-scm
+    tomlkit trove-classifiers uv-build==0.8.24 vcs-versioning wheel
+  ]
 
   resource "calver" do
     url "https://files.pythonhosted.org/packages/4a/96/0c57e3e228ffc54074867406b659b197678674f1f0bf600d114965289834/calver-2025.10.20.tar.gz"
@@ -135,24 +139,9 @@ class Dhv < Formula
     sha256 "bfc0bdaa77bc1e86e3c6652e5a6e140c40c0a16b84185c2b63ad7cd809b88f14"
   end
 
-  resource "tree-sitter-css" do
-    url "https://files.pythonhosted.org/packages/38/37/7d60171240d4c5ba330f05b725dfb5e5fd5b7cbe0aa98ef9e77f77f868f5/tree_sitter_css-0.25.0.tar.gz"
-    sha256 "2fc996bf05b04e06061e88ee4c60837783dc4e62a695205acbc262ee30454138"
-  end
-
   resource "tree-sitter-go" do
     url "https://files.pythonhosted.org/packages/01/05/727308adbbc79bcb1c92fc0ea10556a735f9d0f0a5435a18f59d40f7fd77/tree_sitter_go-0.25.0.tar.gz"
     sha256 "a7466e9b8d94dda94cae8d91629f26edb2d26166fd454d4831c3bf6dfa2e8d68"
-  end
-
-  resource "tree-sitter-html" do
-    url "https://github.com/tree-sitter/tree-sitter-html/archive/refs/tags/v0.23.2.tar.gz"
-    sha256 "21fa4f2d4dcb890ef12d09f4979a0007814f67f1c7294a9b17b0108a09e45ef7"
-  end
-
-  resource "tree-sitter-java" do
-    url "https://github.com/tree-sitter/tree-sitter-java/archive/refs/tags/v0.23.5.tar.gz"
-    sha256 "cb199e0faae4b2c08425f88cbb51c1a9319612e7b96315a174a624db9bf3d9f0"
   end
 
   resource "tree-sitter-javascript" do
@@ -160,49 +149,9 @@ class Dhv < Formula
     sha256 "329b5414874f0588a98f1c291f1b28138286617aa907746ffe55adfdcf963f38"
   end
 
-  resource "tree-sitter-json" do
-    url "https://github.com/tree-sitter/tree-sitter-json/archive/refs/tags/v0.24.8.tar.gz"
-    sha256 "acf6e8362457e819ed8b613f2ad9a0e1b621a77556c296f3abea58f7880a9213"
-  end
-
-  resource "tree-sitter-markdown" do
-    url "https://github.com/tree-sitter-grammars/tree-sitter-markdown/archive/refs/tags/v0.5.1.tar.gz"
-    sha256 "acaffe5a54b4890f1a082ad6b309b600b792e93fc6ee2903d022257d5b15e216"
-  end
-
-  resource "tree-sitter-python" do
-    url "https://github.com/tree-sitter/tree-sitter-python/archive/refs/tags/v0.25.0.tar.gz"
-    sha256 "4609a3665a620e117acf795ff01b9e965880f81745f287a16336f4ca86cf270c"
-  end
-
   resource "tree-sitter-regex" do
     url "https://files.pythonhosted.org/packages/86/92/1767b833518d731b97c07cf616ea15495dcc0af584aa0381657be4ec446d/tree_sitter_regex-0.25.0.tar.gz"
     sha256 "5d29111b3f27d4afb31496476d392d1f562fe0bfe954e8968f1d8683424fc331"
-  end
-
-  resource "tree-sitter-rust" do
-    url "https://files.pythonhosted.org/packages/b7/87/75cbd22b927267d310f76cca1ab3c1d9d41035dfa3eb9cc95f96ee199440/tree_sitter_rust-0.24.2.tar.gz"
-    sha256 "54fb02a5911e345308b405174465112479f56dc39e3f1e7744d7568595f00db9"
-  end
-
-  resource "tree-sitter-sql" do
-    url "https://files.pythonhosted.org/packages/e8/5c/3d10387f779f36835486167253682f61d5f4fd8336b7001da1ac7d78f31c/tree_sitter_sql-0.3.11.tar.gz"
-    sha256 "700b93be2174c3c83d174ec3e10b682f72a4fb451f0076c7ce5012f1d5a76cbc"
-  end
-
-  resource "tree-sitter-toml" do
-    url "https://github.com/tree-sitter-grammars/tree-sitter-toml/archive/refs/tags/v0.7.0.tar.gz"
-    sha256 "7d52a7d4884f307aabc872867c69084d94456d8afcdc63b0a73031a8b29036dc"
-  end
-
-  resource "tree-sitter-xml" do
-    url "https://github.com/tree-sitter-grammars/tree-sitter-xml/archive/refs/tags/v0.7.0.tar.gz"
-    sha256 "4330a6b3685c2f66d108e1df0448eb40c468518c3a66f2c1607a924c262a3eb9"
-  end
-
-  resource "tree-sitter-yaml" do
-    url "https://files.pythonhosted.org/packages/57/b6/941d356ac70c90b9d2927375259e3a4204f38f7499ec6e7e8a95b9664689/tree_sitter_yaml-0.7.2.tar.gz"
-    sha256 "756db4c09c9d9e97c81699e8f941cb8ce4e51104927f6090eefe638ee567d32c"
   end
 
   resource "trove-classifiers" do
@@ -240,6 +189,106 @@ class Dhv < Formula
     sha256 "950504e14d27cf3c9cb37744680a43bf0ac42efefc4ef4acf98dc736cab2bced"
   end
 
+  # PyPI's source archives of these grammars lack scanner sources or headers, so use upstream's tags.
+  resource "tree-sitter-css" do
+    url "https://github.com/tree-sitter/tree-sitter-css/archive/refs/tags/v0.25.0.tar.gz"
+    sha256 "03965344d8c0435dc54fb45b281578420bb7db8b99df4d34e7e74105a274cb79"
+
+    livecheck do
+      url :url
+    end
+  end
+
+  resource "tree-sitter-html" do
+    url "https://github.com/tree-sitter/tree-sitter-html/archive/refs/tags/v0.23.2.tar.gz"
+    sha256 "21fa4f2d4dcb890ef12d09f4979a0007814f67f1c7294a9b17b0108a09e45ef7"
+
+    livecheck do
+      url :url
+    end
+  end
+
+  resource "tree-sitter-java" do
+    url "https://github.com/tree-sitter/tree-sitter-java/archive/refs/tags/v0.23.5.tar.gz"
+    sha256 "cb199e0faae4b2c08425f88cbb51c1a9319612e7b96315a174a624db9bf3d9f0"
+
+    livecheck do
+      url :url
+    end
+  end
+
+  resource "tree-sitter-json" do
+    url "https://github.com/tree-sitter/tree-sitter-json/archive/refs/tags/v0.24.8.tar.gz"
+    sha256 "acf6e8362457e819ed8b613f2ad9a0e1b621a77556c296f3abea58f7880a9213"
+
+    livecheck do
+      url :url
+    end
+  end
+
+  resource "tree-sitter-markdown" do
+    url "https://github.com/tree-sitter-grammars/tree-sitter-markdown/archive/refs/tags/v0.5.1.tar.gz"
+    sha256 "acaffe5a54b4890f1a082ad6b309b600b792e93fc6ee2903d022257d5b15e216"
+
+    livecheck do
+      url :url
+    end
+  end
+
+  resource "tree-sitter-python" do
+    url "https://github.com/tree-sitter/tree-sitter-python/archive/refs/tags/v0.25.0.tar.gz"
+    sha256 "4609a3665a620e117acf795ff01b9e965880f81745f287a16336f4ca86cf270c"
+
+    livecheck do
+      url :url
+    end
+  end
+
+  resource "tree-sitter-rust" do
+    url "https://github.com/tree-sitter/tree-sitter-rust/archive/refs/tags/v0.24.2.tar.gz"
+    sha256 "061e90a539a55a6aa65dceb0ad6425c50ab1a6e3e6d4ba430e2795ed4550f10e"
+
+    livecheck do
+      url :url
+    end
+  end
+
+  resource "tree-sitter-sql" do
+    url "https://github.com/DerekStride/tree-sitter-sql/releases/download/v0.3.11/tree-sitter-sql-v0.3.11.tar.gz"
+    sha256 "a97a324eae9c81ed68f6e162b9b33f8911fc6442caa2950e57c498e2460d1387"
+
+    livecheck do
+      url :url
+    end
+  end
+
+  resource "tree-sitter-toml" do
+    url "https://github.com/tree-sitter-grammars/tree-sitter-toml/archive/refs/tags/v0.7.0.tar.gz"
+    sha256 "7d52a7d4884f307aabc872867c69084d94456d8afcdc63b0a73031a8b29036dc"
+
+    livecheck do
+      url :url
+    end
+  end
+
+  resource "tree-sitter-xml" do
+    url "https://github.com/tree-sitter-grammars/tree-sitter-xml/archive/refs/tags/v0.7.0.tar.gz"
+    sha256 "4330a6b3685c2f66d108e1df0448eb40c468518c3a66f2c1607a924c262a3eb9"
+
+    livecheck do
+      url :url
+    end
+  end
+
+  resource "tree-sitter-yaml" do
+    url "https://github.com/tree-sitter-grammars/tree-sitter-yaml/archive/refs/tags/v0.7.2.tar.gz"
+    sha256 "aeaff5731bb8b66c7054c8aed33cd5edea5f4cd2ac71654f3f6c2ba2073d8fac"
+
+    livecheck do
+      url :url
+    end
+  end
+
   deny_network_access!
 
   def fetch
@@ -252,13 +301,6 @@ class Dhv < Formula
   def install
     # The source doesn't have a valid SOURCE_DATE_EPOCH, so here we set default.
     ENV["SOURCE_DATE_EPOCH"] = "1451574000"
-
-    tree_sitter_include = libexec/"include/tree_sitter"
-    tree_sitter_include.mkpath
-    resource("tree-sitter").stage do
-      cp Dir["tree_sitter/core/lib/src/*.h"], tree_sitter_include
-      cp "tree_sitter/core/lib/include/tree_sitter/api.h", tree_sitter_include/"api.h"
-    end
 
     build_resources = %w[
       setuptools
@@ -344,5 +386,24 @@ class Dhv < Formula
       asyncio.run(verify())
     PYTHON
     system libexec/"bin/python", testpath/"test_dhv.py"
+
+    (testpath/"test_grammars.py").write <<~PYTHON
+      from textual._tree_sitter import get_language
+      from textual.widgets.text_area import BUILTIN_LANGUAGES
+      from tree_sitter import Parser
+
+      missing = [name for name in BUILTIN_LANGUAGES if get_language(name) is None]
+      assert not missing, missing
+      sources = {
+          "css": b"a > b { color: red; }",
+          "rust": b'fn main() { let a = r#"b"#; }',
+          "sql": b"SELECT 1;",
+          "yaml": b"a:\\n  - 1\\n",
+      }
+      for name, source in sources.items():
+          tree = Parser(get_language(name)).parse(source)
+          assert tree.root_node.child_count and not tree.root_node.has_error, name
+    PYTHON
+    system libexec/"bin/python", testpath/"test_grammars.py"
   end
 end
