@@ -16,7 +16,7 @@ const MAX_DISPATCHES = 5
 const HOUR_MS = 60 * 60 * 1000
 // The formula and cask test workflows whose starved runs can be rerun.
 const TEST_WORKFLOWS = Object.keys(DEPENDENT_JOBS).map(path => path.split("/").at(-1))
-// rerun-starved-jobs can spend attempts 1 and 2 inside one runner shortage, so each later attempt
+// rerun-starved-jobs can spend its immediate reruns inside one runner shortage, so each later attempt
 // waits long enough for a shortage to pass. Attempt 8 is the last one started automatically.
 const LATE_COOLDOWN_MS = 6 * HOUR_MS
 const MAX_LATE_ATTEMPT = 7
@@ -195,9 +195,9 @@ async function sweep(tools, { now = Date.now(), dryRun = false } = {}) {
     }
   }
 
-  // rerun-starved-jobs acts on a run's completion event and only on attempts 1 and 2. When that event is
-  // dropped, its job gets no runner, or a shortage outlasts both reruns, the starved run stays failed; the
-  // same policy decides here, past the grace period or, once those two are spent, the longer cooldown.
+  // rerun-starved-jobs acts on a run's completion event and only up to MAX_RERUN_ATTEMPT. When that event is
+  // dropped, its job gets no runner, or a shortage outlasts those reruns, the starved run stays failed; the
+  // same policy decides here, past the grace period or, once those are spent, the longer cooldown.
   // One listing per workflow finds the failed runs of every open head, so a PR costs nothing until its CI fails.
   const heads = new Map(pulls.filter(pull => pull.head.repo?.full_name === repository).map(pull => [pull.head.sha, pull]))
   const failed = []

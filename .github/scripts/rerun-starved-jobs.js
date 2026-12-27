@@ -5,8 +5,10 @@ const DEPENDENT_JOBS = {
   ".github/workflows/tests.yml": new Set(["formula-conclusion"]),
   ".github/workflows/cask-tests.yml": new Set(["cask-conclusion", "cask-route-verification"]),
 }
-// Attempts 1 and 2 may be rerun as soon as they fail; pr-pull-sweep spaces out the later ones.
-const MAX_RERUN_ATTEMPT = 2
+// Attempts up to this one may be rerun as soon as they fail; pr-pull-sweep spaces out the later ones.
+// GitHub dropped 28% of 735 macOS jobs on 2026-12-25 and 26, and as many of those requested within two
+// minutes of a drop as hours after it: waiting before one of these reruns only delays the pull request.
+const MAX_RERUN_ATTEMPT = 4
 
 function neverStarted(job) {
   return job.conclusion === "cancelled" && !job.runner_id && !job.runner_name && (job.steps ?? []).length === 0

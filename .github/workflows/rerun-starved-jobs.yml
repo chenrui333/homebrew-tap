@@ -19,11 +19,11 @@ jobs:
     name: rerun-starved-jobs
     # GitHub cancels jobs it could not place on a hosted runner, which fails the run's
     # conclusion job without any formula or cask result. The policy script re-checks every
-    # condition against live API data and reruns at most attempts 1 and 2.
+    # condition against live API data. Keep the attempt limit equal to its MAX_RERUN_ATTEMPT.
     if: >-
       github.event.workflow_run.event == 'pull_request' &&
       github.event.workflow_run.conclusion == 'failure' &&
-      github.event.workflow_run.run_attempt <= 2 &&
+      github.event.workflow_run.run_attempt <= 4 &&
       github.event.workflow_run.head_repository.full_name == github.repository
     # Not ubuntu-slim: that pool can starve too, and nothing retries a rerun job that gets no runner.
     runs-on: ubuntu-latest

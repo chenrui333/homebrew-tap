@@ -91,9 +91,11 @@ test("a cancelled job that had a runner is not treated as starved", () => {
 
 test("the automatic rerun budget is bounded by the run attempt", () => {
   const jobs = attempt => starvedMatrix().map(job => ({ ...job, run_attempt: attempt }))
-  assert.equal(MAX_RERUN_ATTEMPT, 2)
-  assert.equal(classifyRun(workflowRun({ run_attempt: 2 }), jobs(2), starvedAnnotations(), repository).rerun, true)
-  assert.equal(classifyRun(workflowRun({ run_attempt: 3 }), jobs(3), starvedAnnotations(), repository).rerun, false)
+  assert.equal(classifyRun(workflowRun({ run_attempt: 4 }), jobs(4), starvedAnnotations(), repository).rerun, true)
+  assert.equal(classifyRun(workflowRun({ run_attempt: 5 }), jobs(5), starvedAnnotations(), repository).rerun, false)
+  // The workflow must not filter out an attempt the script would rerun.
+  assert.match(readFileSync(".github/workflows/rerun-starved-jobs.yml", "utf8"),
+    new RegExp(`^      github\\.event\\.workflow_run\\.run_attempt <= ${MAX_RERUN_ATTEMPT} &&$`, "m"))
 })
 
 // Cask run 47053574859 lost a macOS test job; run 47061373200 lost only its gate and label jobs.
