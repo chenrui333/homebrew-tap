@@ -1,10 +1,16 @@
 class Surge < Formula
   desc "Blazing fast TUI download manager"
-  homepage "https://github.com/surge-downloader/Surge"
-  url "https://github.com/surge-downloader/Surge/archive/refs/tags/v0.8.0.tar.gz"
-  sha256 "317183ecc2589a407baae10e3e892be4df21171c1bdf0bbc41053f8be910f771"
+  homepage "https://github.com/SurgeDM/Surge"
+  url "https://github.com/SurgeDM/Surge/archive/refs/tags/v0.13.1.tar.gz"
+  sha256 "94e7dba82edd832bdcf3811ccf9d78a4c8f6fdb1a600f96bf2598d70c1bb348e"
   license "MIT"
-  head "https://github.com/surge-downloader/Surge.git", branch: "main"
+  head "https://github.com/SurgeDM/Surge.git", branch: "main"
+
+  # Upstream also has browser extension tags such as `ext-v2.1.4`.
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+  end
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
