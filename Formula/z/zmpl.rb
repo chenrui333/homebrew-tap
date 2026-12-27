@@ -22,10 +22,11 @@ class Zmpl < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "dc0190423afa42f481d5f2668828692e301efc77060acbe6b35b9cef864b3ef4"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "f5d4c3ed651a961794d0e2bb89a30983929a8744eab4394845c740a8d4d9f5cd"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "56eb4c8dc260d92cf8b572f373f29d0ef5949d4adfd3aeb92ea7d8b623618fd9"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "8e0051fc9ae36388a2ef3905af0a5362f2d3cd8368ea6d5ffd34f5b9b9aac49c"
+    manifest_sha256 "ae359789357bf6b8d8929ca9b18aceb58d479d6932c015024faf182e6b48fbe5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "17502b74d00b01b9fa8cd18bf15dfeb8dbdbebbef55ae45c4c6c3d4ad09efa9c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "4adbd870bd18679ffbc430ca1cdf0d5a09a39f0d46c5df9571f3bc15eb2688a5"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "77c047fa0364601dc90822a48b1a81ab01dc9602c53793d0e950799893484a0d"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "4b1b569b57c241dd6ae875ad5db75562d329e14d2a75e12e1c89bb24cfb6510c"
   end
 
   head do
