@@ -2,11 +2,15 @@ class Chock < Formula
   desc "Sandbox-first AI coding harness"
   homepage "https://chock.ws"
   # Pin the snapshot commit rather than relying on retention of nightly tags.
-  url "https://github.com/LilithSemi/chock/archive/ab0600ebb870421d9838855d12e6cdeb683a0f8f.tar.gz"
-  version "0.1.0-unstable-20261031-ab0600e"
-  sha256 "efc4f71a1383a4e27d9e77094cfdeb8040e500243b0bfc64acbb425e949568ff"
+  url "https://github.com/LilithSemi/chock/archive/99814ea06a7c3dcfcb038507c4c6cc3294854ba6.tar.gz"
+  version "0.1.0-unstable-20261220-99814ea"
+  sha256 "07394c14e00bd25ca8d12983f4ab47d827bcf318dfde002afa25c85f1aefcba2"
   license "Apache-2.0"
   head "https://github.com/LilithSemi/chock.git", branch: "master"
+
+  livecheck do
+    skip "Nightly tags are pruned, so each snapshot is pinned to its commit"
+  end
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
@@ -56,12 +60,17 @@ class Chock < Formula
       port = free_port
       pid = spawn bin/"chock", "serve", "--daemon", "unix:#{daemon_socket}",
                   "--project", (testpath/"project").to_s, "--host", "127.0.0.1", "--port", port.to_s,
+                  "--external-url", "http://127.0.0.1:#{port}",
                   out: (testpath/"serve.log").to_s, err: (testpath/"serve.log").to_s
+      # A new daemon has no account yet, so the start page redirects to the setup page.
       output = shell_output(
-        "curl --compressed --fail --silent --retry 10 --retry-connrefused --retry-delay 1 --max-time 1 " \
+        "curl --location --compressed --fail --silent --retry 10 --retry-connrefused --retry-delay 1 --max-time 5 " \
         "http://127.0.0.1:#{port}/",
       )
       assert_match "<html", output
+      system "curl", "--compressed", "--fail", "--silent", "--output", "chock-web.wasm",
+             "http://127.0.0.1:#{port}/chock-web.wasm"
+      assert_equal "\0asm", (testpath/"chock-web.wasm").binread(4)
     ensure
       [pid, daemon_pid].compact.each do |owned_pid|
         Process.kill("TERM", owned_pid)
