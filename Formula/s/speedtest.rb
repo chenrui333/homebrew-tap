@@ -15,6 +15,10 @@ class Speedtest < Formula
     sha256 cellar: :any,                 x86_64_linux:  "0585df992a9d261f6f65e4fbb5f750593f2f3a5aa85ea912d6e6f6a81c9791f9"
   end
 
+  # A tap migration to a new name would leave existing installs on the old version.
+  deprecate! date: "2026-12-27", because: "is available in homebrew/core as `speedtest-go`",
+             replacement_formula: "speedtest-go"
+
   depends_on "go" => :build
 
   deny_network_access!
