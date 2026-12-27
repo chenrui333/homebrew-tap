@@ -223,5 +223,19 @@ class Tftui < Formula
     PYTHON
     assert_equal "{'resources': 1, 'data': 1, 'tainted': 1} ['module.app.aws_instance.web']",
                  shell_output("#{libexec}/bin/python state.py").chomp
+
+    (testpath/"terraform").write <<~SH
+      #!/bin/sh
+      if [ "$1" = "show" ]; then cat '#{testpath}/state.txt'; fi
+    SH
+    chmod 0755, testpath/"terraform"
+
+    # Run the interface without a terminal and save the screen it draws. No screen is saved when it cannot start.
+    ENV["TEXTUAL_DRIVER"] = "textual.drivers.headless_driver:HeadlessDriver"
+    ENV["TEXTUAL_SCREENSHOT"] = "3"
+    ENV["TEXTUAL_SCREENSHOT_FILENAME"] = "screen.svg"
+    ENV["COLUMNS"] = "120"
+    system bin/"tftui", "--offline", "--executable", testpath/"terraform"
+    assert_match "aws_instance.web", (testpath/"screen.svg").read
   end
 end
