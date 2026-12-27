@@ -4,6 +4,7 @@ class GetPortCli < Formula
   url "https://registry.npmjs.org/get-port-cli/-/get-port-cli-3.0.0.tgz"
   sha256 "42bda9c04261747640267510fdaaeffc6cd712a3c54d675e43dc932cc0a0222f"
   license "MIT"
+  revision 1
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
