@@ -3,7 +3,12 @@ class Gomuks < Formula
   homepage "https://github.com/gomuks/gomuks"
   url "https://github.com/gomuks/gomuks/archive/refs/tags/v0.2612.0.tar.gz"
   sha256 "f2c9f8eea68e7a0024f82a816ee21c482c6192372e0981eac7578f79d49b4988"
-  license "AGPL-3.0-or-later"
+  license all_of: [
+    "AGPL-3.0-or-later",
+    "GPL-3.0-or-later", # go-blurhash and mauflag
+    "LGPL-3.0-or-later", # libde265 in goheif
+  ]
+  revision 1
   head "https://github.com/gomuks/gomuks.git", branch: "main"
 
   bottle do
@@ -58,6 +63,19 @@ class Gomuks < Formula
 
     system "go", "build", *std_go_args(ldflags:, tags: "sqlite_fts5"), "./cmd/gomuks"
     system "go", "build", *std_go_args(output: bin/"gomuks-terminal", ldflags:), "./cmd/gomuks-terminal"
+
+    # The licenses of these linked modules require shipping their terms or notices.
+    {
+      "github.com/buckket/go-blurhash"   => %w[LICENSE],
+      "github.com/coreos/go-systemd/v22" => %w[LICENSE NOTICE],
+      "go.mau.fi/goheif"                 => %w[LICENSE libde265/libde265/COPYING],
+      "gopkg.in/yaml.v3"                 => %w[LICENSE NOTICE],
+      "maunium.net/go/mauflag"           => %w[LICENSE],
+    }.each do |mod, files|
+      source = Utils.safe_popen_read("go", "list", "-m", "-f", "{{.Dir}}", mod).chomp
+      (doc/"licenses"/mod).mkpath
+      files.each { |file| cp "#{source}/#{file}", doc/"licenses"/mod }
+    end
   end
 
   def caveats
