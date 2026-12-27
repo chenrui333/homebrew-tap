@@ -1,10 +1,9 @@
 class Curlconverter < Formula
   desc "Transpile curl commands into Python, JavaScript and 27 other languages"
   homepage "https://curlconverter.com/"
-  url "https://registry.npmjs.org/curlconverter/-/curlconverter-4.12.0.tgz"
-  sha256 "16b6edc240fc096f09d4bcedf1358c74fb2ea1fd94f18820ef429af98acb49d3"
+  url "https://registry.npmjs.org/curlconverter/-/curlconverter-5.0.0.tgz"
+  sha256 "861e38d9d71c08b6f1f27f3f68ed7b6c5d426ba0b90217b83500cbb88a75c46b"
   license "MIT"
-  revision 1
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
