@@ -37,6 +37,8 @@ async function runEnvironment({
   groupCommits = [],
   queuedLabels = {},
   inputs,
+  files = formulaFile ? [{filename: formulaFile}] : [],
+  baseFiles = {},
 }) {
   const outputs = new Map()
   const apiCalls = []
@@ -72,6 +74,11 @@ async function runEnvironment({
       },
       repos: {
         listCommitStatusesForRef,
+        getContent: async ({path, ref}) => {
+          assert.equal(ref, "d".repeat(40))
+          if (baseFiles instanceof Error) throw baseFiles
+          return {data: {type: "file", encoding: "base64", content: Buffer.from(baseFiles[path]).toString("base64")}}
+        },
         compareCommitsWithBasehead: async ({basehead}) => {
           apiCalls.push("repos.compareCommitsWithBasehead")
           const [base, head] = basehead.split("...")
@@ -86,7 +93,7 @@ async function runEnvironment({
     paginate: async (method, params) => {
       if (method === listCommitStatusesForRef) return listCommitStatusesForRef(params)
       apiCalls.push("paginate")
-      return formulaFile ? [{filename: formulaFile}] : []
+      return files
     },
   }
   const context = {
@@ -94,7 +101,7 @@ async function runEnvironment({
     issue: {number: 1},
     repo: {owner: repository.split("/")[0], repo: repository.split("/")[1]},
     payload: {
-      pull_request: {head: {sha: headSha, ref: headRef, repo: {full_name: headRepository}}, labels: eventLabels.map((name) => ({name}))},
+      pull_request: {base: {sha: "d".repeat(40)}, head: {sha: headSha, ref: headRef, repo: {full_name: headRepository}}, labels: eventLabels.map((name) => ({name}))},
       merge_group: mergeGroup,
       inputs,
     },
@@ -602,6 +609,176 @@ test("platform-only pull requests are green and labeled without a second build j
 test("a syntax-only pull request builds nothing, passes and is not labeled", async () => {
   assert.deepEqual(await formulaCi(portable, null, null, {labels: ["CI-syntax-only"]}),
     {built: false, ranMacos: false, green: true, labeled: false})
+})
+
+const packaged = `class Alpha < Formula
+  desc "Example"
+  url "https://example.org/alpha-1.0.tar.gz"
+  sha256 "${"a".repeat(64)}"
+
+  bottle do
+    sha256 cellar: :any, arm64_linux:  "${"b".repeat(64)}"
+    sha256 cellar: :any, x86_64_linux: "${"c".repeat(64)}"
+  end
+
+  depends_on "go" => :build
+
+  resource "extra" do
+    url "https://example.org/extra-1.0.tar.gz"
+  end
+
+  def install
+    system "go", "build"
+    (etc/"alpha.conf").write <<~EOS
+      # settings
+
+      mode = 1
+    EOS
+  end
+
+  test do
+    system bin/"alpha"
+  end
+end
+`
+
+// Plans CI for formulae given as {name: [base, head]}, and follows it through the workflow's conditions.
+async function planChange(t, formulae, {labels = ["CI-no-bottles"], ...options} = {}) {
+  const workspace = mkdtempSync(join(tmpdir(), "environment-"))
+  t.after(() => rmSync(workspace, {recursive: true, force: true}))
+  mkdirSync(join(workspace, "Formula/a"), {recursive: true})
+  const files = [], baseFiles = {}
+  for (const [name, [base, head]] of Object.entries(formulae)) {
+    const filename = `Formula/a/${name}.rb`
+    files.push({filename, status: "modified"})
+    baseFiles[filename] = base
+    writeFileSync(join(workspace, filename), head)
+  }
+  const previous = process.env.GITHUB_WORKSPACE
+  process.env.GITHUB_WORKSPACE = workspace
+  try {
+    return await formulaCi(files[0].filename, passing, "success", {files, baseFiles, labels, ...options})
+  } finally {
+    if (previous === undefined) delete process.env.GITHUB_WORKSPACE
+    else process.env.GITHUB_WORKSPACE = previous
+  }
+}
+const edit = (from, to, source = packaged) => {
+  assert.ok(source.includes(from), from)
+  return source.replace(from, to)
+}
+const withPypi = (options) => edit('  resource "extra" do', `  pypi_packages ${options}\n\n  resource "extra" do`)
+const linuxOnly = {built: true, ranMacos: false, green: true, labeled: true}
+const bothPlatforms = {built: true, ranMacos: true, green: true, labeled: true}
+const RUN = '    system bin/"alpha"\n'
+
+for (const [name, head, base] of [
+  ["its test", edit(RUN, '    assert_match "1.0", shell_output("#{bin}/alpha --version")\n')],
+  ["a test heredoc that contains end", edit(RUN, `    (testpath/"a.rb").write <<~RUBY
+  end
+end
+      def install
+      end
+    RUBY
+${RUN}`)],
+  ["a deprecation", edit('  depends_on "go"', '  # Moved.\n  deprecate! date: "2026-12-27", because: "moved",\n             replacement_formula: "beta"\n\n  depends_on "go"')],
+  ["a future disable date", edit('  depends_on "go"', '  disable! date: "2999-01-01", because: :unmaintained\n\n  depends_on "go"')],
+  ["its livecheck and comments", edit("  bottle do", '  livecheck do\n    url :stable\n  end\n\n  bottle do').replace('"build"', '"build" # fast')],
+  ["a livecheck with a strategy block", edit("  bottle do", `  livecheck do
+    url "https://example.org/releases.json"
+    regex(/^v?(\\d+(?:\\.\\d+)+)$/i)
+    strategy :json do |json, regex|
+      json.map { |release| release["tag"]&.[](regex, 1) }
+    end
+  end
+
+  bottle do`)],
+  ["its pypi_packages", withPypi('package_name: "alpha[all]", exclude_packages: %w[certifi rpds-py],\n                extra_packages: []'),
+    withPypi('exclude_packages: "certifi"')],
+  ["a new pypi_packages with a comment", withPypi("exclude_packages: %w[certifi]").replace("  pypi_packages", "  # Shared.\n  pypi_packages")],
+  ["the livecheck of a resource", edit("extra-1.0.tar.gz\"\n", 'extra-1.0.tar.gz"\n\n    livecheck do\n      url :url\n    end\n')],
+  ["a skipped livecheck", edit("  bottle do", '  livecheck do\n    skip "No versions"\n  end\n\n  bottle do')],
+  ["the removal of a deprecation", packaged, edit("  bottle do", '  deprecate! date: "2026-12-27", because: :unmaintained\n\n  bottle do')],
+]) {
+  test(`an unbottled change of only ${name} is built and tested on Linux only`, async (t) => {
+    assert.deepEqual(await planChange(t, {alpha: [base ?? packaged, head]}), linuxOnly)
+  })
+}
+
+const macosOnly = edit('  depends_on "go" => :build', '  depends_on "go" => :build\n  depends_on :macos')
+const changedTest = (source) => edit(RUN, '    system bin/"alpha", "--help"\n', source)
+for (const [name, head, base] of [
+  ["install", edit('"go", "build"', '"go", "build", "-v"')],
+  ["a dependency", edit('depends_on "go"', 'depends_on "rust"')],
+  ["a resource", edit("extra-1.0", "extra-1.1")],
+  ["a comment inside an installed file", edit("# settings", "# options")],
+  ["a blank line inside an installed file", edit("# settings\n\n", "# settings\n")],
+  ["quotes that change a string", edit('"build"', "'build'")],
+  ["install together with the test", changedTest(edit('"go", "build"', '"go", "install"'))],
+  ["a statement on the line where the test ends", edit(`${RUN}  end\n`, `${RUN}  end; revision 1\n`)],
+  ["a test in a nested block", edit('  resource "extra" do', '  resource "extra" do\n    test do\n    end')],
+  ["a conditional deprecation", edit("  bottle do", '  deprecate! date: "2026-12-27", because: :eol if build.head?\n\n  bottle do')],
+  ["a disable date that has passed", edit("  bottle do", '  disable! date: "2026-01-01", because: :eol\n\n  bottle do')],
+  ["pypi_packages with code in its arguments", withPypi("exclude_packages: (def install; end; [])")],
+  ["pypi_packages with an interpolated array", withPypi('exclude_packages: %W[#{revision(1)}]')],
+  ["pypi_packages together with a resource", edit("extra-1.0", "extra-1.1", withPypi("exclude_packages: %w[certifi]"))],
+  ["a resource livecheck with code", edit("extra-1.0.tar.gz\"\n", 'extra-1.0.tar.gz"\n\n    livecheck do\n      Alpha.revision 1\n    end\n')],
+  ["a resource livecheck together with its URL", edit("extra-1.0.tar.gz\"\n", 'extra-1.1.tar.gz"\n\n    livecheck do\n      url :url\n    end\n')],
+  ["a method defined in the arguments of a deprecation", edit("  bottle do",
+    '  deprecate! date: "2026-12-27", because: (def install; end; :eol)\n\n  bottle do')],
+  ["a URL set in the arguments of a deprecation", edit("  bottle do",
+    '  deprecate! date: "2026-12-27", because: (url "https://example.org/beta.tar.gz"; :eol)\n\n  bottle do')],
+  ["a value interpolated into a deprecation", edit("  bottle do",
+    '  deprecate! date: "2026-12-27", because: "#{def install; end}"\n\n  bottle do')],
+  ["a past disable date behind the text of a future one", edit("  bottle do",
+    `  disable! because: 'date: "2999-01-01"', date: "2020-01-01"\n\n  bottle do`)],
+  ["a past disable date written as a hash rocket", edit("  bottle do",
+    `  disable! because: 'date: "2999-01-01"', :date => "2020-01-01"\n\n  bottle do`)],
+  ["the install method inside a livecheck", edit("  bottle do", "  livecheck do\n    Alpha.define_method(:install) { nil }\n  end\n\n  bottle do")],
+  ["the arguments of a livecheck call", edit("  bottle do", "  livecheck do\n    url (Alpha.revision(1); :stable)\n  end\n\n  bottle do")],
+  ["a livecheck parameter default", edit("  bottle do", "  livecheck do |x = Alpha.revision(1)|\n    url :stable\n  end\n\n  bottle do")],
+  ["patch data", `${packaged}__END__\nnew\n`, `${packaged}__END__\nold\n`],
+  ["patch data in a CRLF file", `${packaged}__END__\nnew\n`.replaceAll("\n", "\r\n"), `${packaged}__END__\nold\n`.replaceAll("\n", "\r\n")],
+  ["a test with macOS code", edit(RUN, `${RUN}    system "true" if OS.mac?\n`)],
+  ["the removal of macOS code from a test", packaged, edit(RUN, `${RUN}    system "true" if OS.mac?\n`)],
+  ["the test of a formula without a Linux bottle", changedTest(edit("arm64_linux: ", "arm64_tahoe: ")), edit("arm64_linux: ", "arm64_tahoe: ")],
+  ["a formula that does not parse", `${changedTest(packaged)}end\n`],
+]) {
+  test(`a change of ${name} keeps the macOS builds`, async (t) => {
+    assert.deepEqual(await planChange(t, {alpha: [base ?? packaged, head]}), bothPlatforms)
+  })
+}
+
+test("a macOS-only formula keeps its macOS builds for a test-only change", async (t) => {
+  const {outputs} = await runEnvironment({formulaFile: "Formula/a/amdtop.rb", labels: ["CI-no-bottles"]})
+  assert.equal(outputs.get("test-only"), "false")
+  const plan = await planChange(t, {alpha: [macosOnly, changedTest(macosOnly)], beta: [packaged, changedTest(packaged)]})
+  assert.deepEqual(plan, bothPlatforms)
+})
+
+test("every changed file must be a test-only change of an existing formula", async (t) => {
+  const change = [packaged, changedTest(packaged)]
+  assert.deepEqual(await planChange(t, {alpha: change, beta: change}), linuxOnly)
+  assert.deepEqual(await planChange(t, {alpha: change, beta: [packaged, edit('"build"', '"install"')]}), bothPlatforms)
+  const file = {filename: "Formula/a/alpha.rb", status: "modified"}
+  for (const files of [[{...file, status: "added"}], [{...file, status: "renamed"}], [file, {filename: "README.md", status: "modified"}]]) {
+    assert.deepEqual(await planChange(t, {alpha: change}, {files}), bothPlatforms)
+  }
+})
+
+test("without CI-no-bottles, or when the base cannot be read, a test-only change keeps the macOS builds", async (t) => {
+  const change = {alpha: [packaged, changedTest(packaged)]}
+  assert.deepEqual(await planChange(t, change, {labels: []}), bothPlatforms)
+  assert.deepEqual(await planChange(t, change, {baseFiles: new Error("HTTP 502")}), bothPlatforms)
+})
+
+test("a Linux-only run uploads no bottles and fails when Linux did not run a test", () => {
+  const build = jobText("build-formula")
+  assert.match(build, /^          upload-bottles: \$\{\{ needs\.set-environment\.outputs\.test-only != 'true' \}\}$/m)
+  const guard = build.split("      - name: Require the test of a test-only change\n")[1].split("\n      - name:")[0]
+  assert.match(guard, /^        if: needs\.set-environment\.outputs\.test-only == 'true' && steps\.brew-test-bot-formulae\.outputs\.skipped_or_failed_formulae != ''$/m)
+  assert.match(guard, /^          exit 1$/m)
+  assert.match(jobText("set-environment"), /^      test-only: \$\{\{ steps\.check-labels\.outputs\.test-only \}\}$/m)
 })
 
 test("a cancelled run does not go on to request macOS runners", () => {

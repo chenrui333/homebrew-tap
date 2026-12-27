@@ -10,6 +10,7 @@
  * - container: Container configuration for Linux builds
  * - build-matrix: JSON matrix for the formula builds that start at once
  * - macos-matrix: JSON matrix for the macOS builds that wait for a passing Linux build, or []
+ * - test-only: Whether an unbottled change leaves the installed package alone, so that only Linux builds and tests it
  * - macos-skip-test: Whether those macOS builds may skip `brew test` once every Linux build passed it
  * - macos-skip-dependents: Whether no formula in this tap depends on the ones those builds test
  * - test-bot-formulae-args: Arguments for brew test-bot
@@ -218,13 +219,55 @@ module.exports = async ({github, context, core}, formula_detect, {
         return scopes.size === 1 ? [...scopes][0] : 'all'
     }
 
+    function is_portable(formula) {
+        const code = formula.replace(/^\s*#.*$/gm, '')
+        return !PLATFORM_SPECIFIC.some(pattern => pattern.test(code))
+    }
+
     function can_skip_test(formula_files) {
         return formula_files.length > 0 && formula_files.every(file => {
             const formula_path = path.join(workspace, file)
-            if (!fs.existsSync(formula_path)) return false
-            const code = fs.readFileSync(formula_path, 'utf8').replace(/^\s*#.*$/gm, '')
-            return !PLATFORM_SPECIFIC.some(pattern => pattern.test(code))
+            return fs.existsSync(formula_path) && is_portable(fs.readFileSync(formula_path, 'utf8'))
         })
+    }
+
+    // Two macOS builds of an unchanged package prove nothing when its test runs on Linux and no bottle is published.
+    async function is_test_only_change() {
+        const {spawnSync} = require('child_process')
+        try {
+            const files = await github.paginate(github.rest.pulls.listFiles, {
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                pull_number: context.issue.number,
+                per_page: 100
+            })
+            if (files.length === 0) return false
+            for (const {filename, status} of files) {
+                if (status !== 'modified' || !/^Formula\/.*\.rb$/.test(filename)) return false
+                const {data} = await github.rest.repos.getContent({
+                    owner: context.repo.owner,
+                    repo: context.repo.repo,
+                    path: filename,
+                    ref: pull_request.base.sha
+                })
+                if (data.type !== 'file' || data.encoding !== 'base64') return false
+                const base = Buffer.from(data.content, 'base64').toString('utf8')
+                const head = fs.readFileSync(path.join(workspace, filename), 'utf8')
+                // Without a Linux bottle, test-bot only warns about a test that fails there.
+                const linux_bottles = ['x86_64_linux', 'arm64_linux'].every(tag =>
+                    new RegExp(`^    sha256 .*\\b(?:${tag}|all): +"`, 'm').test(head))
+                if (!linux_bottles || !is_portable(base) || !is_portable(head)) return false
+                const compared = spawnSync('ruby',
+                    ['--disable=gems', path.join(__dirname, '../actions/test-only-change/compare.rb')],
+                    {input: JSON.stringify({base, head}), encoding: 'utf8', timeout: 60 * 1000})
+                if (compared.status !== 0) throw compared.error ?? new Error(compared.stderr)
+                if (compared.stdout.trim() !== 'true') return false
+            }
+            return true
+        } catch (error) {
+            console.log(`Could not compare the formulae with their base versions: ${error.message}`)
+            return false
+        }
     }
 
     // test-bot spends most of a minute looking for dependents. Only formulae in this tap can be any.
@@ -334,7 +377,11 @@ module.exports = async ({github, context, core}, formula_detect, {
     // A merge queue should not wait for one platform before it starts the other.
     const linux_first = context.eventName !== 'merge_group' && platform_scope === 'all'
     core.setOutput('build-matrix', JSON.stringify(linux_first ? linux_matrix : build_matrix_for_scope(platform_scope)))
-    core.setOutput('macos-matrix', JSON.stringify(linux_first ? macos_matrix : []))
+    const test_only = is_pull_request && linux_first && SKIP_MACOS_TESTS && !syntax_only && !published_bottle_commits &&
+        label_names.includes('CI-no-bottles') && await is_test_only_change()
+    if (test_only) console.log('The installed package does not change. Building and testing it on Linux only.')
+    core.setOutput('test-only', String(test_only))
+    core.setOutput('macos-matrix', JSON.stringify(linux_first && !test_only ? macos_matrix : []))
 
     const tested_files = !linux_first ? [] : is_pull_request ? await changed_formula_files() : requested_formula_files()
     core.setOutput('macos-skip-test', String(SKIP_MACOS_TESTS && can_skip_test(tested_files)))
