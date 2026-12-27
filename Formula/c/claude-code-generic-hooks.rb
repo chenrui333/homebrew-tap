@@ -4,16 +4,18 @@ class ClaudeCodeGenericHooks < Formula
   url "https://registry.npmjs.org/claude-code-generic-hooks/-/claude-code-generic-hooks-0.1.13.tgz"
   sha256 "f0b9d95daab6c4be59fdfb6ff55ede58cd816f07e22ca0e8e8d5ae152341bec6"
   license "MIT"
+  revision 1
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ac31a2b286f4fe1a6e1a38747f3beb8cd43873a5bc928bec4726dee0986bb67e"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "aaccfa1b779e6e67e1d2619608a98ec7a37aad89aeb1109eb41e5970f76440ce"
-    sha256 cellar: :any_skip_relocation, ventura:       "4b693d696e5885aaf2628232d5138a909a5faa8cb274ab64ae32ceb36761a749"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "c6b9b59ca12a85f15605362d6e82c972118e41f08597f756afa273384abdbd9c"
+    manifest_sha256 "905e84bb2fd05ebad11c66ab284d8db2b94ee37680fb8997641be785852b817b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "458d60a39018044b1378ec8f2b5de320f54ec1ac214e28e0d41e30398dd47179"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "764e574aa13f64e5b75c53380dbfa9715482b9bb34e1042768a63642b266a9cf"
+    sha256 cellar: :any,                 arm64_linux:   "38d324ea8ce2d5279d99ae7e1c9451c277a9f5fbe3b14c38ce02ae4f029a7b3c"
+    sha256 cellar: :any,                 x86_64_linux:  "f320dfd6840ed9f3060d3efea15944b7205f35ac73ce0711fd89d9c1188154d1"
   end
 
-  depends_on "node"
+  depends_on "node@24" # better-sqlite3 only works with the Node.js version that it was built for
 
   deny_network_access!
 
@@ -25,7 +27,8 @@ class ClaudeCodeGenericHooks < Formula
 
   def fetch
     prepare_package_json
-    system "npm", "install", *std_npm_args(prefix: false)
+    system "npm", "install", *std_npm_args(prefix: buildpath/"npm-fetch")
+    rm_r buildpath/"npm-fetch"
   end
 
   def install
@@ -33,8 +36,12 @@ class ClaudeCodeGenericHooks < Formula
     inreplace "dist/cli.js", "0.1.12", version.to_s
 
     prepare_package_json
-    system "npm", "install", "--offline", *std_npm_args
-    bin.install_symlink libexec.glob("bin/*")
+    ENV.prepend_path "PATH", formula_opt_bin("node@24")
+    ENV.prepend_path "PATH", formula_opt_libexec("node@24")/"bin"
+    ENV["npm_config_nodedir"] = formula_opt_prefix("node@24")
+    system "npm", "install", "--offline", *std_npm_args(ignore_scripts: false)
+    (bin/"claude-code-generic-hooks").write_env_script libexec/"bin/claude-code-generic-hooks",
+                                                      PATH: "#{formula_opt_bin("node@24")}:$PATH"
   end
 
   test do
@@ -42,5 +49,8 @@ class ClaudeCodeGenericHooks < Formula
 
     output = shell_output("#{bin}/claude-code-generic-hooks activity 2>&1", 1)
     assert_match "Track activity start and stop events", output
+
+    output = pipe_output("#{bin}/claude-code-generic-hooks store test.db 2>&1", '{"tool":"brew"}', 0)
+    assert_match "Stored entry with ID", output
   end
 end
