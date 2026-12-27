@@ -14,8 +14,8 @@ class Kafka < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, all: "b10a6c29689a138974b5b0e347d1743f483f1fc76ce1fd234a0b663ed2eda2b0"
+    manifest_sha256 "7783aa03c324fda30e0760ac1b51ead839e9e863f96416c48a4853bf9297bb53"
+    sha256 cellar: :any_skip_relocation, all: "e6e945d20db1f6ddb2408ff1f2306b4d4586dcd7232dc93daecbe0c37c2cfdc1"
   end
 
   depends_on "chenrui333/tap/zookeeper"
