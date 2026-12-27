@@ -1,10 +1,15 @@
 class Froggit < Formula
   desc "Modern, minimalist Git TUI"
   homepage "https://froggit-docs.vercel.app/"
-  url "https://github.com/thewizardshell/froggit/archive/refs/tags/v1.2.0-beta.tar.gz"
-  sha256 "9b3dc1b9669ae35b612abaa6d579b76b7ed78539a075efcdcc4de7e5e42dd113"
+  url "https://github.com/thewizardshell/froggit/archive/refs/tags/v1.4.0-beta.tar.gz"
+  sha256 "5e767ed029bae03e3fa7ad0b4dfefb10e1d378eede0dffe4a98d6358ab39338f"
   license "MIT"
   head "https://github.com/thewizardshell/froggit.git", branch: "main"
+
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+(?:-beta)?)$/i)
+  end
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
@@ -24,11 +29,12 @@ class Froggit < Formula
   end
 
   def install
-    system "go", "build", *std_go_args
+    # `version` already carries the prerelease suffix.
+    system "go", "build", *std_go_args(ldflags: "-X main.VERSION=#{version} -X main.PRERELEASE=")
   end
 
   test do
-    assert_match "Version:", shell_output("#{bin}/froggit -version")
+    assert_match "Version: #{version}\n", shell_output("#{bin}/froggit -version")
     assert_match "Keyboard Shortcuts", shell_output("#{bin}/froggit -keys")
   end
 end
