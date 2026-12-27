@@ -45,6 +45,7 @@
   "docker-debug": "homebrew/core",
   "dockerfilegraph": "homebrew/core",
   "docmd": "homebrew/core",
+  "dogwood": "homebrew/core",
   "domain-check": "homebrew/core",
   "doxx": "homebrew/core",
   "dstp": "homebrew/core",
