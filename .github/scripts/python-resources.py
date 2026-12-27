@@ -96,12 +96,18 @@ class Missing(Unrepairable):
 
 # --- Metadata -------------------------------------------------------------------------------------------
 
-def build_files(stream, filename, directory=""):
-    """The build files at the top of a source archive, or of one of its directories, as {name: text}."""
+def build_files(stream, filename, directory="", backend=None):
+    """The build files at the top of a source archive, or of one of its directories, as {name: text}.
+
+    backend: the paths of a build backend in the archive. Its Python files are returned instead.
+    """
     files = {}
 
     def wanted(path):
-        folder, _, name = path.removeprefix("./").partition("/")[2].rpartition("/")
+        path = path.removeprefix("./").partition("/")[2]
+        if backend:
+            return path if path.endswith(".py") and path.startswith(tuple(backend)) else None
+        folder, _, name = path.rpartition("/")
         return name if folder == directory and name in BUILD_FILES else None
 
     def accept(size):
@@ -123,7 +129,7 @@ def build_files(stream, filename, directory=""):
             if member.isfile() and (name := wanted(member.name)):
                 accept(member.size)
                 files[name] = archive.extractfile(member).read().decode("utf-8", "replace")
-                if len(files) == len(BUILD_FILES):
+                if not backend and len(files) == len(BUILD_FILES):
                     break
     return files
 
@@ -146,6 +152,33 @@ def literal_strings(node, tree):
     except (ValueError, TypeError):
         return []
     return [value] if isinstance(value, str) else [v for v in value if isinstance(v, str)]
+
+
+def backend_paths(files, directory=""):
+    """Where a source keeps its own build backend, or nothing."""
+    system = tomllib.loads(files.get("pyproject.toml", "")).get("build-system", {})
+    module = system.get("build-backend", "").partition(":")[0].partition(".")[0]
+    folders = [str(pathlib.PurePosixPath(directory, folder)) for folder in system.get("backend-path", []) if module]
+    paths = [str(pathlib.PurePosixPath(folder, module)) for folder in folders]
+    return [f"{path}{end}" for path in paths for end in ("/", ".py")]
+
+
+def backend_requirements(files):
+    """The Cython requirement that the backend in a source adds to those of build-system.requires.
+
+    yarl, propcache and frozenlist do that in get_requires_for_build_wheel, which pip only calls for isolated builds.
+    Other tools in such code depend on conditions, for example mpi4py in h5py and puccinialin in maturin.
+    """
+    found = []
+    for text in files.values():
+        if "def get_requires_for_build_wheel" not in text or "ython" not in text:
+            continue
+        for function in ast.walk(ast.parse(text)):
+            if isinstance(function, ast.FunctionDef) and function.name == "get_requires_for_build_wheel":
+                items = [item for node in ast.walk(function) if isinstance(node, ast.List) for item in node.elts]
+                texts = [item.value for item in items if isinstance(item, ast.Constant) and isinstance(item.value, str)]
+                found += [text for text in texts if re.match(r"cython\b", text, re.I)]
+    return found
 
 
 def poetry_requirement(name, value):
@@ -266,8 +299,12 @@ class Index:
         if key not in self.data["facts"]:
             files = self.open(url, lambda response: build_files(response, url, directory))
             try:
-                self.data["facts"][key] = facts_from(files) | {"empty": not files}
-            except (ValueError, TypeError, AttributeError, RecursionError, MemoryError) as error:
+                facts = facts_from(files) | {"empty": not files}
+                if paths := backend_paths(files, directory):
+                    code = self.open(url, lambda response: build_files(response, url, backend=paths))
+                    facts["requires"] += [r for r in backend_requirements(code) if r not in facts["requires"]]
+                self.data["facts"][key] = facts
+            except (ValueError, SyntaxError, TypeError, AttributeError, RecursionError, MemoryError) as error:
                 raise Unrepairable(f"{url} has unreadable build metadata: {error}") from error
         return self.data["facts"][key]
 
