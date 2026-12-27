@@ -16,10 +16,11 @@ class Bernstein < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any, arm64_tahoe:   "73dba4410b7e2bc1bc8aa80ccaa903aa12464dabb0d0952c0401726161a27bec"
-    sha256 cellar: :any, arm64_sequoia: "769b9e6923ce1a6fbd387e925280d34ddf90659ee6319be16a87b69c8591f8d3"
-    sha256 cellar: :any, arm64_linux:   "aa6596791cbe47c0ec217c3dfc52258a1201c2ea885c7098bfe09588be08780c"
-    sha256 cellar: :any, x86_64_linux:  "687698dbd5e88af63497087de0e54e29ffdb26452ff73f1f93ddc4777bb2526c"
+    manifest_sha256 "5c179947838cb0a989b9c513d0f62fe81b388d0bb4b072934c9b0a9898f9bbb6"
+    sha256 cellar: :any, arm64_tahoe:   "faa8bdc4475a1c15779cd37d7a2e3e1fe2e6d014e5b4f4d7e1f591c0b38e60c3"
+    sha256 cellar: :any, arm64_sequoia: "851decd9fec790506bf9fd93b458a109cdd53382e6b00ca685505bab0ef755c0"
+    sha256 cellar: :any, arm64_linux:   "ad99ff643821346981568c53f25669b9c781c82b90a932495a3bd12e72c8730e"
+    sha256 cellar: :any, x86_64_linux:  "fde5958899907379595969e17b10817d185eba0bf77b597998eeb7464bf89bcb"
   end
 
   depends_on "maturin" => :build
