@@ -8,6 +8,10 @@ class OceanbaseMcpServer < Formula
   license "Apache-2.0"
   revision 1
 
+  livecheck do
+    skip "Releases were deleted from PyPI; upstream now publishes `oceanbase-mcp`"
+  end
+
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:   "8f4874d6bca97e1cd4fc8cf5f8238549f207bc094cfa9261272c8c1ad3ab4e70"
