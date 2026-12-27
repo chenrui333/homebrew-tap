@@ -20,6 +20,7 @@ class Pygitzen < Formula
   depends_on "git" => :test
   depends_on "python@3.14"
 
+  # Build the application's native Git service with Cython for this Python ABI.
   pypi_packages extra_packages: %w[
     calver cython flit-core hatch-vcs hatchling packaging pathspec pluggy poetry-core setuptools setuptools-scm
     tomlkit trove-classifiers wheel
@@ -30,7 +31,6 @@ class Pygitzen < Formula
     sha256 "c98b376c2424642224d456b2f70c51402343e008c63d204634665e1a2a2835f5"
   end
 
-  # Build the application's native Git service with Cython for this Python ABI.
   resource "cython" do
     url "https://files.pythonhosted.org/packages/a9/d8/4981ef716ad0e3ff0d3ef383aefc6b03c4a88dee33b272bf8e0d833001ca/cython-3.3.0.tar.gz"
     sha256 "eed0d93fbca7087f143b42c34b05a825849bdf17f101572c2105acfa49aa88b8"
