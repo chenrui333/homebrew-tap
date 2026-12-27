@@ -4,15 +4,16 @@ class CodexAuth < Formula
   url "https://github.com/loongphy/codex-auth/archive/refs/tags/v0.4.1.tar.gz"
   sha256 "d3aee05557b442e72e7d1a6b276d34d7688f155e9e9ebe0c4c80e046cd2755f9"
   license "MIT"
+  revision 1
   head "https://github.com/loongphy/codex-auth.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "12115dc4fdad90a76a1b58cfe926a7f65e8552881894b76aef04a585702a865b"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "a6d052c3ba6b97d352b62d8d58f490b570c36ea3bdbb89c32636f911bdebe8df"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2192fccbce3c4e1e4e1df03695f4bbc315f5982999921fa760d1d1960fb217d0"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "e79386de3af631b7f6b50a648758bfc514b747a686119dc0c5fce69ea2ff0373"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "ead8a63b8abba522792cd84f5f0d9a43528633ed2e2e1194652dea703d9fe798"
+    manifest_sha256 "8f1c2213bf20a75dc883d10414c87cf881a4309caaedc19591e06eeb1a7b8168"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "6d78c2583ede8ea5b7410a053ca7d41e80d4c1834d89b96cc98145bc7bf073da"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a04958db202d68f0292de5b66864917a32613df7220782f9a183888d5969a3aa"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "6dd0a6dd8978582809d00833b3cf9a0686e1df4b8a3417ce6aa975234fffe32b"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "5ff6519d82b521ceb0d6fe2ccfbcc236823b5c979e534217eaf0009a9cba8605"
   end
 
   depends_on "zig" => :build
@@ -22,7 +23,7 @@ class CodexAuth < Formula
   deny_network_access!
 
   def install
-    system "zig", "build", "-Doptimize=ReleaseSafe", "--prefix", libexec
+    system "zig", "build", *std_zig_args(prefix: libexec, release_mode: :safe)
     (bin/"codex-auth").write_env_script libexec/"bin/codex-auth",
       CODEX_AUTH_NODE_EXECUTABLE: formula_opt_bin("node")/"node",
       PATH:                       "#{formula_opt_bin("curl")}:$PATH"
