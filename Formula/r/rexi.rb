@@ -207,5 +207,14 @@ class Rexi < Formula
     PYTHON
     output = shell_output("#{libexec}/bin/python groups.py")
     assert_equal "#{version}\nGroup \"1|name\": \"brew\"\nGroup \"2\": \"7\"\n", output
+
+    (testpath/"input.txt").write "brew 7.0"
+    # Run the interface without a terminal and save the screen it draws. No screen is saved when it cannot start.
+    ENV["TEXTUAL_DRIVER"] = "textual.drivers.headless_driver:HeadlessDriver"
+    ENV["TEXTUAL_SCREENSHOT"] = "3"
+    ENV["TEXTUAL_SCREENSHOT_FILENAME"] = "screen.svg"
+    ENV["COLUMNS"] = "120"
+    system bin/"rexi", "--input", "input.txt"
+    assert_match "finditer", (testpath/"screen.svg").read
   end
 end
