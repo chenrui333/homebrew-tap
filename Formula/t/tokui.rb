@@ -42,7 +42,7 @@ class Tokui < Formula
     (testpath/"src/hello.py").write "print('homebrew')\n"
     output = +""
     PTY.spawn({ "TERM" => "screen-256color" }, "/bin/sh", "-c",
-              "stty cols 120 rows 40; exec #{bin}/tokui #{testpath}/src") do |reader, writer, _pid|
+              "stty cols 120 rows 40; exec #{bin}/tokui #{testpath}/src") do |reader, writer, pid|
       Timeout.timeout(30) do
         output << reader.readpartial(4096) until output.include?("hello.py")
         writer.write "q"
@@ -50,6 +50,15 @@ class Tokui < Formula
       end
     rescue EOFError, Errno::EIO
       nil
+    ensure
+      begin
+        Process.kill("KILL", pid)
+      rescue Errno::ESRCH
+        nil
+      end
+      reader.close
+      writer.close
+      Process.wait(pid)
     end
     assert_match "hello.py", output
     assert_match "Python", output
