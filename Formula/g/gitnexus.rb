@@ -4,6 +4,7 @@ class Gitnexus < Formula
   url "https://github.com/abhigyanpatwari/GitNexus/archive/refs/tags/v1.6.12.tar.gz"
   sha256 "a1bf55683b16b63888dbbdd7041a418d03a052b41adb07b01345693f57d879fd"
   license "PolyForm-Noncommercial-1.0.0"
+  revision 1
   head "https://github.com/abhigyanpatwari/GitNexus.git", branch: "main"
 
   # Upstream also tags release candidates by commit, such as `rc/e33f7ab00a4386154ed3f86dd48dcb0c8ed82d8d`.
@@ -158,6 +159,10 @@ class Gitnexus < Formula
         .catch((error) => { console.error(error); process.exitCode = 1; });
     JS
     assert_match "89504e470d0a1a0a", shell_output("#{formula_opt_bin("node")}/node native-image.cjs")
+    # The binding must match the exact version of the onnxruntime formula.
+    system formula_opt_bin("node")/"node", "-e", <<~JS
+      require("node:module").createRequire("#{libexec}/package.json")("onnxruntime-node");
+    JS
     system "git", "init"
     system "git", "config", "user.name", "Homebrew"
     system "git", "config", "user.email", "brew@example.com"
