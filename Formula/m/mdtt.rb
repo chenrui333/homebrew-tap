@@ -49,7 +49,8 @@ class Mdtt < Formula
       Timeout.timeout(60) do
         output << reader.readpartial(4096) until output.include?("fig")
         writer.write "x"
-        sleep 2
+        # The selected cell is drawn blank once the key has taken effect.
+        output << reader.readpartial(4096) until output.match?(/m {6}\e\[0m 3 /)
         writer.write "q"
         loop { output << reader.readpartial(4096) }
       end
