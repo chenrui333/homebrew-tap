@@ -38,11 +38,12 @@ module.exports = async ({github, context, core}, formula_detect, {
     const path = require('path')
     const is_pull_request = context.eventName === 'pull_request'
     const pull_request = context.payload?.pull_request
-    const labels = is_pull_request ? (pull_request?.labels ?? (await github.rest.pulls.get({
+    // The event payload is a snapshot: a label added right after the PR was opened is missing from it, even in reruns.
+    const labels = is_pull_request ? (await github.rest.pulls.get({
         owner: context.repo.owner,
         repo: context.repo.repo,
         pull_number: context.issue.number
-    })).data.labels) : []
+    })).data.labels : []
     const label_names = labels.map(label => label.name)
     const autobump_branch = pull_request?.head?.repo?.full_name === `${context.repo.owner}/${context.repo.repo}` &&
         pull_request.head.ref?.startsWith('bump-')

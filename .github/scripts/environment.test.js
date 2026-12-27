@@ -26,6 +26,7 @@ async function runEnvironment({
   eventName = "pull_request",
   formulaDetect = {testing_formulae: "watchfiles", added_formulae: "", deleted_formulae: ""},
   labels = [],
+  eventLabels = labels,
   headSha = "a".repeat(40),
   commitStatuses = {},
   headRef = "change-formula",
@@ -40,7 +41,7 @@ async function runEnvironment({
   const outputs = new Map()
   const apiCalls = []
   const sleeps = []
-  // Each pulls.get advances to the next published PR state; the payload state comes first.
+  // The first pulls.get reads the labels; each later one advances to the next published PR state.
   let current = {labels, commitStatuses, headSha}
   const listCommitStatusesForRef = async ({ref}) => {
     apiCalls.push("repos.listCommitStatusesForRef")
@@ -61,7 +62,7 @@ async function runEnvironment({
           if (eventName === "merge_group") {
             return {data: {labels: (queuedLabels[pull_number] ?? []).map((name) => ({name}))}}
           }
-          if (publication.length) current = {...current, ...publication.shift()}
+          if (sleeps.length && publication.length) current = {...current, ...publication.shift()}
           return {data: {labels: current.labels.map((name) => ({name})), head: {sha: current.headSha}}}
         },
         listFiles: async () => {
@@ -93,7 +94,7 @@ async function runEnvironment({
     issue: {number: 1},
     repo: {owner: repository.split("/")[0], repo: repository.split("/")[1]},
     payload: {
-      pull_request: {head: {sha: headSha, ref: headRef, repo: {full_name: headRepository}}, labels: labels.map((name) => ({name}))},
+      pull_request: {head: {sha: headSha, ref: headRef, repo: {full_name: headRepository}}, labels: eventLabels.map((name) => ({name}))},
       merge_group: mergeGroup,
       inputs,
     },
@@ -357,7 +358,7 @@ for (const [name, headCommit] of [
 
     assert.equal(syntaxOnly, "false")
     assert.deepEqual(sleeps, [])
-    assert.equal(apiCalls.includes("pulls.get"), false)
+    assert.equal(apiCalls.filter((call) => call === "pulls.get").length, 1)
   })
 }
 
@@ -369,7 +370,7 @@ test("a pull request already skipping builds does not inspect the head commit", 
   })
 
   assert.equal(outputs.get("syntax-only"), "true")
-  assert.deepEqual(apiCalls.filter((call) => call !== "paginate"), [])
+  assert.deepEqual(apiCalls.filter((call) => call !== "paginate"), ["pulls.get"])
 })
 
 test("ordinary pull requests still run the formula build path", async () => {
@@ -650,11 +651,11 @@ test("merge_group keeps CI-version-downgrade from any PR queued ahead in the gro
   assert.doesNotMatch(ordinary.get("test-bot-formulae-args"), /--skip-stable-version-audit/)
 })
 
-test("pull request labels come from the event payload without a pull request API lookup", async () => {
-  const {apiCalls} = await runEnvironment({
-    formulaFile: "Formula/w/watchfiles.rb",
-    labels: ["CI-no-fail-fast"],
-  })
+// #16732 was labeled CI-syntax-only one second after it was opened, and still built on Linux and macOS.
+test("a label added after the pull request event was recorded still applies", async () => {
+  const run = (labels, eventLabels) => runEnvironment({formulaFile: "Formula/w/watchfiles.rb", labels, eventLabels})
+    .then(({outputs}) => outputs.get("syntax-only"))
 
-  assert.equal(apiCalls.includes("pulls.get"), false)
+  assert.equal(await run(["CI-syntax-only"], []), "true")
+  assert.equal(await run([], ["CI-syntax-only"]), "false")
 })
