@@ -7,6 +7,12 @@ class Swaptop < Formula
   version_scheme 1
   head "https://github.com/luis-ota/swaptop.git", branch: "main"
 
+  # Upstream also has a test tag, `v1.0.6t`.
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+  end
+
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
     rebuild 1
