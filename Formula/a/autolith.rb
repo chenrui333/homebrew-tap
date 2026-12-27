@@ -1,8 +1,8 @@
 class Autolith < Formula
   desc "Live, self-modifying Common Lisp coding agent"
   homepage "https://github.com/lambda-symbolics/autolith"
-  url "https://github.com/lambda-symbolics/autolith/archive/refs/tags/v0.79.2.tar.gz"
-  sha256 "fe4abda3de07ae35b0553efa2100fa60553c2f1bfeaf153fbb94c1ca465f9b04"
+  url "https://github.com/lambda-symbolics/autolith/archive/refs/tags/v0.80.0.tar.gz"
+  sha256 "89819c1d8ad8c0532fae3a800ace226cdd305b564ffd61205a9c93d07e522c6d"
   # Autolith is ISC; the other entries cover bundled components.
   # COLL-Attribution, the notice-retention licence of most bundled Lisp libraries, has no SPDX identifier:
   # https://github.com/lambda-symbolics/argo/blob/f46d7804d404274c6fbdc7d6c94f70e95573d4d6/LICENSE.lisp
@@ -17,11 +17,11 @@ class Autolith < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "4ddbd48d900725995c44995cd8518c3434eae8775706a0cabbe3de129d56f583"
-    sha256 cellar: :any, arm64_tahoe:   "b5011b091280a0e6ded378c4456c4ce4df697c3949607d880c12468b76d6604a"
-    sha256 cellar: :any, arm64_sequoia: "4899e281a160ae794c0fba495f462da19c8bb33251bd80657292a6b16b52096a"
-    sha256 cellar: :any, arm64_linux:   "ffc88894c9792459b83b2478722fc0065cccd8915684abe89478d702d198e95c"
-    sha256 cellar: :any, x86_64_linux:  "f389b880ea292c6f1aa11d7e6a224a1da415d18fcde378fc744aaab475eaee9c"
+    manifest_sha256 "3b506bf0c14efaf6fb2054af5cdbf09b8682a878e9b0063098903bf82b3c2fe5"
+    sha256 cellar: :any, arm64_tahoe:   "fba2f16cce288fe72d8c159f5cfbaf6ef2462254076ffc6a0a149b8cb86b89ff"
+    sha256 cellar: :any, arm64_sequoia: "cff7414c072f9abbd530c6000327c00ffa4b910093cacae99031494988052f71"
+    sha256 cellar: :any, arm64_linux:   "589646e0504128d3e121145d6a453f06d2e183cbe57d437cf36ec9bc81fe243e"
+    sha256 cellar: :any, x86_64_linux:  "d847cffc1394c8bd44f1e530655b03300d47f649a4aa135c5e85a535bfb174bf"
   end
 
   depends_on "cmake" => :build
