@@ -8,6 +8,12 @@ class Gritql < Formula
   revision 1
   head "https://github.com/getgrit/gritql.git", branch: "main"
 
+  # Homebrew reads `v0.1.0-alpha.1743007075` as `0.1.0-alpha.17`, so every check would report an update.
+  # Upstream has not tagged the CLI since March 2025.
+  livecheck do
+    skip "CLI tags end in a timestamp that cannot be compared"
+  end
+
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
     manifest_sha256 "3ace3f236f2eecf71ec611c8e77025e12ac0a23537eba15696ac4884e7899bf0"
