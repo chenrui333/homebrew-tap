@@ -42,14 +42,20 @@ class SdlImage < Formula
 
     inreplace "SDL_image.pc.in", "@prefix@", HOMEBREW_PREFIX
 
-    system "./configure", "--prefix=#{prefix}",
-                          "--disable-dependency-tracking",
-                          "--disable-imageio",
-                          "--disable-jpg-shared",
-                          "--disable-png-shared",
-                          "--disable-sdltest",
-                          "--disable-tif-shared",
-                          "--disable-webp-shared"
+    args = %W[
+      --prefix=#{prefix}
+      --disable-dependency-tracking
+      --disable-imageio
+      --disable-jpg-shared
+      --disable-png-shared
+      --disable-sdltest
+      --disable-tif-shared
+      --disable-webp-shared
+    ]
+    # The bundled config.guess predates arm64 Linux.
+    args << "--build=aarch64-unknown-linux-gnu" if OS.linux? && Hardware::CPU.arm?
+
+    system "./configure", *args
     system "make", "install"
   end
 
