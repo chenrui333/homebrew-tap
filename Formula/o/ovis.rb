@@ -6,6 +6,12 @@ class Ovis < Formula
   license "MIT"
   head "https://github.com/devswha/ovis.git", branch: "main"
 
+  # Upstream also tags other components, such as `pty-sidecar-<commit>`.
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+  end
+
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d094f234437d6ce620f2309822fd879bdb5e4392c018a95d48cc460d84b4e1ae"
