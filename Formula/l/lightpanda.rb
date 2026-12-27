@@ -4,6 +4,7 @@ class Lightpanda < Formula
   url "https://github.com/lightpanda-io/browser/archive/refs/tags/1.0.11.tar.gz"
   sha256 "098e6eb0f8df07c4eefe4f65bd48b08a0c82f7bc3708170eb2cbd4f3dcd109a3"
   license "AGPL-3.0-or-later"
+  revision 1
   head "https://github.com/lightpanda-io/browser.git", branch: "main"
 
   livecheck do
@@ -13,11 +14,11 @@ class Lightpanda < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "c33f63552e8256a2486c1efb4213660d40496f496f0802e7eb12b1b916e487ad"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d95e87d2ac6ae35223f5f12de213c80ee9090ee354f10d2a8414bedf7a07827d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "040176efb1302a429ab1f0e9a153e7fdf0212146888eaf271353598b9a3cb57b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "10c810bda25ec1be850c6ac1c74807478a2a45f308907f1d0cd07aa0eff64090"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "ad9e0d136e866fa468f7a5992a040686d29614c6dbda0eb701bb32376bf0e19a"
+    manifest_sha256 "1fbf8f321bfe9b17ee5661a5d17964e31d9fff4ed3b9d644c85f80f8c3122bd7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "792eb0773911e31b265f6042a008d4f96b3761b5a45ee377565888f5ade73bd7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "1c21f57c06d758a1a2e4e13a842bcc032d416f2512488b52ed163ab9be5eb1f9"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "e86f8a117fa5d6635696fbb06c80ec9ac4d383e43aa39fecfd0daebc1746d92f"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "aeb855448b049fd9ecabd8d04e0297c00e6532c714305099b791f4a93f7c0922"
   end
 
   depends_on "rust" => :build
@@ -71,6 +72,7 @@ class Lightpanda < Formula
     ENV["CARGO_NET_OFFLINE"] = "true"
     args = %W[
       -Doptimize=fast
+      -Dcpu=#{Hardware.zig_cpu(ENV.effective_arch)}
       -Dprebuilt_v8_path=#{v8.cached_download}
     ]
     args << "-Dversion=#{version}" if build.stable?
