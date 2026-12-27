@@ -528,6 +528,77 @@ for (const [name, publishJobs, dispatched] of [
   })
 }
 
+// caps-log #16664: both CI runs on its published head were cancelled, and only the second was rerun. The merge
+// failed for two hours, with a green run on the head, until someone reran the first one too.
+const cancelled = (overrides = {}) => run(TESTS, {
+  id: 51982893784, conclusion: "cancelled", run_attempt: 1,
+  created_at: "2026-12-02T14:00:00Z", updated_at: "2026-12-02T14:10:00Z", ...overrides,
+})
+const bottled = overrides => decide({ labels: publishedLabels, published: true, ...overrides })
+
+test("a cancelled run on a published head is rerun even after a later run passed", () => {
+  const result = bottled({ runs: [cancelled(), run(TESTS)] })
+  assert.deepEqual([result.action, result.run.id], ["rerun", 51982893784])
+  const both = bottled({ runs: [run(TESTS, { conclusion: "cancelled", run_attempt: 1 }), cancelled({ created_at: "2026-12-02T13:00:00Z", id: 1 })] })
+  assert.equal(both.run.id, 1)
+  // Another workflow's cancelled check blocks the merge gate too.
+  assert.equal(bottled({ runs: [cancelled({ path: ".github/workflows/triage.yml" }), run(TESTS)] }).action, "rerun")
+  // Once rerun, the head goes back to the merge.
+  assert.equal(bottled({ runs: [cancelled({ conclusion: "success", run_attempt: 2 }), run(TESTS)] }).workflow, "formula-merge.yml")
+})
+
+test("a cancelled run is left alone while its workflow still runs, or when nothing is blocked by it", () => {
+  const live = { status: "in_progress", conclusion: null }
+  assert.equal(bottled({ runs: [cancelled(), run(TESTS, live)] }).action, "none")
+  assert.notEqual(bottled({ runs: [cancelled(), cancelled({ id: 2, ...live }), run(TESTS)] }).action, "rerun")
+  assert.notEqual(bottled({ runs: [cancelled({ head_sha: OLD }), run(TESTS)] }).action, "rerun")
+  assert.notEqual(bottled({ runs: [cancelled({ path: MERGE, event: "pull_request_target" }), run(TESTS)] }).action, "rerun")
+  // A source head without bottles was usually cancelled on purpose, and an older run's builds need no repeat.
+  assert.notEqual(decide({ runs: [cancelled({ created_at: "2026-12-02T15:00:00Z" })] }).action, "rerun")
+  const noBottles = ["pr-pull", "CI-no-bottles"]
+  assert.equal(decide({ labels: noBottles, runs: [cancelled(), run(TESTS)] }).workflow, "formula-merge.yml")
+  assert.equal(decide({ labels: noBottles, runs: [cancelled({ created_at: "2026-12-02T15:00:00Z" }), run(TESTS)] }).action, "rerun")
+  assert.equal(bottled({ labels: [...publishedLabels, "in progress"], runs: [cancelled(), run(TESTS)] }).action, "none")
+})
+
+test("a held no-bottles PR keeps its builds cancelled, a published head held for review gets its short check", () => {
+  const runs = [cancelled({ created_at: "2026-12-02T15:00:00Z" })]
+  const labels = ["pr-pull", "CI-no-bottles", "CI-hold-published-head"]
+  assert.equal(decide({ labels: [...labels, "in progress"], runs }).action, "none")
+  assert.equal(decide({ labels, runs }).action, "rerun")
+  assert.equal(bottled({ labels: [...publishedLabels, "CI-hold-published-head", "in progress"], runs }).action, "rerun")
+})
+
+test("a run that keeps being cancelled, or is too old to rerun, is reported", () => {
+  assert.equal(bottled({ runs: [cancelled({ run_attempt: 2 }), run(TESTS)] }).action, "rerun")
+  for (const [overrides, at] of [[{ run_attempt: 3 }, now], [{}, FINISHED + 15 * 24 * 60 * 60 * 1000]]) {
+    const result = bottled({ runs: [cancelled(overrides), run(TESTS)], at })
+    assert.equal(result.action, "attention")
+    assert.match(result.reason, /required CI run 51982893784 was cancelled/)
+  }
+})
+
+test("the sweep reruns the whole cancelled run, unless it was rerun since or this is a dry run", async () => {
+  for (const [live, dryRun, reruns] of [[{}, false, 1], [{}, true, 0], [{ run_attempt: 2 }, false, 0],
+    [{ run_attempt: 2, status: "queued", conclusion: null }, false, 0]]) {
+    const state = fixture([pull(publishedLabels)], { statuses: [
+      { context: "homebrew-tap/published-bottle-head", state: "success", creator: { login: "github-actions[bot]" } },
+    ] })
+    const { actions } = state.github.rest
+    const { paginate } = state.github
+    state.github.paginate = async (route, params) => {
+      const found = await paginate(route, params)
+      return route === actions.listWorkflowRunsForRepo ? [cancelled(), ...found] : found
+    }
+    const rerun = []
+    actions.getWorkflowRun = async ({ run_id }) => ({ data: cancelled({ id: run_id, ...live }) })
+    actions.reRunWorkflow = async ({ run_id }) => { rerun.push(run_id) }
+    await sweep(state, { now, dryRun })
+    assert.deepEqual(rerun, Array(reruns).fill(51982893784), JSON.stringify({ live, dryRun }))
+    assert.deepEqual(state.dispatched, [])
+  }
+})
+
 test("the sweep looks for the upload step publish.yml really has", () => {
   const steps = readFileSync(PUBLISH, "utf8").split(`      - name: ${UPLOAD_STEP}\n`)
   assert.equal(steps.length, 2)
