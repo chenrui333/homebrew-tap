@@ -1,9 +1,8 @@
 class OpensnitchTui < Formula
   desc "TUI for OpenSnitch"
   homepage "https://github.com/amalbansode/opensnitch-tui"
-  url "https://github.com/amalbansode/opensnitch-tui/archive/ae25dc68fe30d6ae5fdf89162c29653ef9947e4f.tar.gz"
-  version "0.0.1"
-  sha256 "0bf7c9ce5651dee93ff2022d0f046adca03d08717fec3f8803d184f33e54e8e0"
+  url "https://github.com/amalbansode/opensnitch-tui/archive/refs/tags/v0.0.4.tar.gz"
+  sha256 "116725830b11e4acf297ed148ecc3bd7733b2368f3d8a2d25c8ab8d0e664599c"
   license "GPL-3.0-only"
   head "https://github.com/amalbansode/opensnitch-tui.git", branch: "main"
 
