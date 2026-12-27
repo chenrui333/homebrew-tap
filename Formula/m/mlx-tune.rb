@@ -11,8 +11,9 @@ class MlxTune < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any, arm64_tahoe:   "c9e0b2af3cfea1d41f91a3673cc6c6e59a04a8dcbdbabea1c3f84ed0041e59f6"
-    sha256 cellar: :any, arm64_sequoia: "96d5abfd34176aa23c725636d28790eb0aed6bb7f01260e04a5f522ecd86b959"
+    manifest_sha256 "73bfd48c4936232c1847687d859d2406070baf9dde478c38692b195529dc6c7f"
+    sha256 cellar: :any, arm64_tahoe:   "f60d0dee2705368c573b36aa0291da3aedae4f29a614dc0981d28addb17e5f08"
+    sha256 cellar: :any, arm64_sequoia: "18674af850f5ad35d99aa8a7bbae41da7008978b7d6fdf96d61ce3f8efe711b5"
   end
 
   depends_on "cmake" => :build
