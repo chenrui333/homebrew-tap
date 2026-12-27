@@ -44,7 +44,8 @@ class Sigrs < Formula
     (testpath/"feed.sh").write <<~SH
       echo hidden-line
       echo brew-match
-      sleep 5
+      # Keep the stream open until the test is done.
+      until [ -e done ]; do sleep 1; done
     SH
 
     command = "#{bin}/sigrs --query m.tch --cmd 'sh feed.sh'"
@@ -63,11 +64,15 @@ class Sigrs < Formula
       rescue EOFError, Errno::EIO
         nil
       ensure
+        touch "done"
         begin
-          Process.kill("TERM", pid)
+          Process.kill("KILL", pid)
         rescue Errno::ESRCH
           nil
         end
+        r.close
+        w.close
+        Process.wait(pid)
       end
     end
 
