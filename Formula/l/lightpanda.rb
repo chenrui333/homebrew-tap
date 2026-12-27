@@ -4,6 +4,7 @@ class Lightpanda < Formula
   url "https://github.com/lightpanda-io/browser/archive/refs/tags/1.0.11.tar.gz"
   sha256 "098e6eb0f8df07c4eefe4f65bd48b08a0c82f7bc3708170eb2cbd4f3dcd109a3"
   license "AGPL-3.0-or-later"
+  revision 1
   head "https://github.com/lightpanda-io/browser.git", branch: "main"
 
   livecheck do
@@ -71,6 +72,7 @@ class Lightpanda < Formula
     ENV["CARGO_NET_OFFLINE"] = "true"
     args = %W[
       -Doptimize=fast
+      -Dcpu=#{Hardware.zig_cpu(ENV.effective_arch)}
       -Dprebuilt_v8_path=#{v8.cached_download}
     ]
     args << "-Dversion=#{version}" if build.stable?
