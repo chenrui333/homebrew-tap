@@ -119,15 +119,18 @@ function classify({ pull, repository, published, runs, dispatches, now }) {
 const RETRY_COOLDOWN_MS = 60 * 60 * 1000
 // The first step of publish.yml that writes outside the run, apart from provenance records.
 const UPLOAD_STEP = "Upload bottles"
+// The step that fails the run when the upload step gave up before its first upload.
+const NOTHING_UPLOADED_STEP = "Fail a publication that uploaded nothing"
 
-// Only a publication that never reached the upload can be repeated as a first publication.
+// Only a publication that uploaded nothing can be repeated as a first publication.
 async function uploadedNothing(github, repo, runIds) {
   for (const run_id of runIds) {
     const jobs = await github.paginate(github.rest.actions.listJobsForWorkflowRun, {
       ...repo, run_id, filter: "all", per_page: 100,
     })
-    if (!jobs.length || jobs.some(job => job.status !== "completed" ||
-        (job.steps ?? []).some(step => step.name === UPLOAD_STEP && step.conclusion !== "skipped"))) return false
+    if (!jobs.length || jobs.some(({ status, steps = [] }) => status !== "completed" ||
+        (steps.some(step => step.name === UPLOAD_STEP && step.conclusion !== "skipped") &&
+          !steps.some(step => step.name === NOTHING_UPLOADED_STEP && step.conclusion === "failure")))) return false
   }
   return true
 }

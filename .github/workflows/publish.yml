@@ -788,10 +788,13 @@ jobs:
           # A first publication (repair off, as the sweep dispatches) must fail on any upload error
           # instead of pushing a bottle commit for bottles that never reached GHCR.
           REPAIR_UPLOAD: ${{ github.event_name == 'workflow_dispatch' && inputs.repair && '--warn-on-upload-failure' || '' }}
+          # brew downloads seven image schemas first. raw.githubusercontent.com can answer 503 for longer than
+          # the 7 seconds that brew's 3 retries cover; curl doubles its delay, so these cover two minutes per file.
+          HOMEBREW_CURL_RETRIES: 7
         run: |
           set -euo pipefail
           # Homebrew commits the bottle block before it uploads anything. While HEAD is still the source
-          # head, a failure (such as a bad response for the image schemas) happened before any upload,
+          # head, a failure (such as a refused download of the image schemas) happened before any upload,
           # so start over from the same bottles. "brew bottle --merge" replaces files, never edits them.
           retained="$(mktemp -d "$RUNNER_TEMP/retained-bottles.XXXXXXXX")"
           find . -maxdepth 1 -type f -exec ln {} "$retained/" \;
@@ -803,9 +806,13 @@ jobs:
               --root-url="https://ghcr.io/v2/chenrui333/tap"; then
               break
             fi
-            if [[ -z "$delay" || "$(git -C "$REPO_PATH" rev-parse HEAD)" != "$EXPECTED_HEAD" ]]; then
+            if [[ "$(git -C "$REPO_PATH" rev-parse HEAD)" != "$EXPECTED_HEAD" ]]; then
               echo "::error::brew pr-upload failed."
               exit 1
+            fi
+            if [[ -z "$delay" ]]; then
+              echo "nothing_uploaded=true" >> "$GITHUB_OUTPUT"
+              exit 0
             fi
             echo "::warning::brew pr-upload failed before uploading anything; retrying in ${delay}s."
             sleep "$delay"
@@ -820,6 +827,13 @@ jobs:
             exit 1
           fi
           echo "published_head_sha=$published_head_sha" >> "$GITHUB_OUTPUT"
+
+      # pr-pull-sweep.js repeats a publication that failed in this step: it left nothing to repair.
+      - name: Fail a publication that uploaded nothing
+        if: steps.pr-upload.outputs.nothing_uploaded == 'true'
+        run: |
+          echo "::error::brew pr-upload kept failing before it uploaded anything."
+          exit 1
 
       - name: Verify PR branch unchanged before push
         id: push-admission
