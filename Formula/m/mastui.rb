@@ -278,5 +278,13 @@ class Mastui < Formula
     assert_equal [version.to_s, "Hello **world**", "Hi @ada"], output.lines.map(&:chomp)
 
     assert_match "invalid int value: 'homebrew'", shell_output("#{bin}/mastui --web-port homebrew 2>&1", 2)
+
+    # Run the interface without a terminal and save the screen it draws. No screen is saved when it cannot start.
+    ENV["TEXTUAL_DRIVER"] = "textual.drivers.headless_driver:HeadlessDriver"
+    ENV["TEXTUAL_SCREENSHOT"] = "3"
+    ENV["TEXTUAL_SCREENSHOT_FILENAME"] = "screen.svg"
+    ENV["COLUMNS"] = "120"
+    system bin/"mastui"
+    assert_match "mastodon.social", (testpath/"screen.svg").read
   end
 end
