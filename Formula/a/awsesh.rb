@@ -8,11 +8,11 @@ class Awsesh < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "87086541027d05c6a72a5d6bbc425446c46c7ebb8190d9812e23cbaac1471072"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "87086541027d05c6a72a5d6bbc425446c46c7ebb8190d9812e23cbaac1471072"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "87086541027d05c6a72a5d6bbc425446c46c7ebb8190d9812e23cbaac1471072"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "9d8d0e214c4914cc89cbae9b13a038433154e6b12f15306f1d1005c67a45ca0f"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "40dc8ad43b322ffd9e6929de3af0c0eaaf436c86d80ef16384ae226312b4fc8f"
+    manifest_sha256 "2e846d59a8857d988966c2dcfcd9f221c4c611fa4dd9de025865733412ffac8c"
+    sha256 arm64_tahoe:   "36cf9a5f374a48614b93c5ad9368934d682cf7dfca7b959e3eeb75a792c0e6d9"
+    sha256 arm64_sequoia: "b3fa4ef54df62a7c25f7beaca952d267e43b77b296a95943bf202f35c0eba2ba"
+    sha256 arm64_linux:   "08db1b42ea0706b7589c460a7891d67808305908dd848e58e0409bb9f82de666"
+    sha256 x86_64_linux:  "9b3bacf65cc3f6e95e186a0eed01eb4bd24a86f796cb33b35ee4bc0ba62534d4"
   end
 
   depends_on "bun" => :build
