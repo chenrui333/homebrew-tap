@@ -319,7 +319,7 @@ test("a starved CI run that rerun-starved-jobs never handled is rerun past the g
 
 for (const [name, options, at = now] of [
   ["its completion event may still be delivered", {}, now - 1],
-  ["its two immediate reruns starved within the cooldown", lateAttempt(3), FINISHED + LATE_COOLDOWN_MS - 1],
+  ["its immediate reruns starved within the cooldown", lateAttempt(5), FINISHED + LATE_COOLDOWN_MS - 1],
   ["the automatic rerun budget is spent", lateAttempt(8), FINISHED + LATE_COOLDOWN_MS],
   ["a job also failed on a runner", { jobs: [unplaced, { ...dependent, name: "build-formula (ubuntu-24.04)" }] }],
   ["its cancellation was not a runner shortage", { annotations: [] }],
@@ -333,7 +333,7 @@ for (const [name, options, at = now] of [
 
 test("a run whose immediate reruns starved is retried after a cooldown of hours, up to attempt 8", async () => {
   assert.ok(LATE_COOLDOWN_MS >= 2 * 60 * 60 * 1000)
-  for (const attempt of [3, 7]) {
+  for (const attempt of [5, 7]) {
     const state = starvedHead(lateAttempt(attempt))
     await sweep(state, { now: FINISHED + LATE_COOLDOWN_MS })
     assert.equal(state.reruns.length, 1, `attempt ${attempt}`)
@@ -341,7 +341,7 @@ test("a run whose immediate reruns starved is retried after a cooldown of hours,
 })
 
 test("a run that starved days ago is still recovered", async () => {
-  const state = starvedHead(lateAttempt(3))
+  const state = starvedHead(lateAttempt(5))
   await sweep(state, { now: FINISHED + 10 * 24 * 60 * 60 * 1000 })
   assert.equal(state.reruns.length, 1)
 })
