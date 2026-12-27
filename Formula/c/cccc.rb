@@ -9,6 +9,11 @@ class Cccc < Formula
   revision 2
   head "https://github.com/ChesterRa/cccc.git", branch: "main"
 
+  # Newer releases are a Rust rewrite whose build downloads prebuilt sherpa-onnx libraries.
+  livecheck do
+    skip "PyPI has only wheels after 0.4.35"
+  end
+
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
     manifest_sha256 "a85bc8c00fd1aacad90455ee133247354675d7b78214932e54a322b23a1ec939"
