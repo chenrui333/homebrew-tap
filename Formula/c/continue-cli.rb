@@ -8,11 +8,11 @@ class ContinueCli < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "2e72488eeffbef1145a686fe4e1dcd653634765a777a1fe0c57bc3a6ddd9bbe0"
-    sha256 cellar: :any, arm64_tahoe:   "bfa81c2664dcb80d1d953052ca8214811fee9b6180c376659a52f3e16d73d886"
-    sha256 cellar: :any, arm64_sequoia: "bfa81c2664dcb80d1d953052ca8214811fee9b6180c376659a52f3e16d73d886"
-    sha256 cellar: :any, arm64_linux:   "6d5db5477abaaa977d3c559e3802db5bf0d760b97fe681003f0864771fe699db"
-    sha256 cellar: :any, x86_64_linux:  "f689522ec095c6a51290389fb6f24484ac8c48b1a5bc9ff2aa1a92e446e9115e"
+    manifest_sha256 "efc1b1e424da7132e439a37e88077a87bf19a2d5688835529a1d9cb781a2a793"
+    sha256 cellar: :any, arm64_tahoe:   "e8c618bac76c44a06ffb88ffa34784ff887a661b73296f31cf77eb07f0c27e3b"
+    sha256 cellar: :any, arm64_sequoia: "e8c618bac76c44a06ffb88ffa34784ff887a661b73296f31cf77eb07f0c27e3b"
+    sha256 cellar: :any, arm64_linux:   "3b4add133fca6891ed36478fb9e44b7fe8ee65295e7bdd1135e538af25e578af"
+    sha256 cellar: :any, x86_64_linux:  "fb0574beb7c7f28f0482181c993b6f455f268ca53e59949407819f9f508a3a46"
   end
 
   depends_on "node"
