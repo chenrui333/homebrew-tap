@@ -1,10 +1,10 @@
 class Tunnelto < Formula
   desc "Expose your local web server to the internet with a public URL"
   homepage "https://github.com/agrinman/tunnelto"
-  url "https://github.com/agrinman/tunnelto/archive/refs/tags/0.1.18.tar.gz"
-  sha256 "100a8364d8fa4ac66e20f34b781c7b3fcee852eaa1e2ee29a05d40e4178269d2"
+  # Upstream removed its GitHub tags and the client source; releases are published on crates.io.
+  url "https://static.crates.io/crates/tunnelto/tunnelto-0.2.1.crate"
+  sha256 "01700d10b2f77011535a53fba4628fd815aff77287f42e99f02fbb1aa10991ca"
   license "MIT"
-  head "https://github.com/agrinman/tunnelto.git", branch: "master"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
@@ -15,26 +15,23 @@ class Tunnelto < Formula
     sha256 cellar: :any,                 x86_64_linux:  "db16f38e804b535d9039021ce2782589d8166c40963e1f2da912e6991d841b84"
   end
 
-  depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  depends_on "openssl@3"
 
   deny_network_access!
 
   def fetch
-    system "cargo", "update", "-p", "openssl", "--precise", "0.10.68"
-    system "cargo", "update", "-p", "openssl-sys", "--precise", "0.9.116"
     system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install
-    system "cargo", "install", *std_cargo_args(path: "tunnelto")
+    system "cargo", "install", *std_cargo_args
   end
 
   test do
-    assert_match version.to_s, shell_output("#{bin}/tunnelto --version")
+    assert_match version.to_s, shell_output("#{bin}/tunn --version")
 
-    output = shell_output("#{bin}/tunnelto --not-a-real-option 2>&1", 1)
-    assert_match "not-a-real-option", output
+    output = shell_output("#{bin}/tunnelto set-auth --key brew-test-key 2>&1")
+    assert_match "Authentication key stored successfully!", output
+    assert_equal "brew-test-key", (testpath/".tunnelto/key.token").read
   end
 end
