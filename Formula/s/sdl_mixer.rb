@@ -44,6 +44,8 @@ class SdlMixer < Formula
       --disable-music-ogg-shared
       --disable-music-mod-shared
     ]
+    # The bundled config.guess predates arm64 Linux.
+    args << "--build=aarch64-unknown-linux-gnu" if OS.linux? && Hardware::CPU.arm?
 
     system "./configure", *args, *std_configure_args
     system "make", "install"
