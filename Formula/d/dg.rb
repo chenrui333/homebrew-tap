@@ -8,10 +8,11 @@ class Dg < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256                               arm64_sequoia: "b11d8fca9ed79ec30882e4f816e42525d4652f8741aef03e7e1b09bae0cf8a57"
-    sha256                               arm64_sonoma:  "f295b06e219a2d41888a87f58f0d98e48e2f7de16eeaa3c878c431ea8a94d279"
-    sha256                               ventura:       "86382fb5157f546d06a397607055cb744939930ffc686649f57cff608d6c3830"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "dc13bcca752fc16f33005b095e011acc146df74f8a239dc9c3513176b86e1785"
+    manifest_sha256 "12acad02b9bcbe6dc7bc0be1ecd1ecd32bad444ca4398c929a378c6056a2f562"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "abc81b40cf3f50f3403233cdac7c357619609a0d9335fb370dc54ac07e07a419"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "025b51686275a31c61996d917fa39a98e78109a01b63e60896cea0e7b8f4a924"
+    sha256 cellar: :any,                 arm64_linux:   "35e76694fe75e19a93dec075bdcddbed4f26af0882639728b0a3a4fff3f9b54c"
+    sha256 cellar: :any,                 x86_64_linux:  "218f78ced106d4255792485d9cfc7480d5d0e490e99b95c7ec5b8c446147f52c"
   end
 
   depends_on "node@24" # node-pty only works with the Node.js version that it was built for
