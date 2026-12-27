@@ -1,8 +1,9 @@
 class Spdr < Formula
   desc "Read-only DDR5 SPD decoder and semantic linter in Rust"
   homepage "https://github.com/The-Open-Memory-Initiative-OMI/spdr"
-  url "https://github.com/The-Open-Memory-Initiative-OMI/spdr/archive/refs/tags/v0.1.2.tar.gz"
-  sha256 "fbe7c4a9de2aa90df21e193aa94774d488dd5ffb35d1db209c22636850e2589a"
+  # Upstream removed its GitHub tags; releases are published on crates.io.
+  url "https://static.crates.io/crates/spdr-cli/spdr-cli-0.1.2.crate"
+  sha256 "da3aaf1712c6cff8d290e2938164a58c3a3db26ff9545cf5008eb5f3161c4ef8"
   license "Apache-2.0"
   head "https://github.com/The-Open-Memory-Initiative-OMI/spdr.git", branch: "main"
 
@@ -23,7 +24,8 @@ class Spdr < Formula
   end
 
   def install
-    system "cargo", "install", *std_cargo_args(path: "spdr-cli")
+    args = build.head? ? std_cargo_args(path: "spdr-cli") : std_cargo_args
+    system "cargo", "install", *args
   end
 
   test do
