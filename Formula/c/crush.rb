@@ -1,8 +1,8 @@
 class Crush < Formula
   desc "Glamorous AI coding agent for your favorite terminal"
   homepage "https://github.com/charmbracelet/crush"
-  url "https://github.com/charmbracelet/crush/archive/refs/tags/v0.102.0.tar.gz"
-  sha256 "811b96c2b67dcf9c3ccd42ceff2dfe75c135e8053a05de389ad2e2127925dcd3"
+  url "https://github.com/charmbracelet/crush/archive/refs/tags/v1.2.1.tar.gz"
+  sha256 "8a4bcd9d588a8b7f2919e2c4600c9c17589f73f16e915337fc3367fd1f8e6040"
   # license "FSL-1.1-MIT"
   head "https://github.com/charmbracelet/crush.git", branch: "main"
 
