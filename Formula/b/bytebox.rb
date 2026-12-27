@@ -24,20 +24,7 @@ class Bytebox < Formula
   end
 
   def install
-    # Fix illegal instruction errors when using bottles on older CPUs.
-    # https://github.com/Homebrew/homebrew-core/issues/92282
-    cpu = case Hardware.oldest_cpu
-    when :arm_vortex_tempest then "apple_m1" # See `zig targets`.
-    else Hardware.oldest_cpu
-    end
-
-    args = %W[
-      --prefix #{prefix}
-      -Doptimize=ReleaseSafe
-    ]
-
-    args << "-Dcpu=#{cpu}" if build.bottle?
-    system "zig", "build", *args
+    system "zig", "build", *std_zig_args(release_mode: :safe)
 
     # remove non-executables in bin dir
     rm Dir[bin/"*.wasm"] # files are add-one.wasm, mandelbrot.wasm, fibonacci.wasm, memtest.wasm
