@@ -25,14 +25,36 @@ class PalMcpServer < Formula
   depends_on "python@3.14"
   depends_on "rpds-py" => :no_linkage
 
+  # PAL uses the server decorators that mcp 2 removed; openai 3 needs a newer Hatchling than the one below.
   pypi_packages exclude_packages: %w[certifi cryptography pydantic rpds-py],
                 extra_packages:   %w[
-                  calver coherent-licensed docutils dunamai flit-core hatch-fancy-pypi-readme hatch-vcs hatchling
-                  id jaraco-classes jaraco-context jaraco-functools jeepney jinja2 keyring markdown-it-py
-                  markupsafe mdurl more-itertools nh3 packaging pathspec pkginfo pluggy poetry-core pygments
-                  readme-renderer requests-toolbelt rfc3986 rich secretstorage setuptools setuptools-scm tomlkit
-                  trove-classifiers twine uv-dynamic-versioning wheel
+                  calver coherent-licensed docutils dunamai flit-core<4 hatch-fancy-pypi-readme hatch-vcs
+                  hatchling id jaraco-classes jaraco-context jaraco-functools jeepney jinja2 keyring
+                  markdown-it-py markupsafe mcp<2 mdurl more-itertools nh3 openai<3 packaging pathspec pkginfo
+                  pluggy poetry-core pygments readme-renderer requests-toolbelt rfc3986 rich secretstorage
+                  setuptools setuptools-scm tomlkit trove-classifiers twine uv-dynamic-versioning wheel
                 ]
+
+  # Keep each original backend bound while preserving canonical PyPI resource names.
+  resource "build-flit-core-4.2.0" do
+    self.name = "flit-core"
+    url "https://files.pythonhosted.org/packages/d3/8b/0370578a456986d6995344967a479dd5c9d4e064681550c2a9594bb58b4a/flit_core-4.2.0.tar.gz"
+    sha256 "84e4e4d8fdd45ba2613800a3ebc6834de26d47ec9746efc3719f94181137b460"
+
+    livecheck do
+      skip "Second Flit version, for more-itertools"
+    end
+  end
+
+  resource "build-hatchling-1.26.3" do
+    self.name = "hatchling"
+    url "https://files.pythonhosted.org/packages/e1/47/7ec270a9567262ae3cb32dd420d2b53bf7aee769aca1f240eae0426b5bbc/hatchling-1.26.3.tar.gz"
+    sha256 "b672a9c36a601a06c4e88a1abb1330639ee8e721e0535a37536e546a667efc7a"
+
+    livecheck do
+      skip "Second Hatchling version, for openai"
+    end
+  end
 
   resource "anyio" do
     url "https://files.pythonhosted.org/packages/61/cc/a381afa6efea9f496eff839d4a6a1aed3bfafc7b3ab4b0d1b243a12573dd/anyio-4.14.2.tar.gz"
@@ -394,19 +416,6 @@ class PalMcpServer < Formula
     sha256 "85cdb29c518efef867360ae4acd4b0dfd61c8654a22fca08e6f8539f05022177"
   end
 
-  # Keep each original backend bound while preserving canonical PyPI resource names.
-  resource "build-flit-core-4.2.0" do
-    self.name = "flit-core"
-    url "https://files.pythonhosted.org/packages/d3/8b/0370578a456986d6995344967a479dd5c9d4e064681550c2a9594bb58b4a/flit_core-4.2.0.tar.gz"
-    sha256 "84e4e4d8fdd45ba2613800a3ebc6834de26d47ec9746efc3719f94181137b460"
-  end
-
-  resource "build-hatchling-1.26.3" do
-    self.name = "hatchling"
-    url "https://files.pythonhosted.org/packages/e1/47/7ec270a9567262ae3cb32dd420d2b53bf7aee769aca1f240eae0426b5bbc/hatchling-1.26.3.tar.gz"
-    sha256 "b672a9c36a601a06c4e88a1abb1330639ee8e721e0535a37536e546a667efc7a"
-  end
-
   deny_network_access!
 
   def fetch
@@ -446,7 +455,9 @@ class PalMcpServer < Formula
     prerequisites.each { |name| venv.pip_install resource(name), build_isolation: false }
     %w[requests-toolbelt twine].each { |name| venv.pip_install resource(name), build_isolation: false }
 
-    installed_resources = build_resources + extra_build_resources + prerequisites + %w[more-itertools openai]
+    installed_resources = build_resources + extra_build_resources + prerequisites + %w[
+      build-flit-core-4.2.0 build-hatchling-1.26.3 more-itertools openai
+    ]
     venv.pip_install resources.reject { |r| installed_resources.include?(r.name) }, build_isolation: false
 
     # OpenAI pins Hatchling exactly; remove the previous identity before installing its build role.
