@@ -16,6 +16,15 @@ class Tgt < Formula
     strategy :github_latest
   end
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "ace0517fed0e66da6467238744d2c531f3799da82c7e860a9d7616a279234e14"
+    sha256 cellar: :any, arm64_tahoe:   "6f48dcd8addcfb1fed4c4872a9706171cc8bc558d1559c9b7c0d093cc5d7ebe1"
+    sha256 cellar: :any, arm64_sequoia: "2f4a46f821eca5f47f4413522afdbf2abd6616a6f0dbc018f97e424790a8b3e8"
+    sha256 cellar: :any, arm64_linux:   "f63b4adbf5a24103be2ef9fa52c6ee0f202f67e13941ed120b244f4ab0dea7d6"
+    sha256 cellar: :any, x86_64_linux:  "53d232e7e7d81c116f2686c940165e730b32f688f9fdee41faee78d1dc1c0149"
+  end
+
   depends_on "cmake" => :build
   depends_on "gperf" => :build
   depends_on "pkgconf" => :build
