@@ -1,9 +1,8 @@
 class Diffyml < Formula
   desc "Structural YAML diff tool with Kubernetes intelligence"
   homepage "https://github.com/szhekpisov/diffyml"
-  url "https://github.com/szhekpisov/diffyml/archive/a41e4f69d1c39d7d36a9eb1193059ff3879f5664.tar.gz"
-  version "1.8.1"
-  sha256 "9ffac98cb4cae68e3a222410cb05a1660756a26a81e367b1b334104be9bfccff"
+  url "https://github.com/szhekpisov/diffyml/archive/refs/tags/v1.8.5.tar.gz"
+  sha256 "df8f0f734642de5b7c2d282a6ff89c5c7c02f606d7f1b913eb7f4eb3063aa3f6"
   license "MIT"
   head "https://github.com/szhekpisov/diffyml.git", branch: "main"
 
