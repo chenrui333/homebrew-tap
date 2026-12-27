@@ -25,6 +25,11 @@ class AustinTui < Formula
   uses_from_macos "libxml2", since: :ventura
   uses_from_macos "libxslt"
 
+  pypi_packages extra_packages: %w[
+    calver flit-core hatch-vcs hatchling packaging pathspec pluggy setuptools setuptools-scm tomlkit
+    trove-classifiers vcs-versioning
+  ]
+
   resource "austin-python" do
     url "https://files.pythonhosted.org/packages/07/f0/690fe6927dddbb3f9daa546dcac6817073b1ece72af20b398cce35edd10c/austin_python-2.2.0.tar.gz"
     sha256 "c546f6c57410332b3734c2b96451c1fd409d883ddaeac39e085c497f6ff1e408"
@@ -124,9 +129,7 @@ class AustinTui < Formula
     build_resources.each do |name|
       venv.pip_install resource(name), build_isolation: false
     end
-    venv.pip_install resource("protobuf"), build_isolation: false
-    venv.pip_install resources.reject { |r| build_resources.include?(r.name) || r.name == "protobuf" },
-                     build_isolation: false
+    venv.pip_install resources.reject { |r| build_resources.include?(r.name) }, build_isolation: false
     venv.pip_install_and_link buildpath, build_isolation: false
   end
 
