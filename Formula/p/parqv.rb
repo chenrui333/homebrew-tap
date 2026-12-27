@@ -6,19 +6,19 @@ class Parqv < Formula
   url "https://files.pythonhosted.org/packages/07/f6/5f96e7d0d808b6eeac264fd11b233fb9cb4f9f9444e218d12397620eb6c6/parqv-0.3.0.tar.gz"
   sha256 "28599e3050eeac98080849cd925363c1b9fa29a40bb5342846da24a3e4de1dab"
   license "Apache-2.0"
+  revision 1
   head "https://github.com/sanspareilsmyn/parqv.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 arm64_tahoe:   "3b44ca39f2f03c92b6aaab72c9f8a83a1fcfc41afe723221ba124fafe23c7a1e"
-    sha256 arm64_sequoia: "5002852e4c32e1fc300fa12bc9a4bcf950002268743d9dd53409779b23c40c57"
-    sha256 arm64_linux:   "b90ed110bf0c0a8a3910487f557dc9f4fab3760add0efd30c03c4ad8d2b45965"
-    sha256 x86_64_linux:  "4560ad521c2ecd8b149fc74c60dd5cb3a9d9efe6cfab13619c8958a9ee0c975e"
+    manifest_sha256 "b74a3b30d08de55b7685cf6dce15454c784e9dff0bb8dc98652692bb97000540"
+    sha256 cellar: :any, arm64_tahoe:   "422dd8e130d3488bb0613b2e28711a8e7207ffde1b4dfcb9ca34f70c21090159"
+    sha256 cellar: :any, arm64_sequoia: "8ea8cfa57aa987342743ba4c5460203b6f2a1fbb30251b327877b27ee54c3689"
+    sha256 cellar: :any, arm64_linux:   "e56ef3b7a4a453e83ef32e9af8abd8dc7b49c1adf2f8760a0b5d69fcc550adcb"
+    sha256 cellar: :any, x86_64_linux:  "6afd2ff82acc610917bd414a53eb6a964369801bac0b1eb5dbcde61434dd1b75"
   end
 
   depends_on "cmake" => :build # for pyarrow
-  depends_on "cython" => :build
   depends_on "ninja" => :build # for pyarrow
   depends_on "apache-arrow"
   depends_on "numpy"
@@ -30,14 +30,19 @@ class Parqv < Formula
 
   pypi_packages exclude_packages: "numpy",
                 extra_packages:   %w[
-                  calver flit-core hatch-vcs hatchling meson meson-python packaging pathspec pluggy poetry-core
-                  pybind11 pyproject-metadata scikit-build-core setuptools setuptools-scm tomlkit trove-classifiers
-                  vcs-versioning versioneer wheel
+                  calver cython flit-core hatch-vcs hatchling meson meson-python packaging pathspec pluggy
+                  poetry-core pybind11 pyproject-metadata scikit-build-core setuptools setuptools-scm tomlkit
+                  trove-classifiers vcs-versioning versioneer wheel
                 ]
 
   resource "calver" do
     url "https://files.pythonhosted.org/packages/4a/96/0c57e3e228ffc54074867406b659b197678674f1f0bf600d114965289834/calver-2025.10.20.tar.gz"
     sha256 "c98b376c2424642224d456b2f70c51402343e008c63d204634665e1a2a2835f5"
+  end
+
+  resource "cython" do
+    url "https://files.pythonhosted.org/packages/98/de/dff7f5fcfd06a947b16bbd66568e3e8f291cd9a17c35fd04b43b5a7ad3bf/cython-3.3.2.tar.gz"
+    sha256 "e789d9fd939b74fb8c572fc2b689e3b14bd141ba95243693a546064c8179a1d3"
   end
 
   resource "duckdb" do
@@ -121,8 +126,8 @@ class Parqv < Formula
   end
 
   resource "pyarrow" do
-    url "https://files.pythonhosted.org/packages/3d/e3/27f57f80141379d60defe6703eb50a707325706f07fedfd1312c7a751995/pyarrow-25.0.1.tar.gz"
-    sha256 "9150a83248bfed9813ea3c3af74c3856c1984d444aa28e58bf7733b9750ddf6a"
+    url "https://files.pythonhosted.org/packages/11/9a/a023d0eb0160adc7f84df95a81fc262a22dd59e07baaa2aa5e295dfd158b/pyarrow-27.0.0.tar.gz"
+    sha256 "5566bb16fb1806a440641c263b24cbd1c64fcda29f5f0d4ee625aee3201c27e1"
   end
 
   resource "pybind11" do
@@ -230,6 +235,7 @@ class Parqv < Formula
       poetry-core
       pyproject-metadata
       setuptools
+      cython
       calver
       meson
       meson-python
@@ -246,7 +252,8 @@ class Parqv < Formula
       wheel
     ]
 
-    ENV.append_path "PYTHONPATH", formula_opt_libexec("cython")/Language::Python.site_packages("python3.14")
+    # Cython is only a build tool here; skip compiling Cython itself.
+    ENV["NO_CYTHON_COMPILE"] = "true"
 
     venv = virtualenv_create(libexec, "python3.14")
     # meson-python runs `meson` from PATH; use the venv copy so pandas' version script sees versioneer
@@ -263,5 +270,14 @@ class Parqv < Formula
 
     assert_match "File not found or is not a regular file", output
     assert_match ".parquet, .json, .ndjson, .csv", output
+
+    system libexec/"bin/python", "-c", <<~PYTHON
+      import pandas
+      import pyarrow.parquet as pq
+
+      frame = pandas.DataFrame({"name": ["brew"], "count": [42]})
+      frame.to_parquet("test.parquet", engine="pyarrow")
+      assert pq.read_table("test.parquet").to_pylist() == [{"name": "brew", "count": 42}]
+    PYTHON
   end
 end
