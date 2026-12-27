@@ -6,6 +6,12 @@ class Cockroach < Formula
   license "Apache-2.0"
   head "https://github.com/cockroachdb/cockroach.git", branch: "master"
 
+  # Stay on 19.1, the last release line under the Apache-2.0 license.
+  livecheck do
+    url :head
+    regex(/^v?(19\.1(?:\.\d+)+)$/i)
+  end
+
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e7ff60f49d6ee2c15c10ebebe1ae119e961092def8c6f5ab8b422cd5d5ac39c9"
