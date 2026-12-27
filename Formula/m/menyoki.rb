@@ -3,7 +3,13 @@ class Menyoki < Formula
   homepage "https://menyoki.cli.rs"
   url "https://github.com/orhun/menyoki/archive/refs/tags/v1.8.0.tar.gz"
   sha256 "f1a57124965ffb14fda985fa6dfb430538bbad83347f09ca2a207756a0687996"
-  license "GPL-3.0-only"
+  license all_of: [
+    "GPL-3.0-only",
+    "AGPL-3.0-or-later", # gifski
+    "LGPL-3.0-only", # wayland-protocols-hyprland, on Linux
+    "LGPL-3.0-or-later", # ansi_colours
+  ]
+  revision 1
   head "https://github.com/orhun/menyoki.git", branch: "master"
 
   bottle do
@@ -23,6 +29,12 @@ class Menyoki < Formula
     depends_on "libxrandr"
   end
 
+  # The gifski crate has no license file.
+  resource "gifski-license" do
+    url "https://raw.githubusercontent.com/ImageOptim/gifski/1060eab4500a20f27e2fa3ab7e85473d0e921cbd/LICENSE"
+    sha256 "4e2b565ed4c9537443eb92a10d745a6f8aeb75fa086fd7b955bb52e2cde48a4d"
+  end
+
   deny_network_access!
 
   def fetch
@@ -37,6 +49,14 @@ class Menyoki < Formula
     bash_completion.install "completions/menyoki.bash" => "menyoki"
     fish_completion.install "completions/menyoki.fish"
     zsh_completion.install "completions/menyoki.zsh" => "_menyoki"
+
+    # These libraries are linked into the binary, so their licenses have to come with it.
+    crate_version = File.read("Cargo.lock")[/^name = "ansi_colours"\nversion = "([^"]+)"/, 1]
+    terms = Pathname(ENV.fetch("CARGO_HOME")).glob("registry/src/*/ansi_colours-#{crate_version}/LICENSE").first
+    odie "ansi_colours license not found" if terms.nil?
+    (doc/"licenses/ansi_colours").mkpath
+    cp terms, doc/"licenses/ansi_colours"
+    resource("gifski-license").stage { (doc/"licenses/gifski").install "LICENSE" }
   end
 
   test do
