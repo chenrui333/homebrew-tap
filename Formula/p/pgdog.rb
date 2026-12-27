@@ -4,15 +4,16 @@ class Pgdog < Formula
   url "https://github.com/pgdogdev/pgdog/archive/refs/tags/v0.1.69.tar.gz"
   sha256 "5d5737d0217b1667f475da9782b8b8eb577bd5f67640be50fc067640ebcce6de"
   license "AGPL-3.0-only"
+  revision 1
   head "https://github.com/pgdogdev/pgdog.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "dac43a7e61c54bd5b6ee10123306fbc64f4510363929069a499a113bedacb5b3"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "8a4de883ee2aa19a1e7ee0e259c870068084dff5a5b6ebc4b48665c8a4275e11"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "edf0f05c3a389227bb6ff6d5226d4204a40a50bcfcfe2f8b027016ddb90553c0"
-    sha256 cellar: :any,                 arm64_linux:   "d98ccb6cf9e75e15e06d69bd54907caa00c74d803c5058d03f29b90c03bc8c0c"
-    sha256 cellar: :any,                 x86_64_linux:  "5774d96b43e8ebb650b4b08c31e528f33b561002fbbfe9592c8dfc508229b31a"
+    manifest_sha256 "a034d0208ded8c8e5bada5c22d727a103443eb51d5c7ef2f68057e59f663977f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "733e8d9dab540f1a72572c13c4fe16c031c05cae7ad26a74ad78b68a0a210855"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "00a18a50b92e5ee9c5a1d7f2e7d93d453efcefb074574c26436230799a384709"
+    sha256 cellar: :any,                 arm64_linux:   "5539beaaf54775ac4a5c93663e42696ef9bd8e300be94b9b633c3e690de8c7e3"
+    sha256 cellar: :any,                 x86_64_linux:  "7427fa9e58c3ae36e141f0b4aca75ffba42d622148aab6de8a46d2373d085867"
   end
 
   depends_on "cmake" => :build
@@ -41,7 +42,8 @@ class Pgdog < Formula
     ENV["GIT_HASH"] = version.to_s unless build.head?
     if OS.linux?
       # Use Homebrew's toolchain instead of the upstream Linux image's clang and mold.
-      inreplace ".cargo/config.toml", <<~OLD, <<~NEW
+      # Without `+lse`, the program picks its atomic instructions at run time and also works on ARMv8.0.
+      inreplace ".cargo/config.toml", <<~TOML, ""
         [target.x86_64-unknown-linux-gnu]
         linker = "/usr/bin/clang"
         rustflags = ["-C", "link-arg=--ld-path=/usr/bin/mold"]
@@ -54,10 +56,7 @@ class Pgdog < Formula
             "-C",
             "target-feature=+lse",
         ]
-      OLD
-        [target.aarch64-unknown-linux-gnu]
-        rustflags = ["-C", "target-feature=+lse"]
-      NEW
+      TOML
     end
 
     system "cargo", "install", *std_cargo_args(path: "pgdog")
