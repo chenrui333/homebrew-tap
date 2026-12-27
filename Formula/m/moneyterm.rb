@@ -6,6 +6,7 @@ class Moneyterm < Formula
   url "https://files.pythonhosted.org/packages/33/42/7ee8c2e0e968dfa291bf386c5c0d5b71fbe5b613f79b849d6e6742c9f0f9/moneyterm-0.0.5.tar.gz"
   sha256 "068784a400aa8e0d9fdeb422551b60813c7ae00242ae081d527c90ffd0537441"
   license "MIT"
+  revision 1
   head "https://github.com/ChrisBuilds/moneyterm.git", branch: "main"
 
   bottle do
@@ -174,6 +175,16 @@ class Moneyterm < Formula
     sha256 "cf474b90b07ea932637e17c6b9479de2b2882900b0d311bdaf4f5c000a15a97f"
   end
 
+  # The PyPI archive leaves out the license file of the repository.
+  resource "license" do
+    url "https://raw.githubusercontent.com/ChrisBuilds/moneyterm/7ee30a9ecc3135118398f159c79653fb343b38e6/LICENSE"
+    sha256 "3fcebf231b8ef157211a2f334431563e7227984f5f7187baa98d227246bab5c4"
+
+    livecheck do
+      skip "License text, not a package"
+    end
+  end
+
   deny_network_access!
 
   def install
@@ -186,8 +197,10 @@ class Moneyterm < Formula
     build_resources.each do |name|
       venv.pip_install resource(name), build_isolation: false
     end
-    venv.pip_install resources.reject { |r| build_resources.include?(r.name) }, build_isolation: false
+    packages = resources.reject { |r| [*build_resources, "license"].include?(r.name) }
+    venv.pip_install packages, build_isolation: false
     venv.pip_install_and_link buildpath, build_isolation: false
+    resource("license").stage { prefix.install "LICENSE" }
   end
 
   test do
