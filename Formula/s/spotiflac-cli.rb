@@ -15,6 +15,9 @@ class SpotiflacCli < Formula
     sha256 cellar: :any,                 x86_64_linux:  "4fe2367643b050febdc78ad3da328d9f90e4b9c38f9f38fe7676101924803378"
   end
 
+  # Upstream stopped development, and the pinned tag of the SpotiFLAC backend no longer exists.
+  deprecate! date: "2026-12-27", because: :does_not_build
+
   depends_on "go" => :build
   depends_on "ffmpeg"
 
