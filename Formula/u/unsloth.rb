@@ -11,6 +11,10 @@ class Unsloth < Formula
   license all_of: ["Apache-2.0", "AGPL-3.0-only"]
   head "https://github.com/unslothai/unsloth.git", branch: "main"
 
+  livecheck do
+    skip "Upstream tags no longer contain the package version"
+  end
+
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
     rebuild 3
