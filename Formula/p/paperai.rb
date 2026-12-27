@@ -6,7 +6,7 @@ class Paperai < Formula
   url "https://files.pythonhosted.org/packages/78/e5/c4cfb4559d8ababb773d28ac9224de5fd455c8abbe913bf0d2cd0fb9ed2a/paperai-2.5.0.tar.gz"
   sha256 "e13e4d6d17bfb115daab1fc8f76e850afba35627c097c93ca8f5bb4ed354afbf"
   license "Apache-2.0"
-  revision 1
+  revision 2
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
@@ -738,8 +738,8 @@ class Paperai < Formula
   end
 
   resource "torch" do
-    url "https://github.com/pytorch/pytorch/releases/download/v2.15.0/pytorch-v2.15.0.tar.gz"
-    sha256 "d0688c9feb1139c6304675c41f4c5fbb8e5b084f19a83d9f95ddcb10ced9e3e7"
+    url "https://github.com/pytorch/pytorch/releases/download/v2.16.0/pytorch-v2.16.0.tar.gz"
+    sha256 "946cc8ab1c15a156f9721e0e6a627fce099284cce883aefe8d152706dccbb098"
   end
 
   resource "tqdm" do
@@ -748,8 +748,8 @@ class Paperai < Formula
   end
 
   resource "transformers" do
-    url "https://files.pythonhosted.org/packages/42/54/b040ac523bad74f303d032505e3464cf4794f9d51defc8981ec66001936e/transformers-5.22.2.tar.gz"
-    sha256 "55f57e5cbd7c0b500b7a706daa0ecd76567b56ca139e6e02ef0bba0437e3a763"
+    url "https://files.pythonhosted.org/packages/cb/35/b341c8fddb57f9b404438d048ff0d41d6523b3c6440f8eeed0bb3f4e1725/transformers-5.24.1.tar.gz"
+    sha256 "71fae247d9ad61f553fb84de2089f427f5ff2c080686f9deb51e660487e8c270"
   end
 
   resource "trove-classifiers" do
@@ -977,7 +977,8 @@ class Paperai < Formula
     formula_opt_lib("pytorch").children.each do |library|
       next if library.basename.to_s.include?("torch_python") || (torch_lib/library.basename).exist?
 
-      torch_lib.install_symlink library
+      # Link through opt: a link into Cellar breaks with every new version or revision of pytorch.
+      ln_s library.relative_path_from(torch_lib), torch_lib
     end
 
     resource("faiss-cpu").stage do
@@ -1064,6 +1065,7 @@ class Paperai < Formula
     YAML
     system libexec/"bin/python", "-B", "-c", <<~PYTHON
       import ctypes
+      import importlib
       import importlib.metadata
       import sqlite3
       from pathlib import Path
@@ -1099,6 +1101,16 @@ class Paperai < Formula
       values = torch.tensor([1.0, 2.0], device="cpu")
       assert (values * 2).tolist() == [2.0, 4.0]
       assert "cpython-314" in torch._C.__file__
+      # These model files used torch.jit.script, which torch 2.16 removed.
+      for model in ("deberta", "deberta_v2", "gpt_bigcode", "sam3_video", "sew_d", "vits", "zoedepth"):
+          importlib.import_module(f"transformers.models.{model}.modeling_{model}")
+      from transformers import DebertaV2Config, DebertaV2Model
+      model = DebertaV2Model(DebertaV2Config(
+          vocab_size=32, hidden_size=8, num_hidden_layers=1, num_attention_heads=2, intermediate_size=16,
+          relative_attention=True, position_biased_input=False, pos_att_type="p2k|c2p",
+      )).eval()
+      assert model(input_ids=torch.tensor([[1, 2, 3]])).last_hidden_state.shape == (1, 3, 8)
+
       points = np.array([[0.0, 0.0], [3.0, 4.0]], dtype=np.float32)
       index = faiss.IndexFlatL2(2)
       index.add(points)
