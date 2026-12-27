@@ -96,6 +96,7 @@ When a Python formula can reuse a packaged dependency from Homebrew instead of v
 - Set `ENV["PYTHON_SBOM_DISABLE"] = "1"` in `install` when an sdist is built with `python-sbom-backend` (platformdirs 4.16 and newer).
 - Run `python3 .github/scripts/python-resources.py check <formula.rb>` after changing Python resources, or `repair <formula.rb> --base <old.rb>` to add, pin and order the build tools. Formula CI runs the check before it builds and fails for problems that the base does not have. A tool newer than an upper bound is only a warning, because pip does not enforce it here. If the metadata asks for more than the build needs, add the `CI-skip-python-resources` label.
 - Core formulae such as `pydantic`, `cryptography` and `rpds-py` only support the newest Pythons, so a formula that shares them breaks when core drops its `python@3.x`. The weekly `shared-python-report.yml` run fails and lists such formulae; run `.github/scripts/shared-python-report.py` to check now. Move the formula to a supported Python if upstream allows it, otherwise vendor the packages, and add a `revision`.
+- The same run lists bottles that may need a rebuild: core gives its dependents a new `revision` when a library or the Node.js major version changes, but nobody does that for this tap. These are candidates and do not fail the run. Check that the named file still loads; if it does not, add a `revision`, or depend on `node@24` when an addon does not support the new Node.js.
 
 ### Linux `zlib` Dependency
 

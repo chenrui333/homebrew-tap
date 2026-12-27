@@ -1,5 +1,6 @@
 const assert = require("node:assert/strict")
-const { execFileSync, spawnSync } = require("node:child_process")
+const { execFileSync, spawn, spawnSync } = require("node:child_process")
+const { once } = require("node:events")
 const { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } = require("node:fs")
 const { tmpdir } = require("node:os")
 const { dirname, join } = require("node:path")
@@ -109,6 +110,134 @@ test("reports an extension that was built against an older core library", (t) =>
   const { status, now } = run(t, { old: formula("2.15.0"), current: formula("2.16.0") }, { pytorch: { version: "2.16.0" } })
   assert.deepEqual(now, ["| old | torch 2.15.0 | pytorch | 2.16.0 |"])
   assert.equal(status, 3)
+})
+
+// Publishes one bottle per formula below a file:// root, in the layout of the registry.
+// bottles: { name: { depends, built: { dependency: { version, compatibility } }, files: { path: content }, registry } }
+function drift(t, bottles, core) {
+  const root = mkdtempSync(join(tmpdir(), "shared-python-"))
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  const archive = (name, files) => {
+    for (const [file, content] of Object.entries(files)) {
+      mkdirSync(dirname(join(root, "kegs", name, "1.0", file)), { recursive: true })
+      writeFileSync(join(root, "kegs", name, "1.0", file), content)
+    }
+    execFileSync("tar", ["czf", join(root, `${name}.tar.gz`), "-C", join(root, "kegs"), name])
+    return join(root, `${name}.tar.gz`)
+  }
+  const digest = "a".repeat(64)
+  mkdirSync(join(root, "tap/Formula"), { recursive: true })
+  for (const [name, { depends = "", built, files, registry = pathToFileURL(join(root, "registry")).href }] of Object.entries(bottles)) {
+    const image = join(root, "registry", name)
+    for (const directory of ["tags", "manifests", "blobs"]) mkdirSync(join(image, directory), { recursive: true })
+    const bottle = archive(name, files)
+    const tab = { runtime_dependencies: Object.entries(built).map(([full_name, { version, compatibility }]) =>
+      ({ full_name, version, ...(compatibility && { compatibility_version: compatibility }) })) }
+    const annotations = { "sh.brew.bottle.digest": digest, "sh.brew.tab": JSON.stringify(tab) }
+    // Python up to 3.14 takes the query of a file URL for a part of the name.
+    for (const list of ["list", "list?n=1000"]) writeFileSync(join(image, "tags", list), JSON.stringify({ tags: ["0.9", "1.0"] }))
+    writeFileSync(join(image, "manifests/1.0"), JSON.stringify({ manifests: [{ annotations }] }))
+    execFileSync("cp", [bottle, join(image, `blobs/sha256:${digest}`)])
+    writeFileSync(join(root, `tap/Formula/${name}.rb`), `  bottle do
+    root_url "${registry}"
+    sha256 cellar: :any, x86_64_linux: "${digest}"
+  end
+${Object.keys(built).map(dependency => `  depends_on "${dependency}"${depends}\n`).join("")}`)
+  }
+  const entries = Object.entries(core).map(([name, { version, compatibility = 1, files }]) => ({
+    name, versions: { stable: version }, compatibility_version: compatibility,
+    bottle: files ? { stable: { files: { all: { url: pathToFileURL(archive(name, files)).href } } } } : {},
+  }))
+  writeFileSync(join(root, "core.json"), JSON.stringify(entries))
+  const { status, stdout, stderr } = spawnSync(tool, ["--core", join(root, "core.json"), join(root, "tap")], { encoding: "utf8" })
+  assert.equal(stderr, "")
+  return { status, stdout, rows: stdout.split("## Bottles")[1].split("\n").filter(line => /^\| (?!formula|---)/.test(line)) }
+}
+
+const elf = (...strings) => `\x7fELF\0${strings.map(string => `${string}\0`).join("")}`
+
+test("lists a bottle that links to a library which core replaced, without failing", (t) => {
+  const { status, rows } = drift(t, {
+    old: { built: { arrow: { version: "25.0", compatibility: 3 } }, files: { "lib/a.so": elf("libarrow.so.2500", "libc.so.6") } },
+    current: { built: { arrow: { version: "26.0", compatibility: 4 } }, files: { "lib/a.so": elf("libarrow.so.2600") } },
+  }, { arrow: { version: "26.0", compatibility: 4, files: { "lib/libarrow.so.2600": "" } } })
+  assert.deepEqual(rows, ["| old | 25.0 | arrow 26.0 | `libarrow.so.2500` is gone |"])
+  assert.equal(status, 0)
+})
+
+test("compares major versions when an older bottle has no compatibility version", (t) => {
+  const files = { "bin/demo": elf("libonnx.so.1") }
+  const { rows } = drift(t, {
+    major: { built: { onnx: { version: "1.9" } }, files },
+    minor: { built: { onnx: { version: "2.0" } }, files },
+  }, { onnx: { version: "2.1", compatibility: 5, files: { "lib/libonnx.so.1": "" } } })
+  assert.deepEqual(rows, ["| major | 1.9 | onnx 2.1 | `libonnx.so.1` |"])
+})
+
+test("leaves out bottles that do not link to the changed library", (t) => {
+  const built = { onnx: { version: "1.0", compatibility: 1 } }
+  const { rows } = drift(t, {
+    script: { built, files: { "bin/demo": "libonnx.so.1\0" } },
+    tool: { built, files: { "bin/demo": elf("libother.so.1") } },
+    build: { built, depends: " => :build", files: { "bin/demo": elf("libonnx.so.1") } },
+  }, { onnx: { version: "2.0", compatibility: 2, files: { "lib/libonnx.so.1": "" } } })
+  assert.deepEqual(rows, [])
+})
+
+test("lists Node.js addons that were built for another major version", (t) => {
+  const built = version => ({ node: { version, compatibility: 1 } })
+  const files = { "libexec/v8.node": elf("_ZN2v87Isolate10GetCurrentEv"), "libexec/napi.node": elf("napi_create_object") }
+  const { rows } = drift(t, {
+    old: { built: built("24.7.0"), files },
+    portable: { built: built("24.7.0"), files: { "napi.node": files["libexec/napi.node"], "x.abi137.node": elf("node_register_module_v137") } },
+    current: { built: built("26.1.0"), files },
+  }, { node: { version: "26.15.1" } })
+  assert.deepEqual(rows, ["| old | 24.7.0 | node 26.15.1 | `v8.node` |"])
+})
+
+// A registry that answers every request with 403, as GHCR does for private packages.
+async function refusingRegistry(t) {
+  const server = spawn("python3", ["-c", `
+from http.server import BaseHTTPRequestHandler, HTTPServer
+class Refuse(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_error(403)
+    def log_message(self, *args):
+        pass
+server = HTTPServer(("127.0.0.1", 0), Refuse)
+print(server.server_port, flush=True)
+server.serve_forever()`], { stdio: ["ignore", "pipe", "inherit"] })
+  t.after(() => server.kill())
+  const [port] = await once(server.stdout, "data")
+  return `http://127.0.0.1:${String(port).trim()}`
+}
+
+const linked = { built: { onnx: { version: "1.0", compatibility: 1 } }, files: { "bin/demo": elf("libonnx.so.1") } }
+const onnx = { version: "2.0", compatibility: 2, files: { "lib/libonnx.so.1": "" } }
+
+test("counts private packages and still compares the others", async (t) => {
+  const { status, stdout, rows } = drift(t, { open: linked, hidden: { ...linked, registry: await refusingRegistry(t) } }, { onnx })
+  assert.deepEqual(rows, ["| open | 1.0 | onnx 2.0 | `libonnx.so.1` |"])
+  assert.match(stdout, /^1 formulae with a private package were not compared/m)
+  assert.equal(status, 0)
+})
+
+test("fails when the registry refuses every package", async (t) => {
+  const { status, stdout } = drift(t, { hidden: { ...linked, registry: await refusingRegistry(t) } }, { onnx })
+  assert.match(stdout, /Could not compare the bottles: the registry refused all 1 packages/)
+  assert.equal(status, 75)
+})
+
+test("fails when the registry is unreachable, also if a formula is affected", (t) => {
+  const affected = { ...linked, registry: "file:///nonexistent", depends: `
+  resource "torch" do
+    version "1.0"
+  end
+    resource("torch").version != Formula["onnx"].version` }
+  const { status, stdout } = drift(t, { affected }, { onnx })
+  assert.match(stdout, /^\| affected \| torch 1\.0 \| onnx \| 2\.0 \|$/m)
+  assert.match(stdout, /Could not compare the bottles: file:/)
+  assert.equal(status, 75)
 })
 
 // Runs the workflow's own step, with the script replaced by a call that reads the given core list.
