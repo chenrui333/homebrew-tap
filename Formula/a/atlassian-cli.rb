@@ -12,8 +12,8 @@ class AtlassianCli < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, all: "f3d2fc8231d8ed47b439e1540ae989ceaac1904f0259be01e995c6af272d88c0"
+    manifest_sha256 "20e220cd20f854923b32d04caee1d1afe6c2926fe7e866e30ce9716cfae3ecbc"
+    sha256 cellar: :any_skip_relocation, all: "772fe7cb84ecca26761cf59a07e4b7e30003bfa3bcee7cf11e0a96e8777d9603"
   end
 
   depends_on "openjdk"
