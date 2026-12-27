@@ -11,10 +11,11 @@ class SpecfactCli < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any, arm64_tahoe:   "c9c2f0fdc5aca9c6adf0107399e90002ea8d6c338a2b73c798ef17bfc88e4160"
-    sha256 cellar: :any, arm64_sequoia: "3b4b603fcfd8515b26fca74c5712239f8064ecee9f16f6febec610559796df42"
-    sha256               arm64_linux:   "c8e4e0d4f6e5a76e4a6d845ae271faf99283d5d7701fd826c859709cac53ac1d"
-    sha256               x86_64_linux:  "11b846cb5843cf5fe387153552b370db0f99d9323164be1c0f4c3cab41ca7e27"
+    manifest_sha256 "636fc51b0db542f2777290e694dae93c8d43178554f1f5b7a59769b315b79da6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "64fb7426e29d578cae9b2268414e139ab009957a7697376ba27c0e7ae8afd583"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ccf3578d4d21a2f6647de2bbda3d0d1e6579422e99b04d10750f424c02390360"
+    sha256 cellar: :any,                 arm64_linux:   "8acbfb2575c5ff14b9152c980984767cf0a9bd78747c389ca1b54cf354a3bd2a"
+    sha256 cellar: :any,                 x86_64_linux:  "98d846bb90a1ca9d65caafcfd60c74781d17eda76a289d178782def4d664162c"
   end
 
   depends_on "certifi" => :no_linkage
