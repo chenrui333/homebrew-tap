@@ -10,11 +10,11 @@ class AutoFaviconMcpServer < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "6ed2c4a7fb9d05833cea23929eb9f9ed8df203fd22d475d8667ca65c3441f024"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c1af37dce933c5392f5a7ff865477183bf3db33cbe506ed6bbe55562e6ec3a53"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e4a79c4db66c34a832bb5843083a4438790cc036d5d5008dec7e72f8598457fe"
-    sha256 cellar: :any,                 arm64_linux:   "dfadb5b1e352f4d06d6dd4f2501153de7fdae2eddba7d9a7d82bccc57799976d"
-    sha256 cellar: :any,                 x86_64_linux:  "5bdf55bcdfdd2d3c9676018efe1027f9ce5ab5ae281c71200b97d85168cb57df"
+    manifest_sha256 "91d79083f02f578d3419ba8857be972bd9795ba1579f755bfcb937772a5264e4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "1407c1d7b7478b06dcba492a5940a0658b6fdf10a6475332d1ebd5cff362b917"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "fc843be726e2b1641f68b91be351e38708fd6c0ada6257e1a2eedca7ce2242e4"
+    sha256 cellar: :any,                 arm64_linux:   "80623b287b30ef4e991be69c5bc65b6b81d787e8a454c9acb6cde9fbe54d8b39"
+    sha256 cellar: :any,                 x86_64_linux:  "ea72021dcdaff52245d72d14bcd8455ddda928c7ece762cd1ff093961816caa3"
   end
 
   depends_on "pkgconf" => :build
