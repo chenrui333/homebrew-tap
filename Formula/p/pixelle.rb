@@ -10,10 +10,11 @@ class Pixelle < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 2
-    sha256 cellar: :any, arm64_tahoe:   "f85083eebad4e51162184df43dd0040f7b1056668b7e0b0ebe7e0b118f485834"
-    sha256 cellar: :any, arm64_sequoia: "76ca0e7ef85cfc6a61161cbe01b532276f4d19b22cea4bdc96742c720f5cd701"
-    sha256 cellar: :any, x86_64_linux:  "ff53d21ff0b0cb7b83397617470df3224e80136d6bb7ad34f0de04b1e9028bd4"
+    manifest_sha256 "7ede5ee49bddf5bdbd3a64e5468e793add1bec1ac7c086cb3d2afc23da24923b"
+    sha256 cellar: :any, arm64_tahoe:   "c04694e90bd77f115ecd83aba142278a94b83a26bc878ff28e8717e106339364"
+    sha256 cellar: :any, arm64_sequoia: "1bc39263b1573d8ce67936efe686bcd1eac550ac91963808455ee921db014af2"
+    sha256 cellar: :any, arm64_linux:   "69cbfd8d13b4ab0dad972c693ef7e1c62bc9e499baac8d136220e11bc57ba5d4"
+    sha256 cellar: :any, x86_64_linux:  "3397f382562b11556c6e1ff29a30805bce28626da192cd87d93958f38f88540e"
   end
 
   depends_on "cmake" => :build # for pybind11
