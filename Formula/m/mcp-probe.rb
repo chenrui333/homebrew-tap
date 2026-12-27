@@ -5,6 +5,7 @@ class McpProbe < Formula
   url "https://static.crates.io/crates/mcp-cli/mcp-cli-0.3.0.crate"
   sha256 "a53ba3afe902532f3ec580f1b8c3be8acb3fc402afc218917024738ce8470c46"
   license "MIT"
+  revision 1
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
@@ -17,6 +18,12 @@ class McpProbe < Formula
 
   depends_on "rust" => :build
 
+  # The crate leaves out the license file of the repository.
+  resource "license" do
+    url "https://raw.githubusercontent.com/conikeec/mcp-probe/9cb649c86b2c539dacba4770f9961a9aa4a850f1/LICENSE"
+    sha256 "185f028448b95e87c07568cd213da2ed9d40abf74f5eab3f514437b554a5bf01"
+  end
+
   deny_network_access!
 
   def fetch
@@ -25,6 +32,7 @@ class McpProbe < Formula
 
   def install
     system "cargo", "install", *std_cargo_args
+    resource("license").stage { prefix.install "LICENSE" }
   end
 
   test do
