@@ -92,6 +92,14 @@ class Tgt < Formula
 
     assert_match "Config initialized at", shell_output("#{bin}/tgt init-config")
 
+    # Credentials must survive, unless the user asks for the defaults.
+    config = testpath.glob("**/tgt/config/telegram.toml", File::FNM_DOTMATCH).first
+    config.append_lines "# homebrew"
+    system bin/"tgt", "init-config"
+    assert_match "# homebrew", config.read
+    system bin/"tgt", "init-config", "--force"
+    refute_match "# homebrew", config.read
+
     # TDLib creates its database and asks for an account before it connects.
     output = +""
     r, w, pid = PTY.spawn({ "TERM" => "xterm-256color" }, "/bin/sh", "-c",
