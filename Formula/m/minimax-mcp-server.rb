@@ -6,14 +6,15 @@ class MinimaxMcpServer < Formula
   url "https://files.pythonhosted.org/packages/71/8e/f56d0fcfb018c185769df6b5b0f40cd4835f2a5514b9e2f4b61ad4fcaa74/minimax_mcp-0.0.19.tar.gz"
   sha256 "a265f459102d7ef41bf881219eb1968ef39ece3b580465d4023139c80f5a1cf8"
   license "MIT"
-  revision 1
+  revision 2
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any, arm64_tahoe:   "d455595634f175b39f1105435f90c3a3202d8a6ba067b40b890880bf492c9584"
-    sha256 cellar: :any, arm64_sequoia: "fc8a0a4708fab7bc878458d0542b80fd003f3038f70ea09b63b7c52d31964f40"
-    sha256 cellar: :any, arm64_linux:   "396da09011a691e4e47915b42b1237f014a6e05970aca543a91c4ad2184ea0f2"
-    sha256 cellar: :any, x86_64_linux:  "6f97c1a8043a774d9abe3253bc427f1aea19c8822d5d540bed5f7b7189e82c01"
+    manifest_sha256 "88d95240001f83d826b4cd325e82e205b37d3fcb934fd2f9acc670df638908a6"
+    sha256 cellar: :any, arm64_tahoe:   "840ffecc5d6092487c9671735f91bbebcbb2918d406467b23304bd084250c7b3"
+    sha256 cellar: :any, arm64_sequoia: "012c4a5ccff8a79f6871aae03aa539dae6341a9c16a34a91802caa8399a9973e"
+    sha256 cellar: :any, arm64_linux:   "0def4ed4ad5b8b93c6ff3349eeed9fd6cd9f6654987f1846e523d6fbf4b45065"
+    sha256 cellar: :any, x86_64_linux:  "59087bc77cf79e18f357922c3fa7b4e1b7acc0bfe497918f829da70fefc9c581"
   end
 
   depends_on "autoconf" => :build
@@ -325,8 +326,8 @@ class MinimaxMcpServer < Formula
   end
 
   resource "urllib3" do
-    url "https://files.pythonhosted.org/packages/53/0c/06f8b233b8fd13b9e5ee11424ef85419ba0d8ba0b3138bf360be2ff56953/urllib3-2.7.0.tar.gz"
-    sha256 "231e0ec3b63ceb14667c67be60f2f2c40a518cb38b03af60abc813da26505f4c"
+    url "https://files.pythonhosted.org/packages/d4/a4/bbf89623456fed491a6620fb1983795ae40d3bdd29baa3816895f4047240/urllib3-2.8.1.tar.gz"
+    sha256 "e7d3300530d62cdca7358781619e2d9ec169098e948ec0a2c5bef45b652f6b95"
   end
 
   resource "uv-dynamic-versioning" do
