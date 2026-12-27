@@ -11,11 +11,11 @@ class Artui < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "8ce42778c5edc398a91264551a9880ea1263b390f3859071f554a6a10c6169d7"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "cb15bc1483dd93df2be5769de8905db64cb0b9c4b83e59bd124d4194f582424d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ffe3bec6020169f51959f374f1dbbe93e1dfc5051f33177ea484fe0c66597c70"
-    sha256 cellar: :any,                 arm64_linux:   "3e4204dae9e69c2a298582444fa9439978793e37bc1a09f548283806da6992f1"
-    sha256 cellar: :any,                 x86_64_linux:  "f1877f9440be284e21ed5ef125f5ffd9e3e9ab41a6de231533819cc9061f5ac9"
+    manifest_sha256 "056ff49a440c16e9e10e019b52a624fdae3ec12077892ea142e64bc7d0626ec0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "8a23355423696693491e09877de235fe171fe4b86df3f173bcf099f70c9b56cb"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "70a8c67317cacc8bc72cd5381bcf70fe81c49af2182594991b697d21030467bf"
+    sha256 cellar: :any,                 arm64_linux:   "a87b3f8c3a8b0a7c8a5af837780113feba786356a324b8a185bea9542cbe7879"
+    sha256 cellar: :any,                 x86_64_linux:  "085e52be5afc03ad4f3d7a9dfbc32b0785f61dfaaafd2230d164db9268955569"
   end
 
   depends_on "certifi" => :no_linkage
