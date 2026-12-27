@@ -1,10 +1,16 @@
 class HindsightControlPlane < Formula
   desc "Web control plane for the Hindsight agent memory server"
   homepage "https://hindsight.vectorize.io"
-  url "https://github.com/vectorize-io/hindsight/archive/refs/tags/v1.1.0.tar.gz"
-  sha256 "0bddb5599945c757b096a071b7d0b5fd5c5f753bd71f2bcdd435b2d43de81800"
+  url "https://github.com/hindsightai/hindsight/archive/refs/tags/v1.4.1.tar.gz"
+  sha256 "cd5d7e9e1102a880d67be73cd68cf08ef5559cda8c6c1365ddb80c8d16846ab6"
   license all_of: ["MIT", "OFL-1.1"]
-  head "https://github.com/vectorize-io/hindsight.git", branch: "main"
+  head "https://github.com/hindsightai/hindsight.git", branch: "main"
+
+  # Upstream also tags its integrations, for example `integrations/n8n/v0.1.4`.
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+  end
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
@@ -16,37 +22,12 @@ class HindsightControlPlane < Formula
 
   depends_on "node"
 
-  resource "inter" do
-    url "https://registry.npmjs.org/@fontsource-variable/inter/-/inter-5.3.0.tgz"
-    sha256 "d26710dd38e7217484a1d47ee76c024977ec550548876f26d06ed1844af09a14"
-  end
-
-  resource "jetbrains-mono" do
-    url "https://registry.npmjs.org/@fontsource-variable/jetbrains-mono/-/jetbrains-mono-5.3.0.tgz"
-    sha256 "996fe6368a480c9ce15d4de22a2682b7c40b403718fee2b15e7272f244fd993f"
-  end
-
   # Build tools acquire source dependencies; the test serves a loopback fixture.
   allow_network_access! [:build, :test]
 
   def install
     ENV["NEXT_TELEMETRY_DISABLED"] = "1"
-    fonts = buildpath/"hindsight-control-plane/src/app/[locale]/fonts"
-    resources.each do |r|
-      r.stage do
-        fonts.install "files/#{r.name}-latin-wght-normal.woff2"
-        (pkgshare/"fonts"/r.name).install "LICENSE"
-      end
-    end
-    # Keep the upstream typography without next/font/google fetching during compilation.
-    inreplace "hindsight-control-plane/src/app/[locale]/layout.tsx" do |s|
-      s.gsub! 'import { Inter, JetBrains_Mono } from "next/font/google";', 'import localFont from "next/font/local";'
-      s.gsub! "const inter = Inter({\n  subsets: [\"latin\"],\n  weight: [\"400\", \"500\", \"600\", \"700\"],",
-              "const inter = localFont({\n  src: \"./fonts/inter-latin-wght-normal.woff2\",\n  weight: \"100 900\","
-      s.gsub! "const jetbrainsMono = JetBrains_Mono({\n  subsets: [\"latin\"],\n  weight: [\"400\", \"500\"],",
-              "const jetbrainsMono = localFont({\n  src: \"./fonts/jetbrains-mono-latin-wght-normal.woff2\",\n  " \
-              "weight: \"100 800\","
-    end
+    (pkgshare/"fonts").install "hindsight-control-plane/src/app/fonts/LICENSE.md"
     system "npm", "ci", "--ignore-scripts"
     system "npm", "run", "build", "--workspace=@vectorize-io/hindsight-control-plane"
     cd "hindsight-control-plane" do
