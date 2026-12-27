@@ -13,6 +13,10 @@ class FlowEditor < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:  "5048a3c5beaed109d15d7a75d6eb3776f5a4ceab93112299df676e4def4a937f"
   end
 
+  # A tap migration to a new name would leave existing installs on the old version.
+  deprecate! date: "2026-12-27", because: "is available in homebrew/core as `flow-control`",
+             replacement_formula: "flow-control"
+
   depends_on "zig@0.15" => :build
 
   deny_network_access!
