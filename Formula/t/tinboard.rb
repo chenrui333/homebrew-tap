@@ -6,6 +6,7 @@ class Tinboard < Formula
   url "https://files.pythonhosted.org/packages/8d/b8/4362ca8a4c3e85f3a6e8f5bb94895b13d034e810e227822414cd0e5de4be/tinboard-0.15.1.tar.gz"
   sha256 "3d5448a8a6729e1b822c9bb4bb2734ee43d191367a39df40f5c07c196ee26598"
   license "GPL-3.0-or-later"
+  revision 1
   head "https://github.com/davep/tinboard.git", branch: "main"
 
   bottle do
@@ -174,6 +175,16 @@ class Tinboard < Formula
     sha256 "552729eabe55170f285954374f29bb03ba6b6dea10910f48785e69cb95215a06"
   end
 
+  # The PyPI archive leaves out the license file of the repository.
+  resource "license" do
+    url "https://raw.githubusercontent.com/davep/tinboard/4219b3da1463bc626a4fc0ea652e6a20661e9b9d/LICENSE"
+    sha256 "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+
+    livecheck do
+      skip "License text, not a package"
+    end
+  end
+
   deny_network_access!
 
   def install
@@ -195,9 +206,10 @@ class Tinboard < Formula
       end
       venv.pip_install Pathname.pwd, build_isolation: false
     end
-    installed = build_resources + ["xdg-base-dirs"]
+    installed = build_resources + ["license", "xdg-base-dirs"]
     venv.pip_install resources.reject { |r| installed.include?(r.name) }, build_isolation: false
     venv.pip_install_and_link buildpath, build_isolation: false
+    resource("license").stage { prefix.install "LICENSE" }
   end
 
   test do
