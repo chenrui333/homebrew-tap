@@ -6,7 +6,9 @@ function classifyBumpFailure(output) {
   if (/Failed to download resource/i.test(output) && /(?:returned error: 404|HTTP 404)/i.test(output)) {
     return 'upstream-404'
   }
-  if (/Unable to update resource blocks .* automatically/i.test(output)) return 'manual-resources'
+  if (/^Python resources of .* need a person:/m.test(output)) return 'python-resources'
+  if (/Unable to update resource blocks .* automatically|contains non-PyPI resources/i.test(output)) return 'manual-resources'
+  if (/lacks a suitable source distribution/i.test(output)) return 'missing-sdist'
   const infrastructureFailure = [
     /API rate limit exceeded/i,
     /HTTP (?:401|403|408|429|5\d\d)/i,
@@ -17,12 +19,21 @@ function classifyBumpFailure(output) {
     /brew: command not found|invalid username or password/i,
     /write access to repository not granted|resource not accessible by integration/i,
     /remote rejected|GH006/i,
+    /^could not read package metadata:/m,
   ].some((pattern) => pattern.test(output))
   if (infrastructureFailure) {
     return 'infrastructure'
   }
+  if (/Unable to determine (?:dependencies|metadata) for/i.test(output)) return 'python-resolution'
 
   return 'candidate-error'
+}
+
+// One line for the job summary: what a person has to know, without opening the log.
+function failureReason(output) {
+  const lines = output.split('\n').map(line => line.replace(/\x1b\[[0-9;]*m/g, '').trim())
+  return (lines.find(line => /^Python resources of .* need a person:/.test(line)) ??
+    lines.findLast(line => /^(?:Error|ERROR): /.test(line)) ?? '').replace(/^(?:.*need a person|Error|ERROR): /, '')
 }
 
 if (require.main === module) {
@@ -31,7 +42,8 @@ if (require.main === module) {
     console.error('Usage: autobump-formula-failure.js <log-file>')
     process.exit(2)
   }
-  process.stdout.write(`${classifyBumpFailure(fs.readFileSync(logPath, 'utf8'))}\n`)
+  const output = fs.readFileSync(logPath, 'utf8')
+  process.stdout.write(`${classifyBumpFailure(output)}\t${failureReason(output)}\n`)
 }
 
-module.exports = { classifyBumpFailure }
+module.exports = { classifyBumpFailure, failureReason }

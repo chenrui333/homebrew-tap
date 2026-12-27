@@ -7,11 +7,12 @@ const test = require("node:test")
 const { ACTIVE_RUN_MS, recent, waitingMacosJobs } = require("./macos-demand")
 
 const workflow = readFileSync(join(__dirname, "../workflows/autobump-formula.yml"), "utf8")
-const shell = workflow.split("      - name: Bump formulae\n")[1].split("        run: |\n")[1].replace(/^ {10}/gm, "")
+const shell = workflow.split("      - name: Bump formulae\n")[1].split("\n      - name: ")[0].split("        run: |\n")[1].replace(/^ {10}/gm, "")
 
 // Runs the workflow's own shell. demand lists what each backlog reading returns, "" being a failed one;
 // every formula in outdated opens a pull request.
-function autobump(t, { formulae, outdated = formulae, demand, requested = "", runNumber = 0, openPrs = [], cooldowns = "" }) {
+function autobump(t, { formulae, outdated = formulae, demand, requested = "", runNumber = 0, openPrs = [], cooldowns = "",
+  waiting = "", failures = {}, orphan = "exit 1", python = [] }) {
   const directory = mkdtempSync(join(tmpdir(), "autobump-"))
   t.after(() => rmSync(directory, { recursive: true, force: true }))
   const file = name => join(directory, name)
@@ -20,11 +21,22 @@ function autobump(t, { formulae, outdated = formulae, demand, requested = "", ru
     writeFileSync(file(name), `#!/bin/bash\n${body}\n`)
     chmodSync(file(name), 0o755)
   }
-  command("git", ":")
+  command("git", `if [[ "$3" == "ls-files" ]]; then for name in ${python.join(" ")}; do [[ "$4" == */$name.rb ]] && echo $name.rb; done; fi; :`)
+  for (const name of python) writeFileSync(file(`${name}.rb`), "include Language::Python::Virtualenv\n")
+  command("autobump-python.sh", `echo "$(basename "$2" .json)" >> "${file("prepared")}"; echo "https://github.com/$GITHUB_REPOSITORY/pull/1"`)
+  command("autobump-orphaned-branch.sh", orphan)
+  // Fails as often as failures lists a log for the formula.
+  for (const [name, logs] of Object.entries(failures)) logs.forEach((log, index) => writeFileSync(file(`failure-${name}-${index}`), log))
   command("gh", `if [[ "$1 $2" == "pr list" ]]; then echo '${JSON.stringify(openPrs)}'; fi`)
   command("brew", `if [[ "$1" == "--repository" ]]; then echo "${directory}"; exit; fi
 name="\${!#}"; name="\${name##*/}"
 echo "$name" >> "${file("bumped")}"
+for failure in "${directory}/failure-$name-"*; do
+  if [[ -f "$failure" ]]; then cat "$failure"; mv "$failure" "${file("done")}"; exit 1; fi
+done
+for argument in "$@"; do
+  if [[ "$argument" == --write-pr-to=* ]]; then echo '{}' > "\${argument#*=}/$name.json"; exit; fi
+done
 if [[ " ${outdated.join(" ")} " == *" $name "* ]]; then echo "https://github.com/$GITHUB_REPOSITORY/pull/1"; fi`)
   writeFileSync(file("demand"), JSON.stringify(demand))
   writeFileSync(file("macos-demand.js"), `const fs = require("node:fs")
@@ -36,6 +48,9 @@ if (value === "" || value === undefined) process.exit(1)
 console.log(value)`)
   writeFileSync(file("autobump-cooldown.js"), cooldowns === null ? "process.exit(1)"
     : `if (process.argv[2] !== ${JSON.stringify(directory)}) process.exit(1)\nprocess.stdout.write(${JSON.stringify(cooldowns)})`)
+  writeFileSync(file("autobump-rejections.js"), `const [command, path, tap, ...rest] = process.argv.slice(2)
+if (command === "list") process.stdout.write(${JSON.stringify(waiting)})
+else require("node:fs").appendFileSync(${JSON.stringify(file("rejected"))}, rest.join("|") + "\\n")`)
   for (const helper of ["autobump-formula-failure.js", "autobump-pr-number.jq"]) {
     copyFileSync(join(__dirname, helper), file(helper))
   }
@@ -48,7 +63,8 @@ console.log(value)`)
     },
   })
   assert.equal(result.status, 0, result.stderr + result.stdout)
-  return { bumped: lines("bumped"), readings: lines("readings"), summary: lines("summary").join("\n"), output: result.stdout }
+  return { bumped: lines("bumped"), readings: lines("readings"), prepared: lines("prepared"), rejected: lines("rejected"),
+    summary: lines("summary").join("\n"), output: result.stdout }
 }
 
 const names = count => Array.from({ length: count }, (_, index) => `f${index + 1}`)
@@ -106,6 +122,40 @@ test("an unreadable bump history cools nothing down", t => {
   const { bumped, output } = autobump(t, { formulae: names(3), demand: [0], cooldowns: null })
   assert.deepEqual(bumped, names(3))
   assert.match(output, /::warning::Could not read the bump history/)
+})
+
+test("a Python formula gets its pull request only after its resources were checked", t => {
+  const { prepared, summary } = autobump(t, { formulae: ["f1", "f2"], python: ["f2"], demand: [0] })
+  assert.deepEqual(prepared, ["f2"])
+  assert.match(summary, /Bump commands completed: 2$/m)
+})
+
+test("a bump that needs a person is recorded with its reason, listed later and not tried again", t => {
+  const reason = "caio needs maturin<2: maturin takes more than a resource, add it by hand"
+  const failures = { f1: [`Python resources of f1 2.0 need a person: ${reason}\n`] }
+  const { rejected, summary } = autobump(t, { formulae: ["f1"], python: ["f1"], outdated: [], failures, demand: [0] })
+  assert.deepEqual(rejected, [`f1|python-resources|${reason}`])
+  assert.ok(summary.includes(`- chenrui333/tap/f1: python-resources: ${reason}`), summary)
+
+  const waiting = "f1\tpython-resources since 2026-12-27, next try in 22h: x\n"
+  const later = autobump(t, { formulae: ["f1", "f10"], waiting, demand: [0] })
+  assert.deepEqual(later.bumped, ["f10"])
+  assert.match(later.summary, /^- f1: python-resources since 2026-12-27, next try in 22h: x$/m)
+  assert.deepEqual(autobump(t, { requested: "f1", formulae: ["f1"], waiting, demand: [] }).bumped, ["f1"])
+})
+
+test("a bump blocked by an orphaned branch is retried once after its removal", t => {
+  const conflict = " ! [rejected]        bump-f1-2.0 -> bump-f1-2.0 (non-fast-forward)\n"
+  const removed = "Removing the orphaned branch bump-f1-2.0 at 0123."
+  const orphan = `[[ "$2" == f1 ]] && grep -q bump-f1-2.0 "$3" && echo "${removed}"`
+  const repaired = autobump(t, { formulae: ["f1"], failures: { f1: [conflict] }, orphan, demand: [0] })
+  assert.deepEqual(repaired.bumped, ["f1", "f1"])
+  assert.match(repaired.summary, /Bump commands completed: 1$/m)
+  assert.ok(repaired.summary.includes(`- ${removed}`))
+
+  const refused = autobump(t, { formulae: ["f1"], failures: { f1: [conflict] }, orphan: "echo 'somebody else worked on it'; exit 1", demand: [0] })
+  assert.deepEqual(refused.bumped, ["f1"])
+  assert.match(refused.summary, /^- chenrui333\/tap\/f1: orphaned-branch: somebody else worked on it$/m)
 })
 
 test("every formula leads a run soon, so none is deferred forever", t => {

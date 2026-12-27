@@ -146,6 +146,18 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+          fetch-depth: 2 # the first parent of a pull request's merge commit is its base
+
+      # Formulae build every sdist offline and without isolation, so a missing, old or misplaced build tool
+      # fails all four builds. This reads package metadata only, and problems that the base already has are
+      # warnings. CI-skip-python-resources is for metadata that asks for more than the build uses.
+      - name: Check the vendored Python resources
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }} # reads the labels after a failed check
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          FORMULAE: ${{ needs.tap-syntax.outputs.testing_formulae }},${{ needs.tap-syntax.outputs.added_formulae }}
+        run: .github/scripts/check-python-resources.sh
 
       - name: Check for CI labels
         id: check-labels
