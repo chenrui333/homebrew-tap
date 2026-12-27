@@ -6,6 +6,7 @@ class Castero < Formula
   url "https://github.com/xgi/castero/archive/refs/tags/v0.9.5.tar.gz"
   sha256 "0615e8809e66e51f87a7e4e7e8ce3ab5542e7fdd68b22df31ec2cdd5f8e103a9"
   license "MIT"
+  revision 1
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
@@ -253,6 +254,11 @@ class Castero < Formula
     installed = [*build_resources, "python-mpv"]
     venv.pip_install resources.reject { |r| installed.include?(r.name) }, build_isolation: false
     venv.pip_install_and_link buildpath, build_isolation: false
+
+    # CJKwrap is LGPL-3.0, but its Python package leaves the license files out.
+    resource("cjkwrap").stage do
+      (doc/"licenses/cjkwrap").install "licenses/COPYING", "licenses/COPYING.LESSER", "licenses/LICENSE.Python"
+    end
   end
 
   def caveats
@@ -309,7 +315,7 @@ class Castero < Formula
       import mpv
 
       if sys.platform == "darwin":
-          # mpv_initialize loads AppKit Touch Bar images even without a display (mpv-player/mpv#19048).
+          # mpv_initialize also sets up the Touch Bar, which aborts because the test sandbox blocks the window server.
           handle = mpv.backend.mpv_create()
           assert handle
           mpv.backend.mpv_terminate_destroy(handle)
