@@ -1268,6 +1268,7 @@ brew install --cask <tool>
 - `tftui`
 - `tfui`
 - `tgrab`
+- `tgt`
 - `thanks-stars`
 - `theattyr`
 - `ticker`
