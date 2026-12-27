@@ -8,10 +8,11 @@ class Claumon < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "ca871dc5bd1c57d005427c0c61ec1ec4b6cc69eaac86d8252e460dfe4e6814b0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ca871dc5bd1c57d005427c0c61ec1ec4b6cc69eaac86d8252e460dfe4e6814b0"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "2121a1ddac427c9d610e24d0c7228448df2589cce6bcdfceeaa172c2fa28a238"
-    sha256 cellar: :any,                 x86_64_linux:  "e8bd1b533439fe9b4eb055bc2d8afb7f0b07c62ef1155048dd87fe1b2e119bcb"
+    manifest_sha256 "7514c83dd9214829a33004dcf7191cebb58ca87a34706604f3cbb2bc36bef2b5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f6b16c84c3a930e66ea88201b175d725fba27eb6bbd17204d471ec74d0768326"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "f6b16c84c3a930e66ea88201b175d725fba27eb6bbd17204d471ec74d0768326"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "a8456345e6404fc3d01b8ce1692732746f550f5d9336179f91f164d754147d57"
+    sha256 cellar: :any,                 x86_64_linux:  "0d08bf8a4b2423543a1a79dd14e1e3fc756a8d49b000a6e42f54b69fe0f1e720"
   end
 
   depends_on "go" => :build
