@@ -62,10 +62,19 @@ class Wuzz < Formula
     # The argument error is reported only after the terminal UI has started.
     output = +""
     PTY.spawn({ "TERM" => "xterm-256color" }, "/bin/sh", "-c",
-              "stty cols 120 rows 40; exec #{bin}/wuzz --header") do |reader, _writer, _pid|
+              "stty cols 120 rows 40; exec #{bin}/wuzz --header") do |reader, writer, pid|
       Timeout.timeout(30) { loop { output << reader.readpartial(4096) } }
     rescue EOFError, Errno::EIO
       nil
+    ensure
+      begin
+        Process.kill("KILL", pid)
+      rescue Errno::ESRCH
+        nil
+      end
+      reader.close
+      writer.close
+      Process.wait(pid)
     end
     assert_match "Error! No header value specified", output
     refute_match "panic", output
