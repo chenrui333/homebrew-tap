@@ -16,6 +16,9 @@ class ApmCli < Formula
     sha256 cellar: :any, x86_64_linux:  "b94236b607226f66f63302f49646d685b5667c9722f61fbdc9825fa4f4efc3e9"
   end
 
+  # A tap migration to a new name would leave existing installs on the old version.
+  deprecate! date: "2026-12-27", because: "is available in homebrew/core as `apm`", replacement_formula: "apm"
+
   depends_on "maturin" => :build
   depends_on "pkgconf" => :build
   depends_on "rust" => :build # for jiter and uv-build
