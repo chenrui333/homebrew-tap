@@ -1,11 +1,9 @@
 class Jetzig < Formula
   desc "Web framework written in Zig"
   homepage "https://github.com/jetzig-framework/jetzig"
-  url "https://github.com/jetzig-framework/jetzig/archive/182ceee17f8147145b32a47d060071025ed44b74.tar.gz" # for zig 0.14.0
-  version "0.0.1" # fake version number
-  sha256 "c251cd477de9d9b815a18e2ccfed03e03f3632d3e1f2087a28439847678c03fd"
+  url "https://github.com/jetzig-framework/jetzig/archive/refs/tags/v0.14.1.tar.gz"
+  sha256 "e9b147b6fff693f382ec558d137639bb7b474b4cefe68e26724bc08ee1f8273d"
   license "MIT"
-  revision 1
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
@@ -15,7 +13,7 @@ class Jetzig < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:  "1aa0e73397ee468c9dc5a26121958b114ea69c634e40f82d68ed11cefba4ed8c"
   end
 
-  # The pinned commit targets Zig 0.14; newer Zig rejects its dependency manifests.
+  # This release targets Zig 0.14; newer Zig rejects its dependency manifests.
   depends_on "zig@0.14" => :build
 
   deny_network_access!
