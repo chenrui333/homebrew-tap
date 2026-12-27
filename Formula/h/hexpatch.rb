@@ -3,7 +3,9 @@ class Hexpatch < Formula
   homepage "https://etto48.github.io/HexPatch/"
   url "https://github.com/Etto48/HexPatch/archive/refs/tags/v1.13.2.tar.gz"
   sha256 "5399811ba7ea435d450698243319bd7844a9442300f43a5e384106bdd0f3b652"
-  license "AGPL-3.0-only"
+  # The Keystone bindings are GPL-2.0 with an exception that allows the combination with AGPL-3.0.
+  license all_of: ["AGPL-3.0-only", "GPL-2.0-only"]
+  revision 1
   head "https://github.com/Etto48/HexPatch.git", branch: "master"
 
   bottle do
@@ -27,6 +29,18 @@ class Hexpatch < Formula
 
   def install
     system "cargo", "install", "--no-default-features", *std_cargo_args(features: "use_system_keystone")
+
+    # The bindings are linked into the binary, so their terms have to come with it.
+    {
+      "hexpatch-keystone"     => "COPYING",
+      "hexpatch-keystone-sys" => "keystone/EXCEPTIONS-CLIENT",
+    }.each do |crate, file|
+      crate_version = File.read("Cargo.lock")[/^name = "#{crate}"\nversion = "([^"]+)"/, 1]
+      terms = Pathname(ENV.fetch("CARGO_HOME")).glob("registry/src/*/#{crate}-#{crate_version}/#{file}").first
+      odie "#{crate} license not found" if terms.nil?
+      (doc/"licenses"/crate).mkpath
+      cp terms, doc/"licenses"/crate
+    end
   end
 
   test do
