@@ -3,11 +3,18 @@ class Openharness < Formula
 
   desc "Open-source AI-powered CLI coding assistant"
   homepage "https://github.com/HKUDS/OpenHarness"
-  url "https://files.pythonhosted.org/packages/67/65/213f553f06ddb3f23249ea7691b1adde7c362ade1422232d265b062571b7/openharness_ai-0.1.9.tar.gz"
-  sha256 "b9f6231c8680577504ba29bff50d3b13132b59a5f5be11f1cb59b6f13dfce578"
   license "MIT"
-  revision 1
+  revision 2
   head "https://github.com/HKUDS/OpenHarness.git", branch: "main"
+
+  stable do
+    url "https://files.pythonhosted.org/packages/67/65/213f553f06ddb3f23249ea7691b1adde7c362ade1422232d265b062571b7/openharness_ai-0.1.9.tar.gz"
+    sha256 "b9f6231c8680577504ba29bff50d3b13132b59a5f5be11f1cb59b6f13dfce578"
+
+    # Keep remote chat users from reading the saved sessions of others (CVE-2026-56695).
+    # Backport of https://github.com/HKUDS/OpenHarness/pull/276 without its tests, which do not apply.
+    patch :DATA
+  end
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
@@ -529,5 +536,50 @@ class Openharness < Formula
       print(usage.total_tokens)
     PYTHON
     assert_equal "15", shell_output("#{libexec}/bin/python usage.py").chomp
+
+    (testpath/"commands.py").write <<~PYTHON
+      from openharness.commands.registry import create_default_command_registry
+
+      registry = create_default_command_registry()
+      print([registry.lookup(name)[0].remote_invocable for name in ("/resume other", "/summary 10", "/status")])
+    PYTHON
+    assert_equal "[False, False, True]", shell_output("#{libexec}/bin/python commands.py").chomp
   end
 end
+
+__END__
+--- a/src/openharness/commands/registry.py
++++ b/src/openharness/commands/registry.py
+@@ -2111,14 +2111,30 @@
+     registry.register(SlashCommand("version", "Show the installed OpenHarness version", _version_handler))
+     registry.register(SlashCommand("status", "Show session status", _status_handler))
+     registry.register(SlashCommand("context", "Show the active runtime system prompt", _context_handler))
+-    registry.register(SlashCommand("summary", "Summarize conversation history", _summary_handler))
++    registry.register(
++        SlashCommand(
++            "summary",
++            "Summarize conversation history",
++            _summary_handler,
++            remote_invocable=False,
++            remote_admin_opt_in=True,
++        )
++    )
+     registry.register(SlashCommand("compact", "Compact older conversation history", _compact_handler))
+     registry.register(SlashCommand("cost", "Show token usage and estimated cost", _cost_handler))
+     registry.register(SlashCommand("usage", "Show usage and token estimates", _usage_handler))
+     registry.register(SlashCommand("stats", "Show session statistics", _stats_handler))
+     registry.register(SlashCommand("memory", "Inspect and manage project memory", _memory_handler))
+     registry.register(SlashCommand("hooks", "Show configured hooks", _hooks_handler))
+-    registry.register(SlashCommand("resume", "Restore the latest saved session", _resume_handler))
++    registry.register(
++        SlashCommand(
++            "resume",
++            "Restore the latest saved session",
++            _resume_handler,
++            remote_invocable=False,
++            remote_admin_opt_in=True,
++        )
++    )
+     registry.register(SlashCommand("session", "Inspect the current session storage", _session_handler))
+     registry.register(SlashCommand("export", "Export the current transcript", _export_handler))
+     registry.register(SlashCommand("share", "Create a shareable transcript snapshot", _share_handler))
