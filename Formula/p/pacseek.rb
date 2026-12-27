@@ -3,7 +3,9 @@ class Pacseek < Formula
   homepage "https://github.com/moson-mo/pacseek"
   url "https://github.com/moson-mo/pacseek/archive/refs/tags/v1.8.7.tar.gz"
   sha256 "e18c4af4d1a0f3208a3d5a0c954ad90153f7da2ab2f23b9e17ece660cb872f61"
-  license "MIT"
+  # The binary links go-pacmanconf, which is GPL-3.0.
+  license all_of: ["MIT", "GPL-3.0-only"]
+  revision 1
   head "https://github.com/moson-mo/pacseek.git", branch: "main"
 
   bottle do
@@ -29,6 +31,11 @@ class Pacseek < Formula
 
     system "go", "build", *std_go_args
     man1.install "doc/pacseek.1"
+
+    # go-pacmanconf is linked into the binary, so its license has to come with it.
+    source = Utils.safe_popen_read("go", "list", "-m", "-f", "{{.Dir}}", "github.com/Morganamilo/go-pacmanconf").chomp
+    (doc/"licenses/go-pacmanconf").mkpath
+    cp "#{source}/LICENSE", doc/"licenses/go-pacmanconf"
   end
 
   test do
