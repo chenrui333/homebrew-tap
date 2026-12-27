@@ -10,10 +10,11 @@ class Molotov < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "63a496edf955499c6874f653510702948fccbf4ca25fc511033a358c04c003cb"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "481828ea8663f43e7660e3bcec599a91821cee22b56e22e8e08c43d382ddc89d"
-    sha256 cellar: :any,                 arm64_linux:   "8e6dd1507a9bfd751e9a890b7586436a9b5fcc63b50fa77ead1e947551b71a1b"
-    sha256 cellar: :any,                 x86_64_linux:  "f6cb6ecc0e302e14e38619b5864cf2868fcd30e30f9b84b2c0bae5ceb7a842c2"
+    manifest_sha256 "9949fb849ab43635acdd7bd6a3f305552dd3e809c79a56e71979309dbb0b363c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e0cc9f15f187c3378fb551a02acaa2a533bf08ded3459fa231d379e3e741a508"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "4a05d055491ac39160890ea2e3a383575126b277f73fca2a2e5e5157041c45d3"
+    sha256 cellar: :any,                 arm64_linux:   "4b49e21e56a41025eb155c36388c7d092f33442c174bbcc6cf99673399458310"
+    sha256 cellar: :any,                 x86_64_linux:  "e29126e6364738d36ab3a31acb05be4d2ec6088bac323619791a6372dfc8c6b9"
   end
 
   depends_on "python@3.14"
