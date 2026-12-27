@@ -7,11 +7,11 @@ class Sflowtool < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "ea9cc76e56973cdefeff065b85d46f6b159ae5852846de74b42d83e0ebd4beae"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "bf372a6d1b7f2ca105ced91a0a36a58100a61acadfb383fa52d625638a375801"
-    sha256 cellar: :any,                 arm64_linux:   "1f1659a224d54a5874688b41838e270db76cfe263175a718958cf95953a3bd78"
-    sha256 cellar: :any,                 x86_64_linux:  "efab8577209f54d04e9367011ecf8cbbc07c5a6c49357b90ef858badacf92206"
+    manifest_sha256 "b78ec3b33c4e7666ebbe27ae3773b669033c4142fedf20a6e63f6f08a570a9d4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "45a07ea3201bc714ab3fec11f49d27d05145324880e945da04ff41099ab4fcf7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "eaf1291d76184bfefc1ec23b68589b0f362fcf3cf55a522b7ddd859dff522f84"
+    sha256 cellar: :any,                 arm64_linux:   "5f9aa0b9081143959cec93a36a2c8917e4df71abc02d22811ffe4ddc6294deb4"
+    sha256 cellar: :any,                 x86_64_linux:  "866cdad4ec714087762695868d88d8eace215f9c9c1eff6cef681785a798d14c"
   end
 
   depends_on "autoconf" => :build
