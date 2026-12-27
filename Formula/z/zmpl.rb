@@ -6,8 +6,6 @@ class Zmpl < Formula
   stable do
     url "https://github.com/jetzig-framework/zmpl/archive/refs/tags/v0.14.1.tar.gz"
     sha256 "b569ba3012eb8641ecbd65e145f75169c38cda95a8ce0f4588f85e1136778224"
-    # The tag identifies Zig compatibility; the package manifest still declares 0.0.1.
-    version "0.0.1"
 
     # TODO: Use current Zig when a compatible release is tagged: https://github.com/jetzig-framework/zmpl/issues/53
     depends_on "zig@0.14" => [:build, :test]
@@ -17,17 +15,18 @@ class Zmpl < Formula
     patch do
       url "https://github.com/jetzig-framework/zmpl/commit/64707e8054a83c5220ff4cac1853e2294d41d311.patch?full_index=1"
       sha256 "2731f0478d0f7e48a2227d2fdaa1bc8ca454abb26efd861da53b69da2807cff7"
-      type :unofficial
+      type :backport
       resolves "https://github.com/jetzig-framework/zmpl/pull/72"
     end
   end
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "dc0190423afa42f481d5f2668828692e301efc77060acbe6b35b9cef864b3ef4"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "f5d4c3ed651a961794d0e2bb89a30983929a8744eab4394845c740a8d4d9f5cd"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "56eb4c8dc260d92cf8b572f373f29d0ef5949d4adfd3aeb92ea7d8b623618fd9"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "8e0051fc9ae36388a2ef3905af0a5362f2d3cd8368ea6d5ffd34f5b9b9aac49c"
+    manifest_sha256 "ae359789357bf6b8d8929ca9b18aceb58d479d6932c015024faf182e6b48fbe5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "17502b74d00b01b9fa8cd18bf15dfeb8dbdbebbef55ae45c4c6c3d4ad09efa9c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "4adbd870bd18679ffbc430ca1cdf0d5a09a39f0d46c5df9571f3bc15eb2688a5"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "77c047fa0364601dc90822a48b1a81ab01dc9602c53793d0e950799893484a0d"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "4b1b569b57c241dd6ae875ad5db75562d329e14d2a75e12e1c89bb24cfb6510c"
   end
 
   head do
