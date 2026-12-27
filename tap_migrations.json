@@ -162,6 +162,7 @@
   "shortest": "homebrew/core",
   "shuttle": "homebrew/core/shuttle-cli",
   "slack-mcp-server": "homebrew/core",
+  "sleepytoken": "homebrew/core",
   "snowflake-cli": "homebrew/core",
   "soft-serve": "homebrew/core",
   "spiffe-helper": "homebrew/core",
