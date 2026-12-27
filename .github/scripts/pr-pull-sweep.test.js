@@ -128,10 +128,14 @@ test("the review hold allows source publication but prevents dispatching a publi
   const hold = "CI-hold-published-head"
   assert.equal(decide({ labels: ["pr-pull", hold] }).workflow, "publish.yml")
   assert.equal(decide({ labels: [...publishedLabels, hold], published: false }).workflow, "publish.yml")
-  assert.equal(decide({ labels: ["pr-pull", "CI-no-bottles", hold] }).workflow, "formula-merge.yml")
-  for (const labels of [[...publishedLabels, hold], [...publishedLabels, hold, "CI-no-bottles"]]) {
-    assert.equal(decide({ labels, published: true }).action, "none")
+  assert.equal(decide({ labels: ["pr-pull", hold, "in progress"] }).action, "none")
+  for (const labels of [[...publishedLabels, hold], [...publishedLabels, hold, "in progress"], ["pr-pull", "CI-no-bottles", hold]]) {
+    const result = decide({ labels, published: true })
+    assert.equal(result.action, "attention")
+    assert.match(result.reason, /held for final review/)
   }
+  // A person's hold says nothing about a review.
+  assert.equal(decide({ labels: [...publishedLabels, "in progress"], published: true }).action, "none")
 })
 
 test("a formula-merge run still waiting on the head owns the merge", () => {
@@ -160,7 +164,7 @@ test("failed CI on a published head is reported", () => {
 })
 
 function fixture(pulls, {
-  statuses = [], testsStarted = {}, dispatches = [], ci = {}, ciPath = TESTS, jobs = [], annotations = [], active = [],
+  statuses = [], history = ["pr-pull"], testsStarted = {}, dispatches = [], ci = {}, ciPath = TESTS, jobs = [], annotations = [], active = [],
 } = {}) {
   const list = async () => {}, listWorkflowRunsForRepo = async () => {}, listWorkflowRuns = async () => {}
   const listJobsForWorkflowRunAttempt = async () => {}, listAnnotations = async () => {}
@@ -176,6 +180,11 @@ function fixture(pulls, {
   const github = {
     paginate: async (route, params) => {
       if (route === list) return calls.push("pulls") && pulls
+      if (/^GET \/repos\/chenrui333\/homebrew-tap\/issues\/\d+\/events$/.test(route)) {
+        if (history instanceof Error) throw history
+        return history.map(name => ({ event: "labeled", label: { name }, created_at: "2026-12-02T14:00:00Z" }))
+      }
+      if (/^GET \/repos\/chenrui333\/homebrew-tap\/commits\/\w+\/statuses$/.test(route)) return statuses
       if (route === listWorkflowRunsForRepo) return calls.push("head runs") && [tests(params.head_sha)]
       if (route === listWorkflowRuns && params.status === "failure") {
         calls.push("failed runs")
@@ -271,6 +280,23 @@ test("only the newest bot-authored published-head status selects formula-merge",
     await sweep(state, { now })
     assert.deepEqual(state.dispatched.map(request => request.workflow_id), [workflow])
   }
+})
+
+test("a head whose hold was only removed is reported, not dispatched, until the owner reviews it", async () => {
+  const published = { context: "homebrew-tap/published-bottle-head", state: "success", creator: { login: "github-actions[bot]" } }
+  const review = { context: "homebrew-tap/final-review", state: "success", creator: { login: "chenrui333", type: "User" },
+    created_at: "2026-12-02T18:00:00Z" }
+  const history = ["CI-hold-published-head", "pr-pull"]
+  for (const labels of [publishedLabels, ["pr-pull", "CI-no-bottles"]]) {
+    const waiting = fixture([pull(labels)], { statuses: [published], history })
+    assert.deepEqual((await sweep(waiting, { now })).map(({ action }) => action), ["attention"])
+    assert.deepEqual(waiting.dispatched, [])
+    assert.match(waiting.messages.join("\n"), new RegExp(`warning: #15260: ${HEAD} is not reviewed: `))
+    const reviewed = fixture([pull(labels)], { statuses: [review, published], history })
+    await sweep(reviewed, { now })
+    assert.deepEqual(reviewed.dispatched.map(request => request.workflow_id), ["formula-merge.yml"])
+  }
+  await assert.rejects(sweep(fixture([pull(["pr-pull", "CI-no-bottles"])], { history: new Error("HTTP 502") }), { now }), /502/)
 })
 
 test("a dry run reports what it would dispatch without dispatching", async () => {

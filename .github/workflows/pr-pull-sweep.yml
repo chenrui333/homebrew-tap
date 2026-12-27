@@ -39,6 +39,7 @@ jobs:
       actions: write # dispatch publish.yml and formula-merge.yml; rerun runner-starved CI jobs
       checks: read # read the runner-acquisition annotation
       contents: read
+      issues: read # read the label history
       pull-requests: read
       statuses: read
     steps:
@@ -58,6 +59,7 @@ jobs:
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
         env:
           DRY_RUN: ${{ inputs.dry_run }}
+          REQUIRE_FINAL_REVIEW: ${{ vars.REQUIRE_FINAL_REVIEW }}
         with:
           script: |
             const { sweep } = require('./.github/scripts/pr-pull-sweep.js')

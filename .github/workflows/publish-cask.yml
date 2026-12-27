@@ -43,7 +43,8 @@ jobs:
       (github.event_name == 'pull_request_target' &&
        (contains(fromJSON('["synchronize", "reopened", "ready_for_review"]'), github.event.action) ||
         (github.event.action == 'labeled' && github.event.label.name == 'pr-cask-merge') ||
-        (github.event.action == 'unlabeled' && github.event.label.name == 'in progress')) &&
+        (github.event.action == 'unlabeled' &&
+         contains(fromJSON('["in progress", "CI-hold-published-head"]'), github.event.label.name))) &&
        contains(github.event.pull_request.labels.*.name, 'pr-cask-merge') &&
        github.event.pull_request.head.repo.full_name == github.repository &&
        github.event.pull_request.user.type != 'Bot' &&
@@ -66,6 +67,8 @@ jobs:
 
       - name: Wait for qualified cask head and merge
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
+        env:
+          REQUIRE_FINAL_REVIEW: ${{ vars.REQUIRE_FINAL_REVIEW }}
         with:
           github-token: ${{ secrets.HOMEBREW_GITHUB_API_TOKEN }}
           script: |

@@ -44,7 +44,7 @@ function fixture() {
       { id: 2, name: "Spell Check", status: "completed", conclusion: "success" },
       { id: 3, name: "cask-merge", status: "in_progress", conclusion: null },
     ],
-    statuses: [], failures: [], mergedHead: null, reads: 0, clock: 0,
+    statuses: [], failures: [], mergedHead: null, reads: 0, clock: 0, history: ["pr-cask-merge"], reviews: [],
     mergeError: null,
     afterChecks: () => {}, onSleep: () => {},
     contents: {}, mergeBase: MERGE_BASE, checkReads: 0, mergeAttempts: 0,
@@ -64,6 +64,10 @@ function fixture() {
         return structuredClone(state.checks)
       }
       if (route === list) return [structuredClone(state.pr)]
+      if (route === "GET /repos/example/tap/issues/7/events") {
+        return state.history.map(name => ({ event: "labeled", label: { name }, created_at: "2026-12-26T10:00:00Z" }))
+      }
+      if (route === `GET /repos/example/tap/commits/${state.pr.head.sha}/statuses`) return state.reviews
       throw new Error("Unexpected pagination route")
     },
     rest: {
@@ -122,7 +126,7 @@ function fixture() {
   const run = () => mergeQualifiedCask({
     github,
     context: state.context,
-    core: { info: () => {}, setFailed: message => state.failures.push(message) },
+    core: { info: () => {}, warning: () => {}, setFailed: message => state.failures.push(message) },
     now: () => state.clock,
     timeoutMs: 10,
     intervalMs: 10,
@@ -143,6 +147,8 @@ test("merges a fully qualified cask head without requiring native auto-merge", a
 test("does not merge held, forked, draft, unadmitted or mixed-file contributions", async () => {
   const mutations = [
     state => state.pr.labels.push({ name: "in progress" }),
+    state => state.pr.labels.push({ name: "CI-hold-published-head" }),
+    state => state.history.push("CI-hold-published-head"),
     state => { state.pr.head.repo.full_name = "contributor/fork" },
     state => { state.pr.draft = true },
     state => { state.pr.labels = [] },
@@ -157,6 +163,15 @@ test("does not merge held, forked, draft, unadmitted or mixed-file contributions
     assert.equal(state.pr.state, "open")
     assert.equal(state.mergedHead, null)
   }
+})
+
+test("merges a cask head that was held once the owner reviewed it", async () => {
+  const { state, run } = fixture()
+  state.history.push("CI-hold-published-head")
+  state.reviews = [{ context: "homebrew-tap/final-review", state: "success", creator: { login: "example", type: "User" },
+    created_at: "2026-12-26T11:00:00Z" }]
+  await run()
+  assert.equal(state.mergedHead, "qualified-head")
 })
 
 test("preserves an open PR if its head changes after checks pass", async () => {
