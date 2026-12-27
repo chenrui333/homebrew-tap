@@ -66,6 +66,7 @@
   "gitea-mcp-server": "homebrew/core",
   "gitlogue": "homebrew/core",
   "gitmux": "homebrew/core",
+  "glab-tui": "homebrew/core",
   "go-passbolt-cli": "homebrew/core",
   "go-swag": "homebrew/core/swag",
   "goclone": "homebrew/core",
