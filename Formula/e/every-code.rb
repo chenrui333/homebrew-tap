@@ -7,6 +7,12 @@ class EveryCode < Formula
   revision 1
   head "https://github.com/just-every/code.git", branch: "main"
 
+  # Upstream also has tags inherited from Codex, such as `rust-v.0.0.2504292236`.
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+  end
+
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
     manifest_sha256 "7a7c25e16550bf0fa254f84849383a54f09df55022e161833c456fa70eb9458e"
