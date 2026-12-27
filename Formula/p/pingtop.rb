@@ -183,5 +183,13 @@ class Pingtop < Formula
     output = shell_output("#{libexec}/bin/python summary.py")
     assert_match "ERR | 2 hosts | tx 2 | rx 1 | loss 50.0%", output
     assert_match "DOWN 192.0.2.2 100.0% loss (1/1)", output
+
+    # Run the interface without a terminal and save the screen it draws. No screen is saved when it cannot start.
+    ENV["TEXTUAL_DRIVER"] = "textual.drivers.headless_driver:HeadlessDriver"
+    ENV["TEXTUAL_SCREENSHOT"] = "3"
+    ENV["TEXTUAL_SCREENSHOT_FILENAME"] = "screen.svg"
+    ENV["COLUMNS"] = "120"
+    system bin/"pingtop", "192.0.2.1"
+    assert_match "192.0.2.1", (testpath/"screen.svg").read
   end
 end
