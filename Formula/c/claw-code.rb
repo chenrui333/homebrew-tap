@@ -1,9 +1,8 @@
 class ClawCode < Formula
   desc "Claude-compatible coding agent built from the Claw Rust workspace"
   homepage "https://github.com/ultraworkers/claw-code"
-  url "https://github.com/ultraworkers/claw-code/archive/f4fff38de1d47a6aeafe5b6b279d3f15d7cdc712.tar.gz"
-  version "0.1.9-20261028"
-  sha256 "4150a201e2be0cb96abf51d0ea6850c85c8853ffcb4fd634cd618057695f9218"
+  url "https://github.com/ultraworkers/claw-code/archive/refs/tags/v0.1.332.tar.gz"
+  sha256 "7465bd98179290eccce3f2594b5e542e2448b6ab1cf552a2c0731ce523fa5cc9"
   license "MIT"
   head "https://github.com/ultraworkers/claw-code.git", branch: "main"
 
@@ -32,8 +31,7 @@ class ClawCode < Formula
   end
 
   test do
-    # The immutable snapshot reports its Cargo workspace version, not the snapshot date.
-    assert_match "0.1.9", shell_output("#{bin}/claw --version")
+    assert_match version.to_s, shell_output("#{bin}/claw --version")
     (testpath/"project").mkpath
     cd "project" do
       Pathname("session.jsonl").write <<~JSONL
