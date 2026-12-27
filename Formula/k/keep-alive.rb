@@ -1,8 +1,8 @@
 class KeepAlive < Formula
   desc "Prevent the system from sleeping and keep chat status active"
   homepage "https://github.com/stigoleg/keep-alive"
-  url "https://github.com/stigoleg/keep-alive/archive/refs/tags/v2.1.1.tar.gz"
-  sha256 "ea0ee5497ede5fe9a2d76faad49fa8e89d664e6434465fdd453c09cf14d0de3a"
+  url "https://github.com/stigoleg/keep-alive/archive/refs/tags/v2.1.2.tar.gz"
+  sha256 "b9e8e201fdc055721a63efec4718c8bd1e5dd0409d4ef52c97ffde31a7d62fd2"
   license "MIT"
   head "https://github.com/stigoleg/keep-alive.git", branch: "main"
 
