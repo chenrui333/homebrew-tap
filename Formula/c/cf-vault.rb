@@ -2,8 +2,8 @@
 class CfVault < Formula
   desc "Manage your Cloudflare credentials, securely"
   homepage "https://github.com/jacobbednarz/cf-vault"
-  url "https://github.com/jacobbednarz/cf-vault/archive/refs/tags/0.0.19.tar.gz"
-  sha256 "0e04e97df82cb12a85c63b3bea8a148dcd346417208c6b1cc45fddbbe643d05f"
+  url "https://github.com/jacobbednarz/cf-vault/archive/refs/tags/v0.0.27.tar.gz"
+  sha256 "e20adc683ea3f5eb38c920c78f6e1c68d662781b516531663fb44c1af72d5cf9"
   license "MIT"
   head "https://github.com/jacobbednarz/cf-vault.git", branch: "master"
 
@@ -34,9 +34,12 @@ class CfVault < Formula
   test do
     assert_match version.to_s, shell_output("#{bin}/cf-vault version")
 
-    config_dir = testpath/".config/cf-vault"
-    config_dir.mkpath
-    (config_dir/"config.toml").write ""
-    assert_match "no profiles found", shell_output("#{bin}/cf-vault list")
+    ENV["XDG_CONFIG_HOME"] = testpath/"config"
+    (testpath/"config/cf-vault/config.toml").write <<~TOML
+      [profiles.brew]
+      email = "brew@example.com"
+      auth_type = "api_key"
+    TOML
+    assert_match(/^brew\s+api_key\s+user\s+brew@example\.com/, shell_output("#{bin}/cf-vault list"))
   end
 end
