@@ -6,24 +6,26 @@ class Telert < Formula
   url "https://files.pythonhosted.org/packages/8b/e5/f59424f60525d2d5011b17e98892684fcf948b8b148b4766aea47b3f24ed/telert-0.2.9.tar.gz"
   sha256 "3e629699feb370e52bf5127322d4ea199dcbb8e1721eccee8037c41dba831182"
   license "MIT"
+  revision 1
   head "https://github.com/navig-me/telert.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "721d17cbc9c9709e5ad9ee6444c1c495a45e5c66cc7e34236c44d338a2d2e2c8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "65c8e3ebfa31c254926d5030db991ee7fb0260266bb6b766634df4e361c93ac1"
-    sha256 cellar: :any,                 arm64_linux:   "81cd5b94a6d136ada07a6e4bf31f4c11b4bd831d9ab47fd4cd9f5dee3a1215b2"
-    sha256 cellar: :any,                 x86_64_linux:  "d79baae2aaca087110db391e3480427f5d9e930c3c0ea32e80702b75d54a6f54"
+    manifest_sha256 "f374bb03a252e1fa1dbc540ee3928ec41cc862ec12c2be7aa84a535ca164cb81"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b42297e97bfe811d3b3b62ea024b5ee12b6038f6cd005841994e67760dcb16c9"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "81b3d54762daa91143a6ffc341100459bdd21edf4af42d3dd2a9f3db265bd36a"
+    sha256 cellar: :any,                 arm64_linux:   "92014499114195cae0f5c65e28d2fadf226255a3f88b65056e5930e734444404"
+    sha256 cellar: :any,                 x86_64_linux:  "bddc33b38770076cafbf9433ee1c7f66dbb96e7a118eb8e93f63c083db31d832"
   end
 
   depends_on "certifi"
   depends_on "python@3.13"
 
-  pypi_packages extra_packages: %w[
-    calver flit-core hatch-vcs hatchling packaging pathspec pluggy poetry-core setuptools setuptools-scm tomlkit
-    trove-classifiers vcs-versioning wheel
-  ]
+  pypi_packages exclude_packages: "certifi",
+                extra_packages:   %w[
+                  calver flit-core hatch-vcs hatchling packaging pathspec pluggy poetry-core setuptools
+                  setuptools-scm tomlkit trove-classifiers vcs-versioning wheel
+                ]
 
   resource "beautifulsoup4" do
     url "https://files.pythonhosted.org/packages/43/65/318323f98dbee45d42dff61d8f047181bc6f2268a9068cfad035a46be5af/beautifulsoup4-4.15.0.tar.gz"
@@ -33,11 +35,6 @@ class Telert < Formula
   resource "calver" do
     url "https://files.pythonhosted.org/packages/4a/96/0c57e3e228ffc54074867406b659b197678674f1f0bf600d114965289834/calver-2025.10.20.tar.gz"
     sha256 "c98b376c2424642224d456b2f70c51402343e008c63d204634665e1a2a2835f5"
-  end
-
-  resource "certifi" do
-    url "https://files.pythonhosted.org/packages/a3/c2/24167ea9858356b47a87a50d39908bfdb72ceeefe0041586e704e5376b3a/certifi-2026.7.22.tar.gz"
-    sha256 "741e2c3b351ddf169a738da9f2c048608ff7f2c5cc02f1ebc6b118bb090d5d55"
   end
 
   resource "charset-normalizer" do
