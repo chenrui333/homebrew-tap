@@ -6,13 +6,14 @@ class MlxTune < Formula
   url "https://files.pythonhosted.org/packages/d0/5a/01718660a6b8c3de4662809da9bac2c3baffddb4c04a140b0b4f6c2fe362/mlx_tune-0.4.3.tar.gz"
   sha256 "e2d23b9cb0a77b27fdf4a4da31b6b6718a69ffa2390e4ede8d29a6a4c65e483e"
   license "Apache-2.0"
-  revision 1
+  revision 2
   head "https://github.com/ARahim3/mlx-tune.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any, arm64_tahoe:   "c9e0b2af3cfea1d41f91a3673cc6c6e59a04a8dcbdbabea1c3f84ed0041e59f6"
-    sha256 cellar: :any, arm64_sequoia: "96d5abfd34176aa23c725636d28790eb0aed6bb7f01260e04a5f522ecd86b959"
+    manifest_sha256 "73bfd48c4936232c1847687d859d2406070baf9dde478c38692b195529dc6c7f"
+    sha256 cellar: :any, arm64_tahoe:   "f60d0dee2705368c573b36aa0291da3aedae4f29a614dc0981d28addb17e5f08"
+    sha256 cellar: :any, arm64_sequoia: "18674af850f5ad35d99aa8a7bbae41da7008978b7d6fdf96d61ce3f8efe711b5"
   end
 
   depends_on "cmake" => :build
@@ -256,8 +257,8 @@ class MlxTune < Formula
   end
 
   resource "pyarrow" do
-    url "https://files.pythonhosted.org/packages/bc/5e/9cb2a56d5e293aab4e2fbecc5b0620d93227d66b8d5a63c554c31e1f80fe/pyarrow-26.0.1.tar.gz"
-    sha256 "93affcbd8a343e98dc19e9ec8fe17271ebf8fe98102d8b7454175074409f8b72"
+    url "https://files.pythonhosted.org/packages/11/9a/a023d0eb0160adc7f84df95a81fc262a22dd59e07baaa2aa5e295dfd158b/pyarrow-27.0.0.tar.gz"
+    sha256 "5566bb16fb1806a440641c263b24cbd1c64fcda29f5f0d4ee625aee3201c27e1"
   end
 
   resource "pycparser" do
