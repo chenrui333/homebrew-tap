@@ -11,10 +11,11 @@ class Codeflash < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any, arm64_tahoe:   "49c9b19eaf5c4447922f5593489d3ec7a53e875c417adc721681122ba41746f0"
-    sha256 cellar: :any, arm64_sequoia: "11933f90e427d866fad87c02cc7cb2ec97005668da055919310a653b939dbce0"
-    sha256 cellar: :any, arm64_linux:   "0687c3fc094864230c5c9f6acd2797987273c613ace05c8da41c554d82b23721"
-    sha256 cellar: :any, x86_64_linux:  "f242a77c4fc370f68fc451b38dc850950d3f4d59b54c128c3c82fe649ceab302"
+    manifest_sha256 "a6a46b997e0fc9173c2fcbb9b82a0546123dd38561f7cf11ced178621cb6eb1b"
+    sha256 cellar: :any, arm64_tahoe:   "655e91d55fb5a422557cc4ef9183c1d59331307eb4c16355a94216e2f7f9ffe6"
+    sha256 cellar: :any, arm64_sequoia: "6370dd740ac2542dc9282d54fe571ec1fda426198ee76262bfc48e52c1d96db6"
+    sha256 cellar: :any, arm64_linux:   "c3e4917bc0115a451d4b936abecb2ed31df277ae9491759bb275537cedeb1aaf"
+    sha256 cellar: :any, x86_64_linux:  "71aa68fd8d20018883448d05ea5f4ff77cc4c325870297dabf29761d57decb33"
   end
 
   depends_on "cmake" => :build
