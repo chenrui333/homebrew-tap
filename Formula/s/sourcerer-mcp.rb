@@ -22,6 +22,8 @@ class SourcererMcp < Formula
   end
 
   def install
+    # go-tree-sitter requires cgo; Homebrew enables it by default except on Linux ARM.
+    ENV["CGO_ENABLED"] = "1" if OS.linux? && Hardware::CPU.arm?
     system "go", "build", *std_go_args(ldflags: "-s -w", output: bin/"sourcerer"), "./cmd/sourcerer"
   end
 
