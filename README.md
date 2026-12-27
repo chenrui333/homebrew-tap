@@ -1445,6 +1445,7 @@ brew install --cask <tool>
 
 - `accomplish`
 - `agent-sessions`
+- `amp-cli`
 - `atlassian-cli`
 - `benben`
 - `cc-hdrm`
