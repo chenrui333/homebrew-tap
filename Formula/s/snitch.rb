@@ -1,10 +1,16 @@
 class Snitch < Formula
   desc "SNI-based host discovery tool for TLS layer reconnaissance"
   homepage "https://github.com/cirosec/SNItch"
-  url "https://github.com/cirosec/SNItch/archive/refs/tags/v1.3-public.tar.gz"
-  sha256 "16374f63e97bb9feb25026087a27f1b444aa254d406bb042f6d4ddd59c739036"
+  url "https://github.com/cirosec/SNItch/archive/refs/tags/v1.4.1.tar.gz"
+  sha256 "00949acd7577a7e72001feb4342ffbf2e29e2cdeb625524a77d53d94ba823145"
   license "AGPL-3.0-only"
   head "https://github.com/cirosec/SNItch.git", branch: "main"
+
+  # Upstream also has tags with a suffix such as `v1.4-public`.
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+  end
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
