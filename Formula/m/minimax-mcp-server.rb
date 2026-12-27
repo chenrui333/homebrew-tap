@@ -10,10 +10,11 @@ class MinimaxMcpServer < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any, arm64_tahoe:   "d455595634f175b39f1105435f90c3a3202d8a6ba067b40b890880bf492c9584"
-    sha256 cellar: :any, arm64_sequoia: "fc8a0a4708fab7bc878458d0542b80fd003f3038f70ea09b63b7c52d31964f40"
-    sha256 cellar: :any, arm64_linux:   "396da09011a691e4e47915b42b1237f014a6e05970aca543a91c4ad2184ea0f2"
-    sha256 cellar: :any, x86_64_linux:  "6f97c1a8043a774d9abe3253bc427f1aea19c8822d5d540bed5f7b7189e82c01"
+    manifest_sha256 "88d95240001f83d826b4cd325e82e205b37d3fcb934fd2f9acc670df638908a6"
+    sha256 cellar: :any, arm64_tahoe:   "840ffecc5d6092487c9671735f91bbebcbb2918d406467b23304bd084250c7b3"
+    sha256 cellar: :any, arm64_sequoia: "012c4a5ccff8a79f6871aae03aa539dae6341a9c16a34a91802caa8399a9973e"
+    sha256 cellar: :any, arm64_linux:   "0def4ed4ad5b8b93c6ff3349eeed9fd6cd9f6654987f1846e523d6fbf4b45065"
+    sha256 cellar: :any, x86_64_linux:  "59087bc77cf79e18f357922c3fa7b4e1b7acc0bfe497918f829da70fefc9c581"
   end
 
   depends_on "autoconf" => :build
