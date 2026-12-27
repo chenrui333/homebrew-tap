@@ -9,6 +9,12 @@ class Memora < Formula
   revision 2
   head "https://github.com/agentic-mcp-tools/memora.git", branch: "main"
 
+  # Upstream also tags its API server, for example `memora-api-v1.0.1`.
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+  end
+
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
     manifest_sha256 "70483c1920192147524e5506c867299bddb994cf351c823baa97f45e1bf188a2"
