@@ -1,9 +1,8 @@
 class Collie < Formula
   desc "Mobile web interface for the coding agents in your terminal"
   homepage "https://github.com/AltanS/collie"
-  url "https://github.com/AltanS/collie/archive/refs/tags/v1.32.0-edge.2.tar.gz"
-  version "1.32.0-edge.2"
-  sha256 "107e2ebf1439773a455f307bada7d60f635d7b36e6a3ad7146c2d527914c713a"
+  url "https://github.com/AltanS/collie/archive/refs/tags/v1.33.3.tar.gz"
+  sha256 "e968fb9a96e771b80167785058ad3534eb5876eddf9e61f361115de5598d3e65"
   license "MIT"
   head "https://github.com/AltanS/collie.git", branch: "main"
 
@@ -14,11 +13,11 @@ class Collie < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "5ad512a3b7f50c926aed4264bb7876756a8f36a2f5acc498414bd7a25b0c11f8"
-    sha256 arm64_tahoe:   "17f86c401ed23d8dc859800358dd180fd0951b7a2236889379bcf6f08f1156f2"
-    sha256 arm64_sequoia: "dabe17819ee3f03e632d8987df1a4debf0969811d4bd37823c307e720e9f5bba"
-    sha256 arm64_linux:   "74b7bd1cd3398ffc09f91015ba46372baba4f25d172ca4b2b349812f77c782aa"
-    sha256 x86_64_linux:  "b7aafd197bc60d0cfa8c057bf2fb1ef75d3767fcc9ce92fcc01a0133a4f2b413"
+    manifest_sha256 "6cf407556f533d733f9479ea5eeefefdff87ff5764139d6cddc3130bff559c3d"
+    sha256 arm64_tahoe:   "1ad24167c566806ef21632b9c9cdfe7bf89f677c69fbed156e05f092448de134"
+    sha256 arm64_sequoia: "0693837b8f1adf39226dd5d0ac40623d3d24d182758f16421f2773b4c4e8f57c"
+    sha256 arm64_linux:   "a77c10f2596839c93904fe578f8fb3405a5810417e874b3b2264e8c4cebe722c"
+    sha256 x86_64_linux:  "d9c9edca4471eed42a1a56bac616e5d48dce8a92e3470970303a5eacf869203b"
   end
 
   depends_on "typescript" => :build
