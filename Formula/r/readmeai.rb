@@ -10,10 +10,11 @@ class Readmeai < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any, arm64_tahoe:   "d808af4f24c28d35ae9804ac7595835c2a9f00d486e9c226cbba5cfe7c425512"
-    sha256 cellar: :any, arm64_sequoia: "ac7cfd5eabb6ac75badc6694c51e8463ec4d0b032d4632e21237559a0dd61007"
-    sha256 cellar: :any, arm64_linux:   "d1312d0f563ea14fff16010d7efbeecce252956dcaf2dddc16d9f49e23462852"
-    sha256 cellar: :any, x86_64_linux:  "037554e3c67dc9d1f29054f54ce93bd36a1435d12bd4eac245fdfa5e1f43de99"
+    manifest_sha256 "26d04527fae899a8ce6104a4e38d0f085e784ba2d7de79a8462b5b7ffe933c69"
+    sha256 cellar: :any, arm64_tahoe:   "6dd5dcf019c427c3d1bc7365d78d214ebfc3744c0e7371bccb1947331dfd6c21"
+    sha256 cellar: :any, arm64_sequoia: "5618d0a0aa3ac617624783a663286f2235ffacd0488590d6d2e9c7c46cb0fd1b"
+    sha256 cellar: :any, arm64_linux:   "053bd617bcee68e26fe5f315d01cf44f3fc537c85ea947c68e6f6b03a0c3aae2"
+    sha256 cellar: :any, x86_64_linux:  "55d75fd743634f11fa3e253dfaeb7dbfdc66f5397c89dd09ed7ad20bc0350e0c"
   end
 
   depends_on "maturin" => :build
