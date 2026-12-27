@@ -6,7 +6,7 @@ class MinimaxMcpServer < Formula
   url "https://files.pythonhosted.org/packages/71/8e/f56d0fcfb018c185769df6b5b0f40cd4835f2a5514b9e2f4b61ad4fcaa74/minimax_mcp-0.0.19.tar.gz"
   sha256 "a265f459102d7ef41bf881219eb1968ef39ece3b580465d4023139c80f5a1cf8"
   license "MIT"
-  revision 1
+  revision 2
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
@@ -325,8 +325,8 @@ class MinimaxMcpServer < Formula
   end
 
   resource "urllib3" do
-    url "https://files.pythonhosted.org/packages/53/0c/06f8b233b8fd13b9e5ee11424ef85419ba0d8ba0b3138bf360be2ff56953/urllib3-2.7.0.tar.gz"
-    sha256 "231e0ec3b63ceb14667c67be60f2f2c40a518cb38b03af60abc813da26505f4c"
+    url "https://files.pythonhosted.org/packages/d4/a4/bbf89623456fed491a6620fb1983795ae40d3bdd29baa3816895f4047240/urllib3-2.8.1.tar.gz"
+    sha256 "e7d3300530d62cdca7358781619e2d9ec169098e948ec0a2c5bef45b652f6b95"
   end
 
   resource "uv-dynamic-versioning" do
