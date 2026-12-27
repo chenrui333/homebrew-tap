@@ -6,6 +6,12 @@ class Ctx < Formula
   license "Apache-2.0"
   head "https://github.com/ctxrs/ctx.git", branch: "main"
 
+  # Upstream also has tags such as `backup/public-main-before-cli-reset-20260626-150944-CDT`.
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+  end
+
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:   "cd9b2ef5a5f997edd57a36ba3f755b18a2a29bf2cfadd0d837d5063d9b23843e"
