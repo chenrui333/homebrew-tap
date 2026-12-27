@@ -12,10 +12,11 @@ class Fftext < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any, arm64_tahoe:   "452b88ad3bf6945bf6000d4a942fb2117e56a04e34cd773084c3a3057fb1e4ca"
-    sha256 cellar: :any, arm64_sequoia: "8abf753fdc4df383a0425a688513192d3f8135cc36c195c91a7bab7e14a5039b"
-    sha256 cellar: :any, arm64_linux:   "4da34c8f44a08de9cb9042a8936c26fe7fe340d6857784784735f8b44f42bacb"
-    sha256 cellar: :any, x86_64_linux:  "e9afe0f1d35e7b19240ce91c8c44cc0f40c36949880aea900306c446c5b1715e"
+    manifest_sha256 "6f4e87c3749439b66e21989aa6de240a23657eb213ed84d423ec6aea72c93e9a"
+    sha256 cellar: :any, arm64_tahoe:   "3e1abe23b9e7d21691f662c50820dd3203eada2ae22f7a77f20a88816e7a00c4"
+    sha256 cellar: :any, arm64_sequoia: "70e122d0fbc4d6230fa2e2c374c238a49b51263559dc06900a47a34074a0dfc0"
+    sha256 cellar: :any, arm64_linux:   "a0fe7d584f5f167d437571f30de825e8abda3b0c6bfa53a42c826b62fc78f688"
+    sha256 cellar: :any, x86_64_linux:  "825af4f0e664207b8e5a3cebb21c94077bb4ba9c352a0399e296f3eb13d3b2e7"
   end
 
   depends_on "cmake" => :build
