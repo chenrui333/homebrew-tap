@@ -6,7 +6,7 @@ class Cccc < Formula
   url "https://files.pythonhosted.org/packages/0f/13/efb91aa70efde2c4f818240dafab1d8946629c3756cfd1089b33227d9a07/cccc_pair-0.4.35.tar.gz"
   sha256 "b99bdbc929a5b36e934162eaccadb67147c0d03bff5b66139fa115238ace233a"
   license "Apache-2.0"
-  revision 2
+  revision 3
   head "https://github.com/ChesterRa/cccc.git", branch: "main"
 
   # Newer releases are a Rust rewrite whose build downloads prebuilt sherpa-onnx libraries.
@@ -16,11 +16,11 @@ class Cccc < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "a85bc8c00fd1aacad90455ee133247354675d7b78214932e54a322b23a1ec939"
-    sha256 cellar: :any, arm64_tahoe:   "6936f9c0447a223aa6465112a0cd434938773ba54f3576a0f8a286578cae64db"
-    sha256 cellar: :any, arm64_sequoia: "30895e1f249c554a44778f9dbc68f8654be69afadd3c7cc8e76f6131c473b3de"
-    sha256 cellar: :any, arm64_linux:   "1763ebcd931c6b009bb5df82ba546eddbdd857f24c4bab67c65f3bae486d7aef"
-    sha256 cellar: :any, x86_64_linux:  "2c17b5a9dd78bca69d1ddc03254835bf6dbc9cb8e432277ba8c4c64beb73c442"
+    manifest_sha256 "b8b35ac42ac7a342b485f3b3ab6ca3bfb9951934e9941b8ce29b9692ad7dcfca"
+    sha256 cellar: :any, arm64_tahoe:   "417c68c13b67809827d14923d77e43d462bbc3a0971aeb91f0713dd3a74ef9c1"
+    sha256 cellar: :any, arm64_sequoia: "dd3e66dc21f9427ad0c09e00f6658bcdb70113a4e3fac97e9c405e0687c27fd9"
+    sha256 cellar: :any, arm64_linux:   "8dc7cf20ff4e3ce5f11098aae23ae22eac8ec06823b5a2273a73d42927c68d5b"
+    sha256 cellar: :any, x86_64_linux:  "ee6c8e86c570340c2ff05bfa29dcbfc80ac6223536cde7e9e1ef4cf59aa820e4"
   end
 
   depends_on "maturin" => :build
@@ -49,8 +49,8 @@ class Cccc < Formula
   end
 
   resource "aiohttp" do
-    url "https://files.pythonhosted.org/packages/58/d9/22ce5786ac0c1653ae8b6c23bded02c1686d11f0dbb45b31ce128e0df985/aiohttp-3.14.3.tar.gz"
-    sha256 "9491196535a88924a60afd5b5f434b5b203b6cc616250878dbdb223a8f7844bc"
+    url "https://files.pythonhosted.org/packages/6c/4c/bdccd81e9ee225b69c60e7766c9a5b05364f118f4d383713b89a682d772d/aiohttp-3.14.5.tar.gz"
+    sha256 "5558a7f5a05af9ecf744af91e5baefc436f93c9333e656c27ec253f9a6bbe178"
   end
 
   resource "aiosignal" do
@@ -392,8 +392,8 @@ class Cccc < Formula
   end
 
   resource "yarl" do
-    url "https://files.pythonhosted.org/packages/31/33/ebe9e3d1f86c7a0b51094c0a146392045ca1631d2664889539dec8088a33/yarl-1.24.5.tar.gz"
-    sha256 "e81b83143bee16329c23db3c1b2d82b29892fcbcb849186d2f6e98a5abe9a57f"
+    url "https://files.pythonhosted.org/packages/75/16/e8be8e2fb175bbf41a0680381a319f1199fae256588241a2ac8677eafb49/yarl-1.25.1.tar.gz"
+    sha256 "03dd38de09bc213e9a8b29761eec33ee1d5318dac0e49d8af36e4d27830e23a7"
   end
 
   deny_network_access!
