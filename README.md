@@ -68,7 +68,6 @@ brew install --cask <tool>
 - `am-i-vibing`
 - `amdtop`
 - `amoco`
-- `amp-cli`
 - `amux`
 - `anchor`
 - `andcli`
