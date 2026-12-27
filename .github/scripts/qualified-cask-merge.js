@@ -1,5 +1,6 @@
 const { aggregateCheckRuns, latestCheckRun } = require("./merge-gate")
 const { validateCaskChange } = require("./cask-change-policy")
+const { CLEAR, HOLD_LABEL, finalReview, octokitRead } = require("./final-review")
 
 const REQUIRED_CHECKS = ["cask-conclusion", "Spell Check"]
 const ROUTE_REQUIRED_CHECKS = [...REQUIRED_CHECKS, "cask-route-verification"]
@@ -8,7 +9,8 @@ function eligible(pr, repository, expectedHead) {
   const labels = pr.labels.map(label => label.name)
   return pr.state === "open" && !pr.draft && pr.base.ref === "main" &&
     pr.head.repo?.full_name === repository && pr.head.sha === expectedHead &&
-    pr.user?.type === "User" && labels.includes("pr-cask-merge") && !labels.includes("in progress")
+    pr.user?.type === "User" && labels.includes("pr-cask-merge") &&
+    !labels.includes("in progress") && !labels.includes(HOLD_LABEL)
 }
 
 function readiness(checkRuns, statuses, specialRoute) {
@@ -94,6 +96,12 @@ async function mergeQualifiedCask({
       }
       await sleep(intervalMs)
       continue
+    }
+
+    const review = await finalReview({ read: octokitRead(github), repository, number: pull_number, sha: expectedHead })
+    if (review !== CLEAR) {
+      core.warning(`Cask PR #${pull_number} at ${expectedHead} is not reviewed: ${review}`)
+      return
     }
 
     // No native auto-merge request: required checks are enforced even without branch-protection rules.

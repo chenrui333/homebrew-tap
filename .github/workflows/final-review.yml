@@ -1,0 +1,31 @@
+name: Final review
+
+# A person merges workflow changes, so no merge workflow can check them. Every new head starts with a
+# pending status that only the owner's own status replaces, once the head is reviewed and the changes
+# it depends on are proven on a real run.
+on:
+  pull_request_target: # zizmor: ignore[dangerous-triggers] sets one commit status; no PR code or secrets
+    types:
+      - opened
+      - synchronize
+    paths:
+      - .github/**
+
+permissions: {}
+
+jobs:
+  request:
+    # Renovate's digest updates merge by their own policy.
+    if: github.repository == 'chenrui333/homebrew-tap' && github.event.pull_request.user.type != 'Bot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      statuses: write
+    steps:
+      - name: Request a final review of this head
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          gh api --method POST --silent "repos/$GITHUB_REPOSITORY/statuses/$HEAD_SHA" -f state=pending \
+            -f context=homebrew-tap/final-review -f description="Waiting for the owner's review of this commit"

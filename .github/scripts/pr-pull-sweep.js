@@ -1,3 +1,4 @@
+const { CLEAR, HOLD_LABEL, finalReview, octokitRead } = require("./final-review")
 const { isMacosJob } = require("./macos-demand")
 const { DEPENDENT_JOBS, MAX_RERUN_ATTEMPT, rerunStarvedRun } = require("./rerun-starved-jobs")
 
@@ -41,7 +42,9 @@ const attention = reason => ({ action: "attention", reason })
 // the dispatch itself becomes the attempt the next sweep sees.
 function classify({ pull, repository, published, runs, dispatches, now }) {
   const labels = new Set(pull.labels.map(label => label.name))
-  if (!labels.has("pr-pull") || labels.has("in progress") || pull.draft || pull.base.ref !== "main" ||
+  const held = labels.has("in progress"), forReview = labels.has(HOLD_LABEL)
+  // The publisher adds "in progress" to a head it holds for review; alone, it is a person's hold.
+  if (!labels.has("pr-pull") || (held && !forReview) || pull.draft || pull.base.ref !== "main" ||
       pull.head.repo?.full_name !== repository || pull.user?.type === "Bot") {
     return none("not eligible for publication")
   }
@@ -61,10 +64,9 @@ function classify({ pull, repository, published, runs, dispatches, now }) {
   if (now - Date.parse(tests.updated_at) < GRACE_MS) return none("CI finished recently")
 
   const workflow = bottled || labels.has("CI-no-bottles") ? MERGE : PUBLISH
-  // Before publication this is an instruction to the publisher, not a hold on source CI.
-  if (workflow === MERGE && labels.has(PUBLISHED_LABEL) && labels.has("CI-hold-published-head")) {
-    return none("published head held for review")
-  }
+  // Before publication this label is an instruction to the publisher, not a hold on source CI.
+  if (workflow === MERGE && forReview) return attention(`${pull.head.sha} is held for final review`)
+  if (held) return none("held before publication")
   const retries = dispatches.filter(run => run.path === workflow &&
     run.display_title === `${DISPATCH_TITLE[workflow]} #${pull.number}` && run.created_at >= tests.created_at)
   // formula-merge runs on every PR event and succeeds when it declines, so only a live one is evidence.
@@ -168,6 +170,10 @@ async function sweep(tools, { now = Date.now(), dryRun = false } = {}) {
   let dispatched = 0
   for (const { pull, runs, published } of candidates) {
     let result = classify({ pull, repository, published, runs, dispatches, now })
+    if (result.workflow === "formula-merge.yml") {
+      const review = await finalReview({ read: octokitRead(github), repository, number: pull.number, sha: pull.head.sha })
+      if (review !== CLEAR) result = attention(`${pull.head.sha} is not reviewed: ${review}`)
+    }
     if (result.action === "retry") {
       const { attempts, workflow, reason } = result
       result = await uploadedNothing(github, repo, attempts)

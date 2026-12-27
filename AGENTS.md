@@ -297,8 +297,13 @@ brew style <formula>
 
 - The published-bottle head is tracked by the `homebrew-tap/published-bottle-head` commit status. Do not post marker comments or approvals to record it.
 - For exact published-head review before merge, opt in with `CI-hold-published-head` before the publisher's pre-push admission. Source qualification and bottle upload remain unchanged; the publisher adds `in progress` only after verifying the pushed or recovered bottle head, before recording published success.
-  - Remove both `CI-hold-published-head` and `in progress` only after current-head CI, final-HEAD review, and exact bottle verification pass. Existing formula updates retain anonymous verification; new formulae may use authenticated verification while their package is private.
-  - This is not a source-qualification or approval bypass. Ordinary PRs and `CI-no-bottles` no-ops keep their existing routes.
+  - No workflow merges a PR while `CI-hold-published-head` or `in progress` is present; this includes `CI-no-bottles` and cask PRs. Removing the labels is not an approval: a PR that ever carried `CI-hold-published-head` merges only at a head for which the repository owner set a successful `homebrew-tap/final-review` commit status after the last of these labels was added. A new push or a new hold needs a new status. Other PRs merge without one unless the repository variable `REQUIRE_FINAL_REVIEW` is `true`.
+  - After current-head CI, final-HEAD review, and exact bottle verification pass, set the status first, then remove both labels; the removal starts the merge. If no label is left to remove, dispatch `formula-merge.yml` (`publish-cask.yml` for a cask). Existing formula updates retain anonymous verification; new formulae may use authenticated verification while their package is private.
+    ```sh
+    gh api -X POST repos/chenrui333/homebrew-tap/statuses/<full reviewed SHA> -f state=success -f context=homebrew-tap/final-review -f description="<what was checked>"
+    ```
+  - Set `state=failure` the same way to withdraw a review. No workflow may set a successful one. The sweep below warns about heads that wait for a review.
+- Pull requests that change `.github/` are merged by a person. `final-review.yml` marks every new head of one with a pending `homebrew-tap/final-review` status. Do not merge before the owner's own successful status replaces it, and set that only when every change the PR depends on is merged and proven on a real run.
 - Publications of different PRs run in parallel; events and dispatches of one PR queue behind each other. Publish refuses to upload while another open `pr-pull` PR changes the same formula: close that PR or remove its `pr-pull` label, then re-dispatch.
 - PR titles must not contain `$`, backtick or `;` (publish rejects them); rename the PR and re-dispatch publish.
 - Never close and reopen a PR to retrigger CI: closing deletes the head branch, and restoring it means recreating the ref.

@@ -23,7 +23,7 @@ function qualify(t, options = {}, step = "Verify uploaded first-publish manifest
   writeFileSync(join(cwd, "fixture.json"), JSON.stringify({
     status: "added", filename, head, digest, manifest, package: "foo/2",
     labels: ["pr-pull", "CI-published-bottle-commits"],
-    state: "open", owner: "chenrui333/homebrew-tap", published: true,
+    state: "open", owner: "chenrui333/homebrew-tap", published: true, history: ["pr-pull"], reviews: [],
     recipe: `  bottle do\n    root_url "https://ghcr.io/v2/chenrui333/tap"\n    manifest_sha256 "${digest}"\n  end\n`,
     ...options,
   }))
@@ -46,6 +46,13 @@ if (basename(process.argv[1]) === "gh") {
       console.error("GraphQL: Base branch was modified.")
       process.exit(1)
     }
+  } else if (endpoint.endsWith("/issues/1/events?per_page=100")) {
+    if (f.historyFails) process.exit(1)
+    console.log(JSON.stringify([f.history.map((name, index) =>
+      ({ event: "labeled", label: { name }, created_at: "2026-12-26T1" + index + ":00:00Z" }))]))
+  } else if (endpoint.endsWith("/commits/" + f.head + "/statuses?per_page=100")) {
+    console.log(JSON.stringify([f.reviews.map(created_at => ({ context: "homebrew-tap/final-review", state: "success",
+      creator: { login: "chenrui333", type: "User" }, created_at }))]))
   } else if (endpoint.endsWith("/pulls/1")) console.log(JSON.stringify({state:f.state,draft:false,base:{ref:"main"},head:{sha:f.head,repo:{full_name:f.owner}},labels:f.labels.map(name=>({name}))}))
   else if (endpoint.endsWith("/files")) console.log(JSON.stringify([[{ filename: f.filename, status: f.status }]]))
   else if (endpoint.endsWith("/statuses")) console.log(JSON.stringify([f.published ? [{ context:"homebrew-tap/published-bottle-head", creator:{login:"github-actions[bot]"},state:"success" }] : []]))
@@ -77,10 +84,11 @@ if (basename(process.argv[1]) === "gh") {
     env: { ...process.env, PATH: `${cwd}:${process.env.PATH}`, GITHUB_OUTPUT: output,
       GITHUB_REPOSITORY: "chenrui333/homebrew-tap", GITHUB_REPOSITORY_OWNER: "chenrui333",
       GH_TOKEN: "ghp_fixture", PR_NUMBER: "1", EXPECTED_HEAD_SHA: head,
+      GITHUB_WORKSPACE: join(__dirname, "../.."), REQUIRE_FINAL_REVIEW: options.requireAll ? "true" : "",
       EVENT_HEAD_SHA: head, EVENT_HEAD_BRANCH: "", PUBLISHED_HEAD_CONTEXT: "homebrew-tap/published-bottle-head",
       NO_BOTTLES: options.noBottles ? "true" : "false" },
   })
-  assert.equal(result.status, 0, result.stderr)
+  assert.equal(result.status, options.historyFails ? 1 : 0, result.stderr)
   return { output: readFileSync(output, "utf8"), requests: readFileSync(join(cwd, "requests"), "utf8"), log: result.stdout }
 }
 
@@ -133,7 +141,8 @@ test("source-only, unreported upload, fork, or explicitly held PR cannot enter t
   assert.match(qualify(t, {}, step).output, /eligible=true/)
   for (const options of [{ labels: ["new formula"] }, { labels: ["pr-pull"] }, { published: false },
     { owner: "other/tap" }, { labels: ["pr-pull", "CI-published-bottle-commits", "in progress"] },
-    { labels: ["pr-pull", "CI-published-bottle-commits", "CI-hold-published-head"] }]) {
+    { labels: ["pr-pull", "CI-published-bottle-commits", "CI-hold-published-head"] },
+    { labels: ["pr-pull", "CI-no-bottles", "CI-hold-published-head"], published: false }]) {
     assert.doesNotMatch(qualify(t, options, step).output, /eligible=true/)
   }
 })
@@ -144,8 +153,33 @@ test("the merge controller respects review holds added during checks or retry ba
   assert.equal(qualify(t, { labels }, step).requests, `merge ${head}\n`)
   assert.equal(qualify(t, { labels, holdDuringChecks: true }, step).requests, "")
   assert.equal(qualify(t, { labels, holdDuringRetry: true }, step).requests, `merge ${head}\n`)
-  const noBottles = ["pr-pull", "CI-no-bottles", "CI-no-fail-fast", "CI-hold-published-head"]
-  assert.equal(qualify(t, { labels: noBottles, published: false }, step).requests, `merge ${head}\n`)
+  const noBottles = { labels: ["pr-pull", "CI-no-bottles", "CI-no-fail-fast"], published: false }
+  assert.equal(qualify(t, noBottles, step).requests, `merge ${head}\n`)
+  assert.equal(qualify(t, { ...noBottles, holdDuringChecks: true }, step).requests, "")
+})
+
+test("the merge controller needs a review of this head once the PR was held, whatever its labels are now", t => {
+  const once = ["CI-hold-published-head", "pr-pull"]
+  for (const labels of [["pr-pull", "CI-published-bottle-commits", "CI-no-fail-fast"], ["pr-pull", "CI-no-bottles", "CI-no-fail-fast"]]) {
+    for (const [options, merges] of [
+      [{}, true], [{ requireAll: true }, false], [{ historyFails: true }, false], [{ history: once }, false],
+      [{ history: once, reviews: ["2026-12-26T09:00:00Z"] }, false], [{ history: once, reviews: ["2026-12-26T12:00:00Z"] }, true],
+      // The label itself still holds a reviewed head.
+      [{ history: once, reviews: ["2026-12-26T12:00:00Z"], labels: [...labels, "CI-hold-published-head"] }, false],
+      [{ history: once, reviews: ["2026-12-26T12:00:00Z"], labels: [...labels, "in progress"] }, false],
+    ]) {
+      const fixture = { labels, ...options }
+      const name = JSON.stringify(fixture)
+      assert.equal(/eligible=true/.test(qualify(t, fixture, "Resolve and validate formula PR").output), merges, name)
+      assert.equal(qualify(t, fixture, "Merge formula PR with a merge commit").requests, merges ? `merge ${head}\n` : "", name)
+    }
+  }
+})
+
+test("the review policy comes from the default branch, before any step uses it", () => {
+  const checkout = workflow.split("      - name: Check out trusted review policy\n")[1].split("\n      - name:")[0]
+  assert.match(checkout, /^          ref: \$\{\{ github\.event\.repository\.default_branch \}\}$/m)
+  assert.ok(workflow.indexOf("Check out trusted review policy") < workflow.indexOf("Resolve and validate formula PR"))
 })
 
 test("first-publication gate still controls the normal exact-head merge", () => {

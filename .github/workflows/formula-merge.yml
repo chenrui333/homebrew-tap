@@ -51,8 +51,7 @@ concurrency:
       (contains(fromJSON('["synchronize", "unlabeled", "converted_to_draft", "edited"]'), github.event.action) ||
       (github.event.action == 'labeled' &&
       (github.event.label.name == 'in progress' ||
-      (contains(github.event.pull_request.labels.*.name, 'CI-published-bottle-commits') &&
-      contains(github.event.pull_request.labels.*.name, 'CI-hold-published-head')))))) ||
+      contains(github.event.pull_request.labels.*.name, 'CI-hold-published-head'))))) ||
       (github.event.pull_request.state == 'open' &&
       !github.event.pull_request.draft &&
       github.event.pull_request.base.ref == 'main' &&
@@ -61,8 +60,7 @@ concurrency:
       (contains(github.event.pull_request.labels.*.name, 'CI-published-bottle-commits') ||
       contains(github.event.pull_request.labels.*.name, 'CI-no-bottles')) &&
       !contains(github.event.pull_request.labels.*.name, 'in progress') &&
-      !(contains(github.event.pull_request.labels.*.name, 'CI-published-bottle-commits') &&
-      contains(github.event.pull_request.labels.*.name, 'CI-hold-published-head')))))) &&
+      !contains(github.event.pull_request.labels.*.name, 'CI-hold-published-head'))))) &&
       format('formula-merge-{0}', github.event.pull_request.head.ref || github.event.workflow_run.head_branch || github.run_id) ||
       format('formula-merge-skip-{0}', github.run_id)
     }}
@@ -77,8 +75,7 @@ jobs:
       (contains(fromJSON('["synchronize", "unlabeled", "converted_to_draft", "edited"]'), github.event.action) ||
       (github.event.action == 'labeled' &&
       (github.event.label.name == 'in progress' ||
-      (contains(github.event.pull_request.labels.*.name, 'CI-published-bottle-commits') &&
-      contains(github.event.pull_request.labels.*.name, 'CI-hold-published-head')))))
+      contains(github.event.pull_request.labels.*.name, 'CI-hold-published-head'))))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -118,8 +115,7 @@ jobs:
       (contains(github.event.pull_request.labels.*.name, 'CI-published-bottle-commits') ||
       contains(github.event.pull_request.labels.*.name, 'CI-no-bottles')) &&
       !contains(github.event.pull_request.labels.*.name, 'in progress') &&
-      !(contains(github.event.pull_request.labels.*.name, 'CI-published-bottle-commits') &&
-      contains(github.event.pull_request.labels.*.name, 'CI-hold-published-head'))))
+      !contains(github.event.pull_request.labels.*.name, 'CI-hold-published-head')))
     # ubuntu-slim jobs have a 15-minute maximum runtime.
     runs-on: ubuntu-latest
     timeout-minutes: 240
@@ -130,7 +126,16 @@ jobs:
       EVENT_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.event.workflow_run.head_sha }}
       EVENT_HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
       PUBLISHED_HEAD_CONTEXT: homebrew-tap/published-bottle-head
+      REQUIRE_FINAL_REVIEW: ${{ vars.REQUIRE_FINAL_REVIEW }}
     steps:
+      # Never execute PR-head code with the merging token.
+      - name: Check out trusted review policy
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+          sparse-checkout: .github/scripts
+
       - name: Resolve and validate formula PR
         id: validate
         shell: bash
@@ -182,9 +187,7 @@ jobs:
             exit 0
           fi
 
-          if grep -Fxq 'in progress' <<< "$labels" ||
-             { grep -Fxq 'CI-published-bottle-commits' <<< "$labels" &&
-               grep -Fxq 'CI-hold-published-head' <<< "$labels"; }; then
+          if grep -Fxq -e 'in progress' -e 'CI-hold-published-head' <<< "$labels"; then
             echo "PR is intentionally held; skipping."
             exit 0
           fi
@@ -214,6 +217,13 @@ jobs:
               echo "No published-bottle status matches the current PR head; skipping."
               exit 0
             fi
+          fi
+
+          # Decline now rather than hold a runner for the checks of a head nobody has reviewed.
+          review="$(node "$GITHUB_WORKSPACE/.github/scripts/final-review.js" "$PR_NUMBER" "$head_sha")"
+          if [[ "$review" != clear ]]; then
+            echo "::warning::PR #$PR_NUMBER at $head_sha is not reviewed: $review"
+            exit 0
           fi
 
           {
@@ -411,6 +421,12 @@ jobs:
               exit 0
             fi
 
+            review="$(node "$GITHUB_WORKSPACE/.github/scripts/final-review.js" "$PR_NUMBER" "$EXPECTED_HEAD_SHA")"
+            if [[ "$review" != clear ]]; then
+              echo "::warning::PR #$PR_NUMBER at $EXPECTED_HEAD_SHA is not reviewed: $review"
+              exit 0
+            fi
+
             # A hold can arrive during checks or the retry delay. Read the PR last on every attempt.
             pr_data="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER")"
             if ! jq -e --argjson published "$published" '
@@ -420,7 +436,7 @@ jobs:
               .head.repo.full_name == env.GITHUB_REPOSITORY and .head.sha == env.EXPECTED_HEAD_SHA and
               has_label("pr-pull") and has_label("CI-no-fail-fast") and
               (has_label("in progress") | not) and
-              ((has_label("CI-published-bottle-commits") and has_label("CI-hold-published-head")) | not) and
+              (has_label("CI-hold-published-head") | not) and
               (if has_label("CI-no-bottles") then env.NEW_FORMULA != "true"
                else $published and has_label("CI-published-bottle-commits") end)
             ' > /dev/null <<< "$pr_data"; then

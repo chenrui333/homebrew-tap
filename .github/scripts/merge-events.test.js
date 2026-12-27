@@ -61,7 +61,7 @@ for (const [name, event] of [
   ["an eligible PR gets a new head", pullEvent("synchronize", published)],
   ["a hold is removed", pullEvent("unlabeled", published, { label: "in progress" })],
   ["the final published-head hold is removed", pullEvent("unlabeled", published, { label: "CI-hold-published-head" })],
-  ["a no-bottles PR has no published head to hold", pullEvent("synchronize", [...noBottles, "CI-hold-published-head"])],
+  ["the hold of a no-bottles PR is removed", pullEvent("unlabeled", noBottles, { label: "CI-hold-published-head" })],
   ["an eligible draft becomes ready", pullEvent("ready_for_review", published)],
   ["an eligible PR is reopened", pullEvent("reopened", published)],
   ["an eligible PR is retargeted to main", pullEvent("edited", published)],
@@ -78,6 +78,7 @@ for (const [name, event] of [
   ["pr-pull starts a publication", pullEvent("labeled", ["pr-pull"], { label: "pr-pull" })],
   ["a held PR is labeled", pullEvent("labeled", [...published, "in progress"], { label: "in progress" })],
   ["only in progress was removed", pullEvent("unlabeled", [...published, "CI-hold-published-head"], { label: "in progress" })],
+  ["a held no-bottles PR changes", pullEvent("synchronize", [...noBottles, "CI-hold-published-head"])],
   ["an eligible PR becomes a draft", pullEvent("converted_to_draft", published, { draft: true })],
   ["a merged PR is labeled", pullEvent("labeled", published, { state: "closed" })],
   ["a fork is labeled", pullEvent("labeled", published, { head: { ref: "bump-demo-1.0", repo: { full_name: "fork/homebrew-tap" } } })],
@@ -119,6 +120,9 @@ test("cask-merge runs for cask CI and a repeated spell check, not for every tria
   assert.equal(caskRuns(runEvent(CASKS, { conclusion: "failure" })), false)
   assert.equal(caskRuns(pullEvent("labeled", ["pr-cask-merge"], { label: "pr-cask-merge" })), true)
   assert.equal(caskRuns(pullEvent("synchronize", ["pr-cask-merge"])), true)
+  for (const label of ["in progress", "CI-hold-published-head"]) {
+    assert.equal(caskRuns(pullEvent("unlabeled", ["pr-cask-merge"], { label })), true, label)
+  }
   assert.equal(caskRuns({ event_name: "workflow_dispatch", event: {} }), true)
 })
 
