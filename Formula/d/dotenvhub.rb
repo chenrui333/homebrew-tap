@@ -190,5 +190,13 @@ class Dotenvhub < Formula
     assert_match "Created .env.local in CWD", shell_output("#{bin}/dot copy demo --name .env.local")
     assert_equal "API_URL=https://example.com\n", (testpath/".env.local").read
     assert_match "File not found", shell_output("#{bin}/dot copy missing")
+
+    # Run the interface without a terminal and save the screen it draws. No screen is saved when it cannot start.
+    ENV["TEXTUAL_DRIVER"] = "textual.drivers.headless_driver:HeadlessDriver"
+    ENV["TEXTUAL_SCREENSHOT"] = "3"
+    ENV["TEXTUAL_SCREENSHOT_FILENAME"] = "screen.svg"
+    ENV["COLUMNS"] = "120"
+    system bin/"dot"
+    assert_match "demo", (testpath/"screen.svg").read
   end
 end
