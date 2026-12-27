@@ -8,8 +8,11 @@ class Nless < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 2
-    sha256 cellar: :any_skip_relocation, all: "522c560c2707a39cdefdb57dbd1c6d0eac06665f5e0a6a068d074581e22033a0"
+    manifest_sha256 "d077e762fd4a3fb9806a193d9fdeb87c5ff0b7076d0b4f6ba471d5903044128e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "a4a8e102418d6dcdbe2aafab5fcde492ac1869918032a824ec6bbf197c3d6a75"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "904ef565caa723645afd1b1c7bd2ab22f5c79d56eeb18d3691711027d66565cd"
+    sha256 cellar: :any,                 arm64_linux:   "ea114e28c5c1a81cf1e46f263fbf774194c563be1fc7565f46414e25b33fcd1a"
+    sha256 cellar: :any,                 x86_64_linux:  "a5aa6f108e6ffe3d340dc4d64e605a906e50672e9811eb6439b5420915b1ba00"
   end
 
   depends_on "rust" => :build
