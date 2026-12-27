@@ -1,18 +1,18 @@
 class Clauth < Formula
   desc "Multi-account manager and usage monitor for Claude Code"
   homepage "https://github.com/uwuclxdy/clauth"
-  url "https://github.com/uwuclxdy/clauth/archive/refs/tags/v0.19.0.tar.gz"
-  sha256 "cfe0ae5842fa9f53437beb2e258e4605751b026132f9d266efb726047f5f911b"
+  url "https://github.com/uwuclxdy/clauth/archive/refs/tags/v0.20.0.tar.gz"
+  sha256 "c205365d17dad193ddacfefe17a747987241b3be59774f269c9f95cf00c88c4f"
   license "MIT"
   head "https://github.com/uwuclxdy/clauth.git", branch: "mommy"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "a62257650fdbe55066a4a5503352efa3df4196f205137fef81b7736d04785b7c"
-    sha256               arm64_tahoe:   "cdd79e29abbb2a89389351bce4c9bb066dba440af04d42945b4b763b19fbbc9f"
-    sha256               arm64_sequoia: "660da6738907fa590269f679b7045f4a3fbc4b79725a24fc9d9d70fee40d41d3"
-    sha256 cellar: :any, arm64_linux:   "fe1a350c070c23b5b1145a22efc410818a7482f7c89480be88400f106fa70e14"
-    sha256 cellar: :any, x86_64_linux:  "a647f54235cbc7e228dfc18c09ad0c52ca1836771221383c2d61bfb1ece7b788"
+    manifest_sha256 "7012c12b94324cad47d44b7ed8d788421e8a116e4145e21a66a6a1e2eb73582f"
+    sha256               arm64_tahoe:   "ec040494569d1340fc18a468cd050670e2ca8d5c1c88c0a623ab5f7bc0f74ef9"
+    sha256               arm64_sequoia: "b45ea7db214a60863a43aec17604742d61dd0a37c4443de543f45109be86efb4"
+    sha256 cellar: :any, arm64_linux:   "53d45a70e54ec19eddf8f7d9e8d2897785186e6ff939be14246f9a46c7f85831"
+    sha256 cellar: :any, x86_64_linux:  "d41dcb23083a81e06cffa441f41f34679caf04d8fe0c954cce9eb58487b88f59"
   end
 
   depends_on "rust" => :build
