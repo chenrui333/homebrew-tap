@@ -4,6 +4,7 @@ class Pgdog < Formula
   url "https://github.com/pgdogdev/pgdog/archive/refs/tags/v0.1.69.tar.gz"
   sha256 "5d5737d0217b1667f475da9782b8b8eb577bd5f67640be50fc067640ebcce6de"
   license "AGPL-3.0-only"
+  revision 1
   head "https://github.com/pgdogdev/pgdog.git", branch: "main"
 
   bottle do
@@ -41,7 +42,8 @@ class Pgdog < Formula
     ENV["GIT_HASH"] = version.to_s unless build.head?
     if OS.linux?
       # Use Homebrew's toolchain instead of the upstream Linux image's clang and mold.
-      inreplace ".cargo/config.toml", <<~OLD, <<~NEW
+      # Without `+lse`, the program picks its atomic instructions at run time and also works on ARMv8.0.
+      inreplace ".cargo/config.toml", <<~TOML, ""
         [target.x86_64-unknown-linux-gnu]
         linker = "/usr/bin/clang"
         rustflags = ["-C", "link-arg=--ld-path=/usr/bin/mold"]
@@ -54,10 +56,7 @@ class Pgdog < Formula
             "-C",
             "target-feature=+lse",
         ]
-      OLD
-        [target.aarch64-unknown-linux-gnu]
-        rustflags = ["-C", "target-feature=+lse"]
-      NEW
+      TOML
     end
 
     system "cargo", "install", *std_cargo_args(path: "pgdog")
