@@ -6,6 +6,12 @@ class Clickhousectl < Formula
   license "Apache-2.0"
   head "https://github.com/ClickHouse/clickhousectl.git", branch: "main"
 
+  # Upstream also tags dated `experimental` builds.
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+  end
+
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
     manifest_sha256 "f4629cbc530bffc5cb6f8ca25e2824782d35087832c3b96605abbd549f9bce4e"
