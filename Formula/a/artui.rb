@@ -6,16 +6,16 @@ class Artui < Formula
   url "https://github.com/fjonasALICE/arTui/archive/refs/tags/v1.1.2.tar.gz"
   sha256 "46f35f9ffceb198bfe8913641c3acbf1ff8538e33a458fafa5f8e13904f06fe8"
   license "MIT"
-  revision 1
+  revision 2
   head "https://github.com/fjonasALICE/arTui.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "8ce42778c5edc398a91264551a9880ea1263b390f3859071f554a6a10c6169d7"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "cb15bc1483dd93df2be5769de8905db64cb0b9c4b83e59bd124d4194f582424d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ffe3bec6020169f51959f374f1dbbe93e1dfc5051f33177ea484fe0c66597c70"
-    sha256 cellar: :any,                 arm64_linux:   "3e4204dae9e69c2a298582444fa9439978793e37bc1a09f548283806da6992f1"
-    sha256 cellar: :any,                 x86_64_linux:  "f1877f9440be284e21ed5ef125f5ffd9e3e9ab41a6de231533819cc9061f5ac9"
+    manifest_sha256 "056ff49a440c16e9e10e019b52a624fdae3ec12077892ea142e64bc7d0626ec0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "8a23355423696693491e09877de235fe171fe4b86df3f173bcf099f70c9b56cb"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "70a8c67317cacc8bc72cd5381bcf70fe81c49af2182594991b697d21030467bf"
+    sha256 cellar: :any,                 arm64_linux:   "a87b3f8c3a8b0a7c8a5af837780113feba786356a324b8a185bea9542cbe7879"
+    sha256 cellar: :any,                 x86_64_linux:  "085e52be5afc03ad4f3d7a9dfbc32b0785f61dfaaafd2230d164db9268955569"
   end
 
   depends_on "certifi" => :no_linkage
@@ -23,7 +23,7 @@ class Artui < Formula
   depends_on "python@3.13"
 
   # artui calls `Result.download_pdf`, which arxiv 4 removed.
-  # Several of the grammar sdists lack headers; textual works without them.
+  # artui only uses the Markdown grammar, whose sdist lacks the scanner; textual raises an error if it is missing.
   pypi_packages exclude_packages: %w[
                   certifi tree-sitter-bash tree-sitter-css tree-sitter-go tree-sitter-html tree-sitter-java
                   tree-sitter-javascript tree-sitter-json tree-sitter-markdown tree-sitter-python
@@ -216,6 +216,15 @@ class Artui < Formula
     sha256 "22e9159288e2d8bca2fa6f6c31c34c9c66aec157f60e9e526f5d160d2516d60f"
   end
 
+  resource "tree-sitter-markdown" do
+    url "https://github.com/tree-sitter-grammars/tree-sitter-markdown/archive/refs/tags/v0.5.4.tar.gz"
+    sha256 "481ce2c1cce7b1130bc8455c186052bd0fa461f1ff488666994c6a3da7fca2ac"
+
+    livecheck do
+      url :url
+    end
+  end
+
   deny_network_access!
 
   def install
@@ -244,6 +253,31 @@ class Artui < Formula
 
     # Opening a paper needs this method, which newer arxiv releases dropped.
     system libexec/"bin/python", "-c", "import arxiv; assert hasattr(arxiv.Result, 'download_pdf')"
+
+    (testpath/"notes.py").write <<~PYTHON
+      import asyncio
+      from pathlib import Path
+
+      from artui.ui.screens import NotesPopupScreen
+      from textual.app import App
+      from textual.document._syntax_aware_document import SyntaxAwareDocument
+      from textual.widgets import TextArea
+
+
+      async def main():
+          Path("notes.md").write_text("# Title\\n\\nSome *text*\\n")
+          app = App()
+          async with app.run_test() as pilot:
+              await app.push_screen(NotesPopupScreen("notes.md", "Paper"))
+              await pilot.pause()
+              area = app.screen.query_one(TextArea)
+              assert area.text.startswith("# Title")
+              assert isinstance(area.document, SyntaxAwareDocument)
+
+
+      asyncio.run(main())
+    PYTHON
+    system libexec/"bin/python", "notes.py"
 
     system "python3.13", "-m", "pip", "--python=#{libexec}/bin/python", "check"
   end
