@@ -10,11 +10,11 @@ class Balcony < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "22d20227062fe689af3e995df1e0cd29d799de4f09901825602359e9f73ef92f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "b7a4db9f2bdb37781009c7b59fd365078ef334f0205f20cb4e810896d75caabc"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "f4574e2a84ea606b9889ed3ca42c50622ec9601e0ec8fc8856e7d5f2c5b15732"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "fe09b366bd2707842d208dc920aa56208cc464490f41c625930b9ec2aa978bed"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "e5fc96f6c7816328ed0df29d5cd0fa4f1c2600d632ea4dfacd26cd84cc93ebd7"
+    manifest_sha256 "94f7552845178a33874f37401b7a34300babca3c59e4a8cfd3e1f1c1453e4906"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "a5ce71168119124f1ee9b3e3a178c4b6d6b0b18c953c508ab8f05711ced8083f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "cbbe8a417850762e11a5ce27869a0c11cb901defa6a05b1d646057178f90939a"
+    sha256 cellar: :any,                 arm64_linux:   "3422a6a4af9fdf481f8b5565d9a3e4c341b664eadfe627899ece4794ec132244"
+    sha256 cellar: :any,                 x86_64_linux:  "092c46216c9af73230209af6f0a56b0bc6c6a798c3d13989889e569baf167263"
   end
 
   depends_on "certifi" => :no_linkage
