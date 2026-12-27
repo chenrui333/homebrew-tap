@@ -15,11 +15,11 @@ class Jsmin < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "622cade7e3e8816a366c1c3b49527b418008f8904c39bfe730b3b707829bbb57"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ce516e3a5be152bc2e05cf6d516949758382d2b6aec68c059c12e80451152766"
-    sha256 cellar: :any,                 arm64_linux:   "ce3519d027676799b8948d2aa6e1fd2bd8bc021f417d4a894eaf816950a66048"
-    sha256 cellar: :any,                 x86_64_linux:  "ccac641104331ef9bde6979c6c645a78f71d71b4da943b061de9e50367cecbe5"
+    manifest_sha256 "7277239574488c7a2e3481d9b7c250f1a7140c7fb3d7c9f1a564d0cd1f6f6ee7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d7554cdb62ba799e8b2b7b9c31e6bcfc8742056b4fc6ad2aa3777468cf77d775"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "eae464d3050a58eabeb418f9eaec87fbc79be33eef7de0e1511abe32fb7d551f"
+    sha256 cellar: :any,                 arm64_linux:   "666538204c11fded38e62c02f131ee4a1918b6f2072074e030f1dbcdeac63582"
+    sha256 cellar: :any,                 x86_64_linux:  "a49ddcdf7ea31ecedec66513e1ab88735acbc377c8f7520abed0616e2e14fef8"
   end
 
   deny_network_access!
