@@ -4,6 +4,7 @@ class BiberInspector < Formula
   url "https://github.com/hrasityilmaz/Biber/archive/refs/tags/v0.2.0.tar.gz"
   sha256 "e23b5de32d9c8ce277418c7bf7b71c26ab1a4b9f99ba1fb93d22943fd832bd5d"
   license "MIT"
+  revision 1
   head "https://github.com/hrasityilmaz/Biber.git", branch: "main"
 
   bottle do
@@ -15,12 +16,12 @@ class BiberInspector < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:  "5f1447d6e51352461dd7de9b6878f0e35ebbd834303f4974a07b655192d47890"
   end
 
-  depends_on "zig" => :build
+  depends_on "zig@0.16" => :build
 
   deny_network_access!
 
   def install
-    system "zig", "build", "--prefix", prefix, "-Doptimize=ReleaseSafe"
+    system "zig", "build", *std_zig_args(release_mode: :safe)
   end
 
   test do
