@@ -47,7 +47,7 @@ class Pvw < Formula
 
     output = +""
     PTY.spawn({ "TERM" => "screen-256color" }, "/bin/sh", "-c",
-              "stty cols 120 rows 40; exec #{bin}/pvw --show-process-name") do |reader, writer, _pid|
+              "stty cols 120 rows 40; exec #{bin}/pvw --show-process-name") do |reader, writer, pid|
       Timeout.timeout(30) do
         output << reader.readpartial(4096) until output.include?("LISTEN")
         writer.write "q"
@@ -55,6 +55,15 @@ class Pvw < Formula
       end
     rescue EOFError, Errno::EIO
       nil
+    ensure
+      begin
+        Process.kill("KILL", pid)
+      rescue Errno::ESRCH
+        nil
+      end
+      reader.close
+      writer.close
+      Process.wait(pid)
     end
     assert_match "4242", output
     assert_match "brewd", output
