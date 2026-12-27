@@ -1,13 +1,15 @@
 class Kafka < Formula
   desc "Open-source distributed event streaming platform"
   homepage "https://kafka.apache.org/"
-  url "https://www.apache.org/dyn/closer.lua?path=kafka/3.9.1/kafka_2.13-3.9.1.tgz"
-  mirror "https://archive.apache.org/dist/kafka/3.9.1/kafka_2.13-3.9.1.tgz"
-  sha256 "dd4399816e678946cab76e3bd1686103555e69bc8f2ab8686cda71aa15bc31a3"
+  url "https://www.apache.org/dyn/closer.lua?path=kafka/3.9.2/kafka_2.13-3.9.2.tgz"
+  mirror "https://archive.apache.org/dist/kafka/3.9.2/kafka_2.13-3.9.2.tgz"
+  sha256 "d5d951c22484f9a0908b05563bc80a042de9779df1e06a89f77d27ceb5f68323"
   license "Apache-2.0"
 
+  # Kafka 3.9 is the last release line that can run with ZooKeeper, so follow only its fixes.
   livecheck do
-    skip "forked formula"
+    url "https://archive.apache.org/dist/kafka/"
+    regex(%r{href=["']?v?(3\.9(?:\.\d+)+)/?["' >]}i)
   end
 
   bottle do
