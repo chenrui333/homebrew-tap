@@ -8,11 +8,11 @@ class Osintui < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "1dd2358a7d155c2394086ebe900596c4d4d0e700b962d96281938ea4ee728bcc"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "b2ae5aa3fa68ca31819e1aae34c9fe77a14dc93c34d99a8e3b2dec9fea153455"
-    sha256 cellar: :any,                 arm64_linux:   "207a42abf37489c49ee7bfac05c27d0e3c8ac4bd44f079df4e5e8c1a13dfb10f"
-    sha256 cellar: :any,                 x86_64_linux:  "9d2825b00ca112ede9a0056386555d29a3762489a20503ad4f9e0b5306ac6aa8"
+    manifest_sha256 "28376dd321397b51208612e1e97b919d81a528b97d9e3bccf730c4d482740935"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "38fb061a6d8b8280427009de824b9c5e7561b144371510bfedad3503c63c6a4f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "84f9c6c19cdaa1b11c62595223b61fc5a2bd03c9737fa08fb9e4e9fc95b4a64c"
+    sha256 cellar: :any,                 arm64_linux:   "086239a0ffe802936d8f50e2b35090b6affc7f50345359a7ebed39e2ab1d668b"
+    sha256 cellar: :any,                 x86_64_linux:  "774c0139a2adf97e473b90301955b48d3cb9fa08ff4928f1539b4b2a1068a4d7"
   end
 
   depends_on "pkgconf" => :build
