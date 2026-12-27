@@ -1,0 +1,43 @@
+name: Shared Python packages
+
+# Core formulae drop old Pythons over time. An installed formula of this tap that shares their packages then
+# breaks although its own CI was green, so compare the whole tap with core on a schedule.
+# A pull request that changes this check runs it to prove that it still works.
+on:
+  schedule:
+    - cron: "41 6 * * 1"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/shared-python-report.yml
+      - .github/scripts/shared-python-report.py
+
+permissions:
+  contents: read
+
+concurrency:
+  group: "shared-python-report-${{ github.ref }}"
+  cancel-in-progress: true
+
+jobs:
+  report:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Compare the formulae with Homebrew/core
+        shell: bash
+        run: |
+          set -uo pipefail
+          status=0
+          .github/scripts/shared-python-report.py | tee -a "$GITHUB_STEP_SUMMARY" || status=$?
+          # Status 3 means that the check works and found affected formulae. A crash is 1 and always fails.
+          if [[ "$status" == 3 && "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
+            echo "::notice::Affected formulae do not fail a pull request run; the scheduled run reports them."
+            exit 0
+          fi
+          exit "$status"
