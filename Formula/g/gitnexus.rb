@@ -4,6 +4,7 @@ class Gitnexus < Formula
   url "https://github.com/abhigyanpatwari/GitNexus/archive/refs/tags/v1.6.12.tar.gz"
   sha256 "a1bf55683b16b63888dbbdd7041a418d03a052b41adb07b01345693f57d879fd"
   license "PolyForm-Noncommercial-1.0.0"
+  revision 1
   head "https://github.com/abhigyanpatwari/GitNexus.git", branch: "main"
 
   # Upstream also tags release candidates by commit, such as `rc/e33f7ab00a4386154ed3f86dd48dcb0c8ed82d8d`.
@@ -14,10 +15,11 @@ class Gitnexus < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any, arm64_tahoe:   "23a03f7d9d6c0aa6b880b5befe5eabf0f406f3207a3f9881b8464b02325e4b3b"
-    sha256 cellar: :any, arm64_sequoia: "cadc6dd4df424d65c3335805cdf04d49236e2c0cd12153304c2d1c7a884f8e35"
-    sha256 cellar: :any, arm64_linux:   "7a31f16514bd03e6ed73d2764749b5f4db1c47a1e2536fc3146cdf251971d89c"
-    sha256 cellar: :any, x86_64_linux:  "291eee5b0bdf8758f0a83dd2204b135a665122ddceb816dba78d7c7678277ab0"
+    manifest_sha256 "ad4d918e8277d4914f07e2f1963c6923a71339937ed032845493409775097f5f"
+    sha256 cellar: :any, arm64_tahoe:   "c94e97dc554a1735f8cea99c8bb9217a3f7a2cf0c4ed0c31a69f1ce146bf2923"
+    sha256 cellar: :any, arm64_sequoia: "935ae4a5b90afef8852b5f87e3e75b5ec968fb5a2c05227a84d65721f2c085a0"
+    sha256 cellar: :any, arm64_linux:   "33bb0b809a6503cd7fa94a0231c5af9565b2f43d4107385228c5c6caa81cf93e"
+    sha256 cellar: :any, x86_64_linux:  "c4e18c677e8c508a946290981db4973ad45ab23776c145a30bea7933b8315086"
   end
 
   depends_on "cmake" => :build
@@ -158,6 +160,10 @@ class Gitnexus < Formula
         .catch((error) => { console.error(error); process.exitCode = 1; });
     JS
     assert_match "89504e470d0a1a0a", shell_output("#{formula_opt_bin("node")}/node native-image.cjs")
+    # The binding must match the exact version of the onnxruntime formula.
+    system formula_opt_bin("node")/"node", "-e", <<~JS
+      require("node:module").createRequire("#{libexec}/package.json")("onnxruntime-node");
+    JS
     system "git", "init"
     system "git", "config", "user.name", "Homebrew"
     system "git", "config", "user.email", "brew@example.com"
