@@ -7,6 +7,12 @@ class T3code < Formula
   revision 1
   head "https://github.com/pingdotgg/t3code.git", branch: "main"
 
+  # Upstream also tags preview builds such as `mobile-ios-preview-build/<commit>`.
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+  end
+
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
     manifest_sha256 "925687a3366b2716be2954aad4c33b1e2e37418e252c0e8da18b322c02af1d4d"
