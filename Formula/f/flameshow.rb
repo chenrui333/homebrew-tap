@@ -185,6 +185,9 @@ class Flameshow < Formula
   end
 
   test do
+    require "pty"
+    require "timeout"
+
     assert_match version.to_s, shell_output("#{bin}/flameshow --version")
     output = shell_output("#{bin}/flameshow missing.txt 2>&1", 2)
     assert_match "No such file or directory", output
@@ -201,5 +204,23 @@ class Flameshow < Formula
       assert api_implementation.Type() == "upb"
     PYTHON
     system libexec/"bin/python", "parse.py"
+
+    output = +""
+    r, w, pid = PTY.spawn({ "TERM" => "xterm-256color" }, "/bin/sh", "-c",
+                          "stty rows 40 cols 120; exec #{bin}/flameshow stacks.txt")
+    begin
+      Timeout.timeout(60) do
+        output << r.readpartial(4096) until output.include?("render") && output.include?("Switch")
+      end
+    rescue EOFError, Errno::EIO, Timeout::Error
+      nil
+    ensure
+      Process.kill "KILL", pid
+      r.close
+      w.close
+      Process.wait pid
+    end
+    assert_match "render", output
+    assert_match "Switch", output
   end
 end
