@@ -8,9 +8,9 @@ class Azazel < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_linux:  "3618fa6aab8c9229579a14e3e4ce0cdbab9dbcab421ea27d2f4254b1d67215f6"
-    sha256 cellar: :any,                 x86_64_linux: "a3ed120cad58cf22ead005fbe858479cbcc9b953c433ca6022acfbc53664d14a"
+    manifest_sha256 "672830c9fe86629d217d80a2c7d00564648c49bcc40399cdca02cdd28c13fd62"
+    sha256 cellar: :any_skip_relocation, arm64_linux:  "695e28324ae7aa718dd2717b662414bd9740209fe0e95b9087c5e44aaa6c4dfc"
+    sha256 cellar: :any,                 x86_64_linux: "e39c9229ea5d56c236ef719ba070ab98c58d9b75c4a53e4600c7ca11702339c9"
   end
 
   depends_on "go" => :build
