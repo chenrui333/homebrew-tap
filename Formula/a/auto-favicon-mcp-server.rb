@@ -6,15 +6,15 @@ class AutoFaviconMcpServer < Formula
   url "https://files.pythonhosted.org/packages/96/8a/b5b31cb7b0dbca78e4ee946749a367aa137043e488f4fd5882af51b619fb/auto_favicon-1.0.1.tar.gz"
   sha256 "afefc789e83f88356ad30fc05b802e74e6a5b934692bb07f051710b8b0200fda"
   license "MIT"
-  revision 1
+  revision 2
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "6ed2c4a7fb9d05833cea23929eb9f9ed8df203fd22d475d8667ca65c3441f024"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c1af37dce933c5392f5a7ff865477183bf3db33cbe506ed6bbe55562e6ec3a53"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e4a79c4db66c34a832bb5843083a4438790cc036d5d5008dec7e72f8598457fe"
-    sha256 cellar: :any,                 arm64_linux:   "dfadb5b1e352f4d06d6dd4f2501153de7fdae2eddba7d9a7d82bccc57799976d"
-    sha256 cellar: :any,                 x86_64_linux:  "5bdf55bcdfdd2d3c9676018efe1027f9ce5ab5ae281c71200b97d85168cb57df"
+    manifest_sha256 "91d79083f02f578d3419ba8857be972bd9795ba1579f755bfcb937772a5264e4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "1407c1d7b7478b06dcba492a5940a0658b6fdf10a6475332d1ebd5cff362b917"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "fc843be726e2b1641f68b91be351e38708fd6c0ada6257e1a2eedca7ce2242e4"
+    sha256 cellar: :any,                 arm64_linux:   "80623b287b30ef4e991be69c5bc65b6b81d787e8a454c9acb6cde9fbe54d8b39"
+    sha256 cellar: :any,                 x86_64_linux:  "ea72021dcdaff52245d72d14bcd8455ddda928c7ece762cd1ff093961816caa3"
   end
 
   depends_on "pkgconf" => :build
@@ -150,8 +150,8 @@ class AutoFaviconMcpServer < Formula
   end
 
   resource "aiohttp" do
-    url "https://files.pythonhosted.org/packages/9b/e7/d92a237d8802ca88483906c388f7c201bbe96cd80a165ffd0ac2f6a8d59f/aiohttp-3.12.15.tar.gz"
-    sha256 "4fc61385e9c98d72fcdf47e6dd81833f47b2f77c114c29cd64a361be57a763a2"
+    url "https://files.pythonhosted.org/packages/6c/4c/bdccd81e9ee225b69c60e7766c9a5b05364f118f4d383713b89a682d772d/aiohttp-3.14.5.tar.gz"
+    sha256 "5558a7f5a05af9ecf744af91e5baefc436f93c9333e656c27ec253f9a6bbe178"
   end
 
   resource "aiosignal" do
@@ -300,8 +300,8 @@ class AutoFaviconMcpServer < Formula
   end
 
   resource "yarl" do
-    url "https://files.pythonhosted.org/packages/3c/fb/efaa23fa4e45537b827620f04cf8f3cd658b76642205162e072703a5b963/yarl-1.20.1.tar.gz"
-    sha256 "d017a4997ee50c91fd5466cef416231bb82177b93b029906cefc542ce14c35ac"
+    url "https://files.pythonhosted.org/packages/75/16/e8be8e2fb175bbf41a0680381a319f1199fae256588241a2ac8677eafb49/yarl-1.25.1.tar.gz"
+    sha256 "03dd38de09bc213e9a8b29761eec33ee1d5318dac0e49d8af36e4d27830e23a7"
   end
 
   deny_network_access!
