@@ -6,6 +6,7 @@ class Sig < Formula
   version "0.2.0"
   sha256 "a8d71e20a06fe15dbbcecf9f430a8e02f30eedbeb19d966db568255b5c426f66"
   license "Apache-2.0"
+  revision 1
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
@@ -35,21 +36,9 @@ class Sig < Formula
 
   def install
     configure_zig_sdk
-    # Fix illegal instruction errors when using bottles on older CPUs.
-    # https://github.com/Homebrew/homebrew-core/issues/92282
-    cpu = case Hardware.oldest_cpu
-    when :arm_vortex_tempest then "apple_m1" # See `zig targets`.
-    else Hardware.oldest_cpu
-    end
-
-    args = %W[
-      --prefix #{prefix}
-      -Doptimize=ReleaseSafe
-    ]
-
-    args << "-Dcpu=#{cpu}" if build.bottle?
-
-    system "zig", "build", *args
+    system "zig", "build", *std_zig_args(release_mode: :safe)
+    # The build also installs its test, fuzz and benchmark programs.
+    rm [bin/"benchmark", bin/"fuzz", bin/"test"]
   end
 
   def configure_zig_sdk
