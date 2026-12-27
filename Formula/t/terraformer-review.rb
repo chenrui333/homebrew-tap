@@ -11,6 +11,15 @@ class TerraformerReview < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "70d769e9bb3441ceae52a0694963f3735363fb08e823782c49b473570429ca0b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e6d566d82091c332262f9620f68106a966241681c932c6c68d715640f6a9da0d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e6d566d82091c332262f9620f68106a966241681c932c6c68d715640f6a9da0d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "73acee06d9152c018bbf4a183e059f4a42d67329b45634023f229b12c7db2d68"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "3e2defedead5f9593e47381eeb919f8970f155ae9928c50a03bdb3b1e986e83c"
+  end
+
   depends_on "go" => :build
 
   deny_network_access!
