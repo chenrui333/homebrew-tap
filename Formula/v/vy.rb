@@ -42,12 +42,16 @@ class Vy < Formula
       Timeout.timeout(30) do
         # Answer the cursor position query, then print one value and exit.
         output << r.readpartial(4096) until output.include?("\e[6n")
+        # Every key redraws the screen, so wait for its result before sending the next one.
+        wait_for = lambda do |text|
+          output << r.readpartial(4096) until output.gsub(/\e\[[0-9;?]*[A-Za-z]/, "").include?(text)
+        end
         w.write "\e[1;1R"
-        sleep 2
+        wait_for.call "count"
         w.write ":"
-        sleep 1
+        wait_for.call "write"
         w.write "\u0015print @0 .name"
-        sleep 1
+        wait_for.call "print @0 .name"
         w.write "\r"
         loop { output << r.readpartial(4096) }
       end
