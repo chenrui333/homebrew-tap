@@ -8,9 +8,9 @@ class Macfan < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 2
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d682fc633de95d6c929e36475be79c650c8eb397828e28569d1d1b26195263e6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "7a98f6a8dd629fa68723cfcffed13fbf723e04e8445010ab77f8893d5445f5d6"
+    manifest_sha256 "204840b2604ea8b0e3d34a7504147add2b938fa57292cbb96c357a215e25d5a9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "a46ac87b121ec0475b6a80482482f60ea1f2a0378afa8f63996c979d2ac95116"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "cda29e89147d61f856e14f991f6bd24376de089c96c3ed3ef5ba3b5ae6c32377"
   end
 
   depends_on "rust" => :build
