@@ -1,8 +1,8 @@
 class AtlassianCli < Formula
   desc "Command-line interface clients for Atlassian products and other providers"
-  homepage "https://appfire.atlassian.net/wiki/spaces/ACLI/pages/60562669/Downloads"
-  url "https://appfire.atlassian.net/wiki/download/attachments/60562669/acli-12.1.1-distribution.zip?version=1&modificationDate=1759175868313&cacheVersion=1&api=v2"
-  sha256 "f0fd487e31a804509b1b7ec448a4f07b55a4be3dbc16021dd82506dd2cde0816"
+  homepage "https://support.appfire.com/space/ACLI/60562669/Downloads"
+  url "https://appfire.atlassian.net/wiki/download/attachments/60562669/acli-13.2.3-distribution.zip"
+  sha256 "7b01c3746fa5168e8e4b36b93541ac1a5453a1e9f3e815a9d1a838b4c61bb610"
   license :cannot_represent
 
   livecheck do
@@ -34,11 +34,11 @@ class AtlassianCli < Formula
   end
 
   test do
-    require "open3"
+    assert_match "Client version: #{version},", shell_output("#{bin}/acli system --action getClientInfo")
 
-    # FIXME: Upstream does not expose a version command; replace this with a version assertion when available.
-    output, status = Open3.capture2e(bin/"acli", "--not-a-real-option")
-    refute_predicate status, :success?
-    assert_match "Invalid action", output
+    (testpath/"files/brew.txt").write "test"
+    output = shell_output("#{bin}/acli system --action getFileList --directory #{testpath}/files")
+    assert_match "1 files in list", output
+    assert_match '"brew.txt"', output
   end
 end
