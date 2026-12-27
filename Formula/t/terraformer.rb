@@ -135,5 +135,16 @@ class Terraformer < Formula
     stale = shell_output("#{assess} --max-age 24h --fail-on stale-evidence", 7)
     assert_equal "incomplete", JSON.parse(stale).fetch("readiness")
     refute_match(/111111111111|vpc-12345678|east\.tfstate/, verdict + stale)
+
+    # Two states that own one resource block the move. A broken manifest is an error.
+    (testpath/"other.tfstate").write (testpath/"east.tfstate").read.sub('"lineage":"east"', '"lineage":"other"')
+    blocked = JSON.parse((testpath/"assess.json").read)
+    blocked["source"].merge!("states"   => ["east.tfstate", "other.tfstate"],
+                             "bindings" => ["1:aws:111111111111:us-east-1", "2:aws:111111111111:us-east-1"])
+    (testpath/"blocked.json").write JSON.generate(blocked)
+    verdict = shell_output("#{bin}/terraformer assess --manifest blocked.json --fail-on blockers", 7)
+    assert_equal "blocked", JSON.parse(verdict).fetch("readiness")
+    (testpath/"broken.json").write "{"
+    assert_match "manifest", shell_output("#{bin}/terraformer assess --manifest broken.json 2>&1", 1)
   end
 end
