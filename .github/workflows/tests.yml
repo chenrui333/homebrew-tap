@@ -139,6 +139,7 @@ jobs:
       container: ${{ steps.check-labels.outputs.container }}
       build-matrix: ${{ steps.check-labels.outputs.build-matrix }}
       macos-matrix: ${{ steps.check-labels.outputs.macos-matrix }}
+      test-only: ${{ steps.check-labels.outputs.test-only }}
       macos-skip-test: ${{ steps.check-labels.outputs.macos-skip-test }}
       macos-skip-dependents: ${{ steps.check-labels.outputs.macos-skip-dependents }}
       test-bot-formulae-args: ${{ steps.check-labels.outputs.test-bot-formulae-args }}
@@ -276,6 +277,13 @@ jobs:
               --testing-formulae="$DISPATCH_FORMULAE"
           fi
 
+      # No macOS build repeats a test that test-bot skipped here, or whose failure it ignored.
+      - name: Require the test of a test-only change
+        if: needs.set-environment.outputs.test-only == 'true' && steps.brew-test-bot-formulae.outputs.skipped_or_failed_formulae != ''
+        run: |
+          echo "::error::Linux did not test every formula, and this change is tested nowhere else."
+          exit 1
+
       - name: Post-build steps
         if: always()
         uses: Homebrew/actions/post-build@1e34f2e2acaa766b7efacb8c26352e6abbb023f9 # 2026.09.13.1
@@ -284,6 +292,8 @@ jobs:
           cleanup: ${{ matrix.cleanup }}
           bottles-directory: ${{ env.BOTTLES_DIR }}
           logs-directory: ${{ format('{0}/logs', env.BOTTLES_DIR) }}
+          # Without macOS bottles these must never be published, even if CI-no-bottles is removed later.
+          upload-bottles: ${{ needs.set-environment.outputs.test-only != 'true' }}
 
   # macOS runners are scarce, so a pull request or manual dispatch that builds on both platforms asks for them only
   # after its Linux builds, and only if one of those passed: a failure there may be Linux-specific.

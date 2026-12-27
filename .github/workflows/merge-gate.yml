@@ -6,6 +6,7 @@ on:
       - .github/workflows/**
       - .github/actionlint.yaml
       - .github/actions/test-bot-without-test/test-bot.rb
+      - .github/actions/test-only-change/compare.rb
       - cmd/brew-close-superseded-prs
       - .github/scripts/**
   merge_group:
