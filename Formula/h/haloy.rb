@@ -1,19 +1,23 @@
 class Haloy < Formula
   desc "Manage deployments on your own infrastructure"
   homepage "https://haloy.dev/"
-  url "https://github.com/haloydev/haloy/archive/refs/tags/v0.1.0-beta.3.tar.gz"
-  sha256 "1b1f87113d5771fdb9a9c665127d60cac658d722b834ef54ca490da22a738721"
+  url "https://github.com/haloydev/haloy/archive/refs/tags/v0.1.0-beta.79.tar.gz"
+  sha256 "8ecc26a4bb0739f71bd39df3b5c7e12c6dbec3ae596f0a39804dd41b3446986a"
   license "MIT"
   head "https://github.com/haloydev/haloy.git", branch: "main"
 
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+(?:-beta\.\d+)?)$/i)
+  end
+
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "35d0be71c4cc4f9f8e53eb971e235491171f07c3b039f0ddfe6bdf4d98e44bd5"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "35d0be71c4cc4f9f8e53eb971e235491171f07c3b039f0ddfe6bdf4d98e44bd5"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "35d0be71c4cc4f9f8e53eb971e235491171f07c3b039f0ddfe6bdf4d98e44bd5"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "aec143304c5cdbd3d31d5976665e47f751685c7875b3476dd99080dd1d5cce41"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "419b90adb218c6c16156ab7eda94c9e9d3459dad95c26fa0545a0075459f7c32"
+    manifest_sha256 "d928783040e5283263c3ecf78a180af1acba2aac2d64d188f79e84c78e526ab2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "a4767f1afea00d46a96c916cdb49990ae26e694cd62b0ba22d30b02d2dc3291e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a4767f1afea00d46a96c916cdb49990ae26e694cd62b0ba22d30b02d2dc3291e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "4e3cd880e1676cc0282d86b722835bb5e22139dec5614400527da9a45ef72268"
+    sha256 cellar: :any,                 x86_64_linux:  "2a4400c2759cc14f7f4e5a84497d8a23668b3c9f754fddaacc2ac52f78da5476"
   end
 
   depends_on "go" => :build
@@ -25,15 +29,16 @@ class Haloy < Formula
   end
 
   def install
-    %w[haloy haloyadm].each do |cmd|
-      ldflags = "-X github.com/haloydev/haloy/cmd.version=#{version}"
-      system "go", "build", *std_go_args(ldflags:, output: bin/cmd), "./cmd/#{cmd}"
+    ldflags = "-X github.com/haloydev/haloy/internal/constants.Version=#{version}"
+    system "go", "build", *std_go_args(ldflags:), "./cmd/haloy"
 
-      generate_completions_from_executable(bin/cmd, shell_parameter_format: :cobra)
-    end
+    generate_completions_from_executable(bin/"haloy", "completion")
   end
 
   test do
+    assert_match version.to_s, shell_output("#{bin}/haloy version")
+
+    (testpath/"Dockerfile").write "FROM scratch\n"
     (testpath/"haloy.yaml").write <<~YAML
       name: "my-app"
       server: haloy.yourserver.com
@@ -43,7 +48,6 @@ class Haloy < Formula
             - "www.my-app.com"
     YAML
 
-    assert_match "no client configuration found", shell_output("#{bin}/haloy version 2>&1")
-    assert_match "Failed to read environment variables", shell_output("#{bin}/haloyadm api token 2>&1", 1)
+    assert_match "Config file 'haloy.yaml' is valid!", shell_output("#{bin}/haloy validate-config 2>&1")
   end
 end
