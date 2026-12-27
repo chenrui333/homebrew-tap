@@ -14,11 +14,11 @@ class Snitch < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "a38dcb7c8c621aac4cf2bb3250e6b50ab615efd8b8bb4c7010959de5cad617ae"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a38dcb7c8c621aac4cf2bb3250e6b50ab615efd8b8bb4c7010959de5cad617ae"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "03a6aa304dc7068c6ac61188a956d182bfc67db2af36afeff8ffe19e2f2de6b8"
-    sha256 cellar: :any,                 x86_64_linux:  "63b5dc2c5be3d2aae64c1a791ce734c41afe247b131400c5fd6a283dd02eb858"
+    manifest_sha256 "02da3de0d4d138612015f4f612baa44de39ebd9a78f5121117b47a0958f95e94"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "75ce72d32c184886e1b139d899c6f7c06ad5cfb3700dac768f6db6c3daf32202"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "75ce72d32c184886e1b139d899c6f7c06ad5cfb3700dac768f6db6c3daf32202"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "f88126ba16e50776cf63c2343b448ba3e058278ebe686dc757a6a89589741afb"
+    sha256 cellar: :any,                 x86_64_linux:  "87450aea8ea3e9bad3e598fc9a0a324705c14f467460c4e4388281840f9419ae"
   end
 
   depends_on "go" => :build
