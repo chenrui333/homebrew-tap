@@ -794,6 +794,13 @@ test("deferred macOS builds keep the name and steps of the other formula builds"
   assert.match(macos, /^    steps: \*build-steps$/m)
 })
 
+test("the skip-livecheck label works in the spelling cask CI needs", async () => {
+  for (const [labels, skips] of [[["ci-skip-livecheck"], true], [["CI-skip-livecheck"], true], [["ci-skip-livecheck-min-os"], false]]) {
+    const {outputs} = await runEnvironment({formulaFile: "Formula/w/watchfiles.rb", labels})
+    assert.equal(/(^| )--skip-livecheck( |$)/.test(outputs.get("test-bot-formulae-args")), skips, labels[0])
+  }
+})
+
 test("CI-version-downgrade skips only the stable version audit", async () => {
   const {outputs: labeled} = await runEnvironment({
     formulaFile: "Formula/w/watchfiles.rb",

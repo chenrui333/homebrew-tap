@@ -72,6 +72,7 @@ jobs:
         env:
           INPUT_CASKS: ${{ github.event.inputs.casks }}
           PULL_REQUEST_URL: ${{ github.event.pull_request.url }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           if [[ "${GITHUB_EVENT_NAME}" == "workflow_dispatch" ]]
           then
@@ -80,11 +81,16 @@ jobs:
           elif [[ "${GITHUB_EVENT_NAME}" == "push" || "${GITHUB_EVENT_NAME}" == "merge_group" ]]
           then
             brew generate-cask-ci-matrix --syntax-only
-          elif jq -e '.pull_request.labels[]?.name == "CI-syntax-only"' "$GITHUB_EVENT_PATH" >/dev/null
-          then
-            brew generate-cask-ci-matrix --syntax-only
           else
-            brew generate-cask-ci-matrix --url "$PULL_REQUEST_URL"
+            # The event is a snapshot: it misses a label added right after the PR was opened, even in reruns.
+            # brew reads its own lowercase labels, such as ci-skip-install, from the PR as well.
+            labels="$(gh api "$PULL_REQUEST_URL" --jq '.labels[].name')"
+            if grep -Fxq CI-syntax-only <<< "$labels"
+            then
+              brew generate-cask-ci-matrix --syntax-only
+            else
+              brew generate-cask-ci-matrix --url "$PULL_REQUEST_URL"
+            fi
           fi
 
       - name: Require native verification coverage for cask renames

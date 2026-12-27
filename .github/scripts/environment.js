@@ -409,7 +409,8 @@ module.exports = async ({github, context, core}, formula_detect, {
         console.log('No CI-test-bot-fail-fast label found. Not passing --fail-fast to brew test-bot.')
     }
     
-    if (label_names.includes('CI-skip-livecheck')) {
+    // Cask CI needs the label in lowercase, the only spelling brew recognises.
+    if (label_names.some(name => name.toLowerCase() === 'ci-skip-livecheck')) {
         console.log('CI-skip-livecheck label found. Passing --skip-livecheck to brew test-bot.')
         test_bot_formulae_args.push('--skip-livecheck')
     } else {
