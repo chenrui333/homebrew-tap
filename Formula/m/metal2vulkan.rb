@@ -6,6 +6,12 @@ class Metal2vulkan < Formula
   license any_of: ["GPL-2.0-or-later", "LGPL-3.0-or-later"]
   head "https://github.com/steelbrain/metal2vulkan.git", branch: "master"
 
+  # Upstream also publishes weekly snapshots such as `2026-12-21.be3f840`.
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+  end
+
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
     manifest_sha256 "7c4011e28a4b79e8fc788d625548f3d91816b2fb6c6fdea6742061aa9d5873b7"
