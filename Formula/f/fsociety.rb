@@ -17,10 +17,11 @@ class Fsociety < Formula
   depends_on "certifi" => :no_linkage
   depends_on "python@3.14"
 
-  pypi_packages exclude_packages: "certifi", extra_packages: %w[
-    flit-core hatch-vcs hatchling packaging pathspec pluggy poetry-core setuptools setuptools-scm trove-classifiers
-    vcs-versioning
-  ]
+  pypi_packages exclude_packages: "certifi",
+                extra_packages:   %w[
+                  calver flit-core hatch-vcs hatchling packaging pathspec pluggy poetry-core setuptools
+                  setuptools-scm tomlkit trove-classifiers vcs-versioning
+                ]
 
   resource "flit-core" do
     url "https://files.pythonhosted.org/packages/69/59/b6fc2188dfc7ea4f936cd12b49d707f66a1cb7a1d2c16172963534db741b/flit_core-3.12.0.tar.gz"
@@ -141,10 +142,19 @@ class Fsociety < Formula
   resource "requirements.txt" do
     url "https://raw.githubusercontent.com/fsociety-team/fsociety/refs/tags/v3.2.9/requirements.txt"
     sha256 "a4088b398a4e607f0174a247dc2674089d666cb5913ef429850829eaab0b8f34"
+
+    livecheck do
+      formula :parent
+    end
   end
+
   resource "requirements-dev.txt" do
     url "https://raw.githubusercontent.com/fsociety-team/fsociety/refs/tags/v3.2.9/requirements-dev.txt"
     sha256 "453b380908a78c0c12d6fc97fb943b4d21f906a451ad8e4c1d79430d618fa3f1"
+
+    livecheck do
+      formula :parent
+    end
   end
 
   deny_network_access!
