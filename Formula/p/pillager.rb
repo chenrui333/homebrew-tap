@@ -3,7 +3,9 @@ class Pillager < Formula
   homepage "https://github.com/brittonhayes/pillager"
   url "https://github.com/brittonhayes/pillager/archive/refs/tags/v0.12.4.tar.gz"
   sha256 "404368fe6062eb96a251254d83e2cdd2ce4c9249c3ccc9aa15cb0a89f606866a"
-  license "MIT"
+  # The binary links the Sliver client, which is GPL-3.0.
+  license all_of: ["MIT", "GPL-3.0-or-later"]
+  revision 1
   head "https://github.com/brittonhayes/pillager.git", branch: "main"
 
   bottle do
@@ -28,6 +30,19 @@ class Pillager < Formula
     system "go", "build", *std_go_args(ldflags:), "./cmd/pillager"
 
     generate_completions_from_executable(bin/"pillager", shell_parameter_format: :cobra)
+
+    # The licenses of these linked modules require shipping their terms or notices.
+    {
+      "github.com/aws/aws-sdk-go-v2" => %w[LICENSE.txt NOTICE.txt],
+      "github.com/aws/smithy-go"     => %w[LICENSE NOTICE],
+      "github.com/bishopfox/sliver"  => %w[LICENSE],
+      "google.golang.org/grpc"       => %w[LICENSE NOTICE.txt],
+      "gopkg.in/yaml.v2"             => %w[LICENSE LICENSE.libyaml NOTICE],
+    }.each do |mod, files|
+      source = Utils.safe_popen_read("go", "list", "-m", "-f", "{{.Dir}}", mod).chomp
+      (doc/"licenses"/mod).mkpath
+      files.each { |file| cp "#{source}/#{file}", doc/"licenses"/mod }
+    end
   end
 
   test do
