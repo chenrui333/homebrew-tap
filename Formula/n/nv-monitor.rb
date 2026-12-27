@@ -29,11 +29,13 @@ class NvMonitor < Formula
   end
 
   test do
+    require "timeout"
+
     assert_match version.to_s, shell_output("#{bin}/nv-monitor -v")
 
     log = testpath/"stats.csv"
     with_test_process bin/"nv-monitor", "-n", "-l", log.to_s, "-i", "100" do
-      sleep 3
+      Timeout.timeout(30) { sleep 0.1 until log.exist? && log.readlines.length > 1 }
     end
     lines = log.read.lines
     assert_match(/^timestamp,cpu_avg_pct,/, lines.first)
