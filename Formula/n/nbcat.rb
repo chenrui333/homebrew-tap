@@ -6,22 +6,24 @@ class Nbcat < Formula
   url "https://files.pythonhosted.org/packages/7a/f0/928e7337b2c9c5f38426c592608d21b5fba19cacb7fc6c76e40a7ac4c176/nbcat-1.0.0.tar.gz"
   sha256 "6b039b7d75ea0da3deee8796e3f30b4a1b4c3cf3d5decac197b201e0090b5b6d"
   license "MIT"
+  revision 1
   head "https://github.com/akopdev/nbcat.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "9044c243216f3194e1f2085850f22f7ced51282f0fc759b92ecf7cb2abe7c91c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "9044c243216f3194e1f2085850f22f7ced51282f0fc759b92ecf7cb2abe7c91c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "0e7b36df0e534a9e471a3fc335e1af1ba603d5ec03d9131d5bb8e34f2433b6cf"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "0e7b36df0e534a9e471a3fc335e1af1ba603d5ec03d9131d5bb8e34f2433b6cf"
+    manifest_sha256 "145fa74470150019d59e3237a26673576ce832b94e34568df2feaecf0878f5f4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "2fbae344fcad64c2efa298f1d5ec15d7af951f9b8136b63e45a3c2e2520fcea9"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2fbae344fcad64c2efa298f1d5ec15d7af951f9b8136b63e45a3c2e2520fcea9"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "98fa744b89d7fd4f7b482e23aceb0585556d924da1dd32a5b219d847e0733772"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "98fa744b89d7fd4f7b482e23aceb0585556d924da1dd32a5b219d847e0733772"
   end
 
+  depends_on "certifi" => :no_linkage
   depends_on "pillow" => :no_linkage
   depends_on "pydantic" => :no_linkage
   depends_on "python@3.14"
 
-  pypi_packages exclude_packages: %w[pillow pydantic],
+  pypi_packages exclude_packages: %w[certifi pillow pydantic],
                 extra_packages:   %w[
                   calver flit-core hatch-vcs packaging pathspec pluggy poetry-core setuptools setuptools-scm
                   trove-classifiers wheel
@@ -55,11 +57,6 @@ class Nbcat < Formula
   resource "beautifulsoup4" do
     url "https://files.pythonhosted.org/packages/c3/b0/1c6a16426d389813b48d95e26898aff79abbde42ad353958ad95cc8c9b21/beautifulsoup4-4.14.3.tar.gz"
     sha256 "6292b1c5186d356bba669ef9f7f051757099565ad9ada5dd630bd9de5fa7fb86"
-  end
-
-  resource "certifi" do
-    url "https://files.pythonhosted.org/packages/af/2d/7bf41579a8986e348fa033a31cdd0e4121114f6bce2457e8876010b092dd/certifi-2026.2.25.tar.gz"
-    sha256 "e887ab5cee78ea814d3472169153c2d12cd43b14bd03329a39a9c6e2e80bfba7"
   end
 
   resource "charset-normalizer" do
@@ -178,8 +175,8 @@ class Nbcat < Formula
   end
 
   resource "urllib3" do
-    url "https://files.pythonhosted.org/packages/c7/24/5f1b3bdffd70275f6661c76461e25f024d5a38a46f04aaca912426a2b1d3/urllib3-2.6.3.tar.gz"
-    sha256 "1b62b6884944a57dbe321509ab94fd4d3b307075e0c2eae991ac71ee15ad38ed"
+    url "https://files.pythonhosted.org/packages/d4/a4/bbf89623456fed491a6620fb1983795ae40d3bdd29baa3816895f4047240/urllib3-2.8.1.tar.gz"
+    sha256 "e7d3300530d62cdca7358781619e2d9ec169098e948ec0a2c5bef45b652f6b95"
   end
 
   resource "wheel" do
