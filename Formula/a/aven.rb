@@ -1,8 +1,8 @@
 class Aven < Formula
   desc "Local-first task manager for power users and agents"
   homepage "https://github.com/raine/aven"
-  url "https://github.com/raine/aven/archive/refs/tags/v0.1.58.tar.gz"
-  sha256 "84d8c16bfdf4cb5a0ac90f4dd92fa185105f306cf7f9c43fc84c2eafc8f8b58b"
+  url "https://github.com/raine/aven/archive/refs/tags/v0.1.59.tar.gz"
+  sha256 "53244e32fd13d04a5c1aba6a1cecdbb45229c633a839762811fdb1bbd73006f4"
   license "MIT"
   head "https://github.com/raine/aven.git", branch: "main"
 
