@@ -58,6 +58,8 @@ class FlintCli < Formula
   end
 
   def install
+    # libvirt-go requires cgo; Homebrew enables it by default except on Linux ARM.
+    ENV["CGO_ENABLED"] = "1" if OS.linux? && Hardware::CPU.arm?
     cd "ccheshirecat/flint@v#{version}" do
       cd "web" do
         system "npm", "install", "--offline", *std_npm_args(prefix: false)
