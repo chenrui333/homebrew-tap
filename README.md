@@ -348,7 +348,6 @@ brew install --cask <tool>
 - `dns53`
 - `dnsforwarder`
 - `docfd`
-- `dogwood`
 - `doit`
 - `dominds`
 - `donacord`
@@ -485,7 +484,6 @@ brew install --cask <tool>
 - `gitv`
 - `gitwig`
 - `gix`
-- `glab-tui`
 - `gloomberb`
 - `glsl-analyzer`
 - `glues`
@@ -708,7 +706,6 @@ brew install --cask <tool>
 - `lib-x`
 - `librarian-mcp`
 - `license-scanner`
-- `lightpanda-v8`
 - `lightpanda`
 - `lin`
 - `lintnet`
@@ -788,7 +785,6 @@ brew install --cask <tool>
 - `minimax-mcp-server`
 - `ministack`
 - `mitex`
-- `mitos`
 - `mlbt`
 - `mln`
 - `mlx-audio`
@@ -1135,7 +1131,6 @@ brew install --cask <tool>
 - `sipnab`
 - `sish`
 - `sizeof`
-- `sleepytoken`
 - `sloctl`
 - `sloop`
 - `sls`
