@@ -1,9 +1,8 @@
 class DiTui < Formula
   desc "Simple terminal UI player for di.fm"
   homepage "https://github.com/acaloiaro/di-tui"
-  url "https://github.com/acaloiaro/di-tui/archive/1d6166e390718df19aaff28b0e15dd47a465edee.tar.gz"
-  version "1.15.0"
-  sha256 "7fbb6d97d835879a1ff310e46f252ebcc636b1f7ff9f83eb987175dffd17dec4"
+  url "https://github.com/acaloiaro/di-tui/archive/refs/tags/v1.15.1.tar.gz"
+  sha256 "8f1048f59a11f3eedbf444b3e1595d33b4c6321230c5227dbbc638e476f30862"
   license "BSD-2-Clause"
   head "https://github.com/acaloiaro/di-tui.git", branch: "main"
 
