@@ -1,10 +1,16 @@
 class AshAi < Formula
   desc "Deploy and manage Ash AI agents"
   homepage "https://github.com/ash-ai-org/ash-ai"
-  url "https://github.com/ash-ai-org/ash-ai/archive/refs/tags/%40ash-ai%2Fcli%400.0.21.tar.gz"
-  sha256 "1e5a5c593668d1b1d53e3e94e2aa0bd5c855bc2bd5fb2eb26da530e88ecf735d"
+  url "https://github.com/ash-ai-org/ash-ai/archive/refs/tags/%40ash-ai%2Fcli%400.0.25.tar.gz"
+  sha256 "87460937f961d99e02ced34b363289a71592dbfa55300f9edf37ff1792be7f90"
   license "MIT"
   head "https://github.com/ash-ai-org/ash-ai.git", branch: "main"
+
+  # The monorepo also tags its libraries, which have higher versions than the CLI.
+  livecheck do
+    url :stable
+    regex(%r{^@ash-ai/cli@v?(\d+(?:\.\d+)+)$}i)
+  end
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
