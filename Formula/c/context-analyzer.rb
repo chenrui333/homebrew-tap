@@ -27,13 +27,14 @@ class ContextAnalyzer < Formula
   depends_on "python@3.14"
   depends_on "rpds-py" => :no_linkage
 
+  # caio 1 is a Rust extension.
   pypi_packages package_name:     "context-tracker",
+                exclude_packages: %w[certifi cryptography pydantic pydantic-core rpds-py setuptools uv-build],
                 extra_packages:   %w[
-                  calver coherent.licensed cython dunamai flit-core flit-scm hatch-fancy-pypi-readme hatch-vcs
-                  hatchling jinja2 pathspec pdm-backend pdm-pep517 pluggy poetry-core setuptools-scm tomlkit
-                  trove-classifiers uv-dynamic-versioning vcs-versioning wheel
-                ],
-                exclude_packages: %w[certifi cryptography pydantic pydantic-core rpds-py setuptools uv-build]
+                  caio<1 calver coherent.licensed cython dunamai flit-core flit-scm hatch-fancy-pypi-readme
+                  hatch-vcs hatchling jinja2 pathspec pdm-backend pdm-pep517 pluggy poetry-core setuptools-scm
+                  tomlkit trove-classifiers uv-dynamic-versioning vcs-versioning wheel
+                ]
 
   resource "aiofile" do
     url "https://files.pythonhosted.org/packages/48/41/2fea7e193e061ce54eacc3b7bc0e6a99e4fcff43c78cf0a76dd781ed8334/aiofile-3.11.1.tar.gz"
@@ -536,7 +537,6 @@ class ContextAnalyzer < Formula
       pdm-pep517
       hatch-fancy-pypi-readme
       uv-dynamic-versioning
-      uv-build
     ]
 
     ENV.prepend_path "PATH", formula_opt_bin("rust")
@@ -546,16 +546,13 @@ class ContextAnalyzer < Formula
     venv = virtualenv_create(libexec, "python3.14")
     ENV.prepend_path "PATH", libexec/"bin"
     build_resources.each do |name|
-      if name == "uv-build"
-        resource(name).stage do
-          venv.pip_install Pathname.pwd/"crates/uv-build", build_isolation: false
-        end
-      else
-        venv.pip_install resource(name), build_isolation: false
-      end
+      venv.pip_install resource(name), build_isolation: false
     end
-    build_names = build_resources.map { |name| resource(name).name }
-    venv.pip_install resources.reject { |r| build_names.include?(r.name) }, build_isolation: false
+    resource("uv-build").stage do
+      venv.pip_install Pathname.pwd/"crates/uv-build", build_isolation: false
+    end
+    installed_resources = build_resources + %w[setuptools uv-build]
+    venv.pip_install resources.reject { |r| installed_resources.include?(r.name) }, build_isolation: false
     venv.pip_install_and_link buildpath, build_isolation: false
   end
 
