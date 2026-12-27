@@ -178,5 +178,13 @@ class Sshclick < Formula
     assert_match(/^Host db\n    user admin\n    hostname 192\.0\.2\.20$/, (testpath/"config").read)
     assert_match "192.0.2.10", shell_output("#{sshc} hosts --name web")
     assert_match "No host is matching any given filter!", shell_output("#{sshc} hosts --name missing", 1)
+
+    # Run the interface without a terminal and save the screen it draws. No screen is saved when it cannot start.
+    ENV["TEXTUAL_DRIVER"] = "textual.drivers.headless_driver:HeadlessDriver"
+    ENV["TEXTUAL_SCREENSHOT"] = "3"
+    ENV["TEXTUAL_SCREENSHOT_FILENAME"] = "screen.svg"
+    ENV["COLUMNS"] = "120"
+    system bin/"ssht", "--config", testpath/"config"
+    assert_match "Patterns", (testpath/"screen.svg").read
   end
 end
