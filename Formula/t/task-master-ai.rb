@@ -4,6 +4,7 @@ class TaskMasterAi < Formula
   url "https://registry.npmjs.org/task-master-ai/-/task-master-ai-0.43.1.tgz"
   sha256 "5b792287ec2e61d3428bf8bf680fe6df0fecfe77554342c01ac0feebad25c5a5"
   license "MIT" # should be "LicenseRef-MIT-with-commons-clause"
+  revision 1
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
@@ -29,7 +30,9 @@ class TaskMasterAi < Formula
   def install
     rm_r buildpath/"npm-fetch"
     system "npm", "install", "--offline", *std_npm_args
-    bin.install_symlink Dir["#{libexec}/bin/*"]
+    bin.install_symlink libexec/"bin/task-master-ai", libexec/"bin/task-master-mcp"
+    # Leave updates to Homebrew.
+    (bin/"task-master").write_env_script libexec/"bin/task-master", TASKMASTER_SKIP_AUTO_UPDATE: "1"
 
     # Remove incompatible pre-built binaries
     os = OS.kernel_name.downcase
