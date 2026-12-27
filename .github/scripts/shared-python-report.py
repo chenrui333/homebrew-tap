@@ -8,7 +8,11 @@ Python, the installed formula stops working although nothing in this tap changed
 tell which formulae to look at (certifi, for example, lists one Python and ships its module for four), so the
 answer comes from the file list of the current bottle. Bottles are streamed; nothing is unpacked or installed.
 
-Exit status: 0 no formula is affected at run time, 3 at least one is, 75 core or a bottle was unreachable.
+It also lists bottles that may need a rebuild, because they link to a core library whose compatibility_version
+changed since, or contain Node.js addons for another major version. Those are only candidates.
+
+Exit status: 0 no formula is affected at run time, 3 at least one is, 75 core or a bottle was unreachable
+(also when another part of the report is complete).
 Python itself exits with 1 when this script crashes, so 1 never means a result.
 """
 import argparse
@@ -20,6 +24,7 @@ import re
 import sys
 import tarfile
 import time
+import urllib.error
 import urllib.request
 
 CORE = "https://formulae.brew.sh/api/formula.json"
@@ -44,8 +49,12 @@ class Formula:
         return directory == "lib" or bool(re.search(rf'formula_opt_(libexec|prefix)\("{re.escape(name)}"\)', self.text))
 
 
-def fetch(url, read):
-    request = urllib.request.Request(url, headers={"User-Agent": "chenrui333/homebrew-tap"})
+class Private(Exception):
+    """A package that anonymous users cannot read."""
+
+
+def fetch(url, read, accept="*/*"):
+    request = urllib.request.Request(url, headers={"User-Agent": "chenrui333/homebrew-tap", "Accept": accept})
     if url.startswith("https://ghcr.io/"):
         request.add_unredirected_header("Authorization", "Bearer QQ==")  # anonymous access
     for delay in (2, 10, None):
@@ -53,6 +62,8 @@ def fetch(url, read):
             with urllib.request.urlopen(request, timeout=120) as response:
                 return read(response)
         except (OSError, EOFError, ValueError, tarfile.TarError) as error:
+            if isinstance(error, urllib.error.HTTPError) and error.code in (401, 403, 404):
+                raise Private(url) from error
             if delay is None:
                 raise ConnectionError(f"{url}: {error}") from error
             time.sleep(delay)
@@ -95,9 +106,8 @@ def report(tap, core):
                 candidates += [(name, python, dependency, entry) for python in formula.pythons - listed]
 
     def shipped(entry):
-        files = entry["bottle"].get("stable", {}).get("files", {})
-        bottle = files.get("all") or files.get("x86_64_linux") or next(iter(files.values()), None)
-        return fetch(bottle["url"], modules) if bottle else set()
+        url = bottle_url(entry)
+        return fetch(url, modules) if url else set()
 
     entries = {entry["name"]: entry for *_, entry in candidates}
     with concurrent.futures.ThreadPoolExecutor(4) as pool:
@@ -126,8 +136,127 @@ def report(tap, core):
     return found
 
 
-def table(rows):
-    lines = ["| formula | has | shared formula | supports |", "| --- | --- | --- | --- |"]
+def bottle_url(entry):
+    files = entry["bottle"].get("stable", {}).get("files", {})
+    bottle = files.get("all") or files.get("x86_64_linux") or next(iter(files.values()), None)
+    return bottle and bottle["url"]
+
+
+def stem(library):
+    return re.split(r"\.(?:\d|so|dylib)", library)[0]
+
+
+def library_names(response):
+    with tarfile.open(fileobj=response, mode="r|gz") as bottle:
+        names = {member.name.rpartition("/")[2] for member in bottle}
+    return {name for name in names if re.match(r"lib.*\.(so|dylib)(\.|$)", name)}
+
+
+def native_code(response):
+    """The names of the libraries that binaries mention, and the Node.js addons that use V8 directly."""
+    libraries, addons = set(), set()
+    with tarfile.open(fileobj=response, mode="r|gz") as bottle:
+        for member in bottle:
+            if not member.isfile():
+                continue
+            file = bottle.extractfile(member)
+            magic = file.read(4)
+            if magic not in (b"\x7fELF", b"\xcf\xfa\xed\xfe"):
+                continue
+            data = magic + file.read()
+            libraries |= {m.decode() for m in re.findall(rb"(lib[\w.+-]+\.(?:so(?:\.[\d.]+)?|dylib))\0", data)}
+            name = member.name.rpartition("/")[2]
+            # Addons with `abi` in their name are one of several builds; Node-API addons work with every version.
+            if name.endswith(".node") and ".abi" not in name and re.search(rb"node_register_module_v\d|_ZNK?2v8", data):
+                addons.add(name)
+    return libraries, addons
+
+
+class Bottle:
+    """The published bottle of a formula: its URL and the dependencies that it was built with."""
+
+    def __init__(self, name, text):
+        root = re.search(r'^    root_url "([^"]+)"', text, re.M)[1]
+        self.image = f"{root}/{name.replace('@', '/').replace('+', 'x')}"
+        digests = dict(re.findall(r'^    sha256 .*?(\w+): +"([0-9a-f]{64})"', text, re.M))
+        self.digest = digests.get("x86_64_linux") or next(iter(digests.values()))
+
+    def built_with(self):
+        index = "application/vnd.oci.image.index.v1+json"
+        for tag in reversed(fetch(f"{self.image}/tags/list?n=1000", json.load)["tags"]):
+            for manifest in fetch(f"{self.image}/manifests/{tag}", json.load, index).get("manifests", []):
+                notes = manifest["annotations"]
+                if notes.get("sh.brew.bottle.digest") == self.digest:
+                    return json.loads(notes["sh.brew.tab"]).get("runtime_dependencies") or []
+        return []
+
+    def native_code(self):
+        return fetch(f"{self.image}/blobs/sha256:{self.digest}", native_code)
+
+
+def drift(tap, core):
+    """(candidates for a rebuild, number of private packages)."""
+    names = {alias: entry["name"] for entry in core for alias in entry.get("aliases", []) + entry.get("oldnames", [])}
+    core = {entry["name"]: entry for entry in core}
+
+    read = []
+
+    def major(version):
+        return version.partition(".")[0]
+
+    def changed(path):
+        text = path.read_text()
+        formula = Formula(text)
+        wanted = {names.get(name, name) for name, runtime in formula.depends.items() if runtime} & set(core)
+        if not wanted or not re.search(r"^    root_url ", text, re.M):
+            return []
+        bottle, found = Bottle(path.stem, text), []
+        try:
+            dependencies = bottle.built_with()
+        except Private:
+            return None
+        read.append(path)
+        for dependency in dependencies:
+            name = names.get(dependency["full_name"], dependency["full_name"])
+            if name not in wanted:
+                continue
+            now = core[name]["versions"]["stable"]
+            before = dependency.get("compatibility_version")
+            # Core does not count a new Node.js ABI, and older bottles do not record the number.
+            if name == "node" or before is None:
+                differs = major(dependency["version"]) != major(now)
+            else:
+                differs = before != core[name].get("compatibility_version")
+            if differs:
+                found.append((name, dependency["version"], now))
+        if not found:
+            return []
+        libraries, addons = bottle.native_code()
+        rows = []
+        for name, before, now in found:
+            if name == "node":
+                reason = ", ".join(f"`{addon}`" for addon in sorted(addons))
+            else:
+                url = bottle_url(core[name])
+                current = fetch(url, library_names) if url else set()
+                linked = {library for library in libraries if stem(library) in {stem(c) for c in current}}
+                gone = linked - current
+                shown = sorted(gone or linked)[:4]
+                reason = ", ".join(f"`{library}` is gone" if gone else f"`{library}`" for library in shown)
+            if reason:
+                rows.append((path.stem, before, f"{name} {now}", reason))
+        return rows
+
+    with concurrent.futures.ThreadPoolExecutor(8) as pool:
+        results = list(pool.map(changed, sorted(tap.glob("Formula/**/*.rb"))))
+    private = results.count(None)
+    if private and not read:
+        raise ConnectionError(f"the registry refused all {private} packages")
+    return [row for rows in results for row in rows or []], private
+
+
+def table(rows, columns=("formula", "has", "shared formula", "supports")):
+    lines = [f"| {' | '.join(columns)} |", f"|{' --- |' * len(columns)}"]
     return "\n".join(lines + [f"| {' | '.join(row)} |" for row in sorted(rows)])
 
 
@@ -139,7 +268,7 @@ def main():
     try:
         core = fetch(args.core, json.load) if "://" in args.core else json.loads(pathlib.Path(args.core).read_text())
         found = report(args.tap, core)
-    except ConnectionError as error:
+    except (ConnectionError, Private) as error:
         print(f"Could not compare the formulae: {error}")
         return 75
     print("## Python versions of shared formulae\n")
@@ -150,7 +279,21 @@ def main():
         print("Every formula finds the packages that it shares.\n")
     if found[False]:
         print("The next build of these does not find a build tool. Vendor it as a resource with the next change; "
-              f"it is harmless when the sdist does not need it.\n\n{table(found[False])}")
+              f"it is harmless when the sdist does not need it.\n\n{table(found[False])}\n")
+    print("## Bottles that may need a rebuild\n")
+    try:
+        candidates, private = drift(args.tap, core)
+    except (ConnectionError, Private) as error:
+        print(f"Could not compare the bottles: {error}")
+        return 75
+    if candidates:
+        print("A library changed its compatibility version, or Node.js its major version, since these bottles were "
+              "built. Check that the named file still loads, and add a `revision` if it does not.\n\n"
+              f"{table(candidates, ('formula', 'built with', 'core has', 'affected file'))}\n")
+    else:
+        print("No bottle links to a library that changed since.\n")
+    if private:
+        print(f"{private} formulae with a private package were not compared.")
     return 3 if found[True] else 0
 
 
