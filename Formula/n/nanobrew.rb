@@ -6,6 +6,12 @@ class Nanobrew < Formula
   license "Apache-2.0"
   head "https://github.com/justrach/nanobrew.git", branch: "main"
 
+  # Upstream also tags dependency builds such as `intel-libraries-45799733378-1`.
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+  end
+
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
     rebuild 1
