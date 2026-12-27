@@ -10,7 +10,8 @@ class Cheznav < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, all: "b3d79783bb3e0c1c4a86552290844a03fc0513d1c3964312ca28b68e1bd4c9c4"
+    manifest_sha256 "a826113914514d37ef7b45096f4b34aaae23cd9a298c424c5b0cfb068ddb7972"
+    sha256 cellar: :any_skip_relocation, all: "3f9a4dc58d78f7007be27654978fa6da8d5aa23f4cf2694f82e8c36c57c0fdb7"
   end
 
   depends_on "chezmoi"
