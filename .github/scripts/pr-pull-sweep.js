@@ -22,6 +22,8 @@ const LATE_COOLDOWN_MS = 6 * HOUR_MS
 const MAX_LATE_ATTEMPT = 7
 // A rerun keeps its run's creation time, and GitHub refuses to rerun a run after 30 days.
 const STARVED_CREATED_MS = 14 * 24 * HOUR_MS
+// A run cancelled this often is being stopped on purpose.
+const MAX_CANCELLED_ATTEMPT = 2
 // With this many macOS jobs waiting for a runner, a rerun would only join the queue and starve again.
 const MACOS_BACKLOG = 4
 // GitHub gives up on a job queued for a day; runs still listed as active long after that are stuck.
@@ -36,6 +38,17 @@ const headTests = (pull, runs) =>
 const active = run => run.status !== "completed"
 const none = reason => ({ action: "none", reason })
 const attention = reason => ({ action: "attention", reason })
+
+// The merge gate reads the checks of every run on the head, so a cancelled run blocks the merge even after
+// another run of its workflow passed. On a published head a rerun is only the short check; elsewhere it
+// repeats the builds, so there only a workflow's newest run is worth it.
+function cancelledRun(pull, runs, bottled) {
+  const checks = headRuns(pull, runs).filter(run => run.event === "pull_request")
+  return checks.filter(run => run.conclusion === "cancelled" &&
+    (bottled || run === newest(checks.filter(({ path }) => path === run.path))) &&
+    // A rerun would cancel, or be cancelled by, another run of the workflow through its concurrency group.
+    !checks.some(other => other.path === run.path && active(other))).sort((a, b) => a.id - b.id)[0]
+}
 
 // Decides what a pr-pull PR needs from the runs on its head and the manual dispatches already made for it.
 // A dropped event leaves no run behind, so only a head no attempt has judged is re-dispatched, and only once:
@@ -58,6 +71,13 @@ function classify({ pull, repository, published, runs, dispatches, now }) {
       : none("no CI run on the current head")
   }
   if (active(tests)) return none("CI is still running")
+  // A reviewer needs the short check of a held published head; a held build stays stopped.
+  const cancelled = (bottled || (!held && labels.has("CI-no-bottles"))) && cancelledRun(pull, runs, bottled)
+  if (cancelled) {
+    const reason = `attempt ${cancelled.run_attempt} of required CI run ${cancelled.id} was cancelled`
+    return cancelled.run_attempt > MAX_CANCELLED_ATTEMPT || now - Date.parse(cancelled.created_at) > STARVED_CREATED_MS
+      ? attention(`${reason}; rerun it or push a new head`) : { action: "rerun", run: cancelled, reason }
+  }
   if (tests.conclusion !== "success") {
     return bottled ? attention("CI failed on the published bottle head") : none("CI did not pass on the current head")
   }
@@ -179,10 +199,22 @@ async function sweep(tools, { now = Date.now(), dryRun = false } = {}) {
       result = await uploadedNothing(github, repo, attempts)
         ? { action: "dispatch", workflow, reason: `${reason} before uploading anything` } : attention(reason)
     }
+    if (result.action === "rerun") {
+      // The listing can be old by now, and a person may have rerun it.
+      const { data: live } = await github.rest.actions.getWorkflowRun({ ...repo, run_id: result.run.id })
+      if (active(live) || live.run_attempt !== result.run.run_attempt) result = none("the cancelled CI run was rerun already")
+    }
     results.push({ number: pull.number, ...result })
     const line = `#${pull.number}: ${result.reason}`
     if (result.action === "attention") core.warning(line)
-    else if (result.action !== "dispatch") core.info(line)
+    else if (result.action === "rerun") {
+      if (dryRun || dispatched === MAX_DISPATCHES) core.notice(`${line}; not rerun`)
+      else {
+        await github.rest.actions.reRunWorkflow({ ...repo, run_id: result.run.id })
+        dispatched += 1
+        core.notice(`${line}; rerun`)
+      }
+    } else if (result.action !== "dispatch") core.info(line)
     else if (dryRun || dispatched === MAX_DISPATCHES) core.notice(`${line}; ${result.workflow} not dispatched`)
     else {
       await github.rest.actions.createWorkflowDispatch({
