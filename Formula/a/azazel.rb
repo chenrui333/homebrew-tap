@@ -1,10 +1,8 @@
 class Azazel < Formula
   desc "Runtime security tracer using eBPF for malware analysis sandboxes"
   homepage "https://github.com/beelzebub-labs/azazel"
-  # no upstream releases; version based on latest commit date
-  url "https://github.com/beelzebub-labs/azazel/archive/a00280a94ac99f257c6f95d0b324ab019bc7d993.tar.gz"
-  version "0.0.1"
-  sha256 "4e56509bdb00f34dd5b628428cc88ebc999d8ca35452daa6c369ee5a9631477b"
+  url "https://github.com/beelzebub-labs/azazel/archive/refs/tags/v1.0.0.tar.gz"
+  sha256 "26777dd72ef4755d5b68b2c7278ef7df4d2bfa93260e560366f19ccc33c71d85"
   license "GPL-2.0-only"
   head "https://github.com/beelzebub-labs/azazel.git", branch: "main"
 
@@ -25,15 +23,15 @@ class Azazel < Formula
   end
 
   def install
-    system "go", "build", *std_go_args
+    system "go", "build", *std_go_args(ldflags: "-X github.com/azazel/cmd.Version=#{version}")
+
+    generate_completions_from_executable(bin/"azazel", shell_parameter_format: :cobra)
   end
 
   test do
-    require "open3"
+    assert_match version.to_s, shell_output("#{bin}/azazel version")
 
-    # FIXME: Upstream does not expose a version command; replace this with a version assertion when available.
-    output, status = Open3.capture2e(bin/"azazel", "--not-a-real-option")
-    refute_predicate status, :success?
-    assert_match "not-a-real-option", output
+    output = shell_output("#{bin}/azazel run-sandbox --sample #{testpath}/missing.elf 2>&1", 1)
+    assert_match "sample file does not exist: #{testpath}/missing.elf", output
   end
 end
