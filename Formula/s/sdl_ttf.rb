@@ -35,7 +35,11 @@ class SdlTtf < Formula
     inreplace "SDL_ttf.pc.in", "@prefix@", HOMEBREW_PREFIX
 
     system "./autogen.sh" if build.head?
-    system "./configure", "--disable-sdltest", *std_configure_args
+    args = ["--disable-sdltest"]
+    # The bundled config.guess predates arm64 Linux.
+    args << "--build=aarch64-unknown-linux-gnu" if OS.linux? && Hardware::CPU.arm?
+
+    system "./configure", *args, *std_configure_args
     system "make", "install"
   end
 
