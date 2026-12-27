@@ -10,10 +10,11 @@ class Paperai < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 arm64_tahoe:   "08126fe0bd5519c4a32cca7b5747bb27de216f7caae29d8702ac4dc1914ec7c0"
-    sha256 arm64_sequoia: "a1f1e07099c104871dd30b66767cc097c344eb47cda547f98d25aeb214ebc529"
-    sha256 arm64_linux:   "dc65d03192aafaee976483e7d9c976dc84c23d3b6df396add2b30b37ff289784"
-    sha256 x86_64_linux:  "852c7422e0073e8b8a08a4dce889210b93db411aab0f62e44d4a29a6e549f62f"
+    manifest_sha256 "7553cf968a5bb4a0d625df00e822729667c7d1bb7de89eb8fb60159f450f6b47"
+    sha256 arm64_tahoe:   "362b177eda3145099d039c97799ac285de72e21ce07aca2a730d3aa3024c2a2d"
+    sha256 arm64_sequoia: "8d047b3495254d2c528c1642ab8858829b19c68a80885e057a023a10aee5ffef"
+    sha256 arm64_linux:   "480bb670411a06e434c706136cf4d0a62ce9581488a1e9b2d44d2be50f728ec7"
+    sha256 x86_64_linux:  "aa5e1758e6fa6a290fbac085ee153e9febc8fbba370fe593835a77d58d7ceef6"
   end
 
   depends_on "autoconf" => :build
