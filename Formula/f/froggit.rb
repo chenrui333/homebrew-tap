@@ -1,18 +1,23 @@
 class Froggit < Formula
   desc "Modern, minimalist Git TUI"
   homepage "https://froggit-docs.vercel.app/"
-  url "https://github.com/thewizardshell/froggit/archive/refs/tags/v1.2.0-beta.tar.gz"
-  sha256 "9b3dc1b9669ae35b612abaa6d579b76b7ed78539a075efcdcc4de7e5e42dd113"
+  url "https://github.com/thewizardshell/froggit/archive/refs/tags/v1.4.0-beta.tar.gz"
+  sha256 "5e767ed029bae03e3fa7ad0b4dfefb10e1d378eede0dffe4a98d6358ab39338f"
   license "MIT"
   head "https://github.com/thewizardshell/froggit.git", branch: "main"
 
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+(?:-beta)?)$/i)
+  end
+
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "2f8ac9946d5285e0d34d380ca2598e1f760bbd314730aad1c4bc99fef831a3bd"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2f8ac9946d5285e0d34d380ca2598e1f760bbd314730aad1c4bc99fef831a3bd"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "2f8ac9946d5285e0d34d380ca2598e1f760bbd314730aad1c4bc99fef831a3bd"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "5f66ced7923d6085a46579e4f5a19a6e9bdd3e600239261bd2bb0b3282dfa6a6"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "3f504b9d10b4276a83a81b75bfd753af627613e2b58deda5347f24fa19827635"
+    manifest_sha256 "a07da466c9012987c6d564161cd3ad4f2e8ca79f654fc3b54e3ed58ba102903c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "bcbde09f51e294e19d840a104b6723574b3256e588d02a6b4f33c3e5ccbf4f03"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "bcbde09f51e294e19d840a104b6723574b3256e588d02a6b4f33c3e5ccbf4f03"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "e935a5b36444062ed59efd67b1b8e13ac294caffcfc19785556cda6257dd51e8"
+    sha256 cellar: :any,                 x86_64_linux:  "5d5a291c65c5276d9932f9d49287245786abb9bcc785534a2e352a7014adbb97"
   end
 
   depends_on "go" => :build
@@ -24,11 +29,12 @@ class Froggit < Formula
   end
 
   def install
-    system "go", "build", *std_go_args
+    # `version` already carries the prerelease suffix.
+    system "go", "build", *std_go_args(ldflags: "-X main.VERSION=#{version} -X main.PRERELEASE=")
   end
 
   test do
-    assert_match "Version:", shell_output("#{bin}/froggit -version")
+    assert_match "Version: #{version}\n", shell_output("#{bin}/froggit -version")
     assert_match "Keyboard Shortcuts", shell_output("#{bin}/froggit -keys")
   end
 end
