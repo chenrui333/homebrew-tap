@@ -1,9 +1,9 @@
 class Jsmin < Formula
   desc "Minify JavaScript code"
   homepage "https://www.crockford.com/javascript/jsmin.html"
-  url "https://github.com/douglascrockford/JSMin/archive/430bfe68dc0823d8c0f92c08d426e517cbc8de5e.tar.gz"
-  version "2019-10-30"
-  sha256 "24e3ad04979ace5d734e38b843f62f0dc832f94f5ba48642da31b4a33ccec9ac"
+  url "https://github.com/douglascrockford/JSMin/archive/75b6cccf623e2674443e1d2f460103cfd41b5f7e.tar.gz"
+  version "2026-03-03"
+  sha256 "2382488187e70ebb57cd2ac5b33ffa7f6d3195a9e9ea77039702317b182df2c7"
   license "JSON"
 
   # The GitHub repository doesn't contain any tags, so we have to check the
