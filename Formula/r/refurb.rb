@@ -18,9 +18,8 @@ class Refurb < Formula
 
   depends_on "python@3.14"
 
-  pypi_packages extra_packages: %w[
-    flit-core poetry-core setuptools types-psutil types-setuptools
-  ]
+  # Refurb relies on mypy's internals, and mypy 2 also needs a Rust extension.
+  pypi_packages extra_packages: %w[flit-core mypy<2 poetry-core setuptools types-psutil types-setuptools]
 
   resource "flit-core" do
     url "https://files.pythonhosted.org/packages/69/59/b6fc2188dfc7ea4f936cd12b49d707f66a1cb7a1d2c16172963534db741b/flit_core-3.12.0.tar.gz"
