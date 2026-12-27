@@ -6,11 +6,12 @@ class Fsociety < Formula
   url "https://files.pythonhosted.org/packages/c2/70/527a3971031a9783957c000be4f158ddfd4d17ec4d0390ea152f3a17aae4/fsociety-3.2.9.tar.gz"
   sha256 "ad49051ac04521b595926591a4cb865cce94f81cf7de18ae6cfe4b336ab00a93"
   license "MIT"
+  revision 1
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, all: "d140926a1ba20313fb84017cc0867f2814316711a758ae4e6242ca47cf969db2"
+    manifest_sha256 "470dd078da858e3e9858a05f11ab7682498d00cc15d599614a754d8007146eec"
+    sha256 cellar: :any_skip_relocation, all: "a4ebd4e53bb8b8cb917d71c67855c25624ad02ec4c7dd298b1527c7e2cb76e9a"
   end
 
   depends_on "certifi" => :no_linkage
@@ -92,8 +93,8 @@ class Fsociety < Formula
   end
 
   resource "gitpython" do
-    url "https://files.pythonhosted.org/packages/9a/c8/dd58967d119baab745caec2f9d853297cec1989ec1d63f677d3880632b88/gitpython-3.1.45.tar.gz"
-    sha256 "85b0ee964ceddf211c41b9f27a49086010a190fd8132a24e21f362a4b36a791c"
+    url "https://files.pythonhosted.org/packages/c0/ff/fee293f1ec3e1b64db6eb270e00964f29c086d769201474cedb8d1608930/gitpython-3.2.1.tar.gz"
+    sha256 "0f1229ec5c057bdabdeeda8bda4f17bda679ab33dbccc00f24e6a480553c8613"
   end
 
   resource "idna" do
@@ -132,8 +133,8 @@ class Fsociety < Formula
   end
 
   resource "urllib3" do
-    url "https://files.pythonhosted.org/packages/15/22/9ee70a2574a4f4599c47dd506532914ce044817c7752a79b6a51286319bc/urllib3-2.5.0.tar.gz"
-    sha256 "3fc47733c7e419d4bc3f6b3dc2b4f890bb743906a30d56ba4a5bfa4bbff92760"
+    url "https://files.pythonhosted.org/packages/d4/a4/bbf89623456fed491a6620fb1983795ae40d3bdd29baa3816895f4047240/urllib3-2.8.1.tar.gz"
+    sha256 "e7d3300530d62cdca7358781619e2d9ec169098e948ec0a2c5bef45b652f6b95"
   end
 
   # upstream pr ref, https://github.com/fsociety-team/fsociety/pull/279
