@@ -4,6 +4,7 @@ class ContinueCli < Formula
   url "https://registry.npmjs.org/@continuedev/cli/-/cli-1.5.47.tgz"
   sha256 "bcf43fd5db041dbff4ee2eb9639a8cc732eba5d7f5ea137c0ef2025976fa3724"
   license "Apache-2.0"
+  revision 1
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
@@ -28,6 +29,10 @@ class ContinueCli < Formula
     system "npm", "install", "--offline", "--global", "--prefix", libexec,
                              *std_npm_args(prefix: false), cached_download
     bin.install_symlink libexec/"bin/cn"
+
+    # Leave updates to Homebrew unless the user turns on automatic updates in the settings.
+    inreplace libexec/"lib/node_modules/@continuedev/cli/dist/index.js",
+              '.get("autoUpdateCli")??!0', '.get("autoUpdateCli")??!1'
   end
 
   test do
