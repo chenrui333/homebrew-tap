@@ -386,6 +386,10 @@ class Pwndbg < Formula
     url "https://github.com/martinradev/gdb-pt-dump/archive/50227bda0b6332e94027f811a15879588de6d5cb.tar.gz"
     version "1.0.0"
     sha256 "319ab5ef8608cbafdb6561cf68d1922596abe7f86436361f851ad845e585a781"
+
+    livecheck do
+      skip "Pinned to the commit in upstream's pyproject.toml"
+    end
   end
 
   deny_network_access!
