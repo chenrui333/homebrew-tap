@@ -10,11 +10,11 @@ class Terrascope < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "3f6b234364e56d423e4a2376a900b0920b45e11f1149d315214b9d75776255cb"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "16b4cbc674a614e659b564f5536646ecddb98268eec5538777edb8e04238a989"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "4848fbf1c21fceec30d7b4a117a44ceb8a27aad406954e10715133b518c152f6"
-    sha256 cellar: :any,                 arm64_linux:   "5945df34b02aa230341ce5930c4cb648d5f76b865140dc1c71ca0add9f7205b9"
-    sha256 cellar: :any,                 x86_64_linux:  "09ee7f24028966d8f71a709bf40d341b090893e14b7b563f05f495c1f088533e"
+    manifest_sha256 "4059bb4e678b063e5a93ae69b498769a2162ad15f74aac72148e6a553360dd59"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "a467e176c5275b63aa83cc95b0c8b38f905bed494afb84add4f94ca8af483e57"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "497cc0e3820a7b40937b49deed6c6e35b31cd35632872e4869e24e5820e6578b"
+    sha256 cellar: :any,                 arm64_linux:   "42fcb5b3345bebc9d7b1125dfd556690adbcc2b89cfa166c3da05ea2a734a52b"
+    sha256 cellar: :any,                 x86_64_linux:  "07cedb2f56c1b5576375504da151a6541498765c2731500c1734a45ea60b6582"
   end
 
   depends_on "cython" => :build
