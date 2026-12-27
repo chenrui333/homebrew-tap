@@ -1,9 +1,8 @@
 class Macfan < Formula
   desc "Terminal UI for controlling Mac fan speeds via SMC on Apple Silicon"
   homepage "https://github.com/raminsharifi/MacFanControl"
-  url "https://github.com/raminsharifi/MacFanControl/archive/1669877f01365fd1d948085ccbf4627691153c1b.tar.gz"
-  version "0.1.0"
-  sha256 "27df0c33e94c2297a0d2eb7d9941e9947241b144e2191fcfe7e13a2c067b2528"
+  url "https://github.com/raminsharifi/MacFanControl/archive/refs/tags/v0.4.1.tar.gz"
+  sha256 "4a1b73b4f4fe54835d6038cd7e32a22204ef5426c8872b9af0e608118b9cbdde"
   license "MIT"
   head "https://github.com/raminsharifi/MacFanControl.git", branch: "main"
 
@@ -30,7 +29,7 @@ class Macfan < Formula
   test do
     require "open3"
 
-    # FIXME: Upstream does not expose a version command; replace this with a version assertion when available.
+    assert_match version.to_s, shell_output("#{bin}/macfan --version")
     output, status = Open3.capture2e(bin/"macfan", "--not-a-real-option")
     refute_predicate status, :success?
     assert_match "not-a-real-option", output
