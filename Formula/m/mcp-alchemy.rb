@@ -23,6 +23,8 @@ class McpAlchemy < Formula
   depends_on "python@3.14"
   depends_on "rpds-py" => :no_linkage
 
+  # Generate SQLAlchemy's native sources with the runtime interpreter.
+  # Packaging needs Flit >=3.12; Click/Jinja/Markdown/Truststore require <4.
   pypi_packages exclude_packages: %w[certifi cryptography pydantic rpds-py],
                 extra_packages:   %w[
                   calver cython dunamai flit-core==3.12.0 hatch-fancy-pypi-readme hatch-vcs hatchling jinja2
@@ -55,7 +57,6 @@ class McpAlchemy < Formula
     sha256 "ba0d2089de75ea0310e2dde03160e6ca10009947fb95a182f9b54021bb272e34"
   end
 
-  # Generate SQLAlchemy's native sources with the runtime interpreter.
   resource "cython" do
     url "https://files.pythonhosted.org/packages/a9/d8/4981ef716ad0e3ff0d3ef383aefc6b03c4a88dee33b272bf8e0d833001ca/cython-3.3.0.tar.gz"
     sha256 "eed0d93fbca7087f143b42c34b05a825849bdf17f101572c2105acfa49aa88b8"
@@ -66,7 +67,6 @@ class McpAlchemy < Formula
     sha256 "fe2f732186710ee5048044fdbef6c76c6afbb9ee7de4f6d00cf34256e9ec2e7f"
   end
 
-  # Packaging needs Flit >=3.12; Click/Jinja/Markdown/Truststore require <4.
   resource "flit-core" do
     url "https://files.pythonhosted.org/packages/69/59/b6fc2188dfc7ea4f936cd12b49d707f66a1cb7a1d2c16172963534db741b/flit_core-3.12.0.tar.gz"
     sha256 "18f63100d6f94385c6ed57a72073443e1a71a4acb4339491615d0f16d6ff01b2"
