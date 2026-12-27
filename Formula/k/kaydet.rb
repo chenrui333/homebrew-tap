@@ -10,8 +10,8 @@ class Kaydet < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, all: "f6f2972c64f9e23b279bef1fc803fdbdb1ada53f69d3e31d9a80e7eccb538a2a"
+    manifest_sha256 "632177207d134edc92360263a811a76a1efdefd675c1cbd4bae4d199fbffd7cd"
+    sha256 cellar: :any_skip_relocation, all: "02ecec1beb8d5186d65b82ef8db30d434d4e7472356758e73cff12fe80b1c736"
   end
 
   depends_on "python@3.14"
