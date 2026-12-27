@@ -3,19 +3,26 @@ class Openharness < Formula
 
   desc "Open-source AI-powered CLI coding assistant"
   homepage "https://github.com/HKUDS/OpenHarness"
-  url "https://files.pythonhosted.org/packages/67/65/213f553f06ddb3f23249ea7691b1adde7c362ade1422232d265b062571b7/openharness_ai-0.1.9.tar.gz"
-  sha256 "b9f6231c8680577504ba29bff50d3b13132b59a5f5be11f1cb59b6f13dfce578"
   license "MIT"
-  revision 1
+  revision 2
   head "https://github.com/HKUDS/OpenHarness.git", branch: "main"
+
+  stable do
+    url "https://files.pythonhosted.org/packages/67/65/213f553f06ddb3f23249ea7691b1adde7c362ade1422232d265b062571b7/openharness_ai-0.1.9.tar.gz"
+    sha256 "b9f6231c8680577504ba29bff50d3b13132b59a5f5be11f1cb59b6f13dfce578"
+
+    # Keep remote chat users from reading the saved sessions of others (CVE-2026-56695).
+    # Backport of https://github.com/HKUDS/OpenHarness/pull/276 without its tests, which do not apply.
+    patch :DATA
+  end
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "788d21d57a01685c26cb73775e9a85bc819b0065b026743aa715415e406874b1"
-    sha256 cellar: :any, arm64_tahoe:   "207f920ce25421e5b504c31c968bd4c29d74fe49b9f12c3061fda06c8950b27c"
-    sha256 cellar: :any, arm64_sequoia: "e594fb73d36413f9b064d8187760ff6e3ac8df2c694ca74ff46d26bd3fc8c4c9"
-    sha256 cellar: :any, arm64_linux:   "f3c835d1e33e946cc00b95c24bbc9f9d2061eef60be32cacd01f70c22c3bf7d4"
-    sha256 cellar: :any, x86_64_linux:  "538d0be32527b3e7498aa34aa6668700fbd98035f8952065940980ca5a319cb8"
+    manifest_sha256 "fe1aa278f8a89daf4e62a19c29d0e1301400fb0966f3ed34387d15efb3b9019f"
+    sha256 cellar: :any, arm64_tahoe:   "09677a08193f77e5d5f66101d5b984b417d375351cc2f7dc05a8c6d9b13ea9be"
+    sha256 cellar: :any, arm64_sequoia: "59136e436ba549746fc2df45e1f1512fee740b17ebfa23b973fb4e35903dded0"
+    sha256 cellar: :any, arm64_linux:   "d3577e6f97d5327c27d54aabae6c87d3c9374c2680d2f7dbd24de0a4f6cbddc5"
+    sha256 cellar: :any, x86_64_linux:  "df4181551f42118d14d3d1a19e907056ae38d2033a10206d9561dd09fb622f47"
   end
 
   depends_on "maturin" => :build
@@ -529,5 +536,50 @@ class Openharness < Formula
       print(usage.total_tokens)
     PYTHON
     assert_equal "15", shell_output("#{libexec}/bin/python usage.py").chomp
+
+    (testpath/"commands.py").write <<~PYTHON
+      from openharness.commands.registry import create_default_command_registry
+
+      registry = create_default_command_registry()
+      print([registry.lookup(name)[0].remote_invocable for name in ("/resume other", "/summary 10", "/status")])
+    PYTHON
+    assert_equal "[False, False, True]", shell_output("#{libexec}/bin/python commands.py").chomp
   end
 end
+
+__END__
+--- a/src/openharness/commands/registry.py
++++ b/src/openharness/commands/registry.py
+@@ -2111,14 +2111,30 @@
+     registry.register(SlashCommand("version", "Show the installed OpenHarness version", _version_handler))
+     registry.register(SlashCommand("status", "Show session status", _status_handler))
+     registry.register(SlashCommand("context", "Show the active runtime system prompt", _context_handler))
+-    registry.register(SlashCommand("summary", "Summarize conversation history", _summary_handler))
++    registry.register(
++        SlashCommand(
++            "summary",
++            "Summarize conversation history",
++            _summary_handler,
++            remote_invocable=False,
++            remote_admin_opt_in=True,
++        )
++    )
+     registry.register(SlashCommand("compact", "Compact older conversation history", _compact_handler))
+     registry.register(SlashCommand("cost", "Show token usage and estimated cost", _cost_handler))
+     registry.register(SlashCommand("usage", "Show usage and token estimates", _usage_handler))
+     registry.register(SlashCommand("stats", "Show session statistics", _stats_handler))
+     registry.register(SlashCommand("memory", "Inspect and manage project memory", _memory_handler))
+     registry.register(SlashCommand("hooks", "Show configured hooks", _hooks_handler))
+-    registry.register(SlashCommand("resume", "Restore the latest saved session", _resume_handler))
++    registry.register(
++        SlashCommand(
++            "resume",
++            "Restore the latest saved session",
++            _resume_handler,
++            remote_invocable=False,
++            remote_admin_opt_in=True,
++        )
++    )
+     registry.register(SlashCommand("session", "Inspect the current session storage", _session_handler))
+     registry.register(SlashCommand("export", "Export the current transcript", _export_handler))
+     registry.register(SlashCommand("share", "Create a shareable transcript snapshot", _share_handler))
