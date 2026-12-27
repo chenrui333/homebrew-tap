@@ -6,8 +6,6 @@ class Zmpl < Formula
   stable do
     url "https://github.com/jetzig-framework/zmpl/archive/refs/tags/v0.14.1.tar.gz"
     sha256 "b569ba3012eb8641ecbd65e145f75169c38cda95a8ce0f4588f85e1136778224"
-    # The tag identifies Zig compatibility; the package manifest still declares 0.0.1.
-    version "0.0.1"
 
     # TODO: Use current Zig when a compatible release is tagged: https://github.com/jetzig-framework/zmpl/issues/53
     depends_on "zig@0.14" => [:build, :test]
@@ -17,7 +15,7 @@ class Zmpl < Formula
     patch do
       url "https://github.com/jetzig-framework/zmpl/commit/64707e8054a83c5220ff4cac1853e2294d41d311.patch?full_index=1"
       sha256 "2731f0478d0f7e48a2227d2fdaa1bc8ca454abb26efd861da53b69da2807cff7"
-      type :unofficial
+      type :backport
       resolves "https://github.com/jetzig-framework/zmpl/pull/72"
     end
   end
