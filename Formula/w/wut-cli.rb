@@ -25,7 +25,7 @@ class WutCli < Formula
 
   pypi_packages exclude_packages: %w[certifi pydantic pydantic-core],
                 extra_packages:   %w[
-                  calver flit-core hatch-fancy-pypi-readme hatch-vcs hatchling==1.26.3 packaging pathspec pluggy
+                  calver flit-core hatch-fancy-pypi-readme hatch-vcs hatchling packaging pathspec pluggy
                   poetry-core setuptools setuptools-scm tomlkit trove-classifiers vcs-versioning wheel
                 ]
 
@@ -74,7 +74,6 @@ class WutCli < Formula
     sha256 "0395fa126940340215090c344a2bf4e2a77bcbe7daab16f41b37b98c95809ff9"
   end
 
-  # Both OpenAI and Anthropic sdists require this exact build backend.
   resource "hatchling" do
     url "https://files.pythonhosted.org/packages/e1/47/7ec270a9567262ae3cb32dd420d2b53bf7aee769aca1f240eae0426b5bbc/hatchling-1.26.3.tar.gz"
     sha256 "b672a9c36a601a06c4e88a1abb1330639ee8e721e0535a37536e546a667efc7a"
