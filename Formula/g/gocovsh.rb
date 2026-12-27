@@ -41,7 +41,7 @@ class Gocovsh < Formula
     EOS
     output = +""
     PTY.spawn({ "TERM" => "screen-256color" }, "/bin/sh", "-c",
-              "stty cols 120 rows 40; exec #{bin}/gocovsh --profile coverage.out") do |reader, writer, _pid|
+              "stty cols 120 rows 40; exec #{bin}/gocovsh --profile coverage.out") do |reader, writer, pid|
       Timeout.timeout(30) do
         output << reader.readpartial(4096) until output.include?("50.00%")
         writer.write "q"
@@ -49,6 +49,15 @@ class Gocovsh < Formula
       end
     rescue EOFError, Errno::EIO
       nil
+    ensure
+      begin
+        Process.kill("KILL", pid)
+      rescue Errno::ESRCH
+        nil
+      end
+      reader.close
+      writer.close
+      Process.wait(pid)
     end
     assert_match "hello.go", output
     assert_match "50.00%", output
