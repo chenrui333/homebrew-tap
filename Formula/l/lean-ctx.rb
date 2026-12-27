@@ -6,6 +6,12 @@ class LeanCtx < Formula
   license "Apache-2.0"
   head "https://github.com/yvgude/lean-ctx.git", branch: "main"
 
+  # Upstream also has tags such as `pre-context-layer-2025-04-17`.
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+  end
+
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c4bf972abc8ce294d2628472f61212f855e2d44747e72f06e8590b8c2da94878"
