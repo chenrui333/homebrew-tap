@@ -1,24 +1,25 @@
 class Zookeeper < Formula
   desc "Centralized server for distributed coordination of services"
   homepage "https://zookeeper.apache.org/"
-  url "https://www.apache.org/dyn/closer.lua?path=zookeeper/zookeeper-3.9.4/apache-zookeeper-3.9.4.tar.gz"
-  mirror "https://archive.apache.org/dist/zookeeper/zookeeper-3.9.4/apache-zookeeper-3.9.4.tar.gz"
-  sha256 "b84d0847d5b56c984fe3e50fdd28702340e66db5fd00701fa553d9899b09cabe"
+  url "https://www.apache.org/dyn/closer.lua?path=zookeeper/zookeeper-3.9.7/apache-zookeeper-3.9.7.tar.gz"
+  mirror "https://archive.apache.org/dist/zookeeper/zookeeper-3.9.7/apache-zookeeper-3.9.7.tar.gz"
+  sha256 "43142998ccb71a65cb18a354d1086163da9217a71d39b7c0464be9de41a286b8"
   license "Apache-2.0"
-  revision 1
   head "https://gitbox.apache.org/repos/asf/zookeeper.git", branch: "master"
 
+  # This formula stays on 3.9 for JDK 21, but it needs that branch's security fixes.
   livecheck do
-    skip "forked formula"
+    url "https://archive.apache.org/dist/zookeeper/"
+    regex(%r{href=["']?zookeeper[._-]v?(3\.9(?:\.\d+)+)/?["' >]}i)
   end
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "73b01d21964492954a2617e0c1abb4043e46c274fc2ed3ce9a4ad97f5f4fc465"
-    sha256 cellar: :any, arm64_tahoe:   "6be50f9a6d731523bdac0d9a4a66c9fac251071718e237059377af5372113a87"
-    sha256 cellar: :any, arm64_sequoia: "fe6e5ba9634e5e2f3f99683237338c18f26bf12709f85b2e27a7e6ce0a2349ce"
-    sha256 cellar: :any, arm64_linux:   "3ec204b7ab3ab94cf3a8a740053c2aa66b661efa84a6f471e202b1331b0ac5a0"
-    sha256 cellar: :any, x86_64_linux:  "cd70923495c13cd695c6071b530eadb2adfe8097db03061b8aeb0db3b18302ac"
+    manifest_sha256 "95faa2abaf251407551368640d4a042883790802750f57674fc10197e33dee0d"
+    sha256 cellar: :any, arm64_tahoe:   "765a0124c88641c1a696d110343bdadb95b88e66228f08ca0de1e188115a0aab"
+    sha256 cellar: :any, arm64_sequoia: "e7016ce92c5db18b0997f7d0aca48b04803a609fa3c05d1ec550adee84c2781f"
+    sha256 cellar: :any, arm64_linux:   "792d4ac819190c011604245a21f622a51af1c86266469be442ffef607f825711"
+    sha256 cellar: :any, x86_64_linux:  "58d9c55d97ee01c9699acc4ef01c256668aac63748d42ef62a82d9ae55bee822"
   end
 
   depends_on "autoconf" => :build
