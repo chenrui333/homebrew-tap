@@ -18,11 +18,11 @@ class Openharness < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "788d21d57a01685c26cb73775e9a85bc819b0065b026743aa715415e406874b1"
-    sha256 cellar: :any, arm64_tahoe:   "207f920ce25421e5b504c31c968bd4c29d74fe49b9f12c3061fda06c8950b27c"
-    sha256 cellar: :any, arm64_sequoia: "e594fb73d36413f9b064d8187760ff6e3ac8df2c694ca74ff46d26bd3fc8c4c9"
-    sha256 cellar: :any, arm64_linux:   "f3c835d1e33e946cc00b95c24bbc9f9d2061eef60be32cacd01f70c22c3bf7d4"
-    sha256 cellar: :any, x86_64_linux:  "538d0be32527b3e7498aa34aa6668700fbd98035f8952065940980ca5a319cb8"
+    manifest_sha256 "fe1aa278f8a89daf4e62a19c29d0e1301400fb0966f3ed34387d15efb3b9019f"
+    sha256 cellar: :any, arm64_tahoe:   "09677a08193f77e5d5f66101d5b984b417d375351cc2f7dc05a8c6d9b13ea9be"
+    sha256 cellar: :any, arm64_sequoia: "59136e436ba549746fc2df45e1f1512fee740b17ebfa23b973fb4e35903dded0"
+    sha256 cellar: :any, arm64_linux:   "d3577e6f97d5327c27d54aabae6c87d3c9374c2680d2f7dbd24de0a4f6cbddc5"
+    sha256 cellar: :any, x86_64_linux:  "df4181551f42118d14d3d1a19e907056ae38d2033a10206d9561dd09fb622f47"
   end
 
   depends_on "maturin" => :build
