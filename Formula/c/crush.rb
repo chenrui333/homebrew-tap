@@ -1,17 +1,18 @@
 class Crush < Formula
   desc "Glamorous AI coding agent for your favorite terminal"
   homepage "https://github.com/charmbracelet/crush"
-  url "https://github.com/charmbracelet/crush/archive/refs/tags/v0.102.0.tar.gz"
-  sha256 "811b96c2b67dcf9c3ccd42ceff2dfe75c135e8053a05de389ad2e2127925dcd3"
+  url "https://github.com/charmbracelet/crush/archive/refs/tags/v1.2.1.tar.gz"
+  sha256 "8a4bcd9d588a8b7f2919e2c4600c9c17589f73f16e915337fc3367fd1f8e6040"
   # license "FSL-1.1-MIT"
   head "https://github.com/charmbracelet/crush.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "886b7eabf5c00df1bc44bf26a097dcd9d95f8927aa706bc968e9175b7ddb8378"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "4404688ab7b66dea353558f0e85ee27f6576efa1305686f302908546b0c1246d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "2ec2bff2769ea15b1cbc9fd047eca5cd7a5e0b2128938ae4a8b5974ed66a6c5d"
-    sha256 cellar: :any,                 x86_64_linux:  "54762db4653ec3d6c85d2b10c88898e8a3b4b538402a17f8a3de09cdaef5871f"
+    manifest_sha256 "9fd0660b2a965accef2bcb13f8cc156586aa8daedba915b8729684f3caee0f2b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "36bd5aeea4846b7d7eafcca9a90d156e9ef80a6fa1f1c56c8d15586e14c6f617"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "43de870b91a016298641f086518c4828085f4eb365720dcbabf89446b0f1ae86"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "c1fadf33798d9cbae172a51d183dd69e2c27cb77b8762ebbf7da89a73d89b292"
+    sha256 cellar: :any,                 x86_64_linux:  "ef004853dd3b4e17585744fd9905372f007e47dbe3f99a9d3edd62824972bb4a"
   end
 
   depends_on "go" => :build
