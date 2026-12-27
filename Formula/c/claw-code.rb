@@ -1,18 +1,18 @@
 class ClawCode < Formula
   desc "Claude-compatible coding agent built from the Claw Rust workspace"
   homepage "https://github.com/ultraworkers/claw-code"
-  url "https://github.com/ultraworkers/claw-code/archive/f4fff38de1d47a6aeafe5b6b279d3f15d7cdc712.tar.gz"
-  version "0.1.9-20261028"
-  sha256 "4150a201e2be0cb96abf51d0ea6850c85c8853ffcb4fd634cd618057695f9218"
+  url "https://github.com/ultraworkers/claw-code/archive/refs/tags/v0.1.332.tar.gz"
+  sha256 "7465bd98179290eccce3f2594b5e542e2448b6ab1cf552a2c0731ce523fa5cc9"
   license "MIT"
   head "https://github.com/ultraworkers/claw-code.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "ec46b10a37a77ad42c4a8cf3f6a68be513eecd630f1aa09b13195e0df445ffea"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "77339251a46d3412999d7a7fd133a8e4c48df49d67a12f0031d040da3b857c18"
-    sha256 cellar: :any,                 arm64_linux:   "c5d86a5232bc435006fe4a794ef71e2b4a30cb77a1ad0023db16ca28f49b9157"
-    sha256 cellar: :any,                 x86_64_linux:  "2a9266c43c5d6a7af239232b7654097eab42cbb78e85ea57cd3b4dcc8c46f4c4"
+    manifest_sha256 "ceb35646a714caf15e6fa37fc03fcd5e4b02c307e57ef53eb6ec5318c276f115"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "9396684fd08aa55e4b1e041c850d60231b6f8f361e679fa236764af937ec85dd"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "949f5b82fcbfdccd52ed486db2a96ec01917f4ae07d2a09c681f8dbf623f98af"
+    sha256 cellar: :any,                 arm64_linux:   "4a3d2c670736d9596bc727b65fe03628e20af87e1b0617a7d0bf3409f89226f4"
+    sha256 cellar: :any,                 x86_64_linux:  "9f935f1e80b91c1015c706a8b3cad3bcef8b2f04dacb0bffbce40b641bb3db50"
   end
 
   depends_on "rust" => :build
@@ -32,8 +32,7 @@ class ClawCode < Formula
   end
 
   test do
-    # The immutable snapshot reports its Cargo workspace version, not the snapshot date.
-    assert_match "0.1.9", shell_output("#{bin}/claw --version")
+    assert_match version.to_s, shell_output("#{bin}/claw --version")
     (testpath/"project").mkpath
     cd "project" do
       Pathname("session.jsonl").write <<~JSONL
