@@ -621,6 +621,38 @@ print(json.dumps([f.ordered, f.installs, f.main.url, f.main.readable, f.main.pyp
   assert.deepEqual(read, [true, ["flit-core", "click", "(main)"], "https://github.com/o/memora/archive/refs/tags/v0.5.7.21.tar.gz", true, false])
 })
 
+test("yarl, propcache and frozenlist: Cython that only the backend in the sdist asks for counts", t => {
+  const requires = (code, { backendPath = "packaging", folder = "" } = {}) => python(t, `
+packed = io.BytesIO()
+with tarfile.open(fileobj=packed, mode="w:gz") as archive:
+    def add(name, text):
+        member = tarfile.TarInfo("yarl-1.25.1/" + name); member.size = len(text.encode())
+        archive.addfile(member, io.BytesIO(text.encode()))
+    # The backend can come before pyproject.toml, and other code does not count.
+    add("${folder}packaging/pep517_backend/_backend.py", ${JSON.stringify(code)})
+    add("${folder}tests/_backend.py", "def get_requires_for_build_wheel(): return ['Cython==0.1']")
+    add("${folder}pyproject.toml", """[build-system]
+requires = ["expandvars", "setuptools >= 47"]
+build-backend = "pep517_backend.hooks"
+${backendPath && `backend-path = ["${backendPath}"]`}
+""")
+def answer(url, read, accept=""):
+    packed.seek(0); return read(packed)
+index = tool.Index(); index.open = answer
+print(json.dumps(index.facts("https://example.org/yarl-1.25.1.tar.gz", "${folder}".rstrip("/"))["requires"]))`)
+  const yarl = `def get_requires_for_build_wheel(config_settings=None):
+    """Mentions ['Cython >= 9']."""
+    c_ext_build_deps = [] if _make_pure_python(config_settings) else ['Cython >= 3.1.2']
+    return _setuptools(config_settings=config_settings) + c_ext_build_deps
+`
+  const declared = ["expandvars", "setuptools >= 47"]
+  assert.deepEqual(requires(yarl), [...declared, "Cython >= 3.1.2"])
+  assert.deepEqual(requires(yarl, { folder: "python/" }), [...declared, "Cython >= 3.1.2"])
+  assert.deepEqual(requires(yarl, { backendPath: "" }), declared)
+  // h5py only needs mpi4py for a variant that no formula builds.
+  assert.deepEqual(requires(yarl.replace("Cython >= 3.1.2", "mpi4py ==4.1.0")), declared)
+})
+
 test("CI compares changed Python formulae with the first parent", t => {
   const directory = mkdtempSync(join(tmpdir(), "python-resources-"))
   t.after(() => rmSync(directory, { recursive: true, force: true }))
