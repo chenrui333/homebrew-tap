@@ -1,18 +1,24 @@
 class AshAi < Formula
   desc "Deploy and manage Ash AI agents"
   homepage "https://github.com/ash-ai-org/ash-ai"
-  url "https://github.com/ash-ai-org/ash-ai/archive/refs/tags/%40ash-ai%2Fcli%400.0.21.tar.gz"
-  sha256 "1e5a5c593668d1b1d53e3e94e2aa0bd5c855bc2bd5fb2eb26da530e88ecf735d"
+  url "https://github.com/ash-ai-org/ash-ai/archive/refs/tags/%40ash-ai%2Fcli%400.0.25.tar.gz"
+  sha256 "87460937f961d99e02ced34b363289a71592dbfa55300f9edf37ff1792be7f90"
   license "MIT"
   head "https://github.com/ash-ai-org/ash-ai.git", branch: "main"
 
+  # The monorepo also tags its libraries, which have higher versions than the CLI.
+  livecheck do
+    url :stable
+    regex(%r{^@ash-ai/cli@v?(\d+(?:\.\d+)+)$}i)
+  end
+
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any,                 arm64_tahoe:   "814c41cc236aa4f2c52a30578c75ca18e833f85fd3829dca75e76f6193ac5270"
-    sha256 cellar: :any,                 arm64_sequoia: "fad1f849e22bcf06d96d93477ddfe587c6a6ac000b21dc7c9de20c36ff734917"
-    sha256 cellar: :any,                 arm64_sonoma:  "360afa513dbfdb0284883a547a0f05f2d6db223d499f922b7e9117341200fd74"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "08bf8358b6fb312d4020c599421fd845cc2ade4be6ba606632a5b522984467e3"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "dc976ff9bfc43722b766a3fdb7bb8a65d05b618c876d7e36c11a1f26dd9694d9"
+    manifest_sha256 "0bbd0d1354cd8538aa7a399f89b3cbf28fe987efdb1d9379a6b60e97110a09c0"
+    sha256 cellar: :any, arm64_tahoe:   "83c0c463f81246741e761abd7c0c4d975742b426f215a1a1c125f29b8062c695"
+    sha256 cellar: :any, arm64_sequoia: "8ce7e1921bb8a8bf43813a432e2c4c528e9b93d3e94d3a3eaa84de669b300d11"
+    sha256 cellar: :any, arm64_linux:   "6f41881ceb1698e220feefb87cc741570627b79fd7d1688e2131e1d6056ad060"
+    sha256 cellar: :any, x86_64_linux:  "d08f4d52a8440a56e145f64ec6726646a0116d8223d3343e1c0fd02874083212"
   end
 
   depends_on "pnpm@9" => :build
