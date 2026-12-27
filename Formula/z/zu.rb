@@ -5,6 +5,12 @@ class Zu < Formula
   sha256 "103d820a6ede88b39e442dc3ce57302953a3c7ad9e37d3fd723a756cbe995249"
   license "BSD-2-Clause"
 
+  # Upstream publishes only prereleases so far.
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+(?:-alpha)?)$/i)
+  end
+
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
     rebuild 1
