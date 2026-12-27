@@ -6,6 +6,12 @@ class OpenhandsAgentCanvas < Formula
   license "MIT"
   head "https://github.com/OpenHands/OpenHands.git", branch: "main"
 
+  # Upstream also has tags such as `pr19394-evidence`.
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+  end
+
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
     sha256 cellar: :any,                 arm64_tahoe:   "5a1e7875ec761213681ecd738eaf31333e601718d22bdb77c4db47d11f2d64cf"
