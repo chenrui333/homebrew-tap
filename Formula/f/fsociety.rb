@@ -10,8 +10,8 @@ class Fsociety < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, all: "d140926a1ba20313fb84017cc0867f2814316711a758ae4e6242ca47cf969db2"
+    manifest_sha256 "470dd078da858e3e9858a05f11ab7682498d00cc15d599614a754d8007146eec"
+    sha256 cellar: :any_skip_relocation, all: "a4ebd4e53bb8b8cb917d71c67855c25624ad02ec4c7dd298b1527c7e2cb76e9a"
   end
 
   depends_on "certifi" => :no_linkage
