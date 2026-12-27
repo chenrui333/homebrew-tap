@@ -4,15 +4,16 @@ class Spotatui < Formula
   url "https://github.com/LargeModGames/spotatui/archive/refs/tags/v0.50.0.tar.gz"
   sha256 "c982c156998106a2df6f578bcc0c241e289855dc6524a1f13f880c43fb466b18"
   license "MIT"
+  revision 1
   head "https://github.com/LargeModGames/spotatui.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "015b64a3efc003916258979194d4260522b5aa5f8f198d7e0174c6f4a263cde7"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "be43c2c29656c9a0587d9d5972f6f7fbf8884bffd17627bd2acced74eff9e535"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "c32978fcdea3e6247c37969115d595ae3c038e7085e25d0878d7893c3773200a"
-    sha256 cellar: :any,                 arm64_linux:   "5860cd22cef668cfa48936a62ee089f0d55624329a33d8fa57f78121507708f3"
-    sha256 cellar: :any,                 x86_64_linux:  "508f514576853dd6c4d93ef2932609d113bd7aea4bd7d18d8424c28f12794aac"
+    manifest_sha256 "f97fc62e8cc90ce69fa90e929ef2205d6d907fa9c8cfe3a443964f98f72f64c8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f0ac5eccac0728b3396b6f03151db99ac881d3dd642bb61d445c20d5d310ea31"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "26c09a809f2d7f9663a27be2e7747d5cda647bc84f650f4c1463f5f609a3c407"
+    sha256 cellar: :any,                 arm64_linux:   "bf250022027dfe8da7a1195adbdc9f8593255476710c61d2f2a7ae6147892976"
+    sha256 cellar: :any,                 x86_64_linux:  "e966a1af8504a4dbe7df8ac632cdded9c598498edf25cc8736336c315bd06ea7"
   end
 
   depends_on "pkgconf" => :build
@@ -31,6 +32,9 @@ class Spotatui < Formula
   end
 
   def install
+    # Homebrew manages upgrades, so do not replace the program with a prebuilt release at startup by default.
+    inreplace "src/core/user_config.rs", "disable_auto_update: false,", "disable_auto_update: true,"
+
     system "cargo", "install", *std_cargo_args
     generate_completions_from_executable(bin/"spotatui", "--completions")
   end
