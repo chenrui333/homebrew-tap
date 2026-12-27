@@ -23,11 +23,12 @@ class GuardianRuntime < Formula
   depends_on "pydantic" => :no_linkage
   depends_on "python@3.14"
 
-  pypi_packages extra_packages: %w[
-    setuptools<82.1 flit-core<4 pdm-backend packaging pathspec pluggy trove-classifiers hatchling
-    vcs-versioning setuptools-scm hatch-vcs hatch-fancy-pypi-readme wheel semantic-version setuptools-rust
-    cython calver poetry-core tomlkit
-  ], exclude_packages: %w[certifi pydantic]
+  pypi_packages exclude_packages: %w[certifi pydantic],
+                extra_packages:   %w[
+                  calver cython flit-core<4 hatch-fancy-pypi-readme hatch-vcs hatchling packaging pathspec
+                  pdm-backend pluggy poetry-core semantic-version setuptools setuptools-rust setuptools-scm
+                  tomlkit trove-classifiers vcs-versioning wheel
+                ]
 
   resource "setuptools" do
     url "https://files.pythonhosted.org/packages/4f/db/cfac1baf10650ab4d1c111714410d2fbb77ac5a616db26775db562c8fab2/setuptools-82.0.1.tar.gz"
