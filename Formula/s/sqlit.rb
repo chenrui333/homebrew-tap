@@ -10,10 +10,11 @@ class Sqlit < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any, arm64_tahoe:   "444a5fc94e330d0dcbdbfcb8111e58fa06f27f2673f9cc827c91ade2d0e6d54b"
-    sha256 cellar: :any, arm64_sequoia: "e688db5959758aacbdea2b164c9fe8b7578ead4946afa69a1d789819f52f17e1"
-    sha256 cellar: :any, arm64_linux:   "f0e467b57ac953ee52bdbdd2263932db14408f28e1b1f2c7c87d841b232606e9"
-    sha256 cellar: :any, x86_64_linux:  "87f1221b4de1fda3072cd251929954e5c01ddf9e076d147020ae4abf7802387f"
+    manifest_sha256 "1a54692eb1b97196f1977a76a4d6f0f37bd87f5935971678d38ecac68d3d0022"
+    sha256 cellar: :any, arm64_tahoe:   "ca4dde18612d7ac1065608416079316a83cb0dca3686e75135f5adfd539f9dfd"
+    sha256 cellar: :any, arm64_sequoia: "23c1c6c0a560eb208c309a674575c9f8e54535e3e23f73efc6839caf42473d12"
+    sha256 cellar: :any, arm64_linux:   "0794f68d83b9e15c0b3d7fce00f8c6d59be830151285919bf2bbf5fc4ef3cfef"
+    sha256 cellar: :any, x86_64_linux:  "2f673251a384ba01cac1293e404f27da2cac24f31390da9bbcb8216c5b3acfbb"
   end
 
   depends_on "cmake" => :build # for pyarrow
