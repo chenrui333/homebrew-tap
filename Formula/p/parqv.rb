@@ -11,11 +11,11 @@ class Parqv < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 arm64_tahoe:   "3b44ca39f2f03c92b6aaab72c9f8a83a1fcfc41afe723221ba124fafe23c7a1e"
-    sha256 arm64_sequoia: "5002852e4c32e1fc300fa12bc9a4bcf950002268743d9dd53409779b23c40c57"
-    sha256 arm64_linux:   "b90ed110bf0c0a8a3910487f557dc9f4fab3760add0efd30c03c4ad8d2b45965"
-    sha256 x86_64_linux:  "4560ad521c2ecd8b149fc74c60dd5cb3a9d9efe6cfab13619c8958a9ee0c975e"
+    manifest_sha256 "b74a3b30d08de55b7685cf6dce15454c784e9dff0bb8dc98652692bb97000540"
+    sha256 cellar: :any, arm64_tahoe:   "422dd8e130d3488bb0613b2e28711a8e7207ffde1b4dfcb9ca34f70c21090159"
+    sha256 cellar: :any, arm64_sequoia: "8ea8cfa57aa987342743ba4c5460203b6f2a1fbb30251b327877b27ee54c3689"
+    sha256 cellar: :any, arm64_linux:   "e56ef3b7a4a453e83ef32e9af8abd8dc7b49c1adf2f8760a0b5d69fcc550adcb"
+    sha256 cellar: :any, x86_64_linux:  "6afd2ff82acc610917bd414a53eb6a964369801bac0b1eb5dbcde61434dd1b75"
   end
 
   depends_on "cmake" => :build # for pyarrow
