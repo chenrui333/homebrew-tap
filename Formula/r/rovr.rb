@@ -3,11 +3,9 @@ class Rovr < Formula
 
   desc "Post-modern terminal file explorer"
   homepage "https://github.com/NSPC911/rovr"
-  url "https://github.com/NSPC911/rovr/archive/refs/tags/v0.10.2.post1.tar.gz"
-  version "0.10.2.post1"
-  sha256 "a44f2d542fde0545269bd9575b65a9e1c7289f3dc8998cf3766453ae67db021b"
+  url "https://github.com/NSPC911/rovr/archive/refs/tags/v0.10.3.tar.gz"
+  sha256 "da6d7dca937183dbfc64b043c97c19ef652277ab149fcb0005568d988cd470f3"
   license "MIT"
-  revision 1
   head "https://github.com/NSPC911/rovr.git", branch: "main"
 
   bottle do
