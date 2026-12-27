@@ -3,18 +3,18 @@ class Terrascope < Formula
 
   desc "Braille terminal world map with live weather, aircraft, and earthquake layers"
   homepage "https://github.com/a-shygun/Terrascope"
-  url "https://files.pythonhosted.org/packages/b1/ad/8e9f06fc866c4e5381b4664dc5986342eaa45410eef524c6c325fefd7920/terrascope-1.0.0.tar.gz"
-  sha256 "1ab604f1964f6ac87daee045297c9b47e439a6711522e83a9fe25453442ab2be"
+  url "https://files.pythonhosted.org/packages/93/bb/9e61ddf14f00a37bd3578709d4271ba86c7218c045d6ad96e706ac14d017/terrascope-1.1.0.tar.gz"
+  sha256 "a7f06d9ba52c3e133fc7ee3d14e215b035cecdcb26f2d91a9164d1d95f9098df"
   license "MIT"
   head "https://github.com/a-shygun/Terrascope.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "3f6b234364e56d423e4a2376a900b0920b45e11f1149d315214b9d75776255cb"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "16b4cbc674a614e659b564f5536646ecddb98268eec5538777edb8e04238a989"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "4848fbf1c21fceec30d7b4a117a44ceb8a27aad406954e10715133b518c152f6"
-    sha256 cellar: :any,                 arm64_linux:   "5945df34b02aa230341ce5930c4cb648d5f76b865140dc1c71ca0add9f7205b9"
-    sha256 cellar: :any,                 x86_64_linux:  "09ee7f24028966d8f71a709bf40d341b090893e14b7b563f05f495c1f088533e"
+    manifest_sha256 "4059bb4e678b063e5a93ae69b498769a2162ad15f74aac72148e6a553360dd59"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "a467e176c5275b63aa83cc95b0c8b38f905bed494afb84add4f94ca8af483e57"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "497cc0e3820a7b40937b49deed6c6e35b31cd35632872e4869e24e5820e6578b"
+    sha256 cellar: :any,                 arm64_linux:   "42fcb5b3345bebc9d7b1125dfd556690adbcc2b89cfa166c3da05ea2a734a52b"
+    sha256 cellar: :any,                 x86_64_linux:  "07cedb2f56c1b5576375504da151a6541498765c2731500c1734a45ea60b6582"
   end
 
   depends_on "cython" => :build
@@ -23,8 +23,17 @@ class Terrascope < Formula
   depends_on "pillow" => :no_linkage
   depends_on "python@3.15"
 
+  # babel rejects newer releases of hatchling.
   pypi_packages exclude_packages: %w[numpy pillow],
-                extra_packages:   %w[calver flit-core hatchling poetry-core setuptools setuptools-scm vcs-versioning]
+                extra_packages:   %w[
+                  babel calver flit-core hatchling==1.27.0 poetry-core setuptools setuptools-scm tomlkit
+                  vcs-versioning
+                ]
+
+  resource "babel" do
+    url "https://files.pythonhosted.org/packages/32/44/744169ce3677a541439bc9506ef08bd85674e9d6e3895ebe5a87ff65fb7a/babel-2.19.0.tar.gz"
+    sha256 "fddd2cbbbac7c299af3c2880be23609c331bd94f0912baca6cb0abfe054dfc27"
+  end
 
   resource "calver" do
     url "https://files.pythonhosted.org/packages/4a/96/0c57e3e228ffc54074867406b659b197678674f1f0bf600d114965289834/calver-2025.10.20.tar.gz"
@@ -37,13 +46,13 @@ class Terrascope < Formula
   end
 
   resource "hatchling" do
-    url "https://files.pythonhosted.org/packages/7a/f1/e47b937226ae3b093bbd0132eb0b7ee5bfad12c2b5324afd10ae49946b05/hatchling-1.33.0.tar.gz"
-    sha256 "4c422bd4d554fcff5de5b73e9596f85e41e9f97f7e553d8f7595ecb31a627bef"
+    url "https://files.pythonhosted.org/packages/8f/8a/cc1debe3514da292094f1c3a700e4ca25442489731ef7c0814358816bb03/hatchling-1.27.0.tar.gz"
+    sha256 "971c296d9819abb3811112fc52c7a9751c8d381898f36533bb16f9791e941fd6"
   end
 
   resource "packaging" do
-    url "https://files.pythonhosted.org/packages/7d/fa/3944b40b07da9ce895c0e6303a5ab7d53da063554f534556b134a54d6093/packaging-26.3.tar.gz"
-    sha256 "94edc256424af38762eb31306eed28beb9f0efc50a8837492c9d6fd6004aed79"
+    url "https://files.pythonhosted.org/packages/c3/75/ffb1dc0ed12352139fb4ca0e3fde4325a23e3d0f3f40efe89717bc4f557b/packaging-26.4.tar.gz"
+    sha256 "c4b671c41ddb9bf26e543c37723610d28fb6bf7affc4da17cf048d419d2c062a"
   end
 
   resource "pathspec" do
@@ -62,13 +71,13 @@ class Terrascope < Formula
   end
 
   resource "pyshp" do
-    url "https://files.pythonhosted.org/packages/b7/e5/1e72c0eca21dfd63a22dfd774931d28d1a7d02ca4b61e7530d54923054d2/pyshp-3.1.9.tar.gz"
-    sha256 "7a4ac6c0898f54d09a7f75c8494c05a2ed86964010f27a8a7df9c7ecb6738569"
+    url "https://files.pythonhosted.org/packages/56/cb/cae1e66f9a3d60746392840f2adba0875ee0a7067caff15cf185cf535d2b/pyshp-3.2.0.tar.gz"
+    sha256 "1dfd0c1e4a6fe8afabf891ff2d51d2ed64be957b4b28c8f8456dc54ab3f81990"
   end
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/76/b8/c0b780928e2fb1c87e9e375818c6f121da2398b071012d1747be300b83f4/pyyaml-6.0.4.tar.gz"
-    sha256 "e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a"
+    url "https://files.pythonhosted.org/packages/e8/84/61687654a726c5a28b92f74c70745ee9bf769167e0222135399fe183abbe/pyyaml-6.0.5.tar.gz"
+    sha256 "0a4ff1cc504d5eb9d6b29df2b701379809d9a98a6d30c09a0ae135feb9b3b5f4"
   end
 
   resource "setuptools" do
@@ -82,8 +91,8 @@ class Terrascope < Formula
   end
 
   resource "tomlkit" do
-    url "https://files.pythonhosted.org/packages/08/72/fc01563df95c189a9f65850096bdc205bc2fe37da6c740cd64afaf18d07e/tomlkit-0.15.2.tar.gz"
-    sha256 "83e32755ba1d20d9340bd069ee97e9f6232ba2346b63ffcba425de01f7e327a6"
+    url "https://files.pythonhosted.org/packages/c9/85/4a7c68111c057a6498f5bc721ef93b388b420bb31d7020759f18a5f0c2ec/tomlkit-0.15.3.tar.gz"
+    sha256 "b3c3020ec1a4bd469d12e31fb4da938e7f6ba758cdbec3fd9047db63120eaf81"
   end
 
   resource "trove-classifiers" do
@@ -112,6 +121,7 @@ class Terrascope < Formula
       poetry-core
       tomlkit
       hatchling
+      babel
     ]
 
     ENV.append_path "PYTHONPATH", formula_opt_libexec("cython")/Language::Python.site_packages("python3.15")
