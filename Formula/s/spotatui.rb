@@ -4,6 +4,7 @@ class Spotatui < Formula
   url "https://github.com/LargeModGames/spotatui/archive/refs/tags/v0.50.0.tar.gz"
   sha256 "c982c156998106a2df6f578bcc0c241e289855dc6524a1f13f880c43fb466b18"
   license "MIT"
+  revision 1
   head "https://github.com/LargeModGames/spotatui.git", branch: "main"
 
   bottle do
@@ -31,6 +32,9 @@ class Spotatui < Formula
   end
 
   def install
+    # Homebrew manages upgrades, so do not replace the program with a prebuilt release at startup by default.
+    inreplace "src/core/user_config.rs", "disable_auto_update: false,", "disable_auto_update: true,"
+
     system "cargo", "install", *std_cargo_args
     generate_completions_from_executable(bin/"spotatui", "--completions")
   end
