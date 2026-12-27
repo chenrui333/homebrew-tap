@@ -43,14 +43,19 @@ class Codeflash < Formula
     resource "elfutils" do
       url "https://sourceware.org/elfutils/ftp/0.194/elfutils-0.194.tar.bz2"
       sha256 "09e2ff033d39baa8b388a2d7fbc5390bfde99ae3b7c67c7daaf7433fbcf0f01e"
+
+      livecheck do
+        skip "Only provides libdebuginfod for memray"
+      end
     end
   end
 
+  # isort 9 is compiled with mypyc, which needs mypy. Newer memray releases build with scikit-build-core.
   pypi_packages exclude_packages: %w[certifi pydantic pydantic-core],
                 extra_packages:   %w[
-                  calver coherent-licensed cython>=3.2.4 dunamai flit-core<4 hatch-fancy-pypi-readme hatch-vcs
-                  hatchling pathspec pkgconfig poetry-core semantic-version setuptools<82.1 setuptools-rust
-                  setuptools-scm tomlkit~=0.13 trove-classifiers uv-build>=0.11.7,<0.12 uv-dynamic-versioning
+                  calver coherent-licensed cython dunamai flit-core<4 hatch-fancy-pypi-readme hatch-vcs
+                  hatchling isort<9 pathspec pkgconfig poetry-core scikit-build-core semantic-version
+                  setuptools setuptools-rust setuptools-scm tomlkit trove-classifiers uv-dynamic-versioning
                   vcs-versioning wheel
                 ]
 
@@ -299,7 +304,6 @@ class Codeflash < Formula
     sha256 "7e68e90b01f9eff71332b25001f85c75495fc4e3a836701876183c4bcfd0540a"
   end
 
-  # LibCST requires the standard distribution on Python 3.14, not its Python 3.13 fork.
   resource "pyyaml" do
     url "https://files.pythonhosted.org/packages/05/8e/961c0007c59b8dd7729d542c61a4d537767a59645b82a0b521206e1e25c2/pyyaml-6.0.3.tar.gz"
     sha256 "d76623373421df22fb4cf8817020cbb7ef15c725b9d5e45f17e189bfc384190f"
@@ -355,31 +359,6 @@ class Codeflash < Formula
     sha256 "a7466e9b8d94dda94cae8d91629f26edb2d26166fd454d4831c3bf6dfa2e8d68"
   end
 
-  resource "tree-sitter-groovy" do
-    url "https://github.com/amaanq/tree-sitter-groovy/archive/refs/tags/v0.1.2.tar.gz"
-    sha256 "d3eafa455e3a092d79c2d3488fa58a461c1a18cdfa1b7edb22e168b513e454fe"
-  end
-
-  resource "tree-sitter-java" do
-    url "https://github.com/tree-sitter/tree-sitter-java/archive/refs/tags/v0.23.5.tar.gz"
-    sha256 "cb199e0faae4b2c08425f88cbb51c1a9319612e7b96315a174a624db9bf3d9f0"
-  end
-
-  resource "tree-sitter-javascript" do
-    url "https://github.com/tree-sitter/tree-sitter-javascript/archive/refs/tags/v0.25.0.tar.gz"
-    sha256 "9712fc283d3dc01d996d20b6392143445d05867a7aad76fdd723824468428b86"
-  end
-
-  resource "tree-sitter-kotlin" do
-    url "https://github.com/tree-sitter-grammars/tree-sitter-kotlin/archive/refs/tags/v1.1.0.tar.gz"
-    sha256 "3c36bd5627fff38e4323ebead1f7e86e6d1727f0353618d1c976fea88260ba90"
-  end
-
-  resource "tree-sitter-typescript" do
-    url "https://github.com/tree-sitter/tree-sitter-typescript/archive/refs/tags/v0.23.2.tar.gz"
-    sha256 "2c4ce711ae8d1218a3b2f899189298159d672870b5b34dff5d937bed2f3e8983"
-  end
-
   resource "typeshed-client" do
     url "https://files.pythonhosted.org/packages/54/5d/97d6fa8c204b0d42be931e7a568b306cda43f93ff45f8b47537ee61390de/typeshed_client-2.12.0.tar.gz"
     sha256 "54dcfa25fcff82cedcb1b51c03c1b3c51a614097aab8fe49e4316aff6f79d9c7"
@@ -413,22 +392,6 @@ class Codeflash < Formula
   resource "xmod" do
     url "https://files.pythonhosted.org/packages/7a/3b/5a0d2670bab661164e27a5c27c448ae6204458c97cb94ccf89d0c47715bc/xmod-1.10.0.tar.gz"
     sha256 "b40b2a54d56684b01eb9627892b0c179918e8ef0bd4d7f3bac7a3fdba11cd6e6"
-  end
-
-  resource "z3-solver" do
-    url "https://files.pythonhosted.org/packages/93/3b/2b714c40ef2ecf6d8aa080056b9c24a77fe4ca2c83abd83e9c93d34212ac/z3_solver-4.16.0.0.tar.gz"
-    sha256 "263d9ad668966e832c2b246ba0389298a599637793da2dc01cc5e4ef4b0b6c78"
-
-    # Fix Apple Clang builds that reject parenthesized aggregate initialization.
-    patch :DATA
-
-    # Modern macOS wheel tags must match the compiler's major.0 deployment target.
-    patch :p4 do
-      url "https://github.com/Z3Prover/z3/commit/18f774a17ad5de7ec1f6320acecee414ff71f751.patch?full_index=1"
-      sha256 "501542ec049aa1806c1e5b3a102c76ca82dc916edd65c322572ce029edba58d4"
-      type :backport
-      resolves "https://github.com/Z3Prover/z3/pull/11300"
-    end
   end
 
   resource "zipp" do
@@ -516,11 +479,6 @@ class Codeflash < Formula
     sha256 "0a9ebc8d4e2f3e8a22848c5258033035bec17a3012ac3fea16dbaa764489eb71"
   end
 
-  resource "uv-build" do
-    url "https://github.com/astral-sh/uv/archive/refs/tags/0.11.33.tar.gz"
-    sha256 "81911281e0f2fe5307c0b85e884f47cb6ca867932fb61871d339854edf3b4dcc"
-  end
-
   resource "uv-dynamic-versioning" do
     url "https://files.pythonhosted.org/packages/6f/c8/fa500ee29af69cfeeea5ff6d6597919f1989b2e3f1a236c3006bdb21d320/uv_dynamic_versioning-0.14.1.tar.gz"
     sha256 "8642db686ce5c50417035e7a257ac73b7e5c3a7a32c33e45bd7e36ba22eeb648"
@@ -534,6 +492,81 @@ class Codeflash < Formula
   resource "wheel" do
     url "https://files.pythonhosted.org/packages/d0/20/50ed6bdf27dec98b568a8ae25dc599f35baa3d9709f9e83fd1edb56b9a90/wheel-0.48.0.tar.gz"
     sha256 "94800765601e9171bf5d58d066e640662842bcedcbab982b2c90787a2c987322"
+  end
+
+  resource "uv-build" do
+    url "https://github.com/astral-sh/uv/archive/refs/tags/0.11.33.tar.gz"
+    sha256 "81911281e0f2fe5307c0b85e884f47cb6ca867932fb61871d339854edf3b4dcc"
+
+    livecheck do
+      skip "Pinned to what junitparser and runs require"
+    end
+  end
+
+  resource "z3-solver" do
+    url "https://files.pythonhosted.org/packages/93/3b/2b714c40ef2ecf6d8aa080056b9c24a77fe4ca2c83abd83e9c93d34212ac/z3_solver-4.16.0.0.tar.gz"
+    sha256 "263d9ad668966e832c2b246ba0389298a599637793da2dc01cc5e4ef4b0b6c78"
+
+    livecheck do
+      skip "Carries patches that a new release may no longer need"
+    end
+
+    # Fix Apple Clang builds that reject parenthesized aggregate initialization.
+    patch :DATA
+
+    # Modern macOS wheel tags must match the compiler's major.0 deployment target.
+    patch :p4 do
+      url "https://github.com/Z3Prover/z3/commit/18f774a17ad5de7ec1f6320acecee414ff71f751.patch?full_index=1"
+      sha256 "501542ec049aa1806c1e5b3a102c76ca82dc916edd65c322572ce029edba58d4"
+      type :backport
+      resolves "https://github.com/Z3Prover/z3/pull/11300"
+    end
+  end
+
+  # PyPI's source archives of these grammars lack scanner sources or headers, so use upstream's tags.
+  resource "tree-sitter-groovy" do
+    url "https://github.com/amaanq/tree-sitter-groovy/archive/refs/tags/v0.1.2.tar.gz"
+    sha256 "d3eafa455e3a092d79c2d3488fa58a461c1a18cdfa1b7edb22e168b513e454fe"
+
+    livecheck do
+      url :url
+    end
+  end
+
+  resource "tree-sitter-java" do
+    url "https://github.com/tree-sitter/tree-sitter-java/archive/refs/tags/v0.23.5.tar.gz"
+    sha256 "cb199e0faae4b2c08425f88cbb51c1a9319612e7b96315a174a624db9bf3d9f0"
+
+    livecheck do
+      url :url
+    end
+  end
+
+  resource "tree-sitter-javascript" do
+    url "https://github.com/tree-sitter/tree-sitter-javascript/archive/refs/tags/v0.25.0.tar.gz"
+    sha256 "9712fc283d3dc01d996d20b6392143445d05867a7aad76fdd723824468428b86"
+
+    livecheck do
+      url :url
+    end
+  end
+
+  resource "tree-sitter-kotlin" do
+    url "https://github.com/tree-sitter-grammars/tree-sitter-kotlin/archive/refs/tags/v1.1.0.tar.gz"
+    sha256 "3c36bd5627fff38e4323ebead1f7e86e6d1727f0353618d1c976fea88260ba90"
+
+    livecheck do
+      url :url
+    end
+  end
+
+  resource "tree-sitter-typescript" do
+    url "https://github.com/tree-sitter/tree-sitter-typescript/archive/refs/tags/v0.23.2.tar.gz"
+    sha256 "2c4ce711ae8d1218a3b2f899189298159d672870b5b34dff5d937bed2f3e8983"
+
+    livecheck do
+      url :url
+    end
   end
 
   deny_network_access!
@@ -581,10 +614,8 @@ class Codeflash < Formula
       end
     end
 
-    runtime_resources = resources.reject do |r|
-      build_resources.include?(r.name) || %w[elfutils uv-build z3-solver].include?(r.name)
-    end
-    venv.pip_install runtime_resources, build_isolation: false
+    installed_resources = build_resources + %w[elfutils uv-build z3-solver]
+    venv.pip_install resources.reject { |r| installed_resources.include?(r.name) }, build_isolation: false
     resource("z3-solver").stage do
       # Upstream overrides MAKEFLAGS with the host CPU count.
       inreplace "setup.py", "str(multiprocessing.cpu_count())", "str(#{ENV.make_jobs})"
