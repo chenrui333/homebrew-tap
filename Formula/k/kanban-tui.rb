@@ -242,5 +242,13 @@ class KanbanTui < Formula
     system bin/"ktui", "task", "create", "Write formula"
     assert_match "from column 1 to 2", shell_output("#{bin}/ktui task move 1 2")
     assert_match(/"title": "Write formula",\s+"column": 2,/, shell_output("#{bin}/ktui task list --json"))
+
+    # Run the interface without a terminal and save the screen it draws. No screen is saved when it cannot start.
+    ENV["TEXTUAL_DRIVER"] = "textual.drivers.headless_driver:HeadlessDriver"
+    ENV["TEXTUAL_SCREENSHOT"] = "3"
+    ENV["TEXTUAL_SCREENSHOT_FILENAME"] = "screen.svg"
+    ENV["COLUMNS"] = "120"
+    system bin/"ktui"
+    assert_match "Homebrew", (testpath/"screen.svg").read
   end
 end
