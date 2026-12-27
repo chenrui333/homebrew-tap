@@ -311,5 +311,13 @@ class Exosphere < Formula
     assert_equal "4242", shell_output("#{bin}/exosphere config show stale_threshold").chomp
     assert_match "IP Address: 192.0.2.10", shell_output("#{bin}/exosphere host show web1")
     assert_match "Host 'web2' not found in inventory.", shell_output("#{bin}/exosphere host show web2 2>&1", 1)
+
+    # Run the interface without a terminal and save the screen it draws. No screen is saved when it cannot start.
+    ENV["TEXTUAL_DRIVER"] = "textual.drivers.headless_driver:HeadlessDriver"
+    ENV["TEXTUAL_SCREENSHOT"] = "3"
+    ENV["TEXTUAL_SCREENSHOT_FILENAME"] = "screen.svg"
+    ENV["COLUMNS"] = "120"
+    system bin/"exosphere", "ui", "start"
+    assert_match "Undiscovered", (testpath/"screen.svg").read
   end
 end
