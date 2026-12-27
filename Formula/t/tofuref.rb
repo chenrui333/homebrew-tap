@@ -21,10 +21,12 @@ class Tofuref < Formula
   depends_on "libyaml"
   depends_on "python@3.13"
 
+  # Newer releases of python-frontmatter need uv-build.
   pypi_packages exclude_packages: "certifi",
                 extra_packages:   %w[
-                  calver cython flit-core hatch-fancy-pypi-readme hatch-vcs hatchling pathspec pluggy poetry-core
-                  setuptools setuptools-scm tomlkit trove-classifiers vcs-versioning
+                  calver cython flit-core hatch-fancy-pypi-readme hatch-vcs hatchling pathspec pluggy
+                  poetry-core python-frontmatter==1.1.0 setuptools setuptools-scm tomlkit trove-classifiers
+                  vcs-versioning
                 ]
 
   resource "anyio" do
