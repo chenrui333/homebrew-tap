@@ -11,11 +11,11 @@ class Nbcat < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "9044c243216f3194e1f2085850f22f7ced51282f0fc759b92ecf7cb2abe7c91c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "9044c243216f3194e1f2085850f22f7ced51282f0fc759b92ecf7cb2abe7c91c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "0e7b36df0e534a9e471a3fc335e1af1ba603d5ec03d9131d5bb8e34f2433b6cf"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "0e7b36df0e534a9e471a3fc335e1af1ba603d5ec03d9131d5bb8e34f2433b6cf"
+    manifest_sha256 "145fa74470150019d59e3237a26673576ce832b94e34568df2feaecf0878f5f4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "2fbae344fcad64c2efa298f1d5ec15d7af951f9b8136b63e45a3c2e2520fcea9"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2fbae344fcad64c2efa298f1d5ec15d7af951f9b8136b63e45a3c2e2520fcea9"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "98fa744b89d7fd4f7b482e23aceb0585556d924da1dd32a5b219d847e0733772"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "98fa744b89d7fd4f7b482e23aceb0585556d924da1dd32a5b219d847e0733772"
   end
 
   depends_on "certifi" => :no_linkage
