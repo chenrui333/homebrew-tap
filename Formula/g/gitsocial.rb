@@ -6,6 +6,12 @@ class Gitsocial < Formula
   license "MIT"
   head "https://github.com/gitsocial-org/gitsocial.git", branch: "main"
 
+  # Upstream also has tags such as `pre-website-s3-cleanup`.
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+  end
+
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:   "ce8f824335d9918e93049d4a747a7b122546725d991621827f2378021e380305"
