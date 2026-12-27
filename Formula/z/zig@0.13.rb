@@ -25,7 +25,14 @@ class ZigAT013 < Formula
   depends_on "zstd"
 
   uses_from_macos "ncurses"
-  uses_from_macos "zlib"
+
+  on_macos do
+    depends_on maximum_macos: [:sequoia, :build]
+  end
+
+  on_linux do
+    depends_on "zlib-ng-compat"
+  end
 
   # https://github.com/Homebrew/homebrew-core/issues/209483
   skip_clean "lib/zig/libc/darwin/libSystem.tbd"
@@ -49,13 +56,8 @@ class ZigAT013 < Formula
                                                       .join(" ")
     end
 
-    cpu = case Hardware.oldest_cpu
-    when :arm_vortex_tempest then "apple_m1" # See `zig targets`.
-    else Hardware.oldest_cpu
-    end
-
     args = ["-DZIG_STATIC_LLVM=ON"]
-    args << "-DZIG_TARGET_MCPU=#{cpu}" if build.bottle?
+    args << "-DZIG_TARGET_MCPU=#{Hardware.zig_cpu(ENV.effective_arch)}" if build.bottle?
 
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
