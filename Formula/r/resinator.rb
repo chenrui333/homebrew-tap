@@ -7,8 +7,11 @@ class Resinator < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "7b9d5395643586d7972c5055d34773fd60b99e9ef55a43c4ec8257052d75d389"
+    manifest_sha256 "6af6005aef24d9de1802081f0be584f94477de201ae2502a809ba30f6a1c23b3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "fa41fd8cbf785aade4d5efb750450bfaba6f37f12f4da022c0b002f4ede1686f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "c2e71d98ffc9141b7d7f6462eb8f9588448ec714067cfa9cb4334f0cd37698c0"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "ea311281c78a887d7d36984d079cacae07772131749fa0c250fb7532ba7c601e"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "dab14abf97dfb3bbe2a12eabb9e3892d937198e99318facd043d7785906d3b1a"
   end
 
   depends_on "zig" => :build
