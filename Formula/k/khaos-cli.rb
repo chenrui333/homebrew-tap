@@ -17,6 +17,9 @@ class KhaosCli < Formula
     sha256 cellar: :any,                 x86_64_linux:  "726f0bc0fe7f044a07d6d28b119a515b94d5ca243bef7aa4c34d3c6ace96ef34"
   end
 
+  # A tap migration to a new name would leave existing installs on the old version.
+  deprecate! date: "2026-12-27", because: "is available in homebrew/core as `khaos`", replacement_formula: "khaos"
+
   depends_on "certifi" => :no_linkage
   depends_on "cryptography" => :no_linkage
   depends_on "librdkafka"
