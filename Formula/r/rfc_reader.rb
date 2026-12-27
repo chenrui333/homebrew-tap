@@ -19,11 +19,11 @@ class RfcReader < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "854a90724aaea879e2a49f832e53cd4824aad06c0e077504655b5440c5bb7317"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "60669340ea10f4a223c18cb7f068fe4838189aab84ebb5947c705eb0f74b95d3"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "4989f98a832060d18be215cb58b4976cd483c026e1a30f155de59e5e2bb0f342"
-    sha256 cellar: :any,                 arm64_linux:   "b96ca8494f17b7c8bfcc3b7b5e424057ed47e05d9221a98a75a133c8e199d227"
-    sha256 cellar: :any,                 x86_64_linux:  "82b2f2efe592b0e5ca63d9c7e0f900944b875095926eb6a6fb578ab3f43ebde7"
+    manifest_sha256 "9f0f284eb875d562d3bda45df2b784f9f332b62ab42be0217946d22b45f57e87"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "15b788b44ae80018e3db7ffcb53e5bfef119b68ce18aba9c5babce08725eaaf4"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "f5cfe94a6e51c3ccc6b45c933041085714a5f6b78233f8f0d0c89849ef2d2bcc"
+    sha256 cellar: :any,                 arm64_linux:   "17a7e3ff4819947f8e72e81173cb326e2e67b2966da08188bf9e2c9c70443e4d"
+    sha256 cellar: :any,                 x86_64_linux:  "e12e4d8ca690db4cfec6117f91fea96383cc71f91f3d0fc6fe747b9b073c8c98"
   end
 
   depends_on "rust" => :build
