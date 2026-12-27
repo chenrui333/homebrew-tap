@@ -5,6 +5,7 @@
   "airtable-mcp-server": "homebrew/core",
   "alejandra": "homebrew/core",
   "algolia": "homebrew/core",
+  "amp-cli": "chenrui333/tap",
   "api-linter": "homebrew/core",
   "archgw": "homebrew/core/planoai",
   "asm-lsp": "homebrew/core",
