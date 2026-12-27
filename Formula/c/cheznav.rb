@@ -189,9 +189,15 @@ class Cheznav < Formula
     assert_match "chezmoi: chezmoi version", info
     assert_match ".local/share/chezmoi (directory)", info
 
-    assert_path_exists libexec/Language::Python.site_packages("python3.14")/"cheznav/cheznav.tcss"
-
     output = shell_output("#{bin}/cheznav --not-a-real-option 2>&1", 2)
     assert_match "unrecognized arguments: --not-a-real-option", output
+
+    # Run the interface without a terminal and save the screen it draws. No screen is saved when it cannot start.
+    ENV["TEXTUAL_DRIVER"] = "textual.drivers.headless_driver:HeadlessDriver"
+    ENV["TEXTUAL_SCREENSHOT"] = "3"
+    ENV["TEXTUAL_SCREENSHOT_FILENAME"] = "screen.svg"
+    ENV["COLUMNS"] = "120"
+    system bin/"cheznav"
+    assert_match "uncommitted", (testpath/"screen.svg").read
   end
 end
