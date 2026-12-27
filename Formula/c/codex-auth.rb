@@ -4,6 +4,7 @@ class CodexAuth < Formula
   url "https://github.com/loongphy/codex-auth/archive/refs/tags/v0.4.1.tar.gz"
   sha256 "d3aee05557b442e72e7d1a6b276d34d7688f155e9e9ebe0c4c80e046cd2755f9"
   license "MIT"
+  revision 1
   head "https://github.com/loongphy/codex-auth.git", branch: "main"
 
   bottle do
@@ -22,7 +23,7 @@ class CodexAuth < Formula
   deny_network_access!
 
   def install
-    system "zig", "build", "-Doptimize=ReleaseSafe", "--prefix", libexec
+    system "zig", "build", *std_zig_args(prefix: libexec, release_mode: :safe)
     (bin/"codex-auth").write_env_script libexec/"bin/codex-auth",
       CODEX_AUTH_NODE_EXECUTABLE: formula_opt_bin("node")/"node",
       PATH:                       "#{formula_opt_bin("curl")}:$PATH"
