@@ -3,19 +3,18 @@ class Rovr < Formula
 
   desc "Post-modern terminal file explorer"
   homepage "https://github.com/NSPC911/rovr"
-  url "https://github.com/NSPC911/rovr/archive/refs/tags/v0.10.2.post1.tar.gz"
-  version "0.10.2.post1"
-  sha256 "a44f2d542fde0545269bd9575b65a9e1c7289f3dc8998cf3766453ae67db021b"
+  url "https://github.com/NSPC911/rovr/archive/refs/tags/v0.10.3.tar.gz"
+  sha256 "da6d7dca937183dbfc64b043c97c19ef652277ab149fcb0005568d988cd470f3"
   license "MIT"
-  revision 1
   head "https://github.com/NSPC911/rovr.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any, arm64_tahoe:   "4019bea669f623e53f5845a595e2982338a0834fb75eef326425972870f8842b"
-    sha256 cellar: :any, arm64_sequoia: "746cddf392010313ffd27825803b4e3b216d159382d6f7b87101562426bf70b5"
-    sha256 cellar: :any, arm64_linux:   "baa177eb4c1dacf7d5b63b3b42e5d659a5e62d42ce09866d23bc2479eee0199a"
-    sha256 cellar: :any, x86_64_linux:  "8f19cfad94cfee4e68663ce74bddfe0758ce23bfa94b1290d26671535ac83b68"
+    manifest_sha256 "8449232bb312738b6807707843536db9e14eef4d3c0f3d6e6358cd99dd297263"
+    sha256 cellar: :any, arm64_tahoe:   "eb0cef149fcd8539559efaa987181b990bb2e9d67323963c79ea9ec586dc399f"
+    sha256 cellar: :any, arm64_sequoia: "b845d84350233be15ffbe9c65e0499d7d97114b2b0d02298794a35c5b07950cb"
+    sha256 cellar: :any, arm64_linux:   "b536866e517a0c10143488f58faf9a6fff378b7ac73981409f04ca327ba81ed7"
+    sha256 cellar: :any, x86_64_linux:  "0c0ba46c0012898922d5b54ad8ec014ccbb77ded80ebaefbbd1b36fbe9b98331"
   end
 
   depends_on "maturin" => :build
