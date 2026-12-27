@@ -28,6 +28,7 @@ jobs:
     # formulae, and Homebrew/core bumps on Linux too. Do not set HOMEBREW_SIMULATE_MACOS_ON_LINUX:
     # updating Python resources installs a Python bottle for the host.
     runs-on: ubuntu-latest
+    timeout-minutes: 180 # runs take up to about 70 minutes, and a stuck one blocks all later runs
     steps:
       - name: Check out workflow helpers
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -38,6 +39,8 @@ jobs:
         run: >-
           cp .github/scripts/autobump-formula-failure.js .github/scripts/autobump-pr-number.jq
           .github/scripts/autobump-cooldown.js .github/scripts/macos-demand.js .github/scripts/clone-taps.sh
+          .github/scripts/autobump-rejections.js .github/scripts/autobump-orphaned-branch.sh
+          .github/scripts/autobump-python.sh .github/scripts/python-resources.py
           "$RUNNER_TEMP/"
 
       - name: Set up Homebrew
@@ -83,6 +86,13 @@ jobs:
             jq -c -r '.[0]["formula_names"] | join(" ")')
           echo "autobump_list=$autobump_list" >> "$GITHUB_OUTPUT"
 
+      - name: Restore the bumps that wait for a person
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: ${{ runner.temp }}/bump-rejections
+          key: bump-rejections-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: bump-rejections-
+
       - name: Bump formulae
         env:
           HOMEBREW_DEVELOPER: 1
@@ -124,6 +134,40 @@ jobs:
             fi
           }
 
+          # brew rebuilds Python resources from the runtime dependencies alone, so the build tools can be
+          # missing or wrong. Check and repair them before a pull request exists: a broken one costs four
+          # builds. Other formulae go straight to a pull request.
+          bump() {
+            local name="${1##*/}" file proposals status=0
+            file="$(git -C "$tap_path" ls-files ":(glob)Formula/**/$name.rb")"
+            if [[ -z "$file" ]] || ! grep -q 'Language::Python::Virtualenv' "$tap_path/$file"; then
+              brew bump --full-name --no-fork --open-pr --formula "$1"
+              return
+            fi
+            proposals="$(mktemp -d)"
+            brew bump --full-name --no-fork --write-pr-to="$proposals" --formula "$1" || status=$?
+            if ((status == 0)) && [[ -f "$proposals/$name.json" ]]; then
+              "$RUNNER_TEMP/autobump-python.sh" "$tap_path" "$proposals/$name.json" || status=$?
+            fi
+            rm -rf "$proposals"
+            return "$status"
+          }
+
+          # Runs the bump and sets bump_status, failure_kind and failure_reason.
+          try_bump() {
+            bump_status=0 failure_kind="" failure_reason=""
+            bump "$1" >"$bump_log" 2>&1 || bump_status=$?
+            cat "$bump_log"
+            if ((bump_status != 0)); then
+              IFS=$'\t' read -r failure_kind failure_reason \
+                <<< "$(node "$RUNNER_TEMP/autobump-formula-failure.js" "$bump_log")"
+            fi
+          }
+
+          rejections="$RUNNER_TEMP/bump-rejections/rejections.json"
+          mkdir -p "${rejections%/*}"
+          waiting_formulae=()
+          waiting=""
           deferred_formulae=0
           cooling_formulae=()
           cooldowns=""
@@ -132,6 +176,11 @@ jobs:
             if ! cooldowns="$(node "$RUNNER_TEMP/autobump-cooldown.js" "$tap_path")"; then
               echo "::warning::Could not read the bump history; no formula waits for a cooldown."
               cooldowns=""
+            fi
+            # A bump that needs a person fails the same way every two hours; name it and try once a day.
+            if ! waiting="$(node "$RUNNER_TEMP/autobump-rejections.js" list "$rejections" "$tap_path")"; then
+              echo "::warning::Could not read the rejected bumps; trying every formula."
+              waiting=""
             fi
             # Start each run at another point of the list (golden-ratio steps spread evenly), so a
             # limited run does not always defer the same formulae.
@@ -146,6 +195,7 @@ jobs:
           failed_formulae=()
           skipped_formulae=()
           successful_formulae=()
+          orphaned_branches=()
           open_prs="$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --limit 1000 \
             --json number,title,headRefName)"
           for index in "${!formulae[@]}"; do
@@ -154,6 +204,11 @@ jobs:
             if [[ -n "$hours_left" ]]; then
               cooling_formulae+=("$formula: ${hours_left}h left")
               echo "::notice::Skipping $formula: it is bumped very often, so the next scheduled bump waits ${hours_left}h."
+              continue
+            fi
+            waiting_reason="$(awk -F '\t' -v name="${formula##*/}" '$1 == name { print $2 }' <<< "$waiting")"
+            if [[ -n "$waiting_reason" ]]; then
+              waiting_formulae+=("$formula: $waiting_reason")
               continue
             fi
             # Read the queue again only after this run used up its budget: some builds may have started.
@@ -188,13 +243,36 @@ jobs:
               git -C "$tap_path" switch --force --detach origin/main
               git -C "$tap_path" reset --hard origin/main
               bump_log="$(mktemp)"
-              if brew bump --full-name --no-fork --open-pr --formula "$qualified_formula" >"$bump_log" 2>&1; then
-                cat "$bump_log"
+              try_bump "$qualified_formula"
+              if [[ "$failure_kind" == "branch-conflict" ]]; then
+                open_prs="$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --limit 1000 \
+                  --json number,title,headRefName)"
+                existing_pr_number="$(jq -r --arg formula "$formula_name" \
+                  -f "$RUNNER_TEMP/autobump-pr-number.jq" <<< "$open_prs")"
+                if [[ -z "$existing_pr_number" ]]; then
+                  if orphan_report="$("$RUNNER_TEMP/autobump-orphaned-branch.sh" "$tap_path" "$formula_name" \
+                    "$bump_log" 2>&1)"; then
+                    echo "$orphan_report"
+                    orphaned_branches+=("$orphan_report")
+                    try_bump "$qualified_formula"
+                  else
+                    echo "$orphan_report"
+                    failure_kind="orphaned-branch"
+                    failure_reason="$(tail -n 1 <<< "$orphan_report")"
+                  fi
+                fi
+              fi
+              if ((bump_status == 0)); then
                 successful_formulae+=("$qualified_formula")
                 # brew bump prints the pull request URL on its own line only when it opened
                 # one; up-to-date and duplicate-PR candidates need no API lookup.
                 pr_url="$(grep -Ex "https://github\.com/$GITHUB_REPOSITORY/pull/[0-9]+" "$bump_log" | tail -n 1 || true)"
                 pr_number="${pr_url##*/}"
+                # brew never opens a second pull request for a version, also when somebody closed the first.
+                duplicates="$(sed -nE 's/^Duplicate pull requests: +(.*)/\1/p' "$bump_log")"
+                if [[ -n "$duplicates" && "$duplicates" != "none" ]]; then
+                  skipped_formulae+=("$qualified_formula: this version already had a pull request: $duplicates")
+                fi
                 if [[ -n "$pr_number" ]]; then
                   new_pr_budget=$((${new_pr_budget:-0} - 1))
                   if ! gh pr edit "$pr_number" --repo "$GITHUB_REPOSITORY" --add-label CI-no-fail-fast; then
@@ -202,15 +280,6 @@ jobs:
                   fi
                 fi
               else
-                bump_status=$?
-                cat "$bump_log"
-                failure_kind="$(node "$RUNNER_TEMP/autobump-formula-failure.js" "$bump_log")"
-                if [[ "$failure_kind" == "branch-conflict" ]]; then
-                  open_prs="$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --limit 1000 \
-                    --json number,title,headRefName)"
-                  existing_pr_number="$(jq -r --arg formula "$formula_name" \
-                    -f "$RUNNER_TEMP/autobump-pr-number.jq" <<< "$open_prs")"
-                fi
                 if [[ "$failure_kind" == "infrastructure" ]]; then
                   failed_formulae+=("$qualified_formula (infrastructure; exit $bump_status)")
                   echo "::error::Autobump could not complete $qualified_formula because of an infrastructure or authentication error."
@@ -218,7 +287,9 @@ jobs:
                   skipped_formulae+=("$qualified_formula: existing bump PR #$existing_pr_number advanced during this run")
                   echo "::notice::Preserving concurrently updated PR #$existing_pr_number for $qualified_formula."
                 else
-                  skipped_formulae+=("$qualified_formula: $failure_kind")
+                  skipped_formulae+=("$qualified_formula: $failure_kind${failure_reason:+: $failure_reason}")
+                  node "$RUNNER_TEMP/autobump-rejections.js" add "$rejections" "$tap_path" "$formula_name" \
+                    "$failure_kind" "$failure_reason" || echo "::warning::Could not record the failed bump."
                   echo "::warning::Skipping $qualified_formula after a candidate-specific bump failure ($failure_kind); see this group for details."
                 fi
               fi
@@ -242,6 +313,15 @@ jobs:
             echo "- Candidates skipped for an existing PR or formula-specific blocker: ${#skipped_formulae[@]}"
             echo "- Formulae deferred to a later run because macOS runners are backed up: $deferred_formulae"
             echo "- Frequently bumped formulae waiting out their cooldown: ${#cooling_formulae[@]}"
+            echo "- Formulae whose last bump needs a person, tried once a day: ${#waiting_formulae[@]}"
+            if ((${#waiting_formulae[@]} > 0)); then
+              printf '\n### Waiting for a person\n\n'
+              printf -- '- %s\n' "${waiting_formulae[@]}"
+            fi
+            if ((${#orphaned_branches[@]} > 0)); then
+              printf '\n### Removed orphaned branches\n\n'
+              printf -- '- %s\n' "${orphaned_branches[@]}"
+            fi
             if ((${#cooling_formulae[@]} > 0)); then
               printf '\n### Cooling down\n\n'
               printf -- '- %s\n' "${cooling_formulae[@]}"
@@ -260,3 +340,10 @@ jobs:
             printf 'Infrastructure failures: %s\n' "${failed_formulae[*]}"
             exit 1
           fi
+
+      - name: Save the bumps that wait for a person
+        if: always()
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: ${{ runner.temp }}/bump-rejections
+          key: bump-rejections-${{ github.run_id }}-${{ github.run_attempt }}

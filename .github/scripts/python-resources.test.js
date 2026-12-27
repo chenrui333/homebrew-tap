@@ -1,0 +1,525 @@
+const assert = require("node:assert/strict")
+const { execFileSync, spawnSync } = require("node:child_process")
+const { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } = require("node:fs")
+const { tmpdir } = require("node:os")
+const { join } = require("node:path")
+const test = require("node:test")
+
+const tool = join(__dirname, "python-resources.py")
+// Recorded from PyPI and the sdists on 2026-12-27, for the releases that these tests name.
+const recorded = join(__dirname, "python-resources.metadata.json")
+const { facts, releases, ...rest } = JSON.parse(readFileSync(recorded, "utf8"))
+
+// Invented releases for conflicts that no real packages have at the moment: { "name@1.0": { requires, dist } }.
+function invent(packages) {
+  const data = structuredClone({ facts, releases, ...rest })
+  for (const [id, { requires = [], dist = [] }] of Object.entries(packages)) {
+    const [name, version] = id.split("@")
+    const url = `https://files.pythonhosted.org/packages/${name}-${version}.tar.gz`
+    data.releases[name] = { ...data.releases[name], [version]: { url, sha256: "0", python: "", uploaded: "2026-01-01T00:00:00Z" } }
+    data.facts[url] = { requires, dist, backend: "flit_core.buildapi", own_backend: false, imports: [], empty: false }
+    data.dist[`${name}==${version}`] = dist
+  }
+  return data
+}
+
+function resource(id, label = id.split("@")[0], extra = "", data = { releases }) {
+  const [name, version] = id.split("@")
+  const { url, sha256 } = data.releases[name][version]
+  return `  resource "${label}" do\n    url "${url}"\n    sha256 "${sha256}"\n${extra}  end\n`
+}
+
+const cheznav = version => Object.keys(facts).find(url => url.endsWith(`/cheznav-${version}.tar.gz`))
+
+const needsNothing = releases["flit-core"]["4.2.0"].url
+
+// The shape most formulae share: build tools first, then the other resources, then the main source.
+function formula({ url = needsNothing, python = "3.14", pypi = "", resources, build, prepare = "", rest }) {
+  return `class Example < Formula
+  include Language::Python::Virtualenv
+
+  url "${url}"
+  sha256 "0"
+
+  depends_on "python@${python}"
+
+${pypi && `  pypi_packages ${pypi}\n\n`}${resources.map(id => id.includes("resource \"") ? id : resource(id)).join("\n")}
+  deny_network_access!
+
+  def install
+${prepare}    venv = virtualenv_create(libexec, "python${python}")
+    build_resources = %w[${build}]
+    build_resources.each do |name|
+      venv.pip_install resource(name), build_isolation: false
+    end
+${rest ?? `    venv.pip_install resources.reject { |r| build_resources.include?(r.name) }, build_isolation: false
+    venv.pip_install_and_link buildpath, build_isolation: false`}
+  end
+end
+`
+}
+
+function run(t, command, text, base, data) {
+  const directory = mkdtempSync(join(tmpdir(), "python-resources-"))
+  t.after(() => rmSync(directory, { recursive: true, force: true }))
+  const [file, old, metadata] = ["new.rb", "old.rb", "metadata.json"].map(name => join(directory, name))
+  if (data) writeFileSync(metadata, JSON.stringify(data))
+  writeFileSync(file, text)
+  if (base !== undefined) writeFileSync(old, base)
+  const result = spawnSync("python3", [tool, command, file, "--metadata", data ? metadata : recorded, ...(base === undefined ? [] : ["--base", old])],
+    { encoding: "utf8", timeout: 20000 })
+  assert.equal(result.error, undefined)
+  assert.equal(result.stderr, "")
+  return { status: result.status, output: result.stdout, text: readFileSync(file, "utf8") }
+}
+
+const buildList = text => text.match(/build_resources = %w\[(.*?)\]/s)[1].trim().split(/\s+/)
+const extraPackages = text => text.match(/extra_packages: +%w\[(.*?)\n? *\]/s)[1].trim().split(/\s+/)
+const labels = text => [...text.matchAll(/^ {2}resource "(.+)" do$/gm)].map(match => match[1])
+
+// Every tool that builds itself or others with setuptools or hatchling, in a valid order.
+const tools = ["setuptools@84.2.1", "flit-core@3.12.0", "poetry-core@2.5.0", "packaging@26.4", "pathspec@1.1.1",
+  "calver@2025.10.20", "trove-classifiers@2026.9.21.13", "vcs-versioning@2.6.0", "setuptools-scm@10.3.4",
+  "pluggy@1.7.0", "tomlkit@0.15.3", "hatchling@1.33.0", "hatch-vcs@0.5.0"]
+const names = ids => ids.map(id => id.split("@")[0])
+const byName = ids => ids.toSorted((a, b) => a.split("@")[0] < b.split("@")[0] ? -1 : 1)
+const listed = ids => `extra_packages: %w[${names(ids).toSorted().join(" ")}]`
+const only = 'package_name: "", '
+
+test("cheznav 0.4.0: a formula without pypi_packages gets its dropped tools back and new ones for platformdirs 4.16", t => {
+  const runtime = ["linkify-it-py", "markdown-it-py", "mdit-py-plugins", "mdurl", "pygments", "rich", "textual",
+    "typing-extensions", "uc-micro-py"].map(name => `${name}@${Object.keys(releases[name])[0]}`)
+  const prepare = `    inreplace buildpath/"pyproject.toml", 'requires = ["uv_build>=0.10.11,<0.12.0"]', 'requires = ["setuptools"]'\n`
+  // The old version vendored wheels, which need no tools themselves.
+  const dropped = tools.filter(id => !/calver|poetry-core/.test(id)).map(id => resource(id).replace(".tar.gz", "-py3-none-any.whl"))
+  const shape = { build: "setuptools", prepare }
+  const old = formula({ ...shape, url: cheznav("0.3.0"), resources: [...byName([...runtime, "platformdirs@4.13.5"]), ...dropped] })
+  const bumped = formula({ ...shape, url: cheznav("0.4.0"), resources: byName([...runtime, "platformdirs@4.16.0"]) })
+  const { status, output, text } = run(t, "repair", bumped, old)
+  assert.equal(status, 0, output)
+
+  const wanted = [...names(tools), "hatch-fancy-pypi-readme", "python-sbom-backend"].toSorted()
+  assert.deepEqual(labels(text), [...names(runtime), "platformdirs", ...wanted].toSorted())
+  assert.deepEqual(extraPackages(text), wanted.map(name => name === "flit-core" ? "flit-core==3.12.0" : name))
+  assert.match(text, /^ {2}# mdurl and typing-extensions reject newer releases of flit-core\.\n {2}pypi_packages/m)
+  assert.match(text, / {2}def install\n {4}# platformdirs .*\n {4}ENV\["PYTHON_SBOM_DISABLE"\] = "1"\n/)
+  const order = buildList(text)
+  for (const [first, second] of [["flit-core", "packaging"], ["poetry-core", "tomlkit"], ["calver", "trove-classifiers"],
+    ["setuptools-scm", "pluggy"], ["pluggy", "hatchling"], ["tomlkit", "hatchling"], ["hatchling", "hatch-vcs"]]) {
+    assert.ok(order.includes(first) && order.indexOf(first) < order.indexOf(second), `${first} before ${second}: ${order}`)
+  }
+  assert.equal(run(t, "check", text, "").status, 0)
+  assert.equal(run(t, "repair", text, old).text, text)
+  // The same bump without a repair is what cost builds.
+  assert.match(run(t, "check", bumped, old).output, /^error: platformdirs 4\.16\.0 needs python-sbom-backend>=0\.1 to build/m)
+})
+
+test("a tool that only a newer sdist needs is added in a valid place, and nothing else changes", t => {
+  const shape = { pypi: only + listed(tools), build: names(tools).join(" ") }
+  const old = formula({ ...shape, resources: byName([...tools, "platformdirs@4.13.5"]) })
+  const bumped = formula({ ...shape, resources: byName([...tools, "platformdirs@4.16.0"]) })
+  const { status, output, text } = run(t, "repair", bumped, old)
+  assert.equal(status, 0, output)
+  assert.deepEqual(buildList(text), [...names(tools), "hatch-fancy-pypi-readme", "python-sbom-backend"])
+  assert.deepEqual(labels(text), [...labels(bumped), "hatch-fancy-pypi-readme", "python-sbom-backend"].toSorted())
+  assert.match(text, /PYTHON_SBOM_DISABLE/)
+  assert.equal(run(t, "check", text, "").status, 0)
+})
+
+test("a newer tool than packages accept is pinned when one release satisfies all of them", t => {
+  const shape = { pypi: `${only}extra_packages: %w[click flit-core]`, build: "flit-core" }
+  const old = formula({ ...shape, resources: ["click@8.5.1", "flit-core@3.12.0"] })
+  const bumped = formula({ ...shape, resources: ["click@8.5.1", "flit-core@4.2.0"] })
+  const { status, text } = run(t, "repair", bumped, old)
+  assert.equal(status, 0)
+  assert.match(text, /flit_core-3\.12\.0\.tar\.gz/)
+  assert.deepEqual(extraPackages(text), ["click", "flit-core==3.12.0"])
+  // pip does not enforce the bound, and such formulae build, so CI does not fail for it.
+  const checked = run(t, "check", bumped, old)
+  assert.equal(checked.status, 0)
+  assert.match(checked.output, /^warning: click 8\.5\.1 needs flit_core<4,>=3\.11 to build, but the resource is flit-core 4\.2\.0$/m)
+})
+
+test("a tool that is too old is replaced and its pin removed, also when another package has an upper bound", t => {
+  const shape = { pypi: `${only}extra_packages: %w[click flit-core==3.12.0 more-itertools]`, build: "flit-core" }
+  const old = formula({ ...shape, resources: ["click@8.5.1", "flit-core@3.12.0"] })
+  const bumped = formula({ ...shape, resources: ["click@8.5.1", "flit-core@3.12.0", "more-itertools@11.2.1"] })
+  assert.match(run(t, "check", bumped, old).output, /^error: more-itertools 11\.2\.1 needs flit_core<5,>=4 to build/m)
+  const { status, text } = run(t, "repair", bumped, old)
+  assert.equal(status, 0)
+  assert.match(text, /flit_core-4\.2\.0\.tar\.gz/)
+  assert.deepEqual(extraPackages(text), ["click", "flit-core", "more-itertools"])
+})
+
+test("a second version of a tool that the bump dropped comes back unchanged", t => {
+  const second = resource("flit-core@4.2.0", "build-flit-core-4.2.0")
+  const shape = {
+    pypi: `${only}extra_packages: %w[click flit-core==3.12.0 more-itertools]`, build: "flit-core",
+    rest: `    venv.pip_install resource("click"), build_isolation: false
+    venv.pip_install resource("build-flit-core-4.2.0"), build_isolation: false
+    venv.pip_install resource("more-itertools"), build_isolation: false`,
+  }
+  const old = formula({ ...shape, resources: [second, "click@8.5.1", "flit-core@3.12.0", "more-itertools@11.2.1"] })
+  const bumped = formula({ ...shape, resources: ["click@8.5.1", "flit-core@3.12.0", "more-itertools@11.2.1"] })
+  const { status, output, text } = run(t, "repair", bumped, old)
+  assert.equal(status, 0, output)
+  assert.equal(text, old)
+})
+
+test("a dropped tool that nothing needs any more leaves the build list", t => {
+  const shape = { pypi: `${only}extra_packages: %w[click]`, build: "flit-core poetry-core" }
+  const old = formula({ ...shape, resources: ["click@8.5.1", "flit-core@3.12.0", "poetry-core@2.5.0", "tomlkit@0.15.3"] })
+  const { status, text } = run(t, "repair", formula({ ...shape, resources: ["click@8.5.1"] }), old)
+  assert.equal(status, 0)
+  assert.deepEqual(buildList(text), ["flit-core"])
+  assert.deepEqual(labels(text), ["click", "flit-core"])
+})
+
+const refused = [
+  ["a new tool that compiles code", { resources: ["caio@1.0.1"], build: "flit-core" },
+    /^caio needs maturin<2,>=1\.12: maturin takes more than a resource, add it by hand$/m],
+  ["a new uv_build package", { resources: ["textual-image@0.14.4"], build: "flit-core" }, /^textual-image needs uv_build~=0\.11: uv-build takes/m],
+  ["install code for a resource that the new version does not depend on",
+    { resources: [], build: "flit-core", rest: `    resource("click").stage { venv.pip_install Pathname.pwd, build_isolation: false }` },
+    /^the new version no longer depends on click, but install handles that resource by name: remove that code$/m],
+  ["an install method it cannot follow",
+    { resources: ["platformdirs@4.16.0", ...tools], build: names(tools).join(" "), rest: "    resources.each_slice(2) { |pair| venv.pip_install pair, build_isolation: false }" },
+    /^install has no plain `build_resources = %w\[\.\.\.\]` list, so these need a place by hand: hatch-fancy-pypi-readme and python-sbom-backend$/m],
+  ["a tool with a patch", { resources: ["more-itertools@11.2.1"], build: "flit-core", patched: true },
+    /^more-itertools needs flit_core<5,>=4: flit-core 3\.12\.0 has a patch, another source or a second version/m],
+]
+for (const [name, { resources, patched, ...shape }, reason] of refused) {
+  test(`repair refuses ${name}, says why and leaves the file alone`, t => {
+    const flit = patched ? resource("flit-core@3.12.0", "flit-core", '\n    patch do\n      url "https://example.org/fix.patch"\n    end\n') : "flit-core@3.12.0"
+    const text = formula({ ...shape, pypi: `${only}extra_packages: %w[flit-core]`, resources: [flit, ...resources.filter(id => !id.startsWith("flit-core"))] })
+    const base = formula({ ...shape, pypi: `${only}extra_packages: %w[flit-core]`,
+      resources: ["click@8.5.1", flit, ...tools.filter(id => resources.includes(id) && !id.startsWith("flit-core"))] })
+    const result = run(t, "repair", text, base)
+    assert.equal(result.status, 1)
+    assert.match(result.output, reason)
+    assert.equal(result.text, text)
+  })
+}
+
+test("CI fails for new problems and only warns about those that the base has", t => {
+  const shape = { pypi: `${only}extra_packages: %w[tomlkit]`, resources: ["poetry-core@2.5.0", "tomlkit@0.15.3"] }
+  const wrong = formula({ ...shape, build: "tomlkit poetry-core" })
+  const messages = ["poetry-core has to be installed before tomlkit", "poetry-core is only needed to build"]
+  const fresh = run(t, "check", wrong, formula({ ...shape, pypi: `${only}extra_packages: %w[poetry-core tomlkit]`, build: "poetry-core tomlkit" }))
+  assert.equal(fresh.status, 1)
+  for (const message of messages) assert.match(fresh.output, new RegExp(`^error: ${message}`, "m"))
+  const inherited = run(t, "check", wrong, wrong)
+  assert.equal(inherited.status, 0)
+  for (const message of messages) assert.match(inherited.output, new RegExp(`^warning: ${message}`, "m"))
+})
+
+test("CI names what makes brew bump fail for every version", t => {
+  const text = formula({
+    pypi: `${only}extra_packages: %w[click flit-core>=3.12,<4]`, build: "flit-core",
+    resources: ["click@8.5.1", "  # A comment between two blocks.\n" + resource("flit-core@3.12.0")],
+  })
+  const { status, output } = run(t, "check", text, "")
+  assert.equal(status, 1)
+  assert.match(output, /^error: brew passes the extra_packages entry flit-core>=3\.12,<4 to pip as flit-core>=3-12,<4/m)
+  assert.match(output, /^note: `brew bump` stops with an error: resource blocks are not contiguous$/m)
+})
+
+test("markers follow the formula's Python, and Homebrew's Python up to 3.14 brings wheel", t => {
+  const python = script => execFileSync("python3", ["-B", "-c", `import importlib.util, json, sys
+spec = importlib.util.spec_from_file_location("tool", ${JSON.stringify(tool)})
+tool = importlib.util.module_from_spec(spec); spec.loader.exec_module(tool)
+${script}`], { encoding: "utf8" })
+  const requires = version => python(`
+f = tool.Formula(${JSON.stringify(formula({ resources: [], build: "" }))}.replace("3.14", "${version}"))
+c = tool.Checker(f, tool.Index({}))
+print([n for n, _ in c.parse(['tomli; python_version < "3.11"', 'cython; python_version >= "3.14"',
+                              'pyobjc-core; sys_platform == "darwin"'], "linux")], "wheel" in f.brewed)`).trim()
+  assert.equal(requires("3.13"), "[] True")
+  assert.equal(requires("3.15"), "['cython'] False")
+})
+
+test("sdists are read without unpacking or running them", t => {
+  const directory = mkdtempSync(join(tmpdir(), "python-resources-"))
+  t.after(() => rmSync(directory, { recursive: true, force: true }))
+  const write = (path, text) => {
+    mkdirSync(join(directory, path, ".."), { recursive: true })
+    writeFileSync(join(directory, path), text)
+  }
+  // As in soundfile, python-dateutil and awsui's dependencies.
+  write("old-1.0/setup.py", `from setuptools import setup
+import cffi
+open(${JSON.stringify(join(directory, "executed"))}, "w")
+NEEDS = ["setuptools_scm<8.0"]
+setup(name="old", setup_requires=NEEDS)
+`)
+  write("old-1.0/setup.cfg", "[options]\nsetup_requires = cffi>=1.0; wheel\n")
+  write("old-1.0/PKG-INFO", "Metadata-Version: 2.4\nName: old\nVersion: 1.0\nDynamic: Requires-Dist\n")
+  write("new-1.0/pyproject.toml", `[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+[tool.hatch.build.hooks.custom]
+dependencies = ["editables"]
+[tool.hatch.build.targets.wheel.hooks.mypyc]
+enable-by-default = false
+dependencies = ["mypy"]
+`)
+  write("new-1.0/PKG-INFO", "Metadata-Version: 2.4\nName: new\nVersion: 1.0\n")
+  write("new-1.0/tests/pyproject.toml", "this is not TOML")
+  const read = name => {
+    execFileSync("tar", ["-czf", `${name}.tar.gz`, name], { cwd: directory })
+    return JSON.parse(execFileSync("python3", ["-B", "-c", `import importlib.util, json
+spec = importlib.util.spec_from_file_location("tool", ${JSON.stringify(tool)})
+tool = importlib.util.module_from_spec(spec); spec.loader.exec_module(tool)
+print(json.dumps(tool.facts_from(tool.build_files(open("${name}.tar.gz", "rb"), "${name}.tar.gz"))))`], { cwd: directory, encoding: "utf8" }))
+  }
+  const old = read("old-1.0")
+  assert.deepEqual(old.requires, ["setuptools", "cffi>=1.0", "wheel", "setuptools_scm<8.0"])
+  assert.deepEqual(old.imports, ["cffi", "setuptools"])
+  assert.equal(old.dist, null)
+  const recent = read("new-1.0")
+  assert.deepEqual(recent.requires, ["hatchling", "editables"])
+  assert.deepEqual(recent.dist, [])
+  assert.equal(existsSync(join(directory, "executed")), false)
+})
+
+// Runs Python code with the tool loaded as `tool`.
+function python(t, script) {
+  const cwd = mkdtempSync(join(tmpdir(), "python-resources-"))
+  t.after(() => rmSync(cwd, { recursive: true, force: true }))
+  return JSON.parse(execFileSync("python3", ["-B", "-c", `import importlib.util, io, json, tarfile, zipfile
+spec = importlib.util.spec_from_file_location("tool", ${JSON.stringify(tool)})
+tool = importlib.util.module_from_spec(spec); spec.loader.exec_module(tool)
+def outcome(call):
+    try:
+        return call()
+    except Exception as error:
+        return [type(error).__name__, str(error)]
+${script}`], { cwd, encoding: "utf8" }))
+}
+
+test("Hatch plugins stay required although PKG-INFO states what they compute", t => {
+  // hatchling loads every plugin that tool.hatch.metadata.hooks names, so attrs and httpx2 do not build without them.
+  const requires = (plugins, hooks) => python(t, `
+files = {"pyproject.toml": """[build-system]
+requires = ${JSON.stringify(plugins)}
+build-backend = "hatchling.build"
+[project]
+name = "x"
+dynamic = ["readme", "version"]
+${hooks}
+""", "PKG-INFO": "Metadata-Version: 2.4\\nName: x\\nVersion: 1\\n\\nReadme"}
+print(json.dumps(tool.facts_from(files)["requires"]))`)
+  const attrs = ["hatchling", "hatch-vcs", "hatch-fancy-pypi-readme>=23.2.0"]
+  assert.deepEqual(requires(attrs, '[tool.hatch.metadata.hooks.fancy-pypi-readme]\ncontent-type = "text/markdown"'), attrs)
+  const httpx2 = ["hatchling", "hatch-fancy-pypi-readme", "uv-dynamic-versioning>=0.14.1"]
+  assert.deepEqual(requires(httpx2, "[tool.hatch.metadata.hooks.uv-dynamic-versioning]\n[tool.hatch.metadata.hooks.fancy-pypi-readme]"), httpx2)
+})
+
+test("Poetry's version syntax becomes real bounds", t => {
+  const converted = python(t, `
+values = ["*", "1.2", "^1.2.3", "^0.2.3", "~1.2", "~=1.2", ">=1,<2", "1.*", {"version": "^2", "extras": ["cli"], "markers": "sys_platform == 'linux'"},
+          {"version": "*", "platform": "win32"}]  # the last as in Pocker
+print(json.dumps([tool.poetry_requirement("a", v) for v in values]))`)
+  assert.deepEqual(converted, ["a", "a==1.2", "a>=1.2.3,<2", "a>=0.2.3,<0.3", "a>=1.2,<1.3", "a~=1.2", "a>=1,<2", "a==1.*",
+    "a[cli]>=2,<3; (sys_platform == 'linux')", 'a; sys_platform == "win32"'])
+})
+
+test("cut off answers and error pages are outages, and a missing file is not", t => {
+  const results = python(t, `
+import email.message, http.client
+tool.time.sleep = lambda seconds: calls.append(seconds)
+class Answer(io.BytesIO):
+    pass
+class Cut(io.BytesIO):
+    def read(self, *args): raise http.client.IncompleteRead(b"")
+def answers(make):
+    global calls
+    calls = []
+    def urlopen(*args, **kwargs):
+        value = make()
+        if isinstance(value, Exception): raise value
+        return value
+    tool.urllib.request.urlopen = urlopen
+    return [outcome(lambda: tool.Index().dist("x", "1"))[0], len(calls)]
+print(json.dumps([
+    answers(lambda: Answer(b"<html>maintenance</html>")),
+    answers(lambda: Cut()),
+    answers(lambda: http.client.BadStatusLine("")),
+    answers(lambda: tool.urllib.error.HTTPError("u", 503, "", email.message.Message(), None)),
+    answers(lambda: tool.urllib.error.HTTPError("u", 404, "", email.message.Message(), None)),
+]))`)
+  assert.deepEqual(results, [["Unreachable", 2], ["Unreachable", 2], ["Unreachable", 2], ["Unreachable", 2], ["Missing", 0]])
+})
+
+test("oversized build files are refused before they are read", t => {
+  const results = python(t, `
+size = tool.MAX_BUILD_FILE + 1
+packed = io.BytesIO()
+with tarfile.open(fileobj=packed, mode="w:gz") as archive:
+    member = tarfile.TarInfo("x-1/PKG-INFO"); member.size = size
+    archive.addfile(member, io.BytesIO(bytes(size)))
+zipped = io.BytesIO()
+with zipfile.ZipFile(zipped, "w", zipfile.ZIP_DEFLATED) as archive:
+    archive.writestr("x-1/PKG-INFO", bytes(size))
+packed.seek(0); zipped.seek(0)
+found = [outcome(lambda: tool.build_files(packed, "x-1.tar.gz")), outcome(lambda: tool.build_files(zipped, "x-1.zip"))]
+tool.MAX_ZIP = 10; zipped.seek(0)
+found.append(outcome(lambda: tool.build_files(zipped, "x-1.zip")))
+def exhausted(files): raise MemoryError
+tool.facts_from = exhausted
+index = tool.Index(); index.open = lambda *args: {}
+found.append(outcome(lambda: index.facts("https://example.org/x-1.tar.gz")))
+print(json.dumps(found))`)
+  assert.deepEqual(results.map(([type]) => type), Array(4).fill("Unrepairable"))
+  assert.match(results[0][1], /build file of 2097153 bytes/)
+})
+
+const runtimeCases = {
+  "tclint: pathspec==0.11.2 at run time, while a newer hatchling wants 1.0": {
+    packages: { "app@1.0": { dist: ["pathspec==0.11.2"] }, "hatchling@2.0": { requires: [], dist: ["pathspec>=1.0"] }, "addon@1.0": { requires: ["hatchling"] } },
+    before: ["flit-core@3.12.0", "hatchling@1.33.0", "pathspec@0.11.2"], after: ["addon@1.0", "flit-core@3.12.0", "hatchling@2.0", "pathspec@0.11.2"],
+    build: "flit-core pathspec hatchling", refused: /no release of pathspec satisfies every package: .*example needs pathspec==0\.11\.2/,
+  },
+  "an upper bound of a build does not lower what the program needs": {
+    packages: { "app@1.0": { dist: ["packaging>=26"] }, "packaging@25.0": {}, "addon@1.0": { requires: ["packaging<26"] } },
+    before: ["packaging@26.4"], after: ["addon@1.0", "packaging@26.4"], build: "packaging",
+  },
+  "a build does not raise a package above the bound of the program": {
+    packages: { "app@1.0": { dist: ["packaging<26"] }, "packaging@25.0": {}, "addon@1.0": { requires: ["packaging>=26"] } },
+    before: ["packaging@25.0"], after: ["addon@1.0", "packaging@25.0"], build: "packaging", refused: /no release of packaging satisfies/,
+  },
+  "a bound that only a requested extra has counts too": {
+    packages: { "app@1.0": { dist: ["lib[fast]"] }, "lib@1.0": { dist: ['packaging<26; extra == "fast"'] }, "packaging@25.0": {}, "addon@1.0": { requires: ["packaging>=26"] } },
+    before: ["lib@1.0", "packaging@25.0"], after: ["addon@1.0", "lib@1.0", "packaging@25.0"], build: "packaging", refused: /lib needs packaging<26/,
+  },
+  "an extra of package_name counts too": {
+    packages: { "app@1.0": { dist: ['packaging<26; extra == "fast"'] }, "packaging@25.0": {}, "addon@1.0": { requires: ["packaging>=26"] } }, packageName: "app[fast]",
+    before: ["packaging@25.0"], after: ["addon@1.0", "packaging@25.0"], build: "packaging", refused: /no release of packaging satisfies/,
+  },
+}
+for (const [name, { packages, before, after, build, refused, packageName }] of Object.entries(runtimeCases)) {
+  test(`runtime requirements are strict: ${name}`, t => {
+    const data = invent(packages)
+    const text = ids => formula({
+      url: data.releases.app["1.0"].url, build, resources: ids.map(id => resource(id, undefined, "", data)),
+      pypi: `${packageName ? `package_name: "${packageName}", ` : ""}extra_packages: %w[addon flit-core hatchling]`,
+    })
+    const result = run(t, "repair", text(after), text(before), data)
+    assert.equal(result.status, refused ? 1 : 0, result.output)
+    if (refused) assert.match(result.output, new RegExp(refused.source.replace("example needs", "app needs")))
+    assert.equal(result.text, text(after))
+  })
+}
+
+test("socksio: flit-core 4 rejects [tool.flit.metadata], so there the bound is an error and decides", t => {
+  const old = python(t, `
+files = {"pyproject.toml": """[build-system]
+requires = ["flit_core >=2,<3"]
+build-backend = "flit_core.buildapi"
+[tool.flit.metadata]
+module = "socksio"
+"""}
+print(json.dumps(tool.facts_from(files)))`)
+  assert.equal(old.old_flit, true)
+  const data = invent({ "socksio@1.0.0": { requires: old.requires } })
+  Object.values(data.facts).find(fact => fact.requires === old.requires).old_flit = true
+  const text = (...ids) => formula({ pypi: `${only}extra_packages: %w[flit-core more-itertools socksio]`, build: "flit-core",
+    resources: ids.map(id => resource(id, undefined, "", data)) })
+  const checked = run(t, "check", text("flit-core@4.2.0", "socksio@1.0.0"), "", data)
+  assert.equal(checked.status, 1)
+  assert.match(checked.output, /^error: socksio 1\.0\.0 needs flit_core<3,>=2 to build, but the resource is flit-core 4\.2\.0$/m)
+  // Flit 3 is above its bound as well, but builds it.
+  assert.equal(run(t, "check", text("flit-core@3.12.0", "socksio@1.0.0"), "", data).status, 0)
+  const repaired = run(t, "repair", text("flit-core@4.2.0", "socksio@1.0.0"), text("flit-core@4.2.0"), data)
+  assert.equal(repaired.status, 0, repaired.output)
+  assert.match(repaired.text, /flit_core-3\.12\.0\.tar\.gz/)
+  const conflict = run(t, "repair", text("flit-core@4.2.0", "more-itertools@11.2.1", "socksio@1.0.0"), text("flit-core@4.2.0"), data)
+  assert.equal(conflict.status, 1)
+  assert.match(conflict.output, /no release of flit-core satisfies every package/)
+})
+
+test("another source stops brew only for packages that it does not resolve", t => {
+  const source = name => `  resource "${name}" do\n    url "https://github.com/o/${name}.git"\n  end\n`
+  const { output } = run(t, "check", formula({ pypi: `${only}extra_packages: %w[click flit-core]`, build: "flit-core",
+    resources: [source("click"), "flit-core@3.12.0", source("other")] }), "")
+  assert.match(output, /^note: `brew bump` stops with an error: non-PyPI resources: other$/m)
+  assert.match(output, /^note: `brew bump` replaces the source of click by the archive on PyPI at the next release$/m)
+})
+
+test("tools that exclude each other end in a refusal instead of a loop", t => {
+  const data = invent({
+    "alpha@1.0": { dist: ["beta>=2"] }, "alpha@2.0": { dist: ["beta<2"] },
+    "beta@1.0": { dist: ["alpha<2"] }, "beta@2.0": { dist: ["alpha>=2"] },
+    "addon@1.0": { requires: ["alpha", "beta"] },
+  })
+  const text = ids => formula({ pypi: `${only}extra_packages: %w[addon alpha beta]`, build: "alpha beta",
+    resources: ids.map(id => resource(id, undefined, "", data)) })
+  const bumped = text(["addon@1.0", "alpha@1.0", "beta@1.0"])
+  const { status, output, text: after } = run(t, "repair", bumped, text(["alpha@1.0", "beta@1.0"]), data)
+  assert.equal(status, 1)
+  assert.match(output, /alpha|beta/)
+  assert.equal(after, bumped)
+})
+
+test("every requirement line of a package counts", t => {
+  const data = invent({ "addon@1.0": { requires: ["packaging>=26", "packaging!=26.4"] }, "packaging@25.0": {}, "packaging@26.0": {} })
+  const text = (...ids) => formula({ pypi: `${only}extra_packages: %w[addon packaging]`, build: "packaging",
+    resources: ids.map(id => resource(id, undefined, "", data)) })
+  const { status, output, text: after } = run(t, "repair", text("addon@1.0", "packaging@25.0"), text("packaging@25.0"), data)
+  assert.equal(status, 0, output)
+  assert.match(after, /packaging-26\.0\.tar\.gz/)
+})
+
+test("CI compares changed Python formulae with the first parent", t => {
+  const directory = mkdtempSync(join(tmpdir(), "python-resources-"))
+  t.after(() => rmSync(directory, { recursive: true, force: true }))
+  const git = (...args) => execFileSync("git", ["-C", directory, "-c", "user.name=t", "-c", "user.email=t@example.invalid", ...args])
+  const write = (name, text) => {
+    mkdirSync(join(directory, "Formula/x"), { recursive: true })
+    writeFileSync(join(directory, "Formula/x", `${name}.rb`), text)
+  }
+  // Stands in for the checker, which has no network here: it reports what it was asked to compare.
+  mkdirSync(join(directory, "bin"))
+  execFileSync("cp", [join(__dirname, "check-python-resources.sh"), join(directory, "bin")])
+  writeFileSync(join(directory, "bin/python-resources.py"), `#!/bin/bash
+[[ -z "\${GH_TOKEN:-}" ]] || exit 9
+echo "$2 $(cat "$4" | tr '\\n' ' ')"
+case "$2" in *bad.rb) echo "error: calver is missing"; exit 1 ;; *unread.rb) exit 75 ;; esac
+`)
+  chmodSync(join(directory, "bin/python-resources.py"), 0o755)
+  const python = version => `include Language::Python::Virtualenv\n# ${version}\n`
+  git("init", "--quiet")
+  for (const name of ["good", "bad", "unread"]) write(name, python("old"))
+  write("rust", "old\n")
+  git("add", ".")
+  git("commit", "--quiet", "-m", "base")
+  for (const name of ["good", "bad", "unread", "added"]) write(name, python("new"))
+  write("rust", "new\n")
+  git("add", ".")
+  git("commit", "--quiet", "-m", "change")
+  // The labels that GitHub has now; "fails" stands for an unreadable answer.
+  writeFileSync(join(directory, "bin/gh"), `#!/bin/bash
+[[ "$*" == "api repos/o/r/issues/7/labels "* && "$LABELS" != fails ]] || exit 1
+printf '%s\\n' $LABELS
+`)
+  chmodSync(join(directory, "bin/gh"), 0o755)
+  const check = (formulae, labels = "") => spawnSync(join(directory, "bin/check-python-resources.sh"), [], {
+    cwd: directory, encoding: "utf8",
+    env: { ...process.env, PATH: `${join(directory, "bin")}:${process.env.PATH}`, FORMULAE: formulae, LABELS: labels,
+      GH_TOKEN: "token", GITHUB_REPOSITORY: "o/r", PR_NUMBER: "7" },
+  })
+  const good = check("chenrui333/tap/good,chenrui333/tap/rust,chenrui333/tap/unread,chenrui333/tap/added,")
+  assert.equal(good.status, 0, good.stderr)
+  assert.match(good.stdout, /^Formula\/x\/good\.rb include Language::Python::Virtualenv # old $/m)
+  assert.match(good.stdout, /^Formula\/x\/added\.rb $/m)
+  assert.match(good.stdout, /^::warning file=Formula\/x\/unread\.rb::/m)
+  assert.doesNotMatch(good.stdout, /rust/)
+  const bad = check("chenrui333/tap/bad,chenrui333/tap/good,")
+  assert.equal(bad.status, 1)
+  assert.match(bad.stdout, /^::error file=Formula\/x\/bad\.rb::calver is missing$/m)
+  assert.match(bad.stdout, /good\.rb/)
+  // A label that somebody added after the first attempt works in a rerun.
+  assert.equal(check("chenrui333/tap/bad,", "bump CI-skip-python-resources").status, 0)
+  assert.equal(check("chenrui333/tap/bad,", "CI-skip-python-resources-not").status, 1)
+  assert.equal(check("chenrui333/tap/bad,", "fails").status, 1)
+})
