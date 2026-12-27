@@ -13,11 +13,11 @@ const { facts, releases, ...rest } = JSON.parse(readFileSync(recorded, "utf8"))
 // Invented releases for conflicts that no real packages have at the moment: { "name@1.0": { requires, dist } }.
 function invent(packages) {
   const data = structuredClone({ facts, releases, ...rest })
-  for (const [id, { requires = [], dist = [] }] of Object.entries(packages)) {
+  for (const [id, { requires = [], dist = [], backend = "flit_core.buildapi" }] of Object.entries(packages)) {
     const [name, version] = id.split("@")
     const url = `https://files.pythonhosted.org/packages/${name}-${version}.tar.gz`
     data.releases[name] = { ...data.releases[name], [version]: { url, sha256: "0", python: "", uploaded: "2026-01-01T00:00:00Z" } }
-    data.facts[url] = { requires, dist, backend: "flit_core.buildapi", own_backend: false, imports: [], empty: false }
+    data.facts[url] = { requires, dist, backend, own_backend: false, imports: [], empty: false }
     data.dist[`${name}==${version}`] = dist
   }
   return data
@@ -468,6 +468,157 @@ test("every requirement line of a package counts", t => {
   const { status, output, text: after } = run(t, "repair", text("addon@1.0", "packaging@25.0"), text("packaging@25.0"), data)
   assert.equal(status, 0, output)
   assert.match(after, /packaging-26\.0\.tar\.gz/)
+})
+
+test("a core formula counts for the Pythons that it lists or that its bottle has packages for", t => {
+  const results = python(t, `
+def bottle(*paths):
+    packed = io.BytesIO()
+    with tarfile.open(fileobj=packed, mode="w:gz") as archive:
+        for path in paths: archive.addfile(tarfile.TarInfo(path))
+    packed.seek(0); return packed
+bottles = {
+    "cython": bottle("cython/3.3.2/libexec/lib/python3.15/site-packages/Cython/__init__.py"),
+    "python-setuptools": bottle(*(f"python-setuptools/84/lib/python3.{n}/site-packages/setuptools/__init__.py" for n in (12, 13, 14, 15))),
+    "patchelf": bottle("patchelf/1.0/bin/patchelf"),
+}
+opened = []
+def answer(url, read, accept=""):
+    opened.append(url.rpartition("/")[2])
+    if url.startswith("https://ghcr.io/"): return read(bottles[opened[-1]])
+    name = opened[-1].removesuffix(".json")
+    if name not in bottles: raise tool.Missing(url)
+    return {"dependencies": [], "build_dependencies": ["python@3.15"],
+            "bottle": {"stable": {"files": {"x86_64_linux": {"url": f"https://ghcr.io/v2/{name}"}}}}}
+index = tool.Index(); index.open = answer
+print(json.dumps([[index.shares(*q) for q in (("cython", "3.15"), ("cython", "3.14"), ("cython", "3.13"), ("python-setuptools", "3.13"),
+                                              ("patchelf", "3.13"), ("elsewhere", "3.13"))], opened]))`)
+  assert.deepEqual(results[0], [true, false, false, true, true, true])
+  // Each answer is read once, and a bottle only when the list does not have the Python.
+  assert.deepEqual(results[1], ["cython.json", "cython", "python-setuptools.json", "python-setuptools", "patchelf.json", "patchelf", "elsewhere.json"])
+})
+
+// autotools-language-server and mvt: jq and PyYAML import Cython, which core only has for its newest Python.
+const cythonPath = `    ENV.append_path "PYTHONPATH", formula_opt_libexec("cython")/Language::Python.site_packages(python3)\n\n`
+function withCython({ id = "jq@1.13.0", python: version = "3.14", backend, prepare = "", build = "setuptools" } = {}) {
+  const data = invent({ [id]: { requires: ["cython==3.2.3"], backend }, "cython@3.2.3": { requires: ["setuptools"] } })
+  data.core = { cython: { pythons: ["3.15"], bottle: "cython" } }
+  data.bottles = { cython: ["3.15"] }
+  const text = formula({ python: version, pypi: `${only}extra_packages: %w[${id.split("@")[0]} setuptools]`, build, prepare: prepare + cythonPath,
+    resources: [resource(id, undefined, "", data), "setuptools@84.2.1"] })
+    .replace(`  depends_on "python@`, `  depends_on "cython" => :build # for jq\n  depends_on "ninja" => :build\n  depends_on "python@`)
+  return { data, text }
+}
+
+test("a build tool of a core formula that lacks the formula's Python becomes a resource", t => {
+  const { data, text } = withCython()
+  const message = "jq 1.13.0 needs cython==3.2.3 to build, and the cython formula does not have it for Python 3.14: add it as a resource"
+  const fresh = run(t, "check", text, "", data)
+  assert.equal(fresh.status, 1)
+  assert.ok(fresh.output.split("\n").includes(`error: ${message}`), fresh.output)
+  // Core changed, not the pull request, so an old problem does not fail it. The next bump still repairs it.
+  const inherited = run(t, "check", text, text, data)
+  assert.equal(inherited.status, 0)
+  assert.ok(inherited.output.split("\n").includes(`warning: ${message}`), inherited.output)
+  const { status, output, text: after } = run(t, "repair", text, text, data)
+  assert.equal(status, 0, output)
+  assert.doesNotMatch(after, /depends_on "cython"|PYTHONPATH|\n\n\n/)
+  assert.match(after, /cython-3\.2\.3\.tar\.gz/)
+  assert.match(after, /^ {4}ENV\["NO_CYTHON_COMPILE"\] = "true"$/m)
+  assert.deepEqual(buildList(after), ["setuptools", "cython"])
+  assert.ok(extraPackages(after).some(entry => entry.startsWith("cython")))
+  assert.equal(run(t, "check", after, "", data).status, 0)
+  assert.equal(run(t, "repair", after, text, data).text, after)
+})
+
+test("the core formula stays when it has the Python", t => {
+  const { data, text } = withCython({ python: "3.15" })
+  const { output, text: after } = run(t, "repair", text, text, data)
+  assert.equal(after, text, output)
+  assert.doesNotMatch(run(t, "check", text, "", data).output, /cython formula/)
+})
+
+test("pandas: a Meson build can import Cython too, and needs the command of the resource in PATH", t => {
+  const pandas = { id: "pandas@3.1.2", backend: "mesonpy" }
+  const without = withCython(pandas)
+  assert.match(run(t, "check", without.text, "", without.data).output, /^error: pandas 3\.1\.2 needs cython==3\.2\.3 to build/m)
+  assert.equal(run(t, "repair", without.text, without.text, without.data).text, without.text)
+  const { data, text } = withCython({ ...pandas, prepare: `    ENV.prepend_path "PATH", libexec/"bin"\n` })
+  const { status, output, text: after } = run(t, "repair", text, text, data)
+  assert.equal(status, 0, output)
+  assert.deepEqual(buildList(after), ["setuptools", "cython"])
+})
+
+test("a loop that skips resources is not followed", t => {
+  const read = skip => python(t, `
+f = tool.Formula(${JSON.stringify(formula({ resources: ["click@8.5.1", "flit-core@3.12.0"], build: "flit-core", rest: `    resources.each do |resource|
+      ${skip}venv.pip_install resource, build_isolation: false
+    end` }))})
+print(json.dumps(f.ordered))`)
+  assert.equal(read(""), true)
+  assert.equal(read(`next if resource.name == "click"\n      `), false)
+})
+
+test("a formula that uses the core formula in another way is left alone, or refused when the problem is new", t => {
+  const { data, text } = withCython({ prepare: `    ENV["CYTHON"] = Formula["cython"].opt_bin/"cython"\n` })
+  const inherited = run(t, "repair", text, text, data)
+  assert.equal(inherited.status, 0, inherited.output)
+  assert.equal(inherited.text, text)
+  assert.match(inherited.output, /^kept the formula for cython, although it lacks this Python: install uses it in an unusual way/m)
+  // Also when the reason only shows up while the resource is added.
+  const { text: usual } = withCython()
+  data.releases.cython = {}
+  const late = run(t, "repair", usual, usual, data)
+  assert.equal(late.status, 0, late.output)
+  assert.equal(late.text, usual)
+  assert.match(late.output, /^kept the formula for cython, although it lacks this Python: no release of cython satisfies every package/m)
+  const older = text.replaceAll("3.14", "3.15")
+  const fresh = run(t, "repair", text, older, data)
+  assert.equal(fresh.status, 1)
+  assert.match(fresh.output, /^jq 1\.13\.0 needs cython==3\.2\.3 to build, .* add it as a resource by hand$/m)
+})
+
+test("terrascope: a tool goes when only a replaced release of another tool needed it", t => {
+  const data = invent({
+    "hatchling@2.0": { dist: ["tomlkit"] }, "hatchling@1.27.0": {}, "tomlkit@0.15.3": {},
+    "babel@2.19.0": { requires: ["hatchling>=1.27,<1.28"] }, "app@1.0": { dist: ["babel"] }, "other@1.0": { dist: ["tomlkit"] },
+    "tool@2.0": {},
+  })
+  const text = (ids, more = "") => formula({ url: data.releases.app["1.0"].url, pypi: `extra_packages: %w[hatchling tomlkit${more}]`, build: "tomlkit hatchling",
+    resources: ids.map(id => resource(id, undefined, "", data)) })
+  const old = text(["hatchling@2.0", "tomlkit@0.15.3"])
+  const { status, output, text: after } = run(t, "repair", text(["babel@2.19.0", "hatchling@2.0", "tomlkit@0.15.3"]), old, data)
+  assert.equal(status, 0, output)
+  assert.match(output, /^removed tomlkit, which only another release of hatchling needs$/m)
+  assert.deepEqual(labels(after), ["babel", "hatchling"])
+  assert.deepEqual(buildList(after), ["hatchling"])
+  assert.match(after, /extra_packages: "hatchling==1\.27\.0"$/m)
+  assert.equal(run(t, "check", after, "", data).status, 0)
+  // Something else needs it, or nobody visibly ever did.
+  const shared = run(t, "repair", text(["babel@2.19.0", "hatchling@2.0", "other@1.0", "tomlkit@0.15.3"], " other"), old, data)
+  assert.equal(shared.status, 0, shared.output)
+  assert.ok(labels(shared.text).includes("tomlkit"))
+  const unknown = run(t, "repair", text(["babel@2.19.0", "hatchling@2.0", "tomlkit@0.15.3", "tool@2.0"], " tool"), old, data)
+  assert.ok(labels(unknown.text).includes("tool"))
+  assert.ok(!labels(unknown.text).includes("tomlkit"))
+})
+
+test("a loop that stages and edits single resources is followed, and a tag of a GitHub repository is read", t => {
+  const rest = `    resources.reject { |resource| build_resources.include?(resource.name) }.each do |resource|
+      resource.stage do
+        if resource.name == "click"
+          inreplace "pyproject.toml", "flit_core", "flit_core"
+        end
+        venv.pip_install Pathname.pwd, build_isolation: false
+      end
+    end
+    venv.pip_install_and_link buildpath, build_isolation: false`
+  const text = formula({ resources: ["click@8.5.1", "flit-core@3.12.0"], build: "flit-core", rest })
+    .replace(/^ {2}url ".*"/m, `  url "https://github.com/o/memora.git",\n      tag:      "v0.5.7.21",\n      revision: "0"`)
+  const read = python(t, `
+f = tool.Formula(${JSON.stringify(text)})
+print(json.dumps([f.ordered, f.installs, f.main.url, f.main.readable, f.main.pypi]))`)
+  assert.deepEqual(read, [true, ["flit-core", "click", "(main)"], "https://github.com/o/memora/archive/refs/tags/v0.5.7.21.tar.gz", true, false])
 })
 
 test("CI compares changed Python formulae with the first parent", t => {

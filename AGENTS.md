@@ -94,6 +94,8 @@ When a Python formula can reuse a packaged dependency from Homebrew instead of v
 - Pin such an entry with `==` or a bound without dots (`flit-core==3.12.0`, `flit-core<4`). brew passes `cython>=3.2` to pip as `cython>=3-2`, so every bump of that formula fails.
 - Keep the PyPI resource blocks contiguous: explain a pin above `pypi_packages`, not between blocks, and put a resource from elsewhere after them with a `livecheck` block. Otherwise `brew bump` stops with an error, or replaces the other source by PyPI's archive.
 - Set `ENV["PYTHON_SBOM_DISABLE"] = "1"` in `install` when an sdist is built with `python-sbom-backend` (platformdirs 4.16 and newer).
+- `depends_on "cython" => :build` only helps when core's formula has its package for the formula's Python. Otherwise add `cython` as a resource to the build tools and set `ENV["NO_CYTHON_COMPILE"] = "true"`. Autobump makes this change with the next version.
+- When pip rejects the GitHub archive of a tag, for example for a symlink that leaves it, `brew bump` cannot refresh the resources. Use the repository with `tag:` and `revision:` as `url` instead.
 - Run `python3 .github/scripts/python-resources.py check <formula.rb>` after changing Python resources, or `repair <formula.rb> --base <old.rb>` to add, pin and order the build tools. Formula CI runs the check before it builds and fails for problems that the base does not have. A tool newer than an upper bound is only a warning, because pip does not enforce it here. If the metadata asks for more than the build needs, add the `CI-skip-python-resources` label.
 
 ### Linux `zlib` Dependency

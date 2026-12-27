@@ -65,6 +65,8 @@ MAX_ZIP = 200 * 2**20  # zip archives are held in memory, tar archives are strea
 BACKEND_PROGRAMS = {"mesonpy": "ninja", "scikit_build_core": "cmake"}
 # Formulae that provide a Python package under another name.
 FORMULA_PACKAGES = {"python-setuptools": "setuptools", "python-packaging": "packaging", "pydantic": "pydantic-core"}
+# Programs that no build imports, so the Python of their formula does not matter.
+COMMANDS = {"cmake", "meson", "ninja", "swig"}
 # Adding one of these is not enough: it, or what needs it, compiles code, which takes more formula changes.
 COMPILED_TOOLS = {"cffi", "cmake", "cython", "maturin", "meson", "meson-python", "mypy", "nanobind", "ninja", "numpy",
                   "pybind11", "scikit-build-core", "setuptools-rust", "swig", "uv-build"}
@@ -73,6 +75,8 @@ TEST_COMMANDS = {"flake8", "nose", "pytest", "pytest-runner"}
 SBOM_VARIABLE = "PYTHON_SBOM_DISABLE"
 SBOM_LINES = ("    # platformdirs only attaches an SBOM when python-sbom is available; skip that optional step.\n"
               f'    ENV["{SBOM_VARIABLE}"] = "1"\n\n')
+CYTHON_LINES = ("    # Cython is only needed at build time; skip compiling Cython itself\n"
+                '    ENV["NO_CYTHON_COMPILE"] = "true"\n')
 COOLDOWN = datetime.timedelta(days=1)  # brew ignores younger releases as well
 
 Finding = collections.namedtuple("Finding", "kind package tool message")
@@ -122,6 +126,13 @@ def build_files(stream, filename, directory=""):
                 if len(files) == len(BUILD_FILES):
                     break
     return files
+
+
+def bottled_pythons(stream):
+    """The Python versions for which a bottle has packages."""
+    with tarfile.open(fileobj=stream, mode="r|gz") as bottle:
+        path = re.compile(r"[^/]+/[^/]+/(?:libexec/)?lib/python(3\.\d+)/site-packages/.")
+        return sorted({match[1] for member in bottle if (match := path.match(member.name))})
 
 
 def literal_strings(node, tree):
@@ -234,6 +245,8 @@ class Index:
         if self.recorded:
             raise KeyError(f"not recorded: {url}")
         request = urllib.request.Request(url, headers={"User-Agent": "chenrui333/homebrew-tap", "Accept": accept})
+        if url.startswith("https://ghcr.io/"):
+            request.add_unredirected_header("Authorization", "Bearer QQ==")  # anonymous access
         for delay in (2, 8, None):
             try:
                 with urllib.request.urlopen(request, timeout=60) as response:
@@ -267,6 +280,29 @@ class Index:
             info = self.open(f"https://pypi.org/pypi/{name}/{version}/json", json.load)["info"]
             self.data["dist"][key] = info["requires_dist"] or []
         return self.data["dist"][key]
+
+    def shares(self, dependency, python):
+        """Whether a build with this Python can import the package of a Homebrew/core formula.
+
+        Core lists fewer Pythons than some bottles support, so the bottle decides when the list does not have it.
+        """
+        core, bottles = self.data.setdefault("core", {}), self.data.setdefault("bottles", {})
+        if dependency not in core:
+            try:
+                entry = self.open(f"https://formulae.brew.sh/api/formula/{dependency}.json", json.load)
+            except Missing:  # a formula of a tap, or an alias
+                entry = {}
+            names = entry.get("dependencies", []) + entry.get("build_dependencies", [])
+            files = entry.get("bottle", {}).get("stable", {}).get("files", {})
+            bottle = files.get("all") or files.get("x86_64_linux") or {}
+            core[dependency] = {"pythons": sorted({n.partition("@")[2] for n in names if n.startswith("python@")}),
+                                "bottle": bottle.get("url")}
+        url = core[dependency]["bottle"]
+        if not url or python in core[dependency]["pythons"]:
+            return True
+        if url not in bottles:
+            bottles[url] = self.open(url, bottled_pythons)
+        return not bottles[url] or python in bottles[url]
 
     def releases(self, name):
         """{version: {url, sha256, python, uploaded}} of the releases that brew could use."""
@@ -375,16 +411,21 @@ class Formula:
         self.code = re.sub(r"^ *#.*\n", "", re.sub(r'^( *)resource "[^"]+" do\n.*?^\1end\n', "", text,
                                                  flags=re.M | re.S), flags=re.M)
         self.depends = set(re.findall(r'^ +(?:depends_on|uses_from_macos) "([^"]+)"', text, re.M))
-        self.brewed = {FORMULA_PACKAGES.get(d, d) for d in self.depends} | self.depends
-        self.brewed = {canonicalize_name(d.partition("@")[0]) for d in self.brewed}
+        self.brewed = {}  # {Python package: the formula that provides it}
+        for name in sorted(self.depends):
+            for package in {name, FORMULA_PACKAGES.get(name, name)}:
+                self.brewed[canonicalize_name(package.partition("@")[0])] = name
         created = re.search(r'virtualenv_create\(.*?"python@?(3\.\d+)"', self.code)
         versions = [created[1]] if created else re.findall(r'"python@(3\.\d+)"', text)
         self.python = max(versions, key=Version, default="3.15")
         # Homebrew's Python brings wheel along up to 3.14, and virtual environments can import it.
         if Version(self.python) < Version("3.15") and "system_site_packages: false" not in self.code:
-            self.brewed.add("wheel")
+            self.brewed["wheel"] = None
         source = [re.search(rf'^  (?:  )?{key} "[^"]+"', self.code, re.M) for key in ("url", "version")]
         self.main = Resource("(main)", "\n".join(m[0] for m in source if m), None, 0, 0)
+        tag = re.search(r'^  url "(https://github\.com/[^"]+)\.git",\s+tag: +"([^"]+)"', self.code, re.M)
+        if tag:  # GitHub has the same files as an archive
+            self.main.url, self.main.readable = f"{tag[1]}/archive/refs/tags/{tag[2]}.tar.gz", True
         self.pypi_packages()
         self.follow_install()
         # pip fetches the build tools of an isolated build by itself.
@@ -524,10 +565,11 @@ class Formula:
                     self.variables[match[2]] = [name]
                     self.follow([(indent + 2, match[3])] if match[3] else body, staged)
                 self.variables.pop(match[2], None)
-            elif match := re.fullmatch(r"resource\(([^()]+)\)\.stage (?:do|\{ (.*) \})", line):
-                found = self.names(match[1])
+            elif (match := re.fullmatch(r"(?:resource\(([^()]+)\)|(\w+))\.stage (?:do|\{ (.*) \})", line)) and \
+                    (match[1] or match[2] in self.variables):
+                found = self.names(match[1] or match[2])
                 self.references += found
-                inner = [(indent + 2, match[2])] if match[2] else body
+                inner = [(indent + 2, match[3])] if match[3] else body
                 if any(not re.search(r'pip_install|^end$|^cd "|"cargo"', text) for _, text in inner):
                     self.edited.update(found)
                 self.follow(inner, found[0])
@@ -542,7 +584,9 @@ class Formula:
             elif re.search(r'"pip"', line) and staged:
                 self.installs.append(staged)
                 self.isolated.add(staged)
-            elif re.search(r"\bresources?\b(?!_|/)", line) and not re.search(r"^def |inreplace", line):
+            elif re.match(r"next\b", line) and self.variables:  # skips some of the resources
+                raise Unusual(line)
+            elif re.search(r"\bresources?\b(?!_|/|\.name\b)", line) and not re.search(r"^def |inreplace", line):
                 raise Unusual(line)
             elif body:
                 self.follow(body, staged)
@@ -607,6 +651,12 @@ class Checker:
                 continue
             if self.applies(requirement, platform, extras):
                 yield canonicalize_name(requirement.name), requirement
+
+    def shared(self, tool):
+        """Whether a formula provides this tool to the builds."""
+        dependency = self.formula.brewed.get(tool)
+        return tool in self.formula.brewed and (dependency is None or "/" in dependency or tool in COMMANDS or
+                                                self.index.shares(dependency, self.formula.python))
 
     def rewritten(self, resource, tool):
         """Whether `install` edits this source and names the tool in the edit."""
@@ -779,10 +829,14 @@ class Checker:
                     self.enforced[key] = enforced = minimum(requirement)
                     if tool == "flit-core" and (self.facts(owner) or {}).get("old_flit"):
                         self.enforced[key] = enforced = enforced & SpecifierSet("<4")  # 4 rejects [tool.flit.metadata]
-                    if tool in formula.brewed:
+                    if self.shared(tool):
                         continue
                     label = f"{owner.name} {owner.version}" if owner is not formula.main else "the main source"
-                    if not available[tool]:
+                    if not available[tool] and tool in formula.brewed:
+                        add("python", owner.name, tool,
+                            f"{label} needs {requirement} to build, and the {formula.brewed[tool]} formula does not "
+                            f"have it for Python {formula.python}: add it as a resource")
+                    elif not available[tool]:
                         add("missing", owner.name, tool, f"{label} needs {requirement} to build, and there is no "
                                                          f"resource or formula for it")
                     elif formula.ordered and tool not in done:
@@ -877,19 +931,38 @@ def word_array(items, indent, width):
 
 class Repair:
     def __init__(self, text, base, index):
-        self.text, self.index, self.actions, self.chosen, self.added = text, index, [], {}, set()
+        self.index = index
+        self.reset(text)
         self.base = Formula(base)
         self.base_checker, self.base_findings = inspect(base, index)
 
+    def reset(self, text):
+        self.text, self.actions, self.chosen = text, [], {}
+        self.added, self.vendored, self.removed = set(), set(), set()
+
     def run(self):
+        text = self.text
+        if self.vendor():
+            try:
+                return self.repair()
+            except Unrepairable as error:  # the previous version has the same problem, so go on without that change
+                kept = [f"kept the formula for {tool}, although it lacks this Python: {reason}"
+                        for tool in sorted(self.vendored) for reason in str(error).splitlines()]
+                self.reset(text)
+                self.actions += kept
+        return self.repair()
+
+    def repair(self):
         checker, findings = self.inspect()
         if not findings:
             return self.text
-        seen = {self.text}
+        before, seen = checker, {self.text}
         while self.resources(checker, findings) or self.unneeded(checker, findings):
             if self.text in seen:
                 raise Unrepairable(f"the packages accept no common versions of {listing(sorted(self.chosen))}")
             seen.add(self.text)
+            checker, findings = self.inspect()
+        while self.unused(checker, before):
             checker, findings = self.inspect()
         self.order(checker, findings)
         self.environment(findings)
@@ -907,6 +980,66 @@ class Repair:
         """The problems that the previous version did not have. A repair leaves the others alone."""
         checker, findings = inspect(self.text, self.index)
         return checker, new_findings(findings, self.base_findings)
+
+    def vendor(self):
+        """Prepare for a build tool as a resource when its formula does not support the formula's Python.
+
+        That changes in core and not with a bump, so the previous version usually has the problem too. A formula that
+        needs more than the usual edits is then left as it is. Returns whether all changes were for old problems.
+        """
+        checker, findings = inspect(self.text, self.index)
+        fresh = {f.tool for f in new_findings(findings, self.base_findings)}
+        for tool in sorted({f.tool for f in findings if f.kind == "python"}):
+            formula, dependency = checker.formula, re.escape(checker.formula.brewed[tool])
+            text, lines = re.subn(rf'^  depends_on "{dependency}" => :build(?: #.*)?\n', "", self.text, flags=re.M)
+            path = rf'^    ENV\.append_path "PYTHONPATH", formula_opt_\w+\("{dependency}"\)/Language.*\n'
+            text = re.sub(path, CYTHON_LINES if tool == "cython" else "", text, flags=re.M)
+            # Meson looks for the cython command as well.
+            meson = any((checker.facts(r) or {}).get("backend") == "mesonpy" for r in checker.everything())
+            if lines != 1 or re.search(rf'"{dependency}"', text) or not formula.build_list or not formula.ordered or \
+                    tool in COMPILED_TOOLS - {"cython"} or \
+                    (meson and 'ENV.prepend_path "PATH", libexec/"bin"' not in formula.code):
+                if tool in fresh:
+                    raise Unrepairable("\n".join(f"{f.message} by hand" for f in findings if f.tool == tool))
+                self.actions.append(f"kept the formula for {tool}, although it lacks this Python: install uses it in "
+                                    "an unusual way, so replace it by hand")
+                continue
+            if tool == "cython" and "NO_CYTHON_COMPILE" not in text:
+                text = text.replace("  def install\n", f"  def install\n{CYTHON_LINES}", 1)
+            self.text = re.sub(r"\n{3,}", "\n\n", text)
+            self.vendored.add(tool)
+            self.actions.append(f"replaced the {checker.formula.brewed[tool]} formula, which does not have {tool} for "
+                                f"Python {formula.python}")
+            checker = Checker(Formula(self.text), self.index)
+        return bool(self.vendored) and not fresh & self.vendored
+
+    def unused(self, checker, before):
+        """Remove a tool that was only there for a release of another tool that this repair replaced.
+
+        Nothing else is removed: a sdist can compute further build requirements, which its metadata does not show.
+        """
+        formula, bounds = checker.formula, checker.runtime_bounds()
+        if checker.main_requirements("linux") is None or not formula.ordered:
+            return False
+        needed = before.runtime_bounds()
+        code = re.sub(r"^  pypi_packages (.*?)\n(?=\n|  [a-z])", "", formula.code, flags=re.M | re.S)
+        for resource in formula.resources:
+            name, replaced = resource.name, self.chosen.keys() | self.removed
+            owners = {owner for owner, _ in needed[name]}
+            if not owners or not owners <= replaced or not {owner for owner, _ in before.wanted[name]} <= replaced or \
+                    name in checker.wanted or bounds[name] or checker.used_by_program(name) or \
+                    resource.label != name or not resource.pypi or resource.kept or resource.patched or \
+                    f'"{name}"' in code:
+                continue
+            self.text = self.text[:resource.start] + self.text[resource.end:].removeprefix("\n")
+            if name in formula.build_list:
+                self.build_list([n for n in formula.build_list if n != name])
+            self.removed.add(name)
+            self.added.discard(name)
+            self.chosen.pop(name, None)
+            self.actions.append(f"removed {name}, which only another release of {listing(sorted(owners))} needs")
+            return True
+        return False
 
     def resources(self, checker, findings):
         """Add or replace the resource block that one of the findings asks for. Returns whether that was needed."""
@@ -958,7 +1091,7 @@ class Repair:
             raise Unrepairable(f"{self.demands(tool, unmet)}: {tool} {current[0].version} has a patch, another "
                                "source or a second version, so change it by hand")
         if not current and tool not in self.base.labels:
-            if tool in COMPILED_TOOLS or tool in self.base.lists["exclude_packages"]:
+            if (tool in COMPILED_TOOLS and tool not in self.vendored) or tool in self.base.lists["exclude_packages"]:
                 raise Unrepairable(f"{self.demands(tool, checker.wanted[tool])}: {tool} takes more than a resource, "
                                    "add it by hand")
         build, runtime = checker.wanted[tool], checker.runtime_bounds()[tool]
@@ -1067,6 +1200,7 @@ class Repair:
             return
         entries = {canonicalize_name(Requirement(e).name): e for e in formula.lists["extra_packages"]}
         before = dict(entries)
+        entries = {name: entry for name, entry in entries.items() if name not in self.removed}
         for tool in {*checker.unlisted(), *self.added}:
             entries.setdefault(tool, tool)
         for tool, (version, newest, _) in self.chosen.items():
