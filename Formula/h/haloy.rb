@@ -1,10 +1,15 @@
 class Haloy < Formula
   desc "Manage deployments on your own infrastructure"
   homepage "https://haloy.dev/"
-  url "https://github.com/haloydev/haloy/archive/refs/tags/v0.1.0-beta.3.tar.gz"
-  sha256 "1b1f87113d5771fdb9a9c665127d60cac658d722b834ef54ca490da22a738721"
+  url "https://github.com/haloydev/haloy/archive/refs/tags/v0.1.0-beta.79.tar.gz"
+  sha256 "8ecc26a4bb0739f71bd39df3b5c7e12c6dbec3ae596f0a39804dd41b3446986a"
   license "MIT"
   head "https://github.com/haloydev/haloy.git", branch: "main"
+
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+(?:-beta\.\d+)?)$/i)
+  end
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
@@ -25,15 +30,16 @@ class Haloy < Formula
   end
 
   def install
-    %w[haloy haloyadm].each do |cmd|
-      ldflags = "-X github.com/haloydev/haloy/cmd.version=#{version}"
-      system "go", "build", *std_go_args(ldflags:, output: bin/cmd), "./cmd/#{cmd}"
+    ldflags = "-X github.com/haloydev/haloy/internal/constants.Version=#{version}"
+    system "go", "build", *std_go_args(ldflags:), "./cmd/haloy"
 
-      generate_completions_from_executable(bin/cmd, shell_parameter_format: :cobra)
-    end
+    generate_completions_from_executable(bin/"haloy", "completion")
   end
 
   test do
+    assert_match version.to_s, shell_output("#{bin}/haloy version")
+
+    (testpath/"Dockerfile").write "FROM scratch\n"
     (testpath/"haloy.yaml").write <<~YAML
       name: "my-app"
       server: haloy.yourserver.com
@@ -43,7 +49,6 @@ class Haloy < Formula
             - "www.my-app.com"
     YAML
 
-    assert_match "no client configuration found", shell_output("#{bin}/haloy version 2>&1")
-    assert_match "Failed to read environment variables", shell_output("#{bin}/haloyadm api token 2>&1", 1)
+    assert_match "Config file 'haloy.yaml' is valid!", shell_output("#{bin}/haloy validate-config 2>&1")
   end
 end
