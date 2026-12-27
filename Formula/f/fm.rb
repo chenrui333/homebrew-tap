@@ -39,7 +39,7 @@ class Fm < Formula
     args = "--start-dir #{testpath}/files --selection-path #{testpath}/selection.txt"
     output = +""
     PTY.spawn({ "TERM" => "screen-256color" }, "/bin/sh", "-c",
-              "stty cols 120 rows 40; exec #{bin}/fm #{args}") do |reader, writer, _pid|
+              "stty cols 120 rows 40; exec #{bin}/fm #{args}") do |reader, writer, pid|
       Timeout.timeout(30) do
         output << reader.readpartial(4096) until output.include?("brew.txt")
         # Write the path of the selected item and quit.
@@ -48,6 +48,15 @@ class Fm < Formula
       end
     rescue EOFError, Errno::EIO
       nil
+    ensure
+      begin
+        Process.kill("KILL", pid)
+      rescue Errno::ESRCH
+        nil
+      end
+      reader.close
+      writer.close
+      Process.wait(pid)
     end
     assert_match "brew.txt", (testpath/"selection.txt").read
   end
