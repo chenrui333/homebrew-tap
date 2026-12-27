@@ -3,7 +3,11 @@ class Podliner < Formula
   homepage "https://github.com/timkicker/podliner"
   url "https://github.com/timkicker/podliner/archive/refs/tags/v2.5.1.tar.gz"
   sha256 "cab818d440ffc9a58a76ca596d8d5034b3d71bbdffcd768cd757baad7747a779"
-  license "GPL-3.0-only"
+  license all_of: [
+    "GPL-3.0-only",
+    "LGPL-2.1-or-later", # LibVLCSharp
+  ]
+  revision 1
   head "https://github.com/timkicker/podliner.git", branch: "main"
 
   bottle do
@@ -17,6 +21,12 @@ class Podliner < Formula
 
   depends_on "dotnet@10"
   depends_on "mpv"
+
+  # The LibVLCSharp package has no license file.
+  resource "libvlcsharp-license" do
+    url "https://raw.githubusercontent.com/videolan/libvlcsharp/89417b0484fdc20c7efd8134ea7c910c405adc5f/LICENSE"
+    sha256 "20c17d8b8c48a600800dfd14f95d5cb9ff47066a9641ddeab48dc54aec96e331"
+  end
 
   deny_network_access!
 
@@ -48,10 +58,16 @@ class Podliner < Formula
       --output #{libexec}
       --use-current-runtime
       -p:DebugType=None
+      -p:UseAppHost=false
       -p:Version=#{version}
     ]
     system "dotnet", "publish", "Podliner.App/Podliner.App.csproj", *args
-    (bin/"podliner").write_env_script libexec/"Podliner.App", DOTNET_ROOT: formula_dotnet.opt_libexec
+    # macOS kills executables whose name ends in `.app`: https://github.com/dotnet/sdk/issues/45541
+    (bin/"podliner").write_env_script formula_dotnet.opt_bin/"dotnet", libexec/"Podliner.App.dll",
+                                      DOTNET_ROOT: formula_dotnet.opt_libexec
+
+    doc.install "THIRD_PARTY_NOTICES.md"
+    resource("libvlcsharp-license").stage { (doc/"licenses/LibVLCSharp").install "LICENSE" }
   end
 
   def formula_dotnet = Formula["dotnet@10"]
@@ -68,6 +84,7 @@ class Podliner < Formula
   test do
     ENV["DOTNET_SYSTEM_GLOBALIZATION_INVARIANT"] = "1"
     assert_match version.to_s, shell_output("#{bin}/podliner --version")
+    refute_path_exists libexec/"Podliner.App"
     refute_match(/miniaudio|skeychain/, (libexec/"Podliner.App.deps.json").read)
     assert_empty libexec.glob("**/*.{dylib,so}")
 
