@@ -171,5 +171,13 @@ class Hexabyte < Formula
     PYTHON
     system libexec/"bin/python", "edit.py"
     assert_equal "Hello, Homebrew", (testpath/"data.bin").binread
+
+    # Run the interface without a terminal and save the screen it draws. No screen is saved when it cannot start.
+    ENV["TEXTUAL_DRIVER"] = "textual.drivers.headless_driver:HeadlessDriver"
+    ENV["TEXTUAL_SCREENSHOT"] = "3"
+    ENV["TEXTUAL_SCREENSHOT_FILENAME"] = "screen.svg"
+    ENV["COLUMNS"] = "120"
+    system bin/"hexabyte", "data.bin"
+    assert_match "data.bin", (testpath/"screen.svg").read
   end
 end
