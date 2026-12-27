@@ -13,11 +13,11 @@ class GitAi < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "5cf80636b8a688d26e712d332b0ea41b72ba522b563a5b38757ad259bbcf9675"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "18adff8987d5b1d19feea24e9ea13ae30af794f650cb594a406483a8bfbbcdd4"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "259b6e75c832c971044a31e191db745e80c4bced126a2a055643e82942f034bc"
-    sha256 cellar: :any,                 arm64_linux:   "47cfade470b546574ca536a8d10662156836122df5a478f5e43430f96387731c"
-    sha256 cellar: :any,                 x86_64_linux:  "ef5879770f67417248d52b6a7d4188b97f6cc5882a6b8dca2724c3043c20c8f4"
+    manifest_sha256 "8f4117ce0786790649ce27125add386836b1c63b38b1dd9ea36c9354d7893725"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "3c2c26d473eae3fc1ca3aa719b85f1168caec9841f5325bcd13fe9af22a71ca1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "6a205d1ef0af5c0189208269ff3d0b793362fdb61c71a0891b39d84f38c6108a"
+    sha256 cellar: :any,                 arm64_linux:   "16767110d87e41f8c4399b6a4853809015b79a0565f6b94e5e713213070f3277"
+    sha256 cellar: :any,                 x86_64_linux:  "c3ce5ccd99a0c81b9cfd1265d0ea11e80285bc59cc76029be6a865f639da9d54"
   end
 
   depends_on "pkgconf" => :build
