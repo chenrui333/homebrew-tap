@@ -1250,6 +1250,7 @@ brew install --cask <tool>
 - `terradozer`
 - `terrafetch`
 - `terraform-diff`
+- `terraformer-review`
 - `terraformer`
 - `terrap-cli`
 - `terrascope`
