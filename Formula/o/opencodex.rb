@@ -8,6 +8,12 @@ class Opencodex < Formula
   license "MIT"
   head "https://github.com/lidge-jun/opencodex.git", branch: "main"
 
+  # Upstream also has tags such as `compat-lab-cl-08-merge`.
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+  end
+
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
     manifest_sha256 "b812bc014222673332df376028771a8b6480c0d0a6902b734586da20ca5341cf"
