@@ -16,8 +16,11 @@ class YtmPlayer < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "5c4691186920c98440b0a4c502f4899b160261b86811877d724710f920ad1b9d"
-    sha256 cellar: :any_skip_relocation, all: "3cc6a902805200464e948041eca3e0a04730aae4346a16e11356bd5c90b9e0b8"
+    manifest_sha256 "dfab466ca1e93ae2d09e66c0be06d1142b95aab080112b85d01444fea955009f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c29bdd16dd4bb91a6d9d4392098c9d8357fed756e8cc5d7d31102b8e53b69529"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ae908b8316b966e6482d92e63c32e13e5749fd5534db724ccac0f4df1987db40"
+    sha256 cellar: :any,                 arm64_linux:   "e9447c1551afe671c7963bb31a7cb7c38a1e127dbe6f9f3942f94ee6973957ed"
+    sha256 cellar: :any,                 x86_64_linux:  "8a1e2b1e3a5c9c40c87aa8137ff813f14e33491943ac09041cee582756a1f31d"
   end
 
   depends_on "certifi" => :no_linkage
