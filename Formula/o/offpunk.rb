@@ -11,11 +11,11 @@ class Offpunk < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "69d7a6632e38844be7a3c3e844d08ab1e414c81739589c861a88525bc46099c7"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ee7fef154a1174b05def2a98d094fe2157691e9ab306504131afe5785e45c3fd"
-    sha256 cellar: :any,                 arm64_linux:   "11847bf177d848ee5251783150b089009d2bb8537d28a65c22359a7ce4d2ca01"
-    sha256 cellar: :any,                 x86_64_linux:  "b17db3d336051a9a927d8c3a50b348a7a52cfbde9ae2653b869ec9d595c45057"
+    manifest_sha256 "4ea524418ee861169269a5194eda9748458102e304b8be884a9825ca188147aa"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "91e2d0b12bc673f1ebe2418c1d3972734dd0ca98ef79e72a2c133453d528dc54"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a5f95f76ee380fceaba4477e7ae86de263c85d1328b8ead08d72df12add7756f"
+    sha256 cellar: :any,                 arm64_linux:   "85bc1844daa36c83197c5ea238b65bdaa4abcaf3067307f9c97e9618a1db9afe"
+    sha256 cellar: :any,                 x86_64_linux:  "2f0328c91e6a02956b914f9248b2f829035fddd2c9d1d3e053eb13132b817629"
   end
 
   depends_on "gettext" => :build
