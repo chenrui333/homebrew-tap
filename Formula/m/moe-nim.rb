@@ -1,8 +1,8 @@
 class MoeNim < Formula
   desc "Vim-like terminal text editor written in Nim"
   homepage "https://github.com/fox0430/moe"
-  url "https://github.com/fox0430/moe/archive/refs/tags/v0.4.0.tar.gz"
-  sha256 "2bb3f24a219b9538647193be063019a9c22038bd483de57333dbb16c83b17b3d"
+  url "https://github.com/fox0430/moe/archive/refs/tags/v0.5.0.tar.gz"
+  sha256 "8d7854c69790daa01f09b84da62ee20c0981fba2cd55a1ce9d9540dd91a62163"
   license "GPL-3.0-or-later"
   head "https://github.com/fox0430/moe.git", branch: "develop"
 
@@ -16,28 +16,45 @@ class MoeNim < Formula
   end
 
   depends_on "nim" => :build
-  depends_on "ncurses" # needs 6.1 or newer, and macOS has 6.0
 
   conflicts_with "moe", because: "both install `moe` binaries"
 
   deny_network_access!
 
   def fetch
-    system "nimble", "install", "--depsOnly", "-y"
+    # The lock file pins a Nim version, but the locked packages also build with Homebrew's.
+    system "nimble", "install", "--depsOnly", "-y", "--useSystemNim"
   end
 
   def install
-    # ncurses is loaded with `dlopen`, so the binary needs a run path to find it.
-    system "nimble", "build", "-y", "-d:release", "--verbose",
-           "--passL:-Wl,-rpath,#{formula_opt_lib("ncurses")}"
+    system "nimble", "build", "-y", "-d:release", "--verbose", "--useSystemNim"
     bin.install "moe"
     pkgshare.install "example"
   end
 
   test do
+    require "pty"
+    require "timeout"
+
     assert_match version.to_s, shell_output("#{bin}/moe --version")
 
-    assert_match "default configuration file has been created", shell_output("#{bin}/moe --init")
-    assert_match "[Standard]", (testpath/".config/moe/moerc.toml").read
+    # Edit a file in a terminal, save it and quit.
+    (testpath/"hello.txt").write "Hello World\n"
+    PTY.spawn({ "TERM" => "xterm-256color" }, "/bin/sh", "-c",
+              "stty cols 80 rows 24; exec #{bin}/moe '+%s/World/Homebrew/' +wq hello.txt") do |reader, writer, pid|
+      Timeout.timeout(30) { loop { reader.readpartial(4096) } }
+    rescue EOFError, Errno::EIO
+      nil
+    ensure
+      begin
+        Process.kill("KILL", pid)
+      rescue Errno::ESRCH
+        nil
+      end
+      reader.close
+      writer.close
+      Process.wait(pid)
+    end
+    assert_equal "Hello Homebrew\n", (testpath/"hello.txt").read
   end
 end
