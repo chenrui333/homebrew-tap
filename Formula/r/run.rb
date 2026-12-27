@@ -15,6 +15,9 @@ class Run < Formula
     sha256 cellar: :any,                 x86_64_linux:  "61aa54d42a7f3b980fa3d9ab0b6dcfb2adfc7980808d09374b28f78d981ba455"
   end
 
+  # A tap migration cannot be used: homebrew/core has an unrelated formula named `run`.
+  deprecate! date: "2026-12-27", because: "is available in homebrew/core as `run-kit`", replacement_formula: "run-kit"
+
   depends_on "rust" => :build
 
   deny_network_access!
