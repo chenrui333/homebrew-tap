@@ -13,11 +13,11 @@ class Aven < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "e37f69ee999a80a1fc2766abd9d9317bd14fec8bce51efa791b26a56b6de156f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "a5e8f7e2cf99812bc42363446efce00bf2addd765409588f75947953f74d10e0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "1d2854773119edbaaa2720c0cedb5f302242af397188159a62645c7e535fd220"
-    sha256 cellar: :any,                 arm64_linux:   "23bb56e055e55cb23e68757310dca2eb8dceb7e5b3d9f7fad74e061682d084a1"
-    sha256 cellar: :any,                 x86_64_linux:  "c263e2cd6d4b7480ac332f39d036fc24a1406b07d05b595e2b82fb68ada50749"
+    manifest_sha256 "84d0cd76797253b3d87ab9b52a013382bc407a61d2cad14184cf2a27a92859ce"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "cf095bd847351361c98601df3d12562651f4a22d8dcc86fe94f69903e64454d5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "feb8428304f340e66e4498053f8ca76d0d08fe0d1b0bc64670d618987d295430"
+    sha256 cellar: :any,                 arm64_linux:   "5b5de29a3894ca2f2fa59f3bbd7f8602ceed9c0782e8895bad0b68e57e76ebbd"
+    sha256 cellar: :any,                 x86_64_linux:  "278d279211dfa003c2da774d231e66a06ecf6cb9373b8aab29212243bd1fbf61"
   end
 
   depends_on "cmake" => :build
