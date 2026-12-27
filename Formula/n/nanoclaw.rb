@@ -16,6 +16,9 @@ class Nanoclaw < Formula
     sha256 cellar: :any, x86_64_linux:  "2275728479821f3537e7f070f051baf821fec5c8f18edbd3cacb9634d36dc7c3"
   end
 
+  deprecate! date:    "2026-12-27",
+             because: "is the superseded 1.x line, and newer versions only run from a writable source checkout"
+
   depends_on "node@24"
 
   deny_network_access!
