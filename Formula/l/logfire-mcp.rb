@@ -17,6 +17,9 @@ class LogfireMcp < Formula
     sha256 cellar: :any,                 x86_64_linux:  "3f00fae548a9340a044a8e8f25f33a9888113f43830a03d0a51ff028b30b4622"
   end
 
+  # Every command only prints that upstream replaced this server with a remote one.
+  deprecate! date: "2026-12-27", because: :unmaintained
+
   depends_on "certifi" => :no_linkage
   depends_on "cryptography" => :no_linkage
   depends_on "pydantic" => :no_linkage
