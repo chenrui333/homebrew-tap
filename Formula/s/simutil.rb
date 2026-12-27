@@ -1,10 +1,16 @@
 class Simutil < Formula
   desc "Manage mobile simulators and devices"
   homepage "https://github.com/dungngminh/simutil"
-  url "https://github.com/dungngminh/simutil/archive/refs/tags/v1.0.1.tar.gz"
-  sha256 "7fe9b4a287f8f9827af8c68a91f4ceafb5f0758260d418cca0e628fc862c823a"
+  url "https://github.com/dungngminh/simutil/archive/refs/tags/cli-v1.3.1.tar.gz"
+  sha256 "e8e9c0ea0a1e7c5ce18d157616d2162d7fc02bae2ff0c216b971b3bd7472d28e"
   license "MIT"
   head "https://github.com/dungngminh/simutil.git", branch: "main"
+
+  # Upstream tags each component; the CLI uses `cli-v*` since 1.2.0.
+  livecheck do
+    url :stable
+    regex(/^cli[._-]v?(\d+(?:\.\d+)+)$/i)
+  end
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
@@ -19,8 +25,11 @@ class Simutil < Formula
   deny_network_access!
 
   def fetch
+    # These workspace members need the Flutter SDK and are not part of the CLI. Without them pub has to
+    # prune the lockfile, so `--enforce-lockfile` cannot be used; the remaining versions stay locked.
+    inreplace "pubspec.yaml", "  - packages/simutil_h264\n  - app\n", ""
     with_env(PUB_CACHE: HOMEBREW_CACHE/"simutil--pub") do
-      system "dart", "pub", "get", "--enforce-lockfile"
+      system "dart", "pub", "get"
     end
   end
 
