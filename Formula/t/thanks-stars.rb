@@ -1,10 +1,10 @@
 class ThanksStars < Formula
   desc "Star GitHub repositories backing your project's dependencies"
-  homepage "https://github.com/Kenzo-Wada/thanks-stars"
-  url "https://github.com/Kenzo-Wada/thanks-stars/archive/refs/tags/v0.10.1.tar.gz"
+  homepage "https://github.com/kenzo-pj/thanks-stars"
+  url "https://github.com/kenzo-pj/thanks-stars/archive/refs/tags/v0.10.1.tar.gz"
   sha256 "87153f78407d48241b767a19754e121d68da423d5562e984071a223741dbb573"
   license "MIT"
-  head "https://github.com/Kenzo-Wada/thanks-stars.git", branch: "main"
+  head "https://github.com/kenzo-pj/thanks-stars.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
