@@ -9,9 +9,12 @@ class Bytebox < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "1889675ffbdd7f515ea6053c915ab68163dba018c5ae4343aa9f1b2edfd83096"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "fca7f8a07d726e0dbc0d9ff5d1127ab782e19dd7c6b6cc83512d8b2afeba2c86"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "a1bedc6509fe3e4ea255c4573503c40a85af2bc41634dc22f1f22085b84d9b8e"
+    rebuild 1
+    manifest_sha256 "b36dbcb5398ab1a788b56fdb204eac97931979d213857c6d6b39410a76d066e0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b0039a23378c81502c0407e1db73cd9acc8700698ad952b5661447c9ef488033"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "52cac1efbb87d4f628ca49bc932cc594d493bd8bdea92341d4faa950edd9d443"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "c24b3d148029cb1b1bcca96960c4b83d802372e742c235c47196dd91ec5308b9"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "6e2ad7462a4b46b4feda2ced0303894fd01312bcb1b46f0d27eabfd445c6e636"
   end
 
   depends_on "zig@0.15" => :build
