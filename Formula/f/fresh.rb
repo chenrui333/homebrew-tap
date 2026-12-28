@@ -15,6 +15,10 @@ class Fresh < Formula
     sha256 cellar: :any,                 x86_64_linux:  "2e46ccae82854c87132cc029022d36e16fda6ba2274e318e96c8f834d99064c2"
   end
 
+  # A tap migration to a new name would leave existing installs on the old version.
+  deprecate! date: "2026-12-27", because: "is available in homebrew/core as `fresh-editor`",
+             replacement_formula: "fresh-editor"
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "oniguruma"
