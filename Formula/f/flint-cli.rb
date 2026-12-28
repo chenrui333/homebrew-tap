@@ -1,6 +1,7 @@
 class FlintCli < Formula
   desc "Lightweight tool for managing linux virtual machines"
   homepage "https://pkg.go.dev/github.com/ccheshirecat/flint"
+  # The GitHub repository was removed; the Go module proxy still serves the v1.28.0 source
   url "https://proxy.golang.org/github.com/ccheshirecat/flint/@v/v1.28.0.zip"
   sha256 "a413ef9f53c0e611df43c09ee435a093a8a3876042f9ae8111dfe82005fa25ae"
   license "Apache-2.0"
@@ -14,6 +15,8 @@ class FlintCli < Formula
     sha256 cellar: :any,                 arm64_linux:   "13aa393ac31e3dc02a9fd9b9c7f0ccb87c214a1820b63396c6c307aa818057f1"
     sha256 cellar: :any,                 x86_64_linux:  "d4f945b0b739dc20302b3bfb515495df13a564dbe887a3f9e546a61b92ddd538"
   end
+
+  deprecate! date: "2026-12-28", because: :repo_removed
 
   depends_on "go" => :build
   depends_on "node" => :build
