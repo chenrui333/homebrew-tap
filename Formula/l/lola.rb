@@ -5,11 +5,13 @@ class Lola < Formula
   version "0.1"
   sha256 "ae996b9ca3137537dabe42926f61e1fa88a73315dab4c9b6d4469d1eeb242430"
   license "MIT"
+  revision 1
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "686dddda68882349edee8d034f4e41d6b993e9be52224fcbff363fa0adf2fd98"
+    manifest_sha256 "cb551050e25b29b688be1e61e1ac84b5b59037f5fbf89798270024458596c0de"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "cfde6fdd382024343552b07236fb9423f357d86e5ab30ecf82e758ff206f2e0d"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "a233f03334a29fa14ab93ab3f73326a537662a39b8058067b704eff732058475"
   end
 
   depends_on "zig@0.13" => :build
@@ -23,24 +25,10 @@ class Lola < Formula
 
   def install
     configure_zig_sdk
-    # Fix illegal instruction errors when using bottles on older CPUs.
-    # https://github.com/Homebrew/homebrew-core/issues/92282
-    cpu = case Hardware.oldest_cpu
-    when :arm_vortex_tempest then "apple_m1" # See `zig targets`.
-    else Hardware.oldest_cpu
-    end
+    system "zig", "build", *std_zig_args(release_mode: :safe)
 
-    args = %W[
-      --prefix #{prefix}
-      -Doptimize=ReleaseSafe
-    ]
-
-    args << "-Dcpu=#{cpu}" if build.bottle?
-
-    system "zig", "build", *args
-
-    # remove non-executable files in bin dir
-    rm bin/"lola.wasm"
+    # The build also installs a WebAssembly module and a benchmark helper.
+    rm [bin/"benchmark-render", bin/"lola.wasm"]
   end
 
   def configure_zig_sdk
