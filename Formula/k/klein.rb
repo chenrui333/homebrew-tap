@@ -4,6 +4,7 @@ class Klein < Formula
   url "https://github.com/Adarsh-codesOP/Klein/archive/refs/tags/v0.6.0.tar.gz"
   sha256 "f3e294063386d5a0eacba0706cdee56b5a476caed2e7d11a7badb5eeb4df5e15"
   license "Apache-2.0"
+  revision 1
   head "https://github.com/Adarsh-codesOP/Klein.git", branch: "main"
 
   bottle do
@@ -33,7 +34,7 @@ class Klein < Formula
   end
 
   def install
-    system "cargo", "install", *std_cargo_args
+    system "cargo", "install", "--bin", "klein", *std_cargo_args
   end
 
   test do
