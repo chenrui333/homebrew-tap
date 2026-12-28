@@ -1,17 +1,17 @@
 class Happy < Formula
   desc "Mobile and Web client for Claude Code and Codex"
   homepage "https://happy.engineering"
-  url "https://registry.npmjs.org/happy/-/happy-1.2.9.tgz"
-  sha256 "d2b040c3c55e81942210c1b88f089a5674cd9effa4d40b5293c90ac25e966e92"
+  url "https://registry.npmjs.org/happy/-/happy-1.2.10.tgz"
+  sha256 "9e04ab088aa02a7a52196048d10bd0d02411dd37e02f6e60b407a2a107f6896f"
   license "MIT"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "76bf2401ca850586eceef1552e2060c1c5fe95dd6f6d4cc640ae4ff39d758ee8"
-    sha256               arm64_tahoe:   "0d76ccda8b1060552d80369864a38b5fbc90017fd9f2a1f599e91a3362a17cd2"
-    sha256               arm64_sequoia: "03fa4fdc9087c449579f45a25c11da224672737d17fdf8f3bef29ef3bff9af9f"
-    sha256 cellar: :any, arm64_linux:   "2664748084d17ed7dc47710aaa0c0f10bbff4d319947e7184cd384e621b62329"
-    sha256 cellar: :any, x86_64_linux:  "3be64f3b7ecba6afb67b38ebe877b3dfa8ba4f0bccdb0d2880ea1468068760ff"
+    manifest_sha256 "ad4800f59895dec996eb2ed594938abad7ec4b989736bf47dfedd28b55bd5b8c"
+    sha256               arm64_tahoe:   "00efd884105471d370893ed6e2ce8fb0dc864b1f26873c4217dd674e585f9c0c"
+    sha256               arm64_sequoia: "00efd884105471d370893ed6e2ce8fb0dc864b1f26873c4217dd674e585f9c0c"
+    sha256 cellar: :any, arm64_linux:   "9ad64446ac045a88ce8b0889ffb69e0e330d6a3449be063ee06bf98aa72e0897"
+    sha256 cellar: :any, x86_64_linux:  "12e5374ad99b6c0058d91ac53bcee5ac6b05ac0dc32c9bd001cab6d3499ffe89"
   end
 
   depends_on "node"
