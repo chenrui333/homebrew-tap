@@ -10,8 +10,9 @@ class MlxAudio < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any, arm64_tahoe:   "2e7d1ad7a5f5ceab82ab0b6e96c59958d1cda270e847962a0f043df369a4695e"
-    sha256 cellar: :any, arm64_sequoia: "a2469b41325af75b334bcd4cceb08fb658ba9f16c4fe1a3ddc56f1ea7e5c7e71"
+    manifest_sha256 "c86f7aec3840717deca60847f4a5c742a2114048b06bcea316bef0984c07dabf"
+    sha256 cellar: :any, arm64_tahoe:   "aab4ba949910891befe24ebb3c350d0dba498e2b9b3272d86028445963e7c73e"
+    sha256 cellar: :any, arm64_sequoia: "c92b06409618ef8bdcb497dabc20e88133ab5d55355a3125f2dfc24f53737bfc"
   end
 
   depends_on "cmake" => :build
