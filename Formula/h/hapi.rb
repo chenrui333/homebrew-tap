@@ -1,8 +1,8 @@
 class Hapi < Formula
   desc "Agentic coding - access coding agent anywhere"
   homepage "https://github.com/tiann/hapi"
-  url "https://github.com/tiann/hapi/archive/refs/tags/v0.37.4.tar.gz"
-  sha256 "b9cd15578fb0c0a33dc23734d590409a91d957295865a07a26a5ade660503b88"
+  url "https://github.com/tiann/hapi/archive/refs/tags/v0.37.5.tar.gz"
+  sha256 "a7587061c0c3a55e9669b1f22e17489f42d171265460ecbb91713b971eb235f4"
   license "AGPL-3.0-only"
 
   # Upstream also has tags such as `pr-attach-proof-1990`.
