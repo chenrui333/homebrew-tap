@@ -18,11 +18,11 @@ class Memora < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "70483c1920192147524e5506c867299bddb994cf351c823baa97f45e1bf188a2"
-    sha256 cellar: :any, arm64_tahoe:   "a759f83843df2fa66d622d0c4c9e607aad7d802160c1addcd9b5bb1cfb8555ef"
-    sha256 cellar: :any, arm64_sequoia: "2a2907b692a81277e5a388cdfe87b2cab40b11633e38c7fe43ef9ee7a86250ad"
-    sha256 cellar: :any, arm64_linux:   "a8fa1f7541ea570e1320529d0e2848d777425025fec199181f185a7f8c7b4d74"
-    sha256 cellar: :any, x86_64_linux:  "affdd34935c7855c984cfeb8876f03ce87f4c2eaa93ee5064c0f635546695f4b"
+    manifest_sha256 "40c177af5c8b68a707a24ba224549faa3238e312fb8928b84732b61592ecddde"
+    sha256 cellar: :any, arm64_tahoe:   "8d9595d876e6e49547b5b30eb70b44d29b88638f5bbfaf9386c5d7cdb4514d75"
+    sha256 cellar: :any, arm64_sequoia: "f0f976f1e5bc3dc3f27809f8abb20bab1e94a1d2bd5cbbe5a919f1d26e49631e"
+    sha256 cellar: :any, arm64_linux:   "d3760a0948403899377a702afd17ddfd2a3acd0e123d17e4cfd32b7bbfd6400e"
+    sha256 cellar: :any, x86_64_linux:  "2734bde5a40144d4aaf563c874c4f3f00452ea0d7676487db50c91240cc8eaf5"
   end
 
   depends_on "maturin" => :build
