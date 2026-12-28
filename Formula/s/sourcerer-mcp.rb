@@ -7,10 +7,12 @@ class SourcererMcp < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "3d08d0742ae243ed89817fe8dbd453517bca525b4e9d60f5a6081ac3500e8aa4"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "5b4f8cacf9de65b5ea6149c3bffeea1217c9a305549d4f6ea786a203adb298fc"
-    sha256 cellar: :any,                 x86_64_linux:  "91a04ec65e331a3a79e3398eb2cfcd27a17ba0bc8e2dde421fb96deb49c71f63"
+    rebuild 2
+    manifest_sha256 "4c12fd41041d0504bac6cda97b7951ceb701364f4dba126cff6dcb97fb6f6927"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "90cecb54e0976107ac155ed8666b397f9a6d351fd865a3b17ad1d20464b80552"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "d2b1cf6351b2ba6062ee5f90e5069d62f88e6432c9eedc5766b9758c88b6d68b"
+    sha256 cellar: :any,                 arm64_linux:   "5acfb4543535f4fe300ee63e3c3f6c3ad41ce0c63caf82614af2a5e0fa36c95a"
+    sha256 cellar: :any,                 x86_64_linux:  "114901c90d495d49ca02e19107fc8a8e9fb0a54642a48ec4bd57e75f6d7ab445"
   end
 
   depends_on "go" => :build
