@@ -9,7 +9,10 @@ class Btczee < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "33e9bdbae452dc7a3ad1068edb15aef4863f0329f4db787e5a3b8c3125fbaea7"
+    rebuild 1
+    manifest_sha256 "cfea30f77fe78d6b57e35ed569c4712d48bd2c6e8fd0e4819b48039822f883c5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "85355e352db5d59bc786a04e99b084ff8a692addfb13d56b8e8cb06c37160bcd"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "e84c49cdc254b06f4499e9192848aba546a15cb98e08601c5a78a154febfd49f"
   end
 
   depends_on "zig@0.13" => :build
