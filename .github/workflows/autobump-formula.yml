@@ -120,7 +120,7 @@ jobs:
           # are done before the next run. The minimum keeps bumps moving through a long shortage.
           busy_macos_jobs=6
           max_waiting_macos_jobs=16
-          min_new_prs=1
+          min_new_prs=3
           read_new_pr_budget() {
             local waiting
             new_pr_budget=0
@@ -165,7 +165,17 @@ jobs:
           }
 
           rejections="$RUNNER_TEMP/bump-rejections/rejections.json"
+          next_formula="$RUNNER_TEMP/bump-rejections/next-formula"
           mkdir -p "${rejections%/*}"
+          # Where the previous run stopped. A run that lost its runner saved nothing, so ignore an older
+          # position: resuming there again could end the same way every time.
+          resume="" last_run=""
+          if [[ -f "$next_formula" ]]; then
+            read -r last_run resume < "$next_formula" || true
+          fi
+          if [[ "$last_run" != "$((GITHUB_RUN_NUMBER - 1))" ]]; then
+            resume=""
+          fi
           waiting_formulae=()
           waiting=""
           deferred_formulae=0
@@ -182,14 +192,22 @@ jobs:
               echo "::warning::Could not read the rejected bumps; trying every formula."
               waiting=""
             fi
-            # Start each run at another point of the list (golden-ratio steps spread evenly), so a
-            # limited run does not always defer the same formulae.
+            # Continue where the last run stopped, so limited runs cover the list without overlap. If
+            # that is unknown, start at a point that differs between runs.
             start=$((GITHUB_RUN_NUMBER * 618034 % 1000000 * ${#formulae[@]} / 1000000))
+            for index in "${!formulae[@]}"; do
+              if [[ "${formulae[index]}" == "$resume" ]]; then
+                start=$index
+                break
+              fi
+            done
             formulae=("${formulae[@]:start}" "${formulae[@]:0:start}")
             read_new_pr_budget
             if ((new_pr_budget < min_new_prs)); then
               new_pr_budget=$min_new_prs
             fi
+          elif [[ -n "$resume" ]]; then
+            echo "$GITHUB_RUN_NUMBER $resume" > "$next_formula" # a request keeps the position
           fi
 
           failed_formulae=()
@@ -219,6 +237,11 @@ jobs:
                 echo "::notice::macOS runners are backed up; leaving $deferred_formulae formulae to a later run."
                 break
               fi
+            fi
+
+            # Point past this formula already now, so a run that dies on it does not repeat it.
+            if [[ -z "$REQUESTED_FORMULAE" ]]; then
+              echo "$GITHUB_RUN_NUMBER ${formulae[(index + 1) % ${#formulae[@]}]}" > "$next_formula"
             fi
 
             if [[ "$formula" == */*/* ]]; then

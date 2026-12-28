@@ -1,6 +1,6 @@
 const assert = require("node:assert/strict")
 const { spawnSync } = require("node:child_process")
-const { chmodSync, copyFileSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } = require("node:fs")
+const { chmodSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } = require("node:fs")
 const { tmpdir } = require("node:os")
 const { join } = require("node:path")
 const test = require("node:test")
@@ -12,7 +12,7 @@ const shell = workflow.split("      - name: Bump formulae\n")[1].split("\n      
 // Runs the workflow's own shell. demand lists what each backlog reading returns, "" being a failed one;
 // every formula in outdated opens a pull request.
 function autobump(t, { formulae, outdated = formulae, demand, requested = "", runNumber = 0, openPrs = [], cooldowns = "",
-  waiting = "", failures = {}, orphan = "exit 1", python = [] }) {
+  waiting = "", resume, failures = {}, orphan = "exit 1", python = [] }) {
   const directory = mkdtempSync(join(tmpdir(), "autobump-"))
   t.after(() => rmSync(directory, { recursive: true, force: true }))
   const file = name => join(directory, name)
@@ -54,6 +54,10 @@ else require("node:fs").appendFileSync(${JSON.stringify(file("rejected"))}, rest
   for (const helper of ["autobump-formula-failure.js", "autobump-pr-number.jq"]) {
     copyFileSync(join(__dirname, helper), file(helper))
   }
+  if (resume) {
+    mkdirSync(file("bump-rejections"))
+    writeFileSync(file("bump-rejections/next-formula"), `${resume}\n`)
+  }
   const result = spawnSync("/bin/bash", ["--noprofile", "--norc", "-e", "-c", shell], {
     encoding: "utf8",
     env: {
@@ -64,6 +68,7 @@ else require("node:fs").appendFileSync(${JSON.stringify(file("rejected"))}, rest
   })
   assert.equal(result.status, 0, result.stderr + result.stdout)
   return { bumped: lines("bumped"), readings: lines("readings"), prepared: lines("prepared"), rejected: lines("rejected"),
+    next: lines("bump-rejections/next-formula")[0],
     summary: lines("summary").join("\n"), output: result.stdout }
 }
 
@@ -81,9 +86,9 @@ test("a run continues when the queue drained while it worked", t => {
   assert.deepEqual(bumped, names(12))
 })
 
-test("a backed-up queue still lets every run open a pull request", t => {
-  assert.deepEqual(autobump(t, { formulae: names(20), demand: [40, 40] }).bumped, names(1))
-  assert.deepEqual(autobump(t, { formulae: names(20), demand: [6, 6] }).bumped, names(1))
+test("a backed-up queue still lets every run open three pull requests", t => {
+  assert.deepEqual(autobump(t, { formulae: names(20), demand: [40, 40] }).bumped, names(3))
+  assert.deepEqual(autobump(t, { formulae: names(20), demand: [6, 6] }).bumped, names(3))
 })
 
 test("up-to-date and already open formulae use neither the limit nor more API reads", t => {
@@ -95,7 +100,7 @@ test("up-to-date and already open formulae use neither the limit nor more API re
 
 test("an unreadable queue allows only the minimum instead of stopping or flooding", t => {
   const { bumped, output } = autobump(t, { formulae: names(20), demand: ["", ""] })
-  assert.deepEqual(bumped, names(1))
+  assert.deepEqual(bumped, names(3))
   assert.match(output, /::warning::Could not read the macOS queue/)
 })
 
@@ -106,8 +111,8 @@ test("formulae requested by hand are never deferred or reordered", t => {
 })
 
 test("a cooling formula is skipped without using the limit, and only that formula", t => {
-  const { bumped, readings, summary, output } = autobump(t, { formulae: ["f1", "f10", "f2"], demand: [40], cooldowns: "f1\t7\n" })
-  assert.deepEqual(bumped, ["f10"])
+  const { bumped, readings, summary, output } = autobump(t, { formulae: ["f1", "f10", "f2", "f3", "f4"], demand: [40], cooldowns: "f1\t7\n" })
+  assert.deepEqual(bumped, ["f10", "f2", "f3"])
   assert.equal(readings.length, 2)
   assert.match(summary, /waiting out their cooldown: 1$/m)
   assert.match(summary, /^- f1: 7h left$/m)
@@ -156,6 +161,32 @@ test("a bump blocked by an orphaned branch is retried once after its removal", t
   const refused = autobump(t, { formulae: ["f1"], failures: { f1: [conflict] }, orphan: "echo 'somebody else worked on it'; exit 1", demand: [0] })
   assert.deepEqual(refused.bumped, ["f1"])
   assert.match(refused.summary, /^- chenrui333\/tap\/f1: orphaned-branch: somebody else worked on it$/m)
+})
+
+test("limited runs continue where the last one stopped and wrap around", t => {
+  const formulae = names(8)
+  const bumped = []
+  let resume = "0 f1"
+  for (let runNumber = 1; runNumber <= 3; runNumber += 1) {
+    const run = autobump(t, { formulae, demand: [40, 40], runNumber, resume })
+    bumped.push(...run.bumped)
+    resume = run.next
+  }
+  assert.deepEqual(bumped, [...formulae, "f1"])
+  assert.equal(resume, "3 f2")
+})
+
+test("a request by hand does not move the starting point, and an unknown one is ignored", t => {
+  const { next } = autobump(t, { requested: "f2", formulae: ["f2"], demand: [], runNumber: 5, resume: "4 f7" })
+  assert.equal(next, "5 f7")
+  assert.equal(autobump(t, { formulae: names(8), demand: [40, 40], runNumber: 6, resume: next }).bumped[0], "f7")
+  assert.deepEqual(autobump(t, { formulae: names(3), demand: [0], resume: "-1 removed" }).bumped, names(3))
+})
+
+test("a run that saved no position does not make the next one start at the same formula again", t => {
+  const options = { formulae: names(8), demand: [40, 40], runNumber: 6 }
+  assert.deepEqual(autobump(t, { ...options, resume: "4 f3" }).bumped, autobump(t, options).bumped)
+  assert.notEqual(autobump(t, options).bumped[0], "f3")
 })
 
 test("every formula leads a run soon, so none is deferred forever", t => {
