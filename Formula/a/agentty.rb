@@ -16,11 +16,11 @@ class Agentty < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "6e44074731b187e849847c8c9fe0ddffad515f9efb46921babd006b849fa47ee"
-    sha256               arm64_tahoe:   "3683118a541b6a9cac02297057c39ab164779f8e07fa78feee82b70e8c92ebc9"
-    sha256               arm64_sequoia: "ff00aee2613f3765b81e7011f07c405ca21843e9834712cd2a5340effe03f4e9"
-    sha256 cellar: :any, arm64_linux:   "3e838b190fe762deb86f1240015384e13f891aa5089ab672e763911081ec54b7"
-    sha256 cellar: :any, x86_64_linux:  "7daeee19f1262feb7edcfc0ec8b459c8671ad22ed7fe89b72b7c2710a9da2315"
+    manifest_sha256 "943e7cc0cefeec8a48e97627aebe0620e3f368cf59ea3f23323f3ae8bb2151d5"
+    sha256               arm64_tahoe:   "01dcc93fe3bc097da4511c9ba5725d197d096d43a05f4bb5b318ea7487f0ee99"
+    sha256               arm64_sequoia: "713d38dc53226d9881916ae1cb521a59ce60620ca11eb3f87b8aed7f13b2bcb6"
+    sha256 cellar: :any, arm64_linux:   "188e90405ee9567224a358763535b1ea696357e196d1a0cd771626823b145452"
+    sha256 cellar: :any, x86_64_linux:  "26187ad2fc8896ddf80280dfc344f483549d4353a95af3808c3112d3f11fc569"
   end
 
   depends_on "cmake" => :build
