@@ -1,10 +1,10 @@
 class Graphjin < Formula
-  desc "Build NodeJS / GO APIs in 5 minutes not weeks"
-  homepage "https://graphjin.com/"
-  url "https://github.com/dosco/graphjin/archive/refs/tags/v3.28.66.tar.gz"
-  sha256 "d92e0a90bf9fd897900f277195ef923ae776e258af34e08d40657e1c418576d7"
+  desc "AI agent for your databases, APIs, files and code"
+  homepage "https://deeporg.io/"
+  url "https://github.com/dosco/deeporg/archive/refs/tags/v4.0.4.tar.gz"
+  sha256 "91941535d4b71fbf018fd7b21b29a29bbd3e610a4e3067cf52bb10b1f617b649"
   license "Apache-2.0"
-  head "https://github.com/dosco/graphjin.git", branch: "master"
+  head "https://github.com/dosco/deeporg.git", branch: "master"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
@@ -31,21 +31,56 @@ class Graphjin < Formula
       -X main.version=#{version}
       -X main.commit=#{tap.user}
       -X main.date=#{time.iso8601}
-      -X github.com/dosco/graphjin/serv/v3.version=#{version}
+      -X github.com/dosco/graphjin/serv/v4.version=#{version}
     ]
 
     cd "cmd" do
-      system "go", "build", *std_go_args(ldflags:)
+      system "go", "build", *std_go_args(ldflags:, output: bin/"deeporg")
     end
 
-    generate_completions_from_executable(bin/"graphjin", shell_parameter_format: :cobra)
+    # Upstream keeps the old command name as a link.
+    bin.install_symlink "deeporg" => "graphjin"
+    generate_completions_from_executable(bin/"deeporg", shell_parameter_format: :cobra)
+  end
+
+  def caveats
+    <<~EOS
+      GraphJin is now called DeepORG. The command is `deeporg`, and `graphjin` still works.
+
+      Version 4 does not read version 3 project files or databases, and there is no
+      automatic migration. Keep your version 3 files and start with a new store.
+      The server needs a DEEPORG_SECRET_KEY of at least 32 characters. Create it once
+      with `openssl rand -hex 32` and use the same key on every start.
+    EOS
   end
 
   test do
+    assert_match version.to_s, shell_output("#{bin}/deeporg version")
     assert_match version.to_s, shell_output("#{bin}/graphjin version")
 
-    system bin/"graphjin", "serve", "new", "myapp"
-    assert_path_exists testpath/"myapp"
-    assert_match "app_name: \"Myapp Development\"", (testpath/"myapp/dev.yml").read
+    # Save settings in a new encrypted store and read them back. The password must stay hidden.
+    ENV["DEEPORG_SECRET_KEY"] = "homebrew-test-key-with-32-characters"
+    ENV["DEEPORG_STORE"] = testpath/"store/store.db"
+    mkdir "store"
+    touch "store/store.db"
+    settings = <<~YAML
+      sources:
+        - name: shop
+          kind: database
+          type: postgres
+          host: localhost
+          dbname: shop
+          user: brew
+          password: hidden-password
+    YAML
+    pipe_output("#{bin}/deeporg config apply", settings, 0)
+
+    output = shell_output("#{bin}/graphjin config export")
+    assert_match "name: shop", output
+    assert_match "gjsecret://", output
+    refute_match "hidden-password", output
+
+    ENV["DEEPORG_SECRET_KEY"] = "another-test-key-with-32-characters"
+    assert_match "different one", shell_output("#{bin}/deeporg config export 2>&1", 1)
   end
 end
