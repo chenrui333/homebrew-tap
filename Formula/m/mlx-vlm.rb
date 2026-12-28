@@ -2,12 +2,12 @@ class MlxVlm < Formula
   include Language::Python::Virtualenv
 
   desc "Run vision language models on Apple silicon with MLX"
-  homepage "https://github.com/Blaizzy/mlx-vlm"
+  homepage "https://github.com/Neywa-Labs/mlx-vlm"
   url "https://files.pythonhosted.org/packages/34/d8/42c40e2d3ca9fafef53effc3f0ea303b5ba82f386a2d86f0e93757572f74/mlx_vlm-0.7.12.tar.gz"
   sha256 "379eec215d144ae1b6bbe60602e10409ed74f50d88e26d93ba82dcb97b38b360"
   license "MIT"
   revision 1
-  head "https://github.com/Blaizzy/mlx-vlm.git", branch: "main"
+  head "https://github.com/Neywa-Labs/mlx-vlm.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
