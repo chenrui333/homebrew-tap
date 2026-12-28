@@ -11,11 +11,11 @@ class Dhv < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "5d0f87cdbafef8b5952d0293600370011bbb857cfbc8a8588afaedf47c759cde"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "475743f740e1264d9a8d88ca89719e3a8c25cc520d61825e57f32d0656b1ff93"
-    sha256 cellar: :any,                 arm64_linux:   "33e566fb96d9de46273df7478541ac7dcd0cc5b32dc29764923affde64d806e0"
-    sha256 cellar: :any,                 x86_64_linux:  "e1f4f5bf4afa131347550989acc5798469c99ccc82b2f0d0eed316b2f415002b"
+    manifest_sha256 "8405459508a30e6e9fce0596c133f8ff11dd34bd394a09ac7e92c9ff2f7ffd42"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "49295cd15f62011b116a8effd10063a62f9debc3395e58f7e80d855a81ea19ac"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e56c2f6b645d9df5f65a107dd74d8f96dbe332cd187d3e7975c202e40a85f6b4"
+    sha256 cellar: :any,                 arm64_linux:   "1eff746729d9fef2d249fdce07f4d53256bca137eaa48ccaaf467bb1a8e9d282"
+    sha256 cellar: :any,                 x86_64_linux:  "deec668ff7bce1bb92d8e319c1866f5f9d6dfa9f0159ba3a219055815886e55c"
   end
 
   depends_on "maturin" => :build # for uv-build
