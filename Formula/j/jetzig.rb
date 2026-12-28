@@ -8,10 +8,11 @@ class Jetzig < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "81376639a318ef138b16ee92e9152005f820645ed2becf978b4b17875ecf281d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "1e69192ef0eae4521ada11974fa4193c5ca996cb09e8b2b86ea914aeafd12f3c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e0c904a8d8ebb6dc25e63c727f7a9ef5057ec12877ef868d66e1322eaad28aeb"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "3bd7de355a9e1b42ac0fef9fea38d783880838327361c8394634f02948fb391f"
+    manifest_sha256 "56b1041572d629eeb313d82ce872593a54bdf398bbac18d7044601a3d7859500"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "aa0aa8e8ac730cf8509b7f1ede59fd75f7e7d2eae28e318a01d635b2bbf7f99d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "fefec4e14a756477e5a95b09b84628e6f217032b91dfe450fcec743b131993f1"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "d3026a884035d054c33b269a5eb08f784a806732bd00328fbe6aa0a14422b891"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "171702f03ae840d206f53a7c16b1eae23a04a807e1ff6ee6da76658cabf2c0d3"
   end
 
   # This release targets Zig 0.14; newer Zig rejects its dependency manifests.
