@@ -11,10 +11,12 @@ class SdlImage < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any, arm64_tahoe:   "ac440296794f99efbf57c89f19c3167c864317f4f252aac4900bf64fa99ee1ca"
-    sha256 cellar: :any, arm64_sequoia: "063236761fb54e93350440eb0df45701a4d6fdf7e398e01c104ae61878ae4b53"
-    sha256 cellar: :any, x86_64_linux:  "a49688818c69763b5eec690868e88b4271e61d97d2551b8da4071fff2035f588"
+    rebuild 2
+    manifest_sha256 "d2b89ce984b973675de2a90aef82837af6fd9a564071c4170828f17d96f57805"
+    sha256 cellar: :any, arm64_tahoe:   "a5ac3ad62763d03ff10fec60cae957c0ba5196260325e8d523aa0434b7c4a354"
+    sha256 cellar: :any, arm64_sequoia: "b4fb854a9197070db9ffa0d125bc402cd37e0881dfaaaa8a7f0cfedc7064f8d5"
+    sha256 cellar: :any, arm64_linux:   "63b70fc5f444718683c0bb98623ec1a51ded0e508863df9660e88d5881d8462b"
+    sha256 cellar: :any, x86_64_linux:  "4e22e2db016762f178471ffd8e763df6e61e447abf1c6845cc6406eca0bce124"
   end
 
   depends_on "pkgconf" => :build
