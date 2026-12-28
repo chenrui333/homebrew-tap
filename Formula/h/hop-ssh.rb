@@ -6,6 +6,15 @@ class HopSsh < Formula
   license "MIT"
   head "https://github.com/p-arndt/hop.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/chenrui333/tap"
+    manifest_sha256 "12a82d933f442bba10ba1a7ec82225dbcf11db91dacc086380340bc8e72f4a3a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "32336779e5cde807a68293c6cbce00a7abef03d459eff7f064802e1cec6d2537"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "32336779e5cde807a68293c6cbce00a7abef03d459eff7f064802e1cec6d2537"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "2c563818c3f999a7a33633330693d841834551584757d7597b75f922029705e9"
+    sha256 cellar: :any,                 x86_64_linux:  "c316df2b9b3bbc9927b74d736d44cfd9a759f0c60e1d4000a0524e2ab27d968b"
+  end
+
   depends_on "go" => :build
 
   deny_network_access!
