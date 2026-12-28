@@ -13,11 +13,11 @@ class Terraformer < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "2bee918df8a7388e401b215f5d083b1965fea5b18d939126084e568e44bc7506"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e72fd0b785844a315559dc90a75e196ed1a160c03e6be4eff333135f5eb4a1fc"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e72fd0b785844a315559dc90a75e196ed1a160c03e6be4eff333135f5eb4a1fc"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "983d4a66c9cb7c52319de4def7223aa6958d9a159b80c463bdd87b45010655d5"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "6e8eeeba50a1546b45b3a21cdc5c3b5e1676a5e870a0280b5217b05e1213409d"
+    manifest_sha256 "0287bd2b17e4f65b7c0ece796cb00d157e4e2f678cb762a1979b95abe652ddc6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "3f9b1d35de4e21d09b05954ffb6591701a19ffa4bc10fc69199eaaed19b8bfce"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "3f9b1d35de4e21d09b05954ffb6591701a19ffa4bc10fc69199eaaed19b8bfce"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "6d1709c4dac9d5a0f5626528b42d8b70be8f4df1647c90859b4564c6bd07cc60"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "7cfde7636fbd7e8668d864f6c061ba6f0175aea6c3730ebe1797c3840e34e7f1"
   end
 
   depends_on "go" => :build
