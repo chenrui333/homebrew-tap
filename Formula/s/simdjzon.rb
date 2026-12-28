@@ -5,6 +5,7 @@ class Simdjzon < Formula
       tag:      "0.16.0",
       revision: "3f62a2e9db86cf15f0f24b6e2cf19da532a8d76e"
   license "Apache-2.0"
+  revision 1
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
@@ -22,6 +23,8 @@ class Simdjzon < Formula
 
   def install
     system "zig", "build", *std_zig_args(release_mode: :safe)
+    # The build also installs its test and benchmark programs.
+    rm [bin/"test", bin/"twitterbench"]
   end
 
   test do
@@ -47,5 +50,6 @@ class Simdjzon < Formula
     JSON
 
     system bin/"simdjzon", testpath/"test.json"
+    refute_path_exists bin/"test"
   end
 end
