@@ -1,10 +1,10 @@
 class Hygg < Formula
   desc "Simplifying the way you read. Minimalistic Vim-like TUI document reader"
-  homepage "https://github.com/kruserr/hygg"
-  url "https://github.com/kruserr/hygg/archive/refs/tags/0.1.24.tar.gz"
+  homepage "https://github.com/kruseio/hygg"
+  url "https://github.com/kruseio/hygg/archive/refs/tags/0.1.24.tar.gz"
   sha256 "0be91ce2ecceeaebcd40926b3c78f4867c056b93615c2a5ff01b4578d1f4b9dd"
   license "AGPL-3.0-only"
-  head "https://github.com/kruserr/hygg.git", branch: "main"
+  head "https://github.com/kruseio/hygg.git", branch: "main"
 
   # Upstream also tags its model files, for example `ocr-models-v1.0`.
   livecheck do
