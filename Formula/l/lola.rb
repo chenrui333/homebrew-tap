@@ -9,8 +9,9 @@ class Lola < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "686dddda68882349edee8d034f4e41d6b993e9be52224fcbff363fa0adf2fd98"
+    manifest_sha256 "cb551050e25b29b688be1e61e1ac84b5b59037f5fbf89798270024458596c0de"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "cfde6fdd382024343552b07236fb9423f357d86e5ab30ecf82e758ff206f2e0d"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "a233f03334a29fa14ab93ab3f73326a537662a39b8058067b704eff732058475"
   end
 
   depends_on "zig@0.13" => :build
