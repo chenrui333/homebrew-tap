@@ -8,11 +8,11 @@ class LoomAi < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 2
-    sha256 cellar: :any,                 arm64_tahoe:   "e3ad1c575e367a52977c615e2e9952e921aeadce4602d1d6abab6f5bd74cbcc6"
-    sha256 cellar: :any,                 arm64_sequoia: "e3ad1c575e367a52977c615e2e9952e921aeadce4602d1d6abab6f5bd74cbcc6"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "d75d69fb628244c6ab1c6a04e546233fa047a37263d1fe6ad182675d63ae85df"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "7f97191c9c3f5083a46c2ebd6869c5eee802c959dfbd2c78b70ce4cd1b3980c9"
+    manifest_sha256 "c17cdd89789fa1f483704f092ce76ef5af65ebff3761277dca4335331bc4aa89"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "2800504805d6684afd09183a5851393027f7e49552d59e787bae22beef62f380"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "4de381e14353c3358a001158e26fcf91f4bad27b4d5962cbc21cfd227f49b6ff"
+    sha256 cellar: :any,                 arm64_linux:   "011827434010a00bb457b42c4bbec7e71a58ffb972ede1e9740980f016025317"
+    sha256 cellar: :any,                 x86_64_linux:  "9c0328e4324cb59633cbb11fbea56be6a905d6e4ef70f318a57f8c7fa0b62fc2"
   end
 
   depends_on "rust" => :build
