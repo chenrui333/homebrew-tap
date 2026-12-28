@@ -2,6 +2,7 @@ class Tokscale < Formula
   desc "CLI and TUI for AI token usage analytics"
   homepage "https://github.com/junhoyeo/tokscale"
   license "MIT"
+  revision 1
 
   stable do
     url "https://github.com/junhoyeo/tokscale/archive/refs/tags/v4.27.2.tar.gz"
@@ -43,7 +44,7 @@ class Tokscale < Formula
   def install
     ENV["OPENSSL_DIR"] = formula_opt_prefix(build.head? ? "openssl@3" : "openssl@4") if OS.linux?
     ENV["OPENSSL_NO_VENDOR"] = "1"
-    system "cargo", "install", *std_cargo_args(path: "crates/tokscale-cli")
+    system "cargo", "install", "--bin", "tokscale", *std_cargo_args(path: "crates/tokscale-cli")
   end
 
   test do
