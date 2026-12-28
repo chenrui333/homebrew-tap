@@ -14,11 +14,11 @@ class Moltis < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "a1d17215ffd9766bcd5b3b449be1cc3dbd4f8370b5716910fb5dfba795c47ab5"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "9f2ae87dfd196b3dc23ecda7c7fee5eefc4f366ba7ae884a43f98546efe0248a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ca9a59d701dcdb67564070091fbb940bd93ae64ea4718d77215522b77a46ae21"
-    sha256 cellar: :any,                 arm64_linux:   "da131f0abce48bae80b4c29513c623406c7149de7a02efe765d3d929c9fc06e6"
-    sha256 cellar: :any,                 x86_64_linux:  "3c95a556ed962c6fb71f41dc1edc97c043a0100ab2151ce33b7de8e6205436c0"
+    manifest_sha256 "4c73263fed0d09df9fff8dda235cfb9c9a3a28de06b25f2a99fd26f9e0fca165"
+    sha256               arm64_tahoe:   "b979407102c4fcfb30fb087409d29234226e633ce961c9c479b555f04aaf8bd6"
+    sha256               arm64_sequoia: "59377b4cd270dc9e481437091d0de14e9b359a6e67a0fc70a992cefd5fdea71c"
+    sha256 cellar: :any, arm64_linux:   "d8d10a48aa27dd8461db202c79e3441c592e66e28ee9a0568c51b6f3637689c6"
+    sha256 cellar: :any, x86_64_linux:  "b977a613f57be5ed5c9de02b986831b9da05fcd432a463d7c4e7a088f788e114"
   end
 
   depends_on "cmake" => :build
