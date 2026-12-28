@@ -3,17 +3,17 @@ class OxylabsMcp < Formula
 
   desc "MCP server for Oxylabs"
   homepage "https://github.com/oxylabs/oxylabs-mcp"
-  url "https://files.pythonhosted.org/packages/98/cc/9e9ce7aaefce1876f3848489a1e4f14e6b57e67d476bd592fdf4ab7a787b/oxylabs_mcp-0.10.2.tar.gz"
-  sha256 "20643442aae50448f1e53d3c7dffdcc588ffc3d6185d90148dd1cbacee1ecf79"
+  url "https://files.pythonhosted.org/packages/35/fc/e1c2577e7d9d0f28259df62765266b52c5a9b1df274bf3d1c533f869c93c/oxylabs_mcp-0.10.4.tar.gz"
+  sha256 "b682deff2ee52da541dd574534c84dbf47adcbf42bf31a022f253714ef74d42f"
   license "MIT"
-  revision 1
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any, arm64_tahoe:   "f8d199fe127b2708eb8d724044c6ea01b9dff35d1fd425430aaa79a986bb52ef"
-    sha256 cellar: :any, arm64_sequoia: "490c52ed88e6198b46bb02d1fc6466d1ecd5f4804f080c55154841fec03da750"
-    sha256 cellar: :any, arm64_linux:   "cdf5b2521e502f5f8bd6b0baa6c2d5c80b6ff5fb1b1b3d3fdc20c14ab2061158"
-    sha256 cellar: :any, x86_64_linux:  "8a32baf57665c17b0fa5b3d59f11db59c4fe8bcd37deb8547a8be70f889d6488"
+    manifest_sha256 "4653641fb1a7447c443603dbb9de52aa92a40f897dd948237bb0c9f8e4fa0ff3"
+    sha256 cellar: :any, arm64_tahoe:   "3ce4a88fbaa4f99dc612b490a3573b7a67336af7006b9780397380837c84f6e4"
+    sha256 cellar: :any, arm64_sequoia: "b9107506cd2a5bb7d1eb3cb5f1199001360da2393b9cce70cd67d4d65787bc93"
+    sha256 cellar: :any, arm64_linux:   "a31339c4378d13f470f043a8fee4ad74fa9c11c4b4b3051697bf8357428fdb1d"
+    sha256 cellar: :any, x86_64_linux:  "c1d600f5d31a0e61d58cc69d3bf51d78a8cf25da9ba304b92e1d0e32b1746751"
   end
 
   depends_on "maturin" => :build
@@ -29,36 +29,35 @@ class OxylabsMcp < Formula
   uses_from_macos "libxml2", since: :ventura
   uses_from_macos "libxslt"
 
-  on_linux do
-    resource "jeepney" do
-      url "https://files.pythonhosted.org/packages/7b/6f/357efd7602486741aa73ffc0617fb310a29b588ed0fd69c2399acbb85b0c/jeepney-0.9.0.tar.gz"
-      sha256 "cf0e9e845622b81e4a28df94c40345400256ec608d0e55bb8a3feaa9163f5732"
-    end
+  # caio 1 is a Rust extension.
+  # Keyring's Linux backend is listed for bumps made on macOS.
+  pypi_packages exclude_packages: %w[certifi cryptography pydantic rpds-py],
+                extra_packages:   %w[
+                  caio<1 calver coherent-licensed cython dunamai flit-core==3.12.0 flit-scm
+                  hatch-fancy-pypi-readme hatch-vcs hatchling jeepney jinja2 markupsafe pathspec pdm-backend
+                  pdm-pep517 pluggy poetry-core python-sbom-backend secretstorage setuptools setuptools-scm
+                  tomlkit trove-classifiers uv-dynamic-versioning vcs-versioning wheel
+                ]
 
-    resource "secretstorage" do
-      url "https://files.pythonhosted.org/packages/1c/03/e834bcd866f2f8a49a85eaff47340affa3bfa391ee9912a952a1faa68c7b/secretstorage-3.5.0.tar.gz"
-      sha256 "f04b8e4689cbce351744d5537bf6b1329c6fc68f91fa666f60a380edddcd11be"
+  # More-itertools requires Flit 4; legacy Flit consumers still require Flit 3.
+  resource "build-flit-core-4.2.0" do
+    self.name = "flit-core"
+    url "https://files.pythonhosted.org/packages/d3/8b/0370578a456986d6995344967a479dd5c9d4e064681550c2a9594bb58b4a/flit_core-4.2.0.tar.gz"
+    sha256 "84e4e4d8fdd45ba2613800a3ebc6834de26d47ec9746efc3719f94181137b460"
+
+    livecheck do
+      skip "Second Flit version, for more-itertools"
     end
   end
 
-  # FastMCP 4 requires MCP 2.x, but Oxylabs still imports MCP 1.x APIs (`mcp.server.fastmcp`).
-  pypi_packages exclude_packages: %w[certifi cryptography pydantic rpds-py],
-                extra_packages:   %w[
-                  fastmcp==3.4.8
-                  calver coherent-licensed cython==3.2.9 dunamai flit-core==3.12.0 flit-scm
-                  hatch-fancy-pypi-readme hatch-vcs hatchling jinja2 markupsafe pathspec pdm-backend
-                  pdm-pep517 pluggy poetry-core setuptools setuptools-scm tomlkit trove-classifiers
-                  uv-build==0.11.33 uv-dynamic-versioning vcs-versioning wheel
-                ]
-
   resource "aiofile" do
-    url "https://files.pythonhosted.org/packages/14/31/edb06aabd8f8f0b56d659f30800795f40b93cba96be946ce179f6931e3a5/aiofile-3.12.3.tar.gz"
-    sha256 "caa6aa746b5e47e2165f7abd741b6415e49cf4d44fddc0f61844612cc3924d41"
+    url "https://files.pythonhosted.org/packages/51/2e/f49d3f85153483c0e859820f787beeaacecbb2229bc81b8b2376e661f9a3/aiofile-3.13.0.tar.gz"
+    sha256 "38a0d5b5620dc22ac9b3035f26be3ce14f84d6a5edb218b018e67b9aaf6ac153"
   end
 
   resource "anyio" do
-    url "https://files.pythonhosted.org/packages/a9/d2/f4d173e22df740bc37b1db102b386ba719b66e95b0f0d751f556b387e6d2/anyio-4.15.1.tar.gz"
-    sha256 "9f28306018cbd6d329e64a36d58256edff76dd996fe423bc957326e578b82a94"
+    url "https://files.pythonhosted.org/packages/a1/98/7e457a3b014976887a050561955c0b76e1e7e2d6e27b78ecef2ef80518f2/anyio-4.16.0.tar.gz"
+    sha256 "59bb03251907983d1603d27c3087ddb1e93299ea2163adcdba37899a4fb12ffb"
   end
 
   resource "attrs" do
@@ -67,8 +66,8 @@ class OxylabsMcp < Formula
   end
 
   resource "authlib" do
-    url "https://files.pythonhosted.org/packages/c9/dc/087c08741a98d234c9b98beef8a28d3c309f814d14b6156422c5815bf6d6/authlib-1.9.1.tar.gz"
-    sha256 "5c7d9848f47cac340f060f76ae0bc09b59f5c8e89cc1bb032d4370a0c55b5974"
+    url "https://files.pythonhosted.org/packages/98/bd/b9a04743846979e3c35dfe06cabebc9ad5ab918d2bc1d97dd850467b0ba6/authlib-1.10.0.tar.gz"
+    sha256 "8c233b38d02c2fbae1da0c88b57f7b2333b433e25f930e06468d96f9c6570db7"
   end
 
   resource "beartype" do
@@ -82,13 +81,13 @@ class OxylabsMcp < Formula
   end
 
   resource "cachetools" do
-    url "https://files.pythonhosted.org/packages/40/3a/bce69b9ecf4658dcd3599abe5122a9031386f8f94bd85c6525fca9109db7/cachetools-7.2.7.tar.gz"
-    sha256 "e2154c809ce9e1247120258c36821467597b5663d44c3255a9790785f23c2b1e"
+    url "https://files.pythonhosted.org/packages/70/8f/a366660659cbbb76e9667021694495a74d4078074320cd6d757aeaa79fa2/cachetools-8.0.5.tar.gz"
+    sha256 "cc2dbc2ee6c37e275b479eb2d3600582ac084a2018c19d2365be32f039264300"
   end
 
   resource "caio" do
-    url "https://files.pythonhosted.org/packages/66/66/a36d1367bd5ef70b6b97b2fb502f682106555e9e49e229f35c0a49d154d5/caio-0.12.10.tar.gz"
-    sha256 "5cecc44c04d5c6291d98b61bdba999f49a7e58dff2d782b4bb0642dc6f7ecf58"
+    url "https://files.pythonhosted.org/packages/cc/e8/5f1987c954c88e2ed28636464ce150754643da31df73eb3cc61ee0f0ebf2/caio-0.13.0.tar.gz"
+    sha256 "d8a1a8ac443eea73cf06f7530f92673c55561f16ab0a2c187d4d9f6780d2eb98"
   end
 
   resource "calver" do
@@ -97,8 +96,8 @@ class OxylabsMcp < Formula
   end
 
   resource "click" do
-    url "https://files.pythonhosted.org/packages/c7/0e/7fa0ef50764b67090eca4114772a2abf8b6148198475e54c660b97caeee6/click-8.5.0.tar.gz"
-    sha256 "ba0d2089de75ea0310e2dde03160e6ca10009947fb95a182f9b54021bb272e34"
+    url "https://files.pythonhosted.org/packages/45/37/edbf1b0707709013c0cf2e8317e03d97ed29bf4cac709fe328904ae92a38/click-8.5.1.tar.gz"
+    sha256 "9bbfada76703fd1d784b83eea012e3e8c6a001a876543ef104fa56aaaeb072b4"
   end
 
   resource "coherent-licensed" do
@@ -107,18 +106,18 @@ class OxylabsMcp < Formula
   end
 
   resource "cyclopts" do
-    url "https://files.pythonhosted.org/packages/fe/43/65f29e6cd5356f4a7910a80fce5df317b3edf1a6594525ec4c3a388c22cd/cyclopts-5.3.2.tar.gz"
-    sha256 "0b5c0975361c5eb8a65a98de358b10349a88fab74f8bd9f0c966ae6cf41a8c82"
+    url "https://files.pythonhosted.org/packages/cb/e5/871daafe63bbb90fb8e89c17b37ed822082a7f80e17024ce44fe2060cc77/cyclopts-5.10.0.tar.gz"
+    sha256 "616becab116d5796c3a75b87b325927e3901ad5a5fdb764a307056a13ec27b90"
   end
 
   resource "cython" do
-    url "https://files.pythonhosted.org/packages/f6/de/db48b8870e766cfea809986cc50c1e986c663a9ab7bafd0ac1a2512c4a26/cython-3.2.9.tar.gz"
-    sha256 "d249c9022ab13286b17bd66f30609e800c5f95efeecb06168990c7a66cecde6c"
+    url "https://files.pythonhosted.org/packages/98/de/dff7f5fcfd06a947b16bbd66568e3e8f291cd9a17c35fd04b43b5a7ad3bf/cython-3.3.2.tar.gz"
+    sha256 "e789d9fd939b74fb8c572fc2b689e3b14bd141ba95243693a546064c8179a1d3"
   end
 
   resource "dnspython" do
-    url "https://files.pythonhosted.org/packages/ef/4a/50822184bd67cc6493f0fb6a880749158fcd31ab3fa07409acfd91f9fc85/dnspython-2.9.0.tar.gz"
-    sha256 "b44dc6b18f07a8b1c56676a19fbfdb5209415b046a9cece286baafa87ff3f7f1"
+    url "https://files.pythonhosted.org/packages/76/49/900383b471c645a3c397f47b3211d1fcecb3a540c98f683494cdf86b33de/dnspython-2.9.2.tar.gz"
+    sha256 "8d4d39a513e649d634004ce4d39ade2352efcea472a0247535a5c2d18a9d7ba9"
   end
 
   resource "docstring-parser" do
@@ -127,28 +126,28 @@ class OxylabsMcp < Formula
   end
 
   resource "dunamai" do
-    url "https://files.pythonhosted.org/packages/c5/62/edf5352d8ce1371129ccfe971e6de3a1ce4dc7f9bdc80390fb79856b78d4/dunamai-1.26.3.tar.gz"
-    sha256 "fe2f732186710ee5048044fdbef6c76c6afbb9ee7de4f6d00cf34256e9ec2e7f"
+    url "https://files.pythonhosted.org/packages/18/82/51a4e2ed9a7fef19888e5e0ba9a493c8f1878ab89b10b05cc9564b4f5df8/dunamai-1.26.5.tar.gz"
+    sha256 "b1435d8d2b0aceef240cde8e8f6ba910e85b1aa0e22fa9e21454d2d22fb0a89c"
   end
 
   resource "email-validator" do
-    url "https://files.pythonhosted.org/packages/f5/22/900cb125c76b7aaa450ce02fd727f452243f2e91a61af068b40adba60ea9/email_validator-2.3.0.tar.gz"
-    sha256 "9fc05c37f2f6cf439ff414f8fc46d917929974a82244c20eb10231ba60c54426"
+    url "https://files.pythonhosted.org/packages/c0/4d/f5e9d9de19f4b8f9e33d802fe3efb0ef96e88d4d6d45d604f335bef2f1ef/email_validator-2.4.0.tar.gz"
+    sha256 "be487bc50bc3bd832a98515a55a15649d9bec06d954fa178663190714b6c4ee1"
   end
 
   resource "exceptiongroup" do
-    url "https://files.pythonhosted.org/packages/50/79/66800aadf48771f6b62f7eb014e352e5d06856655206165d775e675a02c9/exceptiongroup-1.3.1.tar.gz"
-    sha256 "8b412432c6055b0b7d14c310000ae93352ed6754f70fa8f7c34141f91c4e3219"
+    url "https://files.pythonhosted.org/packages/85/ac/f882fe3234606340c8729372da0fb98c634b97a560c9d375d9afea21496b/exceptiongroup-1.3.2.tar.gz"
+    sha256 "ca82e69f0cb535fbde934885744b67669a3efddd50fe7bc00d3398839fcaddec"
   end
 
   resource "fastmcp" do
-    url "https://files.pythonhosted.org/packages/98/c4/619e45ae90ed11ae0931be463faa7c58328bf9b6078aa7ad51b9e6e061cc/fastmcp-3.4.8.tar.gz"
-    sha256 "46012c42b84e054f159c90da7b7587cc320a60538ebcd1466a5475432776361d"
+    url "https://files.pythonhosted.org/packages/0f/de/b318af3288e00622fe5a26c0d32c778e3ee596a2a82c7d6da7b98411aa40/fastmcp-3.4.17.tar.gz"
+    sha256 "9281ce5ec0182d27f4f20bfe98f1d4819ead800a97b1594419dd8ba8942ba9d9"
   end
 
   resource "fastmcp-slim" do
-    url "https://files.pythonhosted.org/packages/fd/bf/50f82988f76704c472a2a6e5059018193c1a1eda6985a511d3fbf8c3cb7b/fastmcp_slim-3.4.8.tar.gz"
-    sha256 "dbd165ba40cb3267ce8a4385b5ea43231dbda19a7b80da1e04d95608ef5152e0"
+    url "https://files.pythonhosted.org/packages/b4/b5/e05b746d9282e213d8633266a469af11b8eb693400250842275b5043c341/fastmcp_slim-3.4.17.tar.gz"
+    sha256 "273c109759acce307df75ef31f6e3ccd221c602acee4b68ae52d5a312fa81977"
   end
 
   resource "flit-core" do
@@ -162,8 +161,8 @@ class OxylabsMcp < Formula
   end
 
   resource "griffelib" do
-    url "https://files.pythonhosted.org/packages/36/e2/0f5d8ed08766bc6dcd3eebf5a6623d83cbca33a6e4c90aef57156ce745ad/griffelib-2.4.1.tar.gz"
-    sha256 "40c028dd2e623f464423f0e11e3c553158f1cf4f1368239a370534d73e1407ff"
+    url "https://files.pythonhosted.org/packages/ca/bc/221710187cb9739b178bf3638bbe74928cde13bb95bd974d47eb162e6428/griffelib-2.5.0.tar.gz"
+    sha256 "9b920dc4da5bcd5bd14b34a8bc5e757ac43f2b03e580836aaf393210fcec6375"
   end
 
   resource "h11" do
@@ -192,8 +191,8 @@ class OxylabsMcp < Formula
   end
 
   resource "httpx" do
-    url "https://files.pythonhosted.org/packages/b1/df/48c586a5fe32a0f01324ee087459e112ebb7224f646c0b5023f5e79e9956/httpx-0.28.1.tar.gz"
-    sha256 "75e98c5f16b0f35b567856f597f06ff2270a374470a5c2392242528e3e3e42fc"
+    url "https://files.pythonhosted.org/packages/9a/d5/b4d2c4d397b7c0222635cd069098f232fb5cba31f6749e77b339e263b52c/httpx-0.29.0.tar.gz"
+    sha256 "700928ee6c1f4213795e67c47eba8f8553639069fea89199f71d654e38edc593"
   end
 
   resource "httpx-sse" do
@@ -202,8 +201,8 @@ class OxylabsMcp < Formula
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
-    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
+    url "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
+    sha256 "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
   end
 
   resource "jaraco-classes" do
@@ -221,14 +220,19 @@ class OxylabsMcp < Formula
     sha256 "880c577ec9720b3a052d5bc611fb9f2269b3d87902ef42440df443b88e443280"
   end
 
+  resource "jeepney" do
+    url "https://files.pythonhosted.org/packages/7b/6f/357efd7602486741aa73ffc0617fb310a29b588ed0fd69c2399acbb85b0c/jeepney-0.9.0.tar.gz"
+    sha256 "cf0e9e845622b81e4a28df94c40345400256ec608d0e55bb8a3feaa9163f5732"
+  end
+
   resource "jinja2" do
     url "https://files.pythonhosted.org/packages/df/bf/f7da0350254c0ed7c72f3e33cef02e048281fec7ecec5f032d4aac52226b/jinja2-3.1.6.tar.gz"
     sha256 "0137fb05990d35f1275a587e9aee6d56da821fc83491a0fb838183be43f66d6d"
   end
 
   resource "joserfc" do
-    url "https://files.pythonhosted.org/packages/bd/15/48ff246732232d35ee234228def22b52455fcc55577f06146602399a29b0/joserfc-1.7.7.tar.gz"
-    sha256 "471d0fd12a5a0d1c0942de280f39efe6f597878315033270b504d4d006d25510"
+    url "https://files.pythonhosted.org/packages/74/31/5c3f27e82c92a7bbe1f028033ff19e0251540395c9be244c01a50de42bdb/joserfc-1.8.0.tar.gz"
+    sha256 "cbf03cb2c6db8cc5289f1ef8718842e53dba244b4c0de5fefa0c0eaee4bde8db"
   end
 
   resource "jsonref" do
@@ -257,18 +261,18 @@ class OxylabsMcp < Formula
   end
 
   resource "lxml" do
-    url "https://files.pythonhosted.org/packages/23/ad/28ecd7cb894d172f3c9c80a075eeeb2017ac62e3632cee05a5f9493547eb/lxml-6.1.3.tar.gz"
-    sha256 "45222d94ddd511536f3b2f7d9deae3b2339b4ce0f075f1ca25703b07cad9dd21"
+    url "https://files.pythonhosted.org/packages/7c/b6/bf9f4746ced527642368ca56a9afe7f8c640fbf672c0f3d64d90f3d4a11f/lxml-6.2.1.tar.gz"
+    sha256 "6cb01e7459e7a99d0e446ef323ec4e2c50549407d606756d1ed5f3e0dc82b8c6"
   end
 
   resource "lxml-html-clean" do
-    url "https://files.pythonhosted.org/packages/ac/7e/2b7118b28d5bb69dfc4f349e1ca92334cf986601d3c809caa62cfa3bfab6/lxml_html_clean-0.4.6.tar.gz"
-    sha256 "ea9db067c3053854fd87f8d5a1cf01221dc893b54dbf6019c689052e05c64f22"
+    url "https://files.pythonhosted.org/packages/a1/ca/c5c1048aa04588c7beb237868aa66ad9aa16c7ea184f6ff68128175d6b22/lxml_html_clean-0.4.9.tar.gz"
+    sha256 "772de9c3cc2e6d4ae0e32268626f3021fa76851574bfcdd177cea652db5e780c"
   end
 
   resource "markdown-it-py" do
-    url "https://files.pythonhosted.org/packages/06/ff/7841249c247aa650a76b9ee4bbaeae59370dc8bfd2f6c01f3630c35eb134/markdown_it_py-4.2.0.tar.gz"
-    sha256 "04a21681d6fbb623de53f6f364d352309d4094dd4194040a10fd51833e418d49"
+    url "https://files.pythonhosted.org/packages/d6/42/7307c420a8571c10f5a10ecc9f5cccbb433093f4ba69e03f32efb09e05e6/markdown_it_py-4.4.0.tar.gz"
+    sha256 "fd3818d620986c906b06e15cd8d2013a55fe58c948ce1fe6f2ebf926145a0503"
   end
 
   resource "markdownify" do
@@ -302,18 +306,18 @@ class OxylabsMcp < Formula
   end
 
   resource "opentelemetry-api" do
-    url "https://files.pythonhosted.org/packages/2e/02/6e0ae9cc61bd3169d401077b507b3ebc344745171e1051ab430be012dcd9/opentelemetry_api-1.45.1.tar.gz"
-    sha256 "aa38ed19bcc084ba42782a73255b3582283eced7ad6dddbd6695189e69adfb75"
+    url "https://files.pythonhosted.org/packages/ce/34/4c10355ecd42186c1b6585ec1bb8515e7ea2b62aa271664feb60f723e9e1/opentelemetry_api-1.46.2.tar.gz"
+    sha256 "8d740299afccbd592fce4e3b37cb48f5f4719ed1ace5415b6e5db9654725ad16"
   end
 
   resource "oxylabs-ai-studio" do
-    url "https://files.pythonhosted.org/packages/05/2e/95a25859c719adf53d173ca6065853fd68edd0665f950a74161d65a87dac/oxylabs_ai_studio-0.2.22.tar.gz"
-    sha256 "c5a7d21174074c679f4cc5660d29b0c777ddb7b11e01d58df8ebb119124bd75a"
+    url "https://files.pythonhosted.org/packages/fd/0a/7ea8582285f9221b2c4a23e16a7cd3e9fd07719771f7f767482b9b404ba4/oxylabs_ai_studio-0.2.23.tar.gz"
+    sha256 "56cb10783930b0365f922d94df75e7d21fa162bf7c575ffc297bd796af77e6e7"
   end
 
   resource "packaging" do
-    url "https://files.pythonhosted.org/packages/7d/fa/3944b40b07da9ce895c0e6303a5ab7d53da063554f534556b134a54d6093/packaging-26.3.tar.gz"
-    sha256 "94edc256424af38762eb31306eed28beb9f0efc50a8837492c9d6fd6004aed79"
+    url "https://files.pythonhosted.org/packages/c3/75/ffb1dc0ed12352139fb4ca0e3fde4325a23e3d0f3f40efe89717bc4f557b/packaging-26.4.tar.gz"
+    sha256 "c4b671c41ddb9bf26e543c37723610d28fb6bf7affc4da17cf048d419d2c062a"
   end
 
   resource "pathable" do
@@ -337,8 +341,8 @@ class OxylabsMcp < Formula
   end
 
   resource "platformdirs" do
-    url "https://files.pythonhosted.org/packages/40/28/1c058a9143d2304b3078f8dadcbb9dc27f7d3581b5d05157c84869c4cc0d/platformdirs-4.14.0.tar.gz"
-    sha256 "83f009c1e8c5fc36869b5171755b291887bd2cade7965233cdfabd23d754720b"
+    url "https://files.pythonhosted.org/packages/b8/8d/c3b0840a40572d99481fdec63432d5c628be59b9757f1c94252c6196a8b6/platformdirs-4.16.0.tar.gz"
+    sha256 "95b650a05a7ff99a7b1dc618e19ae3fd4711431d0bd42fef3ece7d4014b6a2ef"
   end
 
   resource "pluggy" do
@@ -357,13 +361,13 @@ class OxylabsMcp < Formula
   end
 
   resource "pydantic-settings" do
-    url "https://files.pythonhosted.org/packages/d0/31/21d21e0e38a8f5f7a7f0cde22820117b6d17d6bc36f348129527f915d7f4/pydantic_settings-2.16.2.tar.gz"
-    sha256 "3dc08ffabed2bbd5dc2dd55ead7b78b4e4c5cd776aecd04310db5f1224caaf46"
+    url "https://files.pythonhosted.org/packages/5b/4f/bc9ffaa137ad0f0b0391632531e089cb0a6cfc879d7ef3185cfc00af60ab/pydantic_settings-2.16.4.tar.gz"
+    sha256 "673acf91cd87e608bdebb9fe45796ba643714357299f9484642d5601b145b508"
   end
 
   resource "pygments" do
-    url "https://files.pythonhosted.org/packages/49/2e/ced460408999b33da6b31b0021b0f37d329e202d4169aeb164493778f25b/pygments-2.21.0.tar.gz"
-    sha256 "610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c"
+    url "https://files.pythonhosted.org/packages/79/ed/5d12f19e8ad5e6a2ba0e1e10cdb1de6ee77a266065dc893645412aeb82bc/pygments-2.21.1.tar.gz"
+    sha256 "53c6f74de0141a082ac434e208b3f467b4698804b75b40e5e1570f331b04243d"
   end
 
   resource "pyjwt" do
@@ -377,18 +381,23 @@ class OxylabsMcp < Formula
   end
 
   resource "python-dotenv" do
-    url "https://files.pythonhosted.org/packages/74/26/2fbeedb218a787a5eea551c7532cac4e009f83d689dd2faa0d0353473f86/python_dotenv-1.2.4.tar.gz"
-    sha256 "f0d53e69935a851c0dcc78f3ab7aaccd8cabef0b92382b576b824212902873c0"
+    url "https://files.pythonhosted.org/packages/82/6c/4ad2b1fd498588b670e69dede1e18e9e12674789105b7bf0e373abbd06f2/python_dotenv-1.2.5.tar.gz"
+    sha256 "1167a9181eac99aaee333b23145ef2c9c4f616bb079738aa7f4ccd2bbcaac245"
   end
 
   resource "python-multipart" do
-    url "https://files.pythonhosted.org/packages/5b/42/55c32bb9b12693c092ad250a0e82edb5b31ddeda6eb772de5f308b3804ad/python_multipart-0.0.32.tar.gz"
-    sha256 "be54b7f3fa167bb83e4fcd936b887b708f4e57fe75911c02aebf53efaf8d938e"
+    url "https://files.pythonhosted.org/packages/fa/17/7e96d50b03f937bdd5702269da3c680d4fcd483f29d7caa6a38696332743/python_multipart-0.0.37.tar.gz"
+    sha256 "fb853e2f2e160cd6139a296c638bb656ab78c5fd37ae07b73e50801b7d936808"
+  end
+
+  resource "python-sbom-backend" do
+    url "https://files.pythonhosted.org/packages/d7/6a/9751679fadb651ca4566fef14e5c7edad316ef885e6f5f5a089c4ffc5ba6/python_sbom_backend-0.1.2.tar.gz"
+    sha256 "2c84213b403651550fe36053b90ef825346d20d69f93f56e835950b824bf13e4"
   end
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/05/8e/961c0007c59b8dd7729d542c61a4d537767a59645b82a0b521206e1e25c2/pyyaml-6.0.3.tar.gz"
-    sha256 "d76623373421df22fb4cf8817020cbb7ef15c725b9d5e45f17e189bfc384190f"
+    url "https://files.pythonhosted.org/packages/e8/84/61687654a726c5a28b92f74c70745ee9bf769167e0222135399fe183abbe/pyyaml-6.0.5.tar.gz"
+    sha256 "0a4ff1cc504d5eb9d6b29df2b701379809d9a98a6d30c09a0ae135feb9b3b5f4"
   end
 
   resource "referencing" do
@@ -404,6 +413,11 @@ class OxylabsMcp < Formula
   resource "rich-rst" do
     url "https://files.pythonhosted.org/packages/cf/0e/faf7c7e36630561e3e9611730c47510cd972dd5fde8f95941ff78f76accd/rich_rst-2.2.0.tar.gz"
     sha256 "b1e6a67f8f694a6f36035624bf73e2b1a0a4be13edaf3ba5e654d9758b61073a"
+  end
+
+  resource "secretstorage" do
+    url "https://files.pythonhosted.org/packages/1c/03/e834bcd866f2f8a49a85eaff47340affa3bfa391ee9912a952a1faa68c7b/secretstorage-3.5.0.tar.gz"
+    sha256 "f04b8e4689cbce351744d5537bf6b1329c6fc68f91fa666f60a380edddcd11be"
   end
 
   resource "setuptools" do
@@ -422,18 +436,18 @@ class OxylabsMcp < Formula
   end
 
   resource "soupsieve" do
-    url "https://files.pythonhosted.org/packages/19/63/0b6bae54546aed98d72f12d09df57b19a287f01c84d22047fa2e23772ab9/soupsieve-3.0.4.tar.gz"
-    sha256 "924fab84ae21604c19e175e1f39815eb6fa83ba23836e09e9de180925e5bc4c0"
+    url "https://files.pythonhosted.org/packages/57/81/cca525e61310a48ce0e1e52e91e6decd9dbdf3c2c349ff650a97fb401378/soupsieve-4.1.6.tar.gz"
+    sha256 "7bf8e1f92ffd3fffa5ed6e6bea5522ffebb7ea54e1d50e53552f3f5973bd6290"
   end
 
   resource "sse-starlette" do
-    url "https://files.pythonhosted.org/packages/71/7f/3b8ec4f27833f7b8c270a3ef960b6d435e1065439847bc0fcd1e58ae898b/sse_starlette-3.6.0.tar.gz"
-    sha256 "623151d6c20dc0eebf1b3379c27faae91fff883bac7ab6665f16f46440a88b3a"
+    url "https://files.pythonhosted.org/packages/cf/da/71994d1a28a031c9b295196317ce1131c0c2f6e015ecfff7f2613cd33793/sse_starlette-4.0.2.tar.gz"
+    sha256 "525f5965119cfe176966e305a54cd21ffe804df812e8d77263626c4e15859cc5"
   end
 
   resource "starlette" do
-    url "https://files.pythonhosted.org/packages/48/bb/3d8757f21e9a53d9035c9eb039a777047139a16bfdbedfc7a58241c3d914/starlette-1.10.0.tar.gz"
-    sha256 "b8399098d4c1e3522734f7235dc79b1fc967f96cf139c81e0fa30479e0685f9b"
+    url "https://files.pythonhosted.org/packages/91/87/250059077b15ef8892c054aa12a5cf4c7dc9e546c5d91bc07ccfb04c6e56/starlette-1.11.2.tar.gz"
+    sha256 "1b1fea89bb142be4c71d5f5570ad4f113a418c5909c5bb351a69a041a4cd89dc"
   end
 
   resource "tenacity" do
@@ -442,8 +456,8 @@ class OxylabsMcp < Formula
   end
 
   resource "tomlkit" do
-    url "https://files.pythonhosted.org/packages/08/72/fc01563df95c189a9f65850096bdc205bc2fe37da6c740cd64afaf18d07e/tomlkit-0.15.2.tar.gz"
-    sha256 "83e32755ba1d20d9340bd069ee97e9f6232ba2346b63ffcba425de01f7e327a6"
+    url "https://files.pythonhosted.org/packages/c9/85/4a7c68111c057a6498f5bc721ef93b388b420bb31d7020759f18a5f0c2ec/tomlkit-0.15.3.tar.gz"
+    sha256 "b3c3020ec1a4bd469d12e31fb4da938e7f6ba758cdbec3fd9047db63120eaf81"
   end
 
   resource "trove-classifiers" do
@@ -452,13 +466,8 @@ class OxylabsMcp < Formula
   end
 
   resource "uncalled-for" do
-    url "https://files.pythonhosted.org/packages/6c/54/4651e4c5fe84300f8e03c0390aaad41bcb9c7b81d7783542a3ee690b40ee/uncalled_for-0.4.1.tar.gz"
-    sha256 "6412b19d1b1e7d431981fee01f8b47be7802f48328a48cbe9603acee757ec553"
-  end
-
-  resource "uv-build" do
-    url "https://github.com/astral-sh/uv/archive/refs/tags/0.11.33.tar.gz"
-    sha256 "81911281e0f2fe5307c0b85e884f47cb6ca867932fb61871d339854edf3b4dcc"
+    url "https://files.pythonhosted.org/packages/de/e9/59de6d87b41bf76f2a9ce5cd750bfd977312f2a831b78b142ef95f431487/uncalled_for-0.7.0.tar.gz"
+    sha256 "4ab3b32a9467a947597ca1435636b1238e658b6c7a61639e1a2c11f9b3130070"
   end
 
   resource "uv-dynamic-versioning" do
@@ -467,8 +476,8 @@ class OxylabsMcp < Formula
   end
 
   resource "uvicorn" do
-    url "https://files.pythonhosted.org/packages/da/34/30e9280707135d2cfc589dfff3cb796bd07a3aeb1a3e415ba09dd89d7bb4/uvicorn-0.54.0.tar.gz"
-    sha256 "a2e33cbfaa0306f8e6b0c13e0cb89d7d7a2da3e62b90c66e18c33d9807b28620"
+    url "https://files.pythonhosted.org/packages/2c/8f/89bff6f7703a2663a234374ee3ae9ec6b99815cb4cfbec2b9f78f781b749/uvicorn-0.58.0.tar.gz"
+    sha256 "fa388b2da85283ab6fe2d656cff2c5e067c510b10db907ef71b5903deca4c62f"
   end
 
   resource "vcs-versioning" do
@@ -482,8 +491,8 @@ class OxylabsMcp < Formula
   end
 
   resource "websockets" do
-    url "https://files.pythonhosted.org/packages/30/4b/4692be6d5bf739ed049b3813901c42091f8c054df89d5c089343823dea0d/websockets-17.3.tar.gz"
-    sha256 "1c7dd93a1c9f89297471493674b1fc1d9467cafd45374f2172213046bdb3a329"
+    url "https://files.pythonhosted.org/packages/75/79/590c5f0cc7d1661195aeefccb0e342b79f4c77d368d526d028821a390332/websockets-17.4.tar.gz"
+    sha256 "09d3939b70df0c8ad2da145ebd50978bccaee1d565e838b0e7921a34d38571eb"
   end
 
   resource "wheel" do
@@ -491,11 +500,13 @@ class OxylabsMcp < Formula
     sha256 "94800765601e9171bf5d58d066e640662842bcedcbab982b2c90787a2c987322"
   end
 
-  # More-itertools requires Flit 4; legacy Flit consumers still require Flit 3.
-  resource "build-flit-core-4.2.0" do
-    self.name = "flit-core"
-    url "https://files.pythonhosted.org/packages/d3/8b/0370578a456986d6995344967a479dd5c9d4e064681550c2a9594bb58b4a/flit_core-4.2.0.tar.gz"
-    sha256 "84e4e4d8fdd45ba2613800a3ebc6834de26d47ec9746efc3719f94181137b460"
+  resource "uv-build" do
+    url "https://github.com/astral-sh/uv/archive/refs/tags/0.11.33.tar.gz"
+    sha256 "81911281e0f2fe5307c0b85e884f47cb6ca867932fb61871d339854edf3b4dcc"
+
+    livecheck do
+      skip "Pinned to py-key-value-aio's build requirement"
+    end
   end
 
   deny_network_access!
@@ -508,6 +519,9 @@ class OxylabsMcp < Formula
   end
 
   def install
+    # platformdirs only attaches an SBOM when python-sbom is available; skip that optional step.
+    ENV["PYTHON_SBOM_DISABLE"] = "1"
+
     build_resources = %w[
       flit-core
       packaging
@@ -533,7 +547,8 @@ class OxylabsMcp < Formula
       hatch-vcs
       uv-dynamic-versioning
       wheel
-    ].map { |name| resource(name) }
+      python-sbom-backend
+    ]
 
     ENV.append_path "PYTHONPATH", formula_opt_prefix("maturin")/Language::Python.site_packages("python3.15")
     ENV.prepend_path "PATH", libexec/"bin"
@@ -549,15 +564,15 @@ class OxylabsMcp < Formula
     venv.pip_install resource("more-itertools"), build_isolation: false
     system formula_opt_bin("python@3.15")/"python3.15", "-m", "pip",
            "--python", libexec/"bin/python", "uninstall", "-y", "flit-core"
-    build_resources.each { |r| venv.pip_install r, build_isolation: false }
+    build_resources.each { |name| venv.pip_install resource(name), build_isolation: false }
     # The PyPI uv-build sdist omits workspace crates; build its unchanged official subproject.
     resource("uv-build").stage do
       cd "crates/uv-build" do
         venv.pip_install Pathname.pwd, build_isolation: false
       end
     end
-    installed = build_resources + %w[build-flit-core-4.2.0 more-itertools uv-build].map { |name| resource(name) }
-    venv.pip_install resources - installed, build_isolation: false
+    installed_resources = build_resources + %w[build-flit-core-4.2.0 more-itertools uv-build]
+    venv.pip_install resources.reject { |r| installed_resources.include?(r.name) }, build_isolation: false
     venv.pip_install_and_link buildpath, build_isolation: false
   end
 
