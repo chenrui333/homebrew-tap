@@ -40,12 +40,14 @@ class PubmedMcpServer < Formula
     depends_on "bzip2" # for uv-build
   end
 
+  # The server pins FastMCP 2.14.1, which predates mcp 2 and pydocket's Rust backend.
+  # Newer releases of more-itertools need Flit 4, but flit-scm needs Flit 3.
   pypi_packages exclude_packages: %w[certifi cronsim cryptography numpy pydantic rpds-py],
                 extra_packages:   %w[
-                  calver coherent-licensed cython dunamai flit-core<4 flit-scm hatch-fancy-pypi-readme hatch-vcs
-                  hatchling jeepney jinja2 markupsafe pathspec pdm-backend pkgconfig pluggy poetry-core
-                  scikit-build-core secretstorage setuptools-scm tomlkit trove-classifiers uv-build
-                  uv-dynamic-versioning wheel
+                  calver coherent-licensed cython dunamai flit-core<4 flit-scm hatch-fancy-pypi-readme
+                  hatch-vcs hatchling jeepney jinja2 markupsafe mcp<2 more-itertools==11.0.2 pathspec
+                  pdm-backend pkgconfig pluggy poetry-core pydocket==0.19.2 scikit-build-core secretstorage
+                  setuptools-scm tomlkit trove-classifiers uv-build uv-dynamic-versioning wheel
                 ]
 
   # Metapub requires setuptools<75 only while building; the other resources require setuptools>=77.
@@ -699,7 +701,7 @@ class PubmedMcpServer < Formula
       uv-build
       uv-dynamic-versioning
       wheel
-    ].map { |name| resource(name) }
+    ]
 
     ENV.append_path "PYTHONPATH", formula_opt_prefix("maturin")/Language::Python.site_packages("python3.14")
     ENV.prepend_path "PATH", libexec/"bin"
@@ -710,13 +712,13 @@ class PubmedMcpServer < Formula
     ENV["PYYAML_FORCE_LIBYAML"] = "1"
 
     venv = virtualenv_create(libexec, "python3.14")
-    build_resources.each do |r|
-      venv.pip_install r, build_isolation: false
+    build_resources.each do |name|
+      venv.pip_install resource(name), build_isolation: false
     end
-    installed_resources = build_resources + [resource("homebrew-setuptools-legacy"), resource("metapub")]
+    installed_resources = build_resources + %w[homebrew-setuptools-legacy metapub]
     # Keyring's Secret Service backend is only required on Linux.
-    installed_resources += %w[jeepney secretstorage].map { |name| resource(name) } unless OS.linux?
-    venv.pip_install resources.reject { |r| installed_resources.include?(r) }, build_isolation: false
+    installed_resources += %w[jeepney secretstorage] unless OS.linux?
+    venv.pip_install resources.reject { |r| installed_resources.include?(r.name) }, build_isolation: false
     # std_pip_args uses --ignore-installed, so remove each same-name backend before switching.
     system "python3.14", "-m", "pip", "--python=#{libexec}/bin/python", "uninstall", "-y", "setuptools"
     venv.pip_install resource("homebrew-setuptools-legacy"), build_isolation: false
