@@ -1,8 +1,8 @@
 class GotoSshManager < Formula
   desc "Terminal SSH manager with host groups and themes"
   homepage "https://github.com/grafviktor/goto"
-  url "https://github.com/grafviktor/goto/archive/refs/tags/v1.7.1.tar.gz"
-  sha256 "3c79526d29463b23bcc41a744833366c5f13e7328d5775a2b6c7ab7a9ab1b29f"
+  url "https://github.com/grafviktor/goto/archive/refs/tags/v1.8.0.tar.gz"
+  sha256 "0da3c777d2462837cd1145c807991155fceb90f3a89b1683b83d3a31a2023a96"
   license "MIT"
   head "https://github.com/grafviktor/goto.git", branch: "develop"
 
