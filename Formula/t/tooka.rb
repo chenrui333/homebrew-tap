@@ -1,10 +1,10 @@
 class Tooka < Formula
   desc "CLI for the Tooka engine"
-  homepage "https://github.com/tooka-org/tooka"
-  url "https://github.com/tooka-org/tooka/archive/refs/tags/v1.2.0.tar.gz"
+  homepage "https://github.com/Benji377/tooka"
+  url "https://github.com/Benji377/tooka/archive/refs/tags/v1.2.0.tar.gz"
   sha256 "6b22bdf7f44163011676cc6b75b4fb592d9c4ab3da968238a1ff039bf2c24e67"
   license "GPL-3.0-only"
-  head "https://github.com/tooka-org/tooka.git", branch: "main"
+  head "https://github.com/Benji377/tooka.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
