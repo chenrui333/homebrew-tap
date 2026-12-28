@@ -3,10 +3,10 @@ class Ifstate < Formula
 
   desc "Manage host interface settings in a declarative manner"
   homepage "https://ifstate.net"
-  url "https://codeberg.org/liske/ifstate/archive/2.5.3.tar.gz"
+  url "https://codeberg.org/routerkit/ifstate/archive/2.5.3.tar.gz"
   sha256 "045df466fb75acb09a514274f173dcde18301556ddce0b6cfb45b09ccc969746"
   license "GPL-3.0-or-later"
-  head "https://codeberg.org/liske/ifstate.git", branch: "master"
+  head "https://codeberg.org/routerkit/ifstate.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
