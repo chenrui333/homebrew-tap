@@ -1,8 +1,8 @@
 class HdfCli < Formula
   desc "Validate, query and convert Heimdall Data Format security results"
   homepage "https://mitre.github.io/hdf-libs/docs/packages/hdf-cli.html"
-  url "https://github.com/mitre/hdf-libs/archive/refs/tags/v3.7.2.tar.gz"
-  sha256 "45a50489b53e631f5b7fbd1ec91935630d1a471e5ced26df4a265c70d17251c5"
+  url "https://github.com/mitre/hdf-libs/archive/refs/tags/v3.9.0.tar.gz"
+  sha256 "656d9f256b07c7083ae18640050c91f64f4fe6dc690f6b95688f84881fbff7d5"
   license "Apache-2.0"
   head "https://github.com/mitre/hdf-libs.git", branch: "main"
 
