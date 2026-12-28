@@ -1,10 +1,10 @@
 class Lnko < Formula
   desc "Simple stow-like dotfile linker"
-  homepage "https://github.com/luanvil/lnko"
-  url "https://github.com/luanvil/lnko/archive/refs/tags/v0.6.0.tar.gz"
+  homepage "https://github.com/Owloops/lnko"
+  url "https://github.com/Owloops/lnko/archive/refs/tags/v0.6.0.tar.gz"
   sha256 "6842ce5254761e1f350aa4b834d7cf71d210f54d036151ec42d1aedb0adcbc69"
   license "GPL-3.0-only"
-  head "https://github.com/luanvil/lnko.git", branch: "main"
+  head "https://github.com/Owloops/lnko.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
