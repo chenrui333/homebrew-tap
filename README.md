@@ -560,6 +560,7 @@ brew install --cask <tool>
 - `hoard`
 - `holo-cli`
 - `holo`
+- `hop-ssh`
 - `horusec`
 - `hostctl`
 - `hostkeep`
