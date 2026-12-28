@@ -9,11 +9,11 @@ class CodeIndexMcp < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "6ba750ebabbfb4c2096a3db66b8f0aa61ad14741fbda6e659891590f3e6ffd7c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "3f30cdb3d87c07e328d432636553e19a9e5ac9aba66587389d75a6bf9ff5b036"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "2d5d29b183ac0f80a0eaa5c0e34ada63fe6d995abc9cdd75226f8aec3069a87f"
-    sha256 cellar: :any,                 arm64_linux:   "df33bf724eba773d62ec88c04d0ab48f6885cfa67d5cb19a380ef4611cda218b"
-    sha256 cellar: :any,                 x86_64_linux:  "b3c4adfb820fc2f430b52dfdf92638f91f931ba1ccff0d3b16a536aae19474a0"
+    manifest_sha256 "91a8bbe2907acf567407c9a37876d5b1b4e4c5bdaf5eb60b8057c63311db668b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "37dc75e35486dc3d15f80976641e50bd326399b28db3cad31f42151d322ea5e3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "4959740f92d134fc127a0bc885760bc3157acba535eec6380117b2381dfb992f"
+    sha256 cellar: :any,                 arm64_linux:   "34c7877a445685c56226084e5604cdc3370f1292ee921c484c50119fd9f07af0"
+    sha256 cellar: :any,                 x86_64_linux:  "c8f18d73b9a59e93d209ebb38ab6a739ed8b909e8baa7ab761ad9dbecb113c1c"
   end
 
   depends_on "certifi" => :no_linkage
