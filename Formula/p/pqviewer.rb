@@ -6,6 +6,7 @@ class Pqviewer < Formula
   url "https://files.pythonhosted.org/packages/5d/31/ef414527aabb2c61dcce4b4fc17ff0f3d428a6acca9e0124fd209c16a801/pqviewer-0.2.9.tar.gz"
   sha256 "202ed121451d276c053284f2618a127e7298e2707ad39e73de5837b3f3268ef9"
   license "MIT"
+  revision 1
   head "https://github.com/thread53/pqviewer.git", branch: "main"
 
   bottle do
@@ -34,7 +35,7 @@ class Pqviewer < Formula
   pypi_packages exclude_packages: %w[numpy setuptools],
                 extra_packages:   %w[
                   calver flit-core hatch-vcs hatchling libcst packaging pathspec pluggy poetry-core
-                  pyarrow==26.0.1 pyyaml scikit-build-core semantic-version setuptools-rust setuptools-scm
+                  pyarrow==27.0.0 pyyaml scikit-build-core semantic-version setuptools-rust setuptools-scm
                   tomlkit trove-classifiers vcs-versioning
                 ]
 
@@ -104,8 +105,8 @@ class Pqviewer < Formula
   end
 
   resource "pyarrow" do
-    url "https://files.pythonhosted.org/packages/bc/5e/9cb2a56d5e293aab4e2fbecc5b0620d93227d66b8d5a63c554c31e1f80fe/pyarrow-26.0.1.tar.gz"
-    sha256 "93affcbd8a343e98dc19e9ec8fe17271ebf8fe98102d8b7454175074409f8b72"
+    url "https://files.pythonhosted.org/packages/11/9a/a023d0eb0160adc7f84df95a81fc262a22dd59e07baaa2aa5e295dfd158b/pyarrow-27.0.0.tar.gz"
+    sha256 "5566bb16fb1806a440641c263b24cbd1c64fcda29f5f0d4ee625aee3201c27e1"
   end
 
   resource "pygments" do
