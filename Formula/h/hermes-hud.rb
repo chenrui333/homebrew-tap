@@ -21,9 +21,9 @@ class HermesHud < Formula
   depends_on "libyaml"
   depends_on "python@3.15"
 
-  pypi_packages package_name:     "hermes-hud[neofetch]",
-                extra_packages:   %w[
-                  calver flit-core hatch-fancy-pypi-readme hatch-vcs hatchling poetry-core
+  # Upstream is not on PyPI, where anybody could register its name. `pyfiglet` is for the `neofetch` extra.
+  pypi_packages extra_packages:   %w[
+                  calver flit-core hatch-fancy-pypi-readme hatch-vcs hatchling poetry-core pyfiglet
                   setuptools-scm vcs-versioning
                 ],
                 exclude_packages: "setuptools"
