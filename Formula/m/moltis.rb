@@ -1,28 +1,28 @@
 class Moltis < Formula
   desc "Local-first personal AI gateway with plugin-driven channels"
   homepage "https://moltis.org/"
+  url "https://github.com/moltis-org/moltis/archive/refs/tags/20261023.01.tar.gz"
+  sha256 "0735283bf2b15613f5733e613fae80ffd1113833bb98c3357c2e3570fb87d703"
   license "MIT"
-  revision 1
   head "https://github.com/moltis-org/moltis.git", branch: "main"
 
-  stable do
-    url "https://github.com/moltis-org/moltis/archive/refs/tags/v0.10.18.tar.gz"
-    sha256 "93ba8daee48bfd3a3782144a5d816ead7b9e2adac6b5a975f60e0fb69380f8ff"
-
-    # Build the release with Rust bindings that support OpenSSL 4.
-    patch :DATA
+  # Upstream also has tags whose release failed, such as `20261211.01`.
+  livecheck do
+    url :stable
+    strategy :github_latest
   end
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "a1d17215ffd9766bcd5b3b449be1cc3dbd4f8370b5716910fb5dfba795c47ab5"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "9f2ae87dfd196b3dc23ecda7c7fee5eefc4f366ba7ae884a43f98546efe0248a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ca9a59d701dcdb67564070091fbb940bd93ae64ea4718d77215522b77a46ae21"
-    sha256 cellar: :any,                 arm64_linux:   "da131f0abce48bae80b4c29513c623406c7149de7a02efe765d3d929c9fc06e6"
-    sha256 cellar: :any,                 x86_64_linux:  "3c95a556ed962c6fb71f41dc1edc97c043a0100ab2151ce33b7de8e6205436c0"
+    manifest_sha256 "4c73263fed0d09df9fff8dda235cfb9c9a3a28de06b25f2a99fd26f9e0fca165"
+    sha256               arm64_tahoe:   "b979407102c4fcfb30fb087409d29234226e633ce961c9c479b555f04aaf8bd6"
+    sha256               arm64_sequoia: "59377b4cd270dc9e481437091d0de14e9b359a6e67a0fc70a992cefd5fdea71c"
+    sha256 cellar: :any, arm64_linux:   "d8d10a48aa27dd8461db202c79e3441c592e66e28ee9a0568c51b6f3637689c6"
+    sha256 cellar: :any, x86_64_linux:  "b977a613f57be5ed5c9de02b986831b9da05fcd432a463d7c4e7a088f788e114"
   end
 
   depends_on "cmake" => :build
+  depends_on "node" => :build
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "openssl@4"
@@ -36,9 +36,13 @@ class Moltis < Formula
 
   def fetch
     system "cargo", "fetch", *std_cargo_fetch_args
+    cd "crates/web/ui" do
+      system "npm", "ci", "--ignore-scripts"
+    end
   end
 
   def install
+    ENV["MOLTIS_VERSION"] = version.to_s
     ENV["OPENSSL_NO_VENDOR"] = "1"
     ENV["RUSTC_BOOTSTRAP"] = "1"
     # Avoid compiling embedded WASM tools on unsupported build targets.
@@ -55,7 +59,8 @@ class Moltis < Formula
       ENV.append "CPPFLAGS", "-I#{zlib.opt_include}"
     end
 
-    system "cargo", "install", "--no-default-features", "--features", "lightweight",
+    system "./scripts/build-web-assets.sh"
+    system "cargo", "install", "--no-default-features", "--features", "lightweight,embedded-assets",
       *std_cargo_args(path: "crates/cli")
   end
 
@@ -69,40 +74,3 @@ class Moltis < Formula
     assert_match "No issues found.", shell_output("#{bin}/moltis config check 2>&1")
   end
 end
-
-__END__
-diff --git a/Cargo.lock b/Cargo.lock
---- a/Cargo.lock
-+++ b/Cargo.lock
-@@ -7222,15 +7222,14 @@
- 
- [[package]]
- name = "openssl"
--version = "0.10.75"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "08838db121398ad17ab8531ce9de97b244589089e290a384c900cb9ff7434328"
-+version = "0.10.82"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "4de8111e94a56adca7ebfe6c365b6d42f99deb69b74b6becacd4204e2f193aa2"
- dependencies = [
-  "bitflags 2.10.0",
-  "cfg-if",
-  "foreign-types",
-  "libc",
-- "once_cell",
-  "openssl-macros",
-  "openssl-sys",
- ]
-@@ -7269,9 +7268,9 @@
- 
- [[package]]
- name = "openssl-sys"
--version = "0.9.111"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "82cab2d520aa75e3c58898289429321eb788c3106963d0dc886ec7a5f4adc321"
-+version = "0.9.118"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "19c413d6ec9ebaf5e1c829d355cb3e9f783778d700f135be0921d52fce3c60ae"
- dependencies = [
-  "cc",
-  "libc",
