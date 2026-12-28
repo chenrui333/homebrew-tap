@@ -7,11 +7,12 @@ class FlintCli < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "2bb91a62e833f2e432512a93aa732e507da92c5675921d0869d36641c81ebf1f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "922b8b52101c6b7616d0fd28a4d23060d763dd5451141f6303bd69dcaeb8a0a7"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "a978d360db4da494c4fc0761046a7408d5c1182c42273bbc1d1ab68eea40a076"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "aea862a3e62494b1c3047b20935690a1b10b7e19891917fbbeed9829cea17912"
+    rebuild 2
+    manifest_sha256 "16465ae36e5608f8b0228fb2d42597c91e62ddf33d6e90164c1f7d7a6a7af9dc"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "2e460385e7b16e1f458a78a9efd4a8cab02a2788891743d2a16793e6616c35f7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "9c03351bfc6277d46c713fde7412f609cb51015dca60e636ea83c62a12f2037b"
+    sha256 cellar: :any,                 arm64_linux:   "13aa393ac31e3dc02a9fd9b9c7f0ccb87c214a1820b63396c6c307aa818057f1"
+    sha256 cellar: :any,                 x86_64_linux:  "d4f945b0b739dc20302b3bfb515495df13a564dbe887a3f9e546a61b92ddd538"
   end
 
   depends_on "go" => :build
@@ -58,6 +59,8 @@ class FlintCli < Formula
   end
 
   def install
+    # libvirt-go requires cgo; Homebrew enables it by default except on Linux ARM.
+    ENV["CGO_ENABLED"] = "1" if OS.linux? && Hardware::CPU.arm?
     cd "ccheshirecat/flint@v#{version}" do
       cd "web" do
         system "npm", "install", "--offline", *std_npm_args(prefix: false)
