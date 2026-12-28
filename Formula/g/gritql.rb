@@ -1,12 +1,12 @@
 class Gritql < Formula
   desc "Query language for searching, linting, and modifying code"
   homepage "https://docs.grit.io/"
-  url "https://github.com/getgrit/gritql.git",
+  url "https://github.com/biomejs/gritql.git",
       tag:      "v0.1.0-alpha.1743007075",
       revision: "fe3643396dab7b5cfa62ccd76d23cb0f03cf93e0"
   license "MIT"
-  revision 1
-  head "https://github.com/getgrit/gritql.git", branch: "main"
+  revision 2
+  head "https://github.com/biomejs/gritql.git", branch: "main"
 
   # Homebrew reads `v0.1.0-alpha.1743007075` as `0.1.0-alpha.17`, so every check would report an update.
   # Upstream has not tagged the CLI since March 2025.
@@ -32,6 +32,7 @@ class Gritql < Formula
   end
 
   # Use Rust bindings that support OpenSSL 4 (rust-openssl/rust-openssl#2591).
+  # Fetch the standard library and updates from the repositories that upstream moved to.
   patch :DATA
 
   deny_network_access!
@@ -47,6 +48,15 @@ class Gritql < Formula
   test do
     system bin/"grit", "--version"
     system bin/"grit", "list"
+
+    # Send the new address of the standard library to a host that cannot exist.
+    ENV["GRIT_GLOBAL_DIR"] = testpath/"grit" # the default is next to `bin`, which tests cannot write to
+    ENV["GRIT_TELEMETRY_DISABLED"] = "true"
+    (testpath/".gitconfig").append_lines <<~INI
+      [url "https://moved.invalid/stdlib"]
+        insteadOf = https://github.com/biomejs/gritql-stdlib
+    INI
+    assert_match "moved.invalid", shell_output("#{bin}/grit init --global 2>&1", 1)
   end
 end
 
@@ -83,3 +93,42 @@ __END__
  dependencies = [
   "cc",
   "libc",
+--- a/crates/gritmodule/src/fetcher.rs
++++ b/crates/gritmodule/src/fetcher.rs
+@@ -263,9 +263,14 @@
+         }
+     };
+ 
++    // The standard library has moved, but users' configurations still name the old repository.
++    let source = match repo.provider_name.as_str() {
++        "github.com/getgrit/stdlib" => "https://github.com/biomejs/gritql-stdlib.git",
++        _ => &repo.remote,
++    };
+     let remote = match &token {
+-        Some(token) => inject_token(&repo.remote, token)?,
+-        None => repo.remote.to_string(),
++        Some(token) => inject_token(source, token)?,
++        None => source.to_string(),
+     };
+ 
+     let mut cloner = RepoBuilder::new();
+--- a/crates/cli/src/updater.rs
++++ b/crates/cli/src/updater.rs
+@@ -303,7 +303,7 @@
+         // necessary if no cargo-dist-style install receipt exists.
+         updater.set_release_source(ReleaseSource {
+             release_type: ReleaseSourceType::GitHub,
+-            owner: "getgrit".to_owned(),
++            owner: "biomejs".to_owned(),
+             name: "gritql".to_owned(),
+             app_name: app.get_base_name(),
+         });
+@@ -577,7 +577,7 @@
+     }
+     updater.set_release_source(ReleaseSource {
+         release_type: ReleaseSourceType::GitHub,
+-        owner: "getgrit".to_owned(),
++        owner: "biomejs".to_owned(),
+         name: "gritql".to_owned(),
+         app_name: app.get_base_name(),
+     });
