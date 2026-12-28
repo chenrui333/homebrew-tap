@@ -10,11 +10,11 @@ class Taskdog < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any, arm64_tahoe:   "65b8a6f555f6dba14e0e49f31ad5ec601804df8b0bc66f456354057916c1ba09"
-    sha256 cellar: :any, arm64_sequoia: "7f0daa50f8117a6aa9ee00cbe580e813d2816c9d997a595cb75ab74f7cc746aa"
-    sha256 cellar: :any, arm64_linux:   "f756643951ac1655392fb105438e1b5612926cc5d8536aba01242e2cf7ba7980"
-    sha256 cellar: :any, x86_64_linux:  "dfe51d617e2bfb64fcbfe2dfd91626c97bd7548210ff69a13dc08ea873ecc1ee"
+    manifest_sha256 "ef7d837c968764504bef22bd89dc12f8fc65974a24ecb0feb658edadbb420d98"
+    sha256 cellar: :any, arm64_tahoe:   "7ff1253be2dcf55c09022393e03c8874290de3c41ef5057d04c9dc634685e204"
+    sha256 cellar: :any, arm64_sequoia: "c3300e4abc4f0914779a30a16255e765060805e267efc526f5ffa5143f91e870"
+    sha256 cellar: :any, arm64_linux:   "994884f3781eaeadd11dc741345fd4bb80bc078314884b54fe39725c05a9a7ed"
+    sha256 cellar: :any, x86_64_linux:  "4fb22332bdb1f40fe50c91e8526a5cac15dc2f90e0eab055b03c9278dc68e341"
   end
 
   depends_on "maturin" => :build
