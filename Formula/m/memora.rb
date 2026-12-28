@@ -2,13 +2,13 @@ class Memora < Formula
   include Language::Python::Virtualenv
 
   desc "Lightweight MCP server for semantic memory storage"
-  homepage "https://github.com/agentic-mcp-tools/memora"
+  homepage "https://github.com/agentic-box/memora"
   # pip rejects the tag archive, because `.claude/skills/memora` links out of it, so `brew bump` needs the Git source.
-  url "https://github.com/agentic-mcp-tools/memora.git",
+  url "https://github.com/agentic-box/memora.git",
       tag:      "v0.5.7.21",
       revision: "8689cc36d56157a35852a00dadc9f83230fb1e29"
   license "MIT"
-  head "https://github.com/agentic-mcp-tools/memora.git", branch: "main"
+  head "https://github.com/agentic-box/memora.git", branch: "main"
 
   # Upstream also tags its API server, for example `memora-api-v1.0.1`.
   livecheck do
