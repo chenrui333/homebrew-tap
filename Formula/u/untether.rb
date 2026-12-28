@@ -9,10 +9,11 @@ class Untether < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any, arm64_tahoe:   "fc0092bd245f9c38eb96772d1b01dfc7bbe4db0cb9d2b29bccb0206ca49d1264"
-    sha256 cellar: :any, arm64_sequoia: "e7495c494bd4437cb1c76bb6f5c396edbd5053f4629209fd0cff78eca71179c9"
-    sha256 cellar: :any, arm64_linux:   "89ac0905278321c3e2e70d8ef58893e5e1e22aedd148e7f476be586c864fcb9a"
-    sha256 cellar: :any, x86_64_linux:  "1a454c0d7bb5d230d227e19a56efc523f59e898da7dec7441067368d549f6b3b"
+    manifest_sha256 "f3e044760bb403921789c8f3d9d3af37c4ca96be85d2038ad50d8fa923a7d40d"
+    sha256 cellar: :any, arm64_tahoe:   "277726548131c290ce179fbd92588f06c08e8371a3f05155304d4c62b940d96c"
+    sha256 cellar: :any, arm64_sequoia: "10d7e875cd807950aef10b06b8d02debb93562a491632818b8014de10570fe70"
+    sha256 cellar: :any, arm64_linux:   "3451a04b441e35a660e66d010382adee80762577f6ade13b02ff647f7de57b64"
+    sha256 cellar: :any, x86_64_linux:  "1afd96face0ad01d273ad8e3368d5484641bce48770c733cace8e206e998ae7b"
   end
 
   depends_on "maturin" => :build
