@@ -3,23 +3,25 @@ class Mnamer < Formula
 
   desc "Media file renaming and organizing tool"
   homepage "https://github.com/jkwill87/mnamer"
-  url "https://files.pythonhosted.org/packages/19/d5/edca80dcade48bb598f329fabc239e99b4121be266295b496490d1266bce/mnamer-2.7.2.tar.gz"
-  sha256 "46926e4cc49c3163059f2dc8302d5a2eb5b687ada5393600a439a89691c6c7c4"
+  url "https://files.pythonhosted.org/packages/0f/7d/6faa97be22d75c2c72eaaaa1057c67723624056e450d29431715657457e7/mnamer-2.8.0.tar.gz"
+  sha256 "eab96f47c4582dc9f269dcde81a9ec6afbc17b83033fbdd0bcd0b73db91a386c"
   license "MIT"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, all: "6044840b060ede4386666ab50fb52723d4b5481f383cc08e11afdcaba1a8b8bb"
+    manifest_sha256 "f08fe1a4ab7780c42e79dc1560988f6a2d5a57d6920c315c06bcb8b565bdc0d2"
+    sha256 cellar: :any_skip_relocation, all: "ccbfbedfa93d8c385809de7cd3e14bfa65f3f08f6e073fe20c795ccc0fae685a"
   end
 
   depends_on "certifi" => :no_linkage
   depends_on "python@3.14"
 
+  # typing-extensions rejects newer releases of flit-core.
   pypi_packages exclude_packages: "certifi",
                 extra_packages:   %w[
-                  calver flit-core hatch-fancy-pypi-readme hatch-vcs hatchling pathspec pluggy poetry-core tomlkit
-                  trove-classifiers wheel
+                  calver flit-core==3.12.0 hatch-fancy-pypi-readme hatch-vcs hatchling packaging pathspec
+                  pluggy poetry-core python-sbom-backend setuptools setuptools-scm tomlkit trove-classifiers
+                  vcs-versioning wheel
                 ]
 
   resource "appdirs" do
@@ -43,13 +45,13 @@ class Mnamer < Formula
   end
 
   resource "cattrs" do
-    url "https://files.pythonhosted.org/packages/a0/ec/ba18945e7d6e55a58364d9fb2e46049c1c2998b3d805f19b703f14e81057/cattrs-26.1.0.tar.gz"
-    sha256 "fa239e0f0ec0715ba34852ce813986dfed1e12117e209b816ab87401271cdd40"
+    url "https://files.pythonhosted.org/packages/23/75/e72b839c3dc869c990b4842f3dba730bdcdf5215f68fc7955edf849a1792/cattrs-26.2.1.tar.gz"
+    sha256 "679132bfdc225c5ee40c024fc42519954767c387f950dc6751946c586bccdc6d"
   end
 
   resource "charset-normalizer" do
-    url "https://files.pythonhosted.org/packages/e7/a1/67fe25fac3c7642725500a3f6cfe5821ad557c3abb11c9d20d12c7008d3e/charset_normalizer-3.4.7.tar.gz"
-    sha256 "ae89db9e5f98a11a4bf50407d4363e7b09b31e55bc117b4f7d80aab97ba009e5"
+    url "https://files.pythonhosted.org/packages/c2/c3/cae6d3bdefd96a941ffc247c714ac4babc488a69012e11c058f6c17c6c47/charset_normalizer-3.5.3.tar.gz"
+    sha256 "a250888753faa289e2997962fbb17c4960cbdb58575533ca6fceee68c224bdff"
   end
 
   resource "flit-core" do
@@ -58,8 +60,8 @@ class Mnamer < Formula
   end
 
   resource "guessit" do
-    url "https://files.pythonhosted.org/packages/d0/07/5a88020bfe2591af2ffc75841200b2c17ff52510779510346af5477e64cd/guessit-3.8.0.tar.gz"
-    sha256 "6619fcbbf9a0510ec8c2c33744c4251cad0507b1d573d05c875de17edc5edbed"
+    url "https://files.pythonhosted.org/packages/ae/50/f230a6a6f7e384bbfcff4223f3104f8a1ff2eeba7b3b467f1576709800d0/guessit-4.5.5.tar.gz"
+    sha256 "fe1d6a3881d1b5f4bc3b451257fcc7b405fa5af94785f7696b544e360c79368b"
   end
 
   resource "hatch-fancy-pypi-readme" do
@@ -73,18 +75,18 @@ class Mnamer < Formula
   end
 
   resource "hatchling" do
-    url "https://files.pythonhosted.org/packages/f6/97/b5312f01a8c6daf729a9d272dd442e0c546dbcc630495788786c4b567ed0/hatchling-1.32.4.tar.gz"
-    sha256 "c4468f73144c054d2aab4ef0f0378c43b9878bf07f8ffd6b79690e970d375f07"
+    url "https://files.pythonhosted.org/packages/7a/f1/e47b937226ae3b093bbd0132eb0b7ee5bfad12c2b5324afd10ae49946b05/hatchling-1.33.0.tar.gz"
+    sha256 "4c422bd4d554fcff5de5b73e9596f85e41e9f97f7e553d8f7595ecb31a627bef"
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/1a/88/bcf9709822fe69d02c2a6a77956c98ce6ea8ca8767a9aadcedc7eb6a2390/idna-3.16.tar.gz"
-    sha256 "d7a6da03db833450fca25d2358ac9ff06cd624577a4aea3a596d5c0f77b8e03d"
+    url "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
+    sha256 "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
   end
 
   resource "packaging" do
-    url "https://files.pythonhosted.org/packages/d7/f1/e7a6dd94a8d4a5626c03e4e99c87f241ba9e350cd9e6d75123f992427270/packaging-26.2.tar.gz"
-    sha256 "ff452ff5a3e828ce110190feff1178bb1f2ea2281fa2075aadb987c2fb221661"
+    url "https://files.pythonhosted.org/packages/c3/75/ffb1dc0ed12352139fb4ca0e3fde4325a23e3d0f3f40efe89717bc4f557b/packaging-26.4.tar.gz"
+    sha256 "c4b671c41ddb9bf26e543c37723610d28fb6bf7affc4da17cf048d419d2c062a"
   end
 
   resource "pathspec" do
@@ -93,13 +95,13 @@ class Mnamer < Formula
   end
 
   resource "platformdirs" do
-    url "https://files.pythonhosted.org/packages/9f/4a/0883b8e3802965322523f0b200ecf33d31f10991d0401162f4b23c698b42/platformdirs-4.9.6.tar.gz"
-    sha256 "3bfa75b0ad0db84096ae777218481852c0ebc6c727b3168c1b9e0118e458cf0a"
+    url "https://files.pythonhosted.org/packages/b8/8d/c3b0840a40572d99481fdec63432d5c628be59b9757f1c94252c6196a8b6/platformdirs-4.16.0.tar.gz"
+    sha256 "95b650a05a7ff99a7b1dc618e19ae3fd4711431d0bd42fef3ece7d4014b6a2ef"
   end
 
   resource "pluggy" do
-    url "https://files.pythonhosted.org/packages/f9/e2/3e91f31a7d2b083fe6ef3fa267035b518369d9511ffab804f839851d2779/pluggy-1.6.0.tar.gz"
-    sha256 "7dcc130b76258d33b90f61b658791dede3486c3e6bfb003ee5c9bfb396dd22f3"
+    url "https://files.pythonhosted.org/packages/bf/db/7fc19e6f2dc92a966727031389fc2e08b558f0f25eb7403c1119ad4713cd/pluggy-1.7.0.tar.gz"
+    sha256 "d1eaa46ebb595891b860ab086b4d09c8588af65ebd4361b8e8f4bb8920b90ba8"
   end
 
   resource "poetry-core" do
@@ -108,13 +110,18 @@ class Mnamer < Formula
   end
 
   resource "python-dateutil" do
-    url "https://files.pythonhosted.org/packages/66/c0/0c8b6ad9f17a802ee498c46e004a0eb49bc148f2fd230864601a86dcf6db/python-dateutil-2.9.0.post0.tar.gz"
-    sha256 "37dd54208da7e1cd875388217d5e00ebd4179249f90fb72437e91a35459a0ad3"
+    url "https://files.pythonhosted.org/packages/18/39/b3927f3616f6223832f9b760e4208e8a7c7e1dea2b4d9ad7d32a5d214c3a/python_dateutil-4.0.0.tar.gz"
+    sha256 "d7295ff14fdc0f92f662100bfb6c551d160ca090f2939f1ec5b9794265c03f06"
+  end
+
+  resource "python-sbom-backend" do
+    url "https://files.pythonhosted.org/packages/d7/6a/9751679fadb651ca4566fef14e5c7edad316ef885e6f5f5a089c4ffc5ba6/python_sbom_backend-0.1.2.tar.gz"
+    sha256 "2c84213b403651550fe36053b90ef825346d20d69f93f56e835950b824bf13e4"
   end
 
   resource "rebulk" do
-    url "https://files.pythonhosted.org/packages/f2/06/24c69f8d707c9eefc1108a64e079da56b5f351e3f59ed76e8f04b9f3e296/rebulk-3.2.0.tar.gz"
-    sha256 "0d30bf80fca00fa9c697185ac475daac9bde5f646ce3338c9ff5d5dc1ebdfebc"
+    url "https://files.pythonhosted.org/packages/93/d4/a041d65c18d50b3784b5611c9c8f126a1aed93e9c91db2a762f2d40edea6/rebulk-6.0.6.tar.gz"
+    sha256 "8333be38080cd12154c3bc38ba3776e237b996187fc6def1c929e7ac8c358771"
   end
 
   resource "requests" do
@@ -123,23 +130,18 @@ class Mnamer < Formula
   end
 
   resource "requests-cache" do
-    url "https://files.pythonhosted.org/packages/c3/ae/90a0f931c7f6b5a674b98c25ecb2593a173bcee14f0d8c148471df3d7b26/requests_cache-1.3.2.tar.gz"
-    sha256 "bdc3680931f98a1dea509d339ea6b45cea526945b47b250ce63ffd2744ee0b14"
+    url "https://files.pythonhosted.org/packages/32/ab/a340c7f529646f16e5656a8ba1424ed0de406203e4554868491786628730/requests_cache-1.3.3.tar.gz"
+    sha256 "79b72d5ac5143992d1836ad78f4d8e65666061dd44e220548caab3723089826b"
   end
 
   resource "setuptools" do
-    url "https://files.pythonhosted.org/packages/4f/db/cfac1baf10650ab4d1c111714410d2fbb77ac5a616db26775db562c8fab2/setuptools-82.0.1.tar.gz"
-    sha256 "7d872682c5d01cfde07da7bccc7b65469d3dca203318515ada1de5eda35efbf9"
+    url "https://files.pythonhosted.org/packages/70/b3/c19426f783614d625699a4b247faf628ea9ab1db228674491767b417f9e1/setuptools-84.2.1.tar.gz"
+    sha256 "3ff8b3b5492a0aa66960f4419365a86b84e013070d4313e4d4a6894f5d64d6bc"
   end
 
   resource "setuptools-scm" do
-    url "https://files.pythonhosted.org/packages/a5/b1/2a6a8ecd6f9e263754036a0b573360bdbd6873b595725e49e11139722041/setuptools_scm-10.0.5.tar.gz"
-    sha256 "bbba8fe754516cdefd017f4456721775e6ef9662bd7887fb52ae26813d4838c3"
-  end
-
-  resource "six" do
-    url "https://files.pythonhosted.org/packages/94/e7/b2c673351809dca68a0e064b6af791aa332cf192da575fd474ed7d6f16a2/six-1.17.0.tar.gz"
-    sha256 "ff70335d468e7eb6ec65b95b99d3a2836546063f63acc5171de367e834932a81"
+    url "https://files.pythonhosted.org/packages/85/d8/fc143f88819ccf10ba2388ba86732ee2de193e578234e25a783f6cc14bf7/setuptools_scm-10.3.4.tar.gz"
+    sha256 "a69f28bfc245608781205e912faae437c2b2165773afa4e7b979d77447a69dd2"
   end
 
   resource "teletype" do
@@ -148,8 +150,8 @@ class Mnamer < Formula
   end
 
   resource "tomlkit" do
-    url "https://files.pythonhosted.org/packages/94/96/e07752635b98536177fa1f37671c8f3cdde2e724c6bcf6034b2cfb571565/tomlkit-0.15.1.tar.gz"
-    sha256 "e25bbf38843005246210a12982776f27f99cb9be67160e14434d0c0d21ee1e97"
+    url "https://files.pythonhosted.org/packages/c9/85/4a7c68111c057a6498f5bc721ef93b388b420bb31d7020759f18a5f0c2ec/tomlkit-0.15.3.tar.gz"
+    sha256 "b3c3020ec1a4bd469d12e31fb4da938e7f6ba758cdbec3fd9047db63120eaf81"
   end
 
   resource "trove-classifiers" do
@@ -158,23 +160,28 @@ class Mnamer < Formula
   end
 
   resource "typing-extensions" do
-    url "https://files.pythonhosted.org/packages/72/94/1a15dd82efb362ac84269196e94cf00f187f7ed21c242792a923cdb1c61f/typing_extensions-4.15.0.tar.gz"
-    sha256 "0cea48d173cc12fa28ecabc3b837ea3cf6f38c6d1136f85cbaaf598984861466"
+    url "https://files.pythonhosted.org/packages/f6/cc/6253133b5bb138fc3306cebfbda2c520f545d36b5be2c7255cc528bb45d6/typing_extensions-4.16.0.tar.gz"
+    sha256 "dc983d19a509c94dba722ee6abd33940f7c05a89e243c47e907eb4db6f1a43e5"
+  end
+
+  resource "tzdata" do
+    url "https://files.pythonhosted.org/packages/7a/29/6a1391d31cd00ff9e927215a224a880e1e84e826b64ba80a499e51c074d8/tzdata-2026.6.tar.gz"
+    sha256 "85d2cd9c09f81f0bb29db27759fc83af4f1e620efb814f8c5bf8b4cc4feece6d"
   end
 
   resource "url-normalize" do
-    url "https://files.pythonhosted.org/packages/8b/cd/846d87d6d49d963b04ef4429b73d71d3c17468059956bab360866a9b0aec/url_normalize-3.0.0.tar.gz"
-    sha256 "0552cbf2831a32a28994a13d29bca58a60e10ff6c0380e343ec6d1c2a0d232d8"
+    url "https://files.pythonhosted.org/packages/6c/1b/0651cd4dc1a2c0b81151a7f0a06ff171e324a2bce47b092121d75fbeb27c/url_normalize-4.0.0.tar.gz"
+    sha256 "52ad9004d6278ea4b581f1cf2f4d016c4873bf3d81fd749b7472ac0206355d05"
   end
 
   resource "urllib3" do
-    url "https://files.pythonhosted.org/packages/53/0c/06f8b233b8fd13b9e5ee11424ef85419ba0d8ba0b3138bf360be2ff56953/urllib3-2.7.0.tar.gz"
-    sha256 "231e0ec3b63ceb14667c67be60f2f2c40a518cb38b03af60abc813da26505f4c"
+    url "https://files.pythonhosted.org/packages/d4/a4/bbf89623456fed491a6620fb1983795ae40d3bdd29baa3816895f4047240/urllib3-2.8.1.tar.gz"
+    sha256 "e7d3300530d62cdca7358781619e2d9ec169098e948ec0a2c5bef45b652f6b95"
   end
 
   resource "vcs-versioning" do
-    url "https://files.pythonhosted.org/packages/49/42/d97a7795055677961c63a1eef8e7b19d5968ed992ed3a70ab8eb012efad8/vcs_versioning-1.1.1.tar.gz"
-    sha256 "fabd75a3cab7dd8ac02fe24a3a9ba936bf258667b5a62ed468c9a1da0f5775bc"
+    url "https://files.pythonhosted.org/packages/ad/e7/2a691db7d076b75d099fdba1a14cd966931f2aeb591e77f6d22f15097326/vcs_versioning-2.6.0.tar.gz"
+    sha256 "22e9159288e2d8bca2fa6f6c31c34c9c66aec157f60e9e526f5d160d2516d60f"
   end
 
   resource "wheel" do
@@ -185,6 +192,9 @@ class Mnamer < Formula
   deny_network_access!
 
   def install
+    # platformdirs only attaches an SBOM when python-sbom is available; skip that optional step.
+    ENV["PYTHON_SBOM_DISABLE"] = "1"
+
     build_resources = %w[
       flit-core
       packaging
@@ -201,45 +211,35 @@ class Mnamer < Formula
       hatch-fancy-pypi-readme
       hatch-vcs
       wheel
+      python-sbom-backend
     ]
 
     venv = virtualenv_create(libexec, "python3.14")
     build_resources.each do |name|
       venv.pip_install resource(name), build_isolation: false
     end
-    venv.pip_install resources.reject { |r| build_resources.include?(r.name) }, build_isolation: false
+    # rebulk asks for uv_build.
+    resource("rebulk").stage do
+      inreplace "pyproject.toml" do |s|
+        s.gsub!(/uv_build[<>=][^"]*/, "hatchling")
+        s.gsub! "uv_build", "hatchling.build"
+      end
+      venv.pip_install Pathname.pwd, build_isolation: false
+    end
+    installed_resources = build_resources + %w[rebulk]
+    venv.pip_install resources.reject { |r| installed_resources.include?(r.name) }, build_isolation: false
     venv.pip_install_and_link buildpath, build_isolation: false
   end
 
   test do
     assert_match version.to_s, shell_output("#{bin}/mnamer --version")
 
-    # ===================== Guessit Exception Report =====================
-    # version=3.7.1
-    # string=/Users/rui/Downloads/you_have_goat_to_be_kidding_me-jow0ka3i62sc1.mp4
-    # options={'type': None, 'language': None}
-    # --------------------------------------------------------------------
-    # Traceback (most recent call last):
-    #   File ".../guessit/api.py", line 200, in guessit
-    #     config = self.configure(options, sanitize_options=False)
-    #   File ".../guessit/api.py", line 175, in configure
-    #     self.rebulk = rules_builder(advanced_config)
-    #                   ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
-    #   File ".../guessit/rules/__init__.py", line 62, in rebulk_builder
-    #     rebulk.rebulk(website(_config('website')))
-    #                   ~~~~~~~^^^^^^^^^^^^^^^^^^^^
-    #   File ".../guessit/rules/properties/website.py", line 34, in website
-    #     with files('guessit.data') as data_files:
-    #          ~~~~~^^^^^^^^^^^^^^^^
-    # TypeError: 'PosixPath' object does not support the context manager protocol
-    # --------------------------------------------------------------------
-    # Please report at https://github.com/guessit-io/guessit/issues.
-    # ====================================================================
+    # Matching media needs the network, so only parse a file name.
+    system libexec/"bin/python", "-c", <<~PYTHON
+      from mnamer import target
 
-    # =============================== CRASH REPORT END ===============================
-
-    # (testpath/"test.mp4").write "dummy content"
-    # output = shell_output("#{bin}/mnamer test.mp4 2>&1", 1)
-    # assert_match "No matches found", output
+      media = target.guessit("Dark.City.1998.1080p.mkv")
+      assert (media["title"], media["year"], media["screen_size"]) == ("Dark City", 1998, "1080p"), media
+    PYTHON
   end
 end
