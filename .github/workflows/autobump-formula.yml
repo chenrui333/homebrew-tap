@@ -11,6 +11,10 @@ on:
       formulae:
         description: Custom list of formulae to livecheck and bump if outdated
         required: false
+      accept_new_source:
+        description: The GitHub repositories of these formulae were replaced, and I checked who holds them now
+        type: boolean
+        default: false
   schedule:
     - cron: "15 */2 * * *"
 
@@ -41,6 +45,7 @@ jobs:
           .github/scripts/autobump-cooldown.js .github/scripts/macos-demand.js .github/scripts/clone-taps.sh
           .github/scripts/autobump-rejections.js .github/scripts/autobump-orphaned-branch.sh
           .github/scripts/autobump-python.sh .github/scripts/python-resources.py
+          .github/scripts/autobump-source-guard.js
           "$RUNNER_TEMP/"
 
       - name: Set up Homebrew
@@ -102,6 +107,7 @@ jobs:
           HOMEBREW_TEST_BOT_AUTOBUMP: 1
           ACTIONS_TOKEN: ${{ github.token }}
           REQUESTED_FORMULAE: ${{ github.event.inputs.formulae }}
+          ACCEPT_NEW_SOURCE: ${{ github.event.inputs.accept_new_source }}
           INPUT_FORMULAE: ${{ github.event.inputs.formulae || steps.autobump.outputs.autobump_list }}
         run: |
           set -euo pipefail
@@ -210,6 +216,14 @@ jobs:
             echo "$GITHUB_RUN_NUMBER $resume" > "$next_formula" # a request keeps the position
           fi
 
+          # Never take a version from a repository that changed hands, also when somebody asks for the bump.
+          if ! changed_hands="$(GH_TOKEN="$ACTIONS_TOKEN" node "$RUNNER_TEMP/autobump-source-guard.js" \
+            "${rejections%/*}/source-ids.json" "$tap_path" ${REQUESTED_FORMULAE:+"${formulae[@]}"})"; then
+            echo "::error::Could not check who holds the source repositories, so nothing was bumped."
+            exit 1
+          fi
+          waiting="$changed_hands"$'\n'"$waiting"
+
           failed_formulae=()
           skipped_formulae=()
           successful_formulae=()
@@ -224,9 +238,12 @@ jobs:
               echo "::notice::Skipping $formula: it is bumped very often, so the next scheduled bump waits ${hours_left}h."
               continue
             fi
-            waiting_reason="$(awk -F '\t' -v name="${formula##*/}" '$1 == name { print $2 }' <<< "$waiting")"
+            waiting_reason="$(awk -F '\t' -v name="${formula##*/}" '$1 == name { print $2; exit }' <<< "$waiting")"
             if [[ -n "$waiting_reason" ]]; then
               waiting_formulae+=("$formula: $waiting_reason")
+              if [[ -n "$REQUESTED_FORMULAE" ]]; then
+                echo "::warning::Skipping $formula: $waiting_reason"
+              fi
               continue
             fi
             # Read the queue again only after this run used up its budget: some builds may have started.
@@ -336,7 +353,7 @@ jobs:
             echo "- Candidates skipped for an existing PR or formula-specific blocker: ${#skipped_formulae[@]}"
             echo "- Formulae deferred to a later run because macOS runners are backed up: $deferred_formulae"
             echo "- Frequently bumped formulae waiting out their cooldown: ${#cooling_formulae[@]}"
-            echo "- Formulae whose last bump needs a person, tried once a day: ${#waiting_formulae[@]}"
+            echo "- Formulae that wait for a person: ${#waiting_formulae[@]}"
             if ((${#waiting_formulae[@]} > 0)); then
               printf '\n### Waiting for a person\n\n'
               printf -- '- %s\n' "${waiting_formulae[@]}"
