@@ -1,10 +1,10 @@
 class DefaultsRs < Formula
   desc "Open-source interface to a user's defaults on macOS"
-  homepage "https://github.com/machlit/defaults-rs"
-  url "https://github.com/machlit/defaults-rs/archive/refs/tags/v1.2.2.tar.gz"
+  homepage "https://github.com/hitblast/defaults-rs"
+  url "https://github.com/hitblast/defaults-rs/archive/refs/tags/v1.2.2.tar.gz"
   sha256 "4e62e37fdd4bb0c7d14c59d0f825ab8d24356a211bd401025973691e122359df"
   license "MIT"
-  head "https://github.com/machlit/defaults-rs.git", branch: "master"
+  head "https://github.com/hitblast/defaults-rs.git", branch: "master"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
