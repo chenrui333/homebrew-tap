@@ -23,10 +23,11 @@ class Nbcat < Formula
   depends_on "pydantic" => :no_linkage
   depends_on "python@3.14"
 
+  # textual-image 0.13 and newer need uv-build.
   pypi_packages exclude_packages: %w[certifi pillow pydantic],
                 extra_packages:   %w[
                   calver flit-core hatch-vcs packaging pathspec pluggy poetry-core setuptools setuptools-scm
-                  trove-classifiers wheel
+                  textual-image==0.8.5 trove-classifiers wheel
                 ]
 
   resource "calver" do
