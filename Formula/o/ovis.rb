@@ -1,10 +1,11 @@
 class Ovis < Formula
   desc "Browser and phone client for herdr terminal workspaces"
-  homepage "https://github.com/devswha/ovis"
-  url "https://github.com/devswha/ovis/archive/refs/tags/v0.4.21.tar.gz"
+  homepage "https://github.com/ovis-sh/ovis"
+  url "https://github.com/ovis-sh/ovis/archive/refs/tags/v0.4.21.tar.gz"
   sha256 "bc5f2d79acef4c4100658b63df3f452fc29e2cd4a38ddc93cafbcb1e466ec47e"
   license "MIT"
-  head "https://github.com/devswha/ovis.git", branch: "main"
+  revision 1
+  head "https://github.com/ovis-sh/ovis.git", branch: "main"
 
   # Upstream also tags other components, such as `pty-sidecar-<commit>`.
   livecheck do
@@ -36,6 +37,12 @@ class Ovis < Formula
     # node-pty API with its published C++ sources for the fallback PTY engine.
     inreplace "package.json", '"@lydell/node-pty": "1.1.0"',
                               '"@lydell/node-pty": "npm:node-pty@1.1.0"'
+    # Upstream moved, so whoever controls the old name could supply the programs that these files download.
+    if build.stable?
+      inreplace %w[server/remote-bundle.ts scripts/pty-sidecar.ts],
+                "https://github.com/devswha/ovis/releases/download",
+                "https://github.com/ovis-sh/ovis/releases/download"
+    end
     system "bun", "install", "--ignore-scripts"
     system "bun", "run", "build"
     # Ship runtime dependencies only, not build-only platform prebuilt bindings.
@@ -66,6 +73,13 @@ class Ovis < Formula
 
   test do
     require "open3"
+
+    if build.stable?
+      script = "import { bundleManifestSource } from '#{libexec}/server/remote-bundle.ts'; " \
+               "console.log(await bundleManifestSource('linux-x64'))"
+      assert_match %r{\Ahttps://github\.com/ovis-sh/ovis/releases/download/remote-v\d+/manifest\.json$},
+                   shell_output("#{formula_opt_bin("bun")}/bun -e \"#{script}\"")
+    end
 
     # FIXME: Upstream does not expose a version command; replace this with a version assertion when available.
     ENV["PORT"] = free_port.to_s
