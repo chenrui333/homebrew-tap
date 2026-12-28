@@ -11,10 +11,12 @@ class SdlTtf < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any, arm64_tahoe:   "398cc576102483462d2f314f5c20f085e32c7eac4aa8f7c9b2882ec3de836f7f"
-    sha256 cellar: :any, arm64_sequoia: "281a52a90882a03aa25a698094ec971e289f67b09071013bef27e28283fd7079"
-    sha256 cellar: :any, x86_64_linux:  "6b420c5f0daf68032cc6adefe5ffcee165f41b24f6ab9207398e713e6874ba23"
+    rebuild 2
+    manifest_sha256 "d37c044a917eadd1323cc38198a41444d7a8f87b75cb156c523f4c3d1d469c46"
+    sha256 cellar: :any, arm64_tahoe:   "544b2c57316bcddb13a57aa7a89f91978ea6630f4605ff095333153781643925"
+    sha256 cellar: :any, arm64_sequoia: "790da040e7aed466e260b2bb66050e89ab6177148548aa5f36d6fd4bdb39f3f7"
+    sha256 cellar: :any, arm64_linux:   "e520a1ce20d989b7ac8c97c7133103dea763f1ef5fe3a507e64d017e745445b6"
+    sha256 cellar: :any, x86_64_linux:  "84366f344ca65a50b90ae71f221a55ac8b5474bafc832a06e3f5be7d17f970d6"
   end
 
   depends_on "pkgconf" => :build
