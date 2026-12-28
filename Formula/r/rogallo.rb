@@ -308,21 +308,26 @@ class Rogallo < Formula
       venv.pip_install resource(name), build_isolation: false
     end
     # These source releases require different uv-build minor series.
-    legacy_backends = {
-      "uv-build-0.8"  => %w[textual-enhanced],
-      "uv-build-0.9"  => %w[bagofstuff],
-      "uv-build-0.11" => %w[gemtext gophermap port70],
-    }
-    legacy_backends.each do |backend, packages|
-      resource(backend).stage do
-        venv.pip_install Pathname.pwd/"crates/uv-build", build_isolation: false
-      end
-      packages.each { |name| venv.pip_install resource(name), build_isolation: false }
-      system "python3.14", "-m", "pip", "--python=#{venv.root}/bin/python",
-             "uninstall", "--yes", "uv-build"
+    pip_uninstall = %W[python3.14 -m pip --python=#{venv.root}/bin/python uninstall --yes]
+    resource("uv-build-0.8").stage do
+      venv.pip_install Pathname.pwd/"crates/uv-build", build_isolation: false
     end
+    venv.pip_install resource("textual-enhanced"), build_isolation: false
+    system(*pip_uninstall, "uv-build")
+    resource("uv-build-0.9").stage do
+      venv.pip_install Pathname.pwd/"crates/uv-build", build_isolation: false
+    end
+    venv.pip_install resource("bagofstuff"), build_isolation: false
+    system(*pip_uninstall, "uv-build")
+    resource("uv-build-0.11").stage do
+      venv.pip_install Pathname.pwd/"crates/uv-build", build_isolation: false
+    end
+    %w[gemtext gophermap port70].each { |name| venv.pip_install resource(name), build_isolation: false }
+    system(*pip_uninstall, "uv-build")
     venv.pip_install resource("uv-build"), build_isolation: false
-    installed_resources = build_resources + legacy_backends.keys + legacy_backends.values.flatten + ["uv-build"]
+    installed_resources = build_resources + %w[
+      uv-build uv-build-0.8 uv-build-0.9 uv-build-0.11 textual-enhanced bagofstuff gemtext gophermap port70
+    ]
     venv.pip_install resources.reject { |r| installed_resources.include?(r.name) }, build_isolation: false
     venv.pip_install_and_link buildpath, build_isolation: false
   end
