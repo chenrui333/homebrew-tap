@@ -1,8 +1,8 @@
 class Projscan < Formula
   desc "Instant codebase insights for any repository"
   homepage "https://github.com/abhiyoheswaran1/projscan"
-  url "https://github.com/abhiyoheswaran1/projscan/archive/refs/tags/v5.1.1.tar.gz"
-  sha256 "87b89afaed7344d09527236b09dc64c1c84063d14ed8cd3e044b6cac1feaa9d4"
+  url "https://github.com/abhiyoheswaran1/projscan/archive/refs/tags/v5.2.2.tar.gz"
+  sha256 "de59bb5a9950f0da375e06d9c90549bf61d731a9a179676b778807097901d8b0"
   license "MIT"
   head "https://github.com/abhiyoheswaran1/projscan.git", branch: "main"
 
