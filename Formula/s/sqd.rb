@@ -1,10 +1,10 @@
 class Sqd < Formula
   desc "SQL-like document editor"
-  homepage "https://github.com/albertoboccolini/sqd"
-  url "https://github.com/albertoboccolini/sqd/archive/refs/tags/v0.2.3.tar.gz"
+  homepage "https://github.com/overthinkinglabs/sqd"
+  url "https://github.com/overthinkinglabs/sqd/archive/refs/tags/v0.2.3.tar.gz"
   sha256 "57bf15a862b36e4a33e6407972ecbaa04e6571f156d7db44d8123e40bd69bfea"
   license "MIT"
-  head "https://github.com/albertoboccolini/sqd.git", branch: "main"
+  head "https://github.com/overthinkinglabs/sqd.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
