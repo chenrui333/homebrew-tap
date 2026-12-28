@@ -1,8 +1,8 @@
 class Terraformer < Formula
   desc "CLI tool to generate terraform files from existing infrastructure"
   homepage "https://github.com/chenrui333/terraformer"
-  url "https://github.com/chenrui333/terraformer/archive/refs/tags/v0.21.0.tar.gz"
-  sha256 "8f7e694eb9290857d5f2f677fd4f5486b68e7d6678e5cafcc7f446a8120965bb"
+  url "https://github.com/chenrui333/terraformer/archive/refs/tags/v0.22.0.tar.gz"
+  sha256 "8305a9a2acead65a325949aaf42913318bed3fbd2c10ffded1b43c70db42596a"
   license "Apache-2.0"
   head "https://github.com/chenrui333/terraformer.git", branch: "main"
 
@@ -13,11 +13,11 @@ class Terraformer < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "2bee918df8a7388e401b215f5d083b1965fea5b18d939126084e568e44bc7506"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e72fd0b785844a315559dc90a75e196ed1a160c03e6be4eff333135f5eb4a1fc"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e72fd0b785844a315559dc90a75e196ed1a160c03e6be4eff333135f5eb4a1fc"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "983d4a66c9cb7c52319de4def7223aa6958d9a159b80c463bdd87b45010655d5"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "6e8eeeba50a1546b45b3a21cdc5c3b5e1676a5e870a0280b5217b05e1213409d"
+    manifest_sha256 "0287bd2b17e4f65b7c0ece796cb00d157e4e2f678cb762a1979b95abe652ddc6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "3f9b1d35de4e21d09b05954ffb6591701a19ffa4bc10fc69199eaaed19b8bfce"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "3f9b1d35de4e21d09b05954ffb6591701a19ffa4bc10fc69199eaaed19b8bfce"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "6d1709c4dac9d5a0f5626528b42d8b70be8f4df1647c90859b4564c6bd07cc60"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "7cfde7636fbd7e8668d864f6c061ba6f0175aea6c3730ebe1797c3840e34e7f1"
   end
 
   depends_on "go" => :build
@@ -131,10 +131,13 @@ class Terraformer < Formula
     assess = "#{bin}/terraformer assess --manifest assess.json"
     verdict = shell_output("#{assess} --fail-on blockers --private-report private.json")
     assert_equal "review", JSON.parse(verdict).fetch("readiness")
+    assert_equal 1, JSON.parse(verdict).dig("plan", "now", "destination_owned")
     assert_equal 0600, (testpath/"private.json").stat.mode & 0777
     stale = shell_output("#{assess} --max-age 24h --fail-on stale-evidence", 7)
     assert_equal "incomplete", JSON.parse(stale).fetch("readiness")
-    refute_match(/111111111111|vpc-12345678|east\.tfstate/, verdict + stale)
+    page = shell_output("#{assess} --format html")
+    assert_match "<!doctype html>", page
+    refute_match(/111111111111|vpc-12345678|east\.tfstate/, verdict + stale + page)
 
     # Two states that own one resource block the move. A broken manifest is an error.
     (testpath/"other.tfstate").write (testpath/"east.tfstate").read.sub('"lineage":"east"', '"lineage":"other"')
@@ -146,5 +149,14 @@ class Terraformer < Formula
     assert_equal "blocked", JSON.parse(verdict).fetch("readiness")
     (testpath/"broken.json").write "{"
     assert_match "manifest", shell_output("#{bin}/terraformer assess --manifest broken.json 2>&1", 1)
+
+    # An import without credentials fails. Its report says so and names no profile.
+    shell_output("#{bin}/terraformer import aws --resources=vpc --regions=us-east-1 --profile=absent-profile " \
+                 "--strict --report-format=outcome --report=outcome.json 2>&1", 1)
+    outcome = (testpath/"outcome.json").read
+    refute JSON.parse(outcome).fetch("complete")
+    refute JSON.parse(outcome).fetch("published")
+    refute_match "absent-profile", outcome
+    refute_path_exists testpath/"generated"
   end
 end
