@@ -9,10 +9,11 @@ class OxylabsMcp < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any, arm64_tahoe:   "f8d199fe127b2708eb8d724044c6ea01b9dff35d1fd425430aaa79a986bb52ef"
-    sha256 cellar: :any, arm64_sequoia: "490c52ed88e6198b46bb02d1fc6466d1ecd5f4804f080c55154841fec03da750"
-    sha256 cellar: :any, arm64_linux:   "cdf5b2521e502f5f8bd6b0baa6c2d5c80b6ff5fb1b1b3d3fdc20c14ab2061158"
-    sha256 cellar: :any, x86_64_linux:  "8a32baf57665c17b0fa5b3d59f11db59c4fe8bcd37deb8547a8be70f889d6488"
+    manifest_sha256 "4653641fb1a7447c443603dbb9de52aa92a40f897dd948237bb0c9f8e4fa0ff3"
+    sha256 cellar: :any, arm64_tahoe:   "3ce4a88fbaa4f99dc612b490a3573b7a67336af7006b9780397380837c84f6e4"
+    sha256 cellar: :any, arm64_sequoia: "b9107506cd2a5bb7d1eb3cb5f1199001360da2393b9cce70cd67d4d65787bc93"
+    sha256 cellar: :any, arm64_linux:   "a31339c4378d13f470f043a8fee4ad74fa9c11c4b4b3051697bf8357428fdb1d"
+    sha256 cellar: :any, x86_64_linux:  "c1d600f5d31a0e61d58cc69d3bf51d78a8cf25da9ba304b92e1d0e32b1746751"
   end
 
   depends_on "maturin" => :build
