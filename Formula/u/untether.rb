@@ -3,40 +3,54 @@ class Untether < Formula
 
   desc "Telegram bridge for AI coding agents with voice input and live progress"
   homepage "https://github.com/littlebearapps/untether"
-  url "https://files.pythonhosted.org/packages/3c/92/f32b803247abc9858ee1ec2700b223b9d707cc415856acdc545ef282e4ce/untether-0.36.0.tar.gz"
-  sha256 "e9f2663917facb95f887449c01280b5916e005fbf78423ce6e0f2ad7b747696d"
+  url "https://files.pythonhosted.org/packages/f8/cb/8069f36d0cce566e971bafa62cfee39d51c8144dbe028f4af2874fd58367/untether-0.36.2.tar.gz"
+  sha256 "4b54c034ec9a47032800df189a33c3b14a0caeffbf00121699f3fc1183c0b39c"
   license "MIT"
-  revision 1
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any, arm64_tahoe:   "fc0092bd245f9c38eb96772d1b01dfc7bbe4db0cb9d2b29bccb0206ca49d1264"
-    sha256 cellar: :any, arm64_sequoia: "e7495c494bd4437cb1c76bb6f5c396edbd5053f4629209fd0cff78eca71179c9"
-    sha256 cellar: :any, arm64_linux:   "89ac0905278321c3e2e70d8ef58893e5e1e22aedd148e7f476be586c864fcb9a"
-    sha256 cellar: :any, x86_64_linux:  "1a454c0d7bb5d230d227e19a56efc523f59e898da7dec7441067368d549f6b3b"
+    manifest_sha256 "f3e044760bb403921789c8f3d9d3af37c4ca96be85d2038ad50d8fa923a7d40d"
+    sha256 cellar: :any, arm64_tahoe:   "277726548131c290ce179fbd92588f06c08e8371a3f05155304d4c62b940d96c"
+    sha256 cellar: :any, arm64_sequoia: "10d7e875cd807950aef10b06b8d02debb93562a491632818b8014de10570fe70"
+    sha256 cellar: :any, arm64_linux:   "3451a04b441e35a660e66d010382adee80762577f6ade13b02ff647f7de57b64"
+    sha256 cellar: :any, x86_64_linux:  "1afd96face0ad01d273ad8e3368d5484641bce48770c733cace8e206e998ae7b"
   end
 
   depends_on "maturin" => :build
   depends_on "python@3.13" => :build # html5lib's unchanged setup.py still uses ast.Str
-  depends_on "rust" => :build # for jiter, uv-build and watchfiles
+  depends_on "rust" => :build # for jiter and watchfiles
   depends_on "certifi" => :no_linkage
   depends_on "pydantic" => :no_linkage
   depends_on "python@3.14"
 
   uses_from_macos "libxml2"
   uses_from_macos "libxslt"
-  uses_from_macos "xz" # for uv-build
 
-  on_linux do
-    depends_on "bzip2" # for uv-build
-  end
-
-  pypi_packages exclude_packages: %w[certifi cython flit-core hatchling pydantic setuptools uv-build],
+  # jinja2, mdurl, tomli-w and truststore reject newer releases of flit-core.
+  pypi_packages exclude_packages: %w[certifi pydantic],
                 extra_packages:   %w[
-                  calver dunamai expandvars hatch-fancy-pypi-readme hatch-vcs jinja2
-                  markupsafe packaging pathspec pdm-backend pkgconfig pluggy poetry-core setuptools-scm tomlkit
-                  trove-classifiers uv-dynamic-versioning vcs-versioning wheel
+                  calver cython dunamai expandvars flit-core==3.12.0 hatch-fancy-pypi-readme hatch-vcs
+                  hatchling jinja2 markupsafe packaging pathspec pdm-backend pkgconfig pluggy poetry-core
+                  setuptools setuptools-scm tomlkit trove-classifiers uv-dynamic-versioning vcs-versioning
+                  wheel
                 ]
+
+  resource "build-setuptools-html5lib" do
+    self.name = "setuptools"
+    url "https://files.pythonhosted.org/packages/18/5d/3bf57dcd21979b887f014ea83c24ae194cfcd12b9e0fda66b957c69d1fca/setuptools-80.9.0.tar.gz"
+    sha256 "f36b47402ecde768dbfafc46e8e4207b4360c654f1f3bb84475f0a28628fb19c"
+    livecheck do
+      skip "Keep the isolated legacy pkg_resources build backend"
+    end
+
+    # Normalize manifest matching while retaining the original pkg_resources build API.
+    patch do
+      url "https://github.com/pypa/setuptools/commit/dd9f436a36486b4cb8a4c70a2321548b0be09b8f.patch?full_index=1"
+      sha256 "0bda8d9d5766efa18bfcf1016a5dd0c57750792522b614ca9638d950fcded55d"
+      type :backport
+      resolves "GHSA-h35f-9h28-mq5c"
+    end
+  end
 
   resource "aiohappyeyeballs" do
     url "https://files.pythonhosted.org/packages/ce/f4/eec0465c2f67b2664688d0240b3212d5196fd89e741df67ddb81f8d35658/aiohappyeyeballs-2.7.1.tar.gz"
@@ -44,8 +58,8 @@ class Untether < Formula
   end
 
   resource "aiohttp" do
-    url "https://files.pythonhosted.org/packages/93/2f/6a91adaa2dc26877d6ed2f54c0370c8910f019db7d77c5c6a194611e93ea/aiohttp-3.14.4.tar.gz"
-    sha256 "831fc5bd39ec2517851e348f613ddb5447a47cf4b71cb09845af7ad7ed45d8f9"
+    url "https://files.pythonhosted.org/packages/6c/4c/bdccd81e9ee225b69c60e7766c9a5b05364f118f4d383713b89a682d772d/aiohttp-3.14.5.tar.gz"
+    sha256 "5558a7f5a05af9ecf744af91e5baefc436f93c9333e656c27ec253f9a6bbe178"
   end
 
   resource "aiosignal" do
@@ -54,13 +68,13 @@ class Untether < Formula
   end
 
   resource "annotated-doc" do
-    url "https://files.pythonhosted.org/packages/5a/8e/38aa427ed5402449e226975b649c5dc73ccadfefeb95e6aecb8f8ea4b6b6/annotated_doc-0.0.5.tar.gz"
-    sha256 "c7e58ce09192557605d8bbd92836d7e1d520ac9580096042c0bfd197efacf1bb"
+    url "https://files.pythonhosted.org/packages/0b/7d/bdbf3062e5dae31da8b3de1e3269110beb93d268df4a7f6d22b167c6cee0/annotated_doc-0.0.7.tar.gz"
+    sha256 "0a30ef8f5322a4173720ae6712dc9a5e58f5a19868f3f167b4b5778db066c2b5"
   end
 
   resource "anyio" do
-    url "https://files.pythonhosted.org/packages/a9/d2/f4d173e22df740bc37b1db102b386ba719b66e95b0f0d751f556b387e6d2/anyio-4.15.1.tar.gz"
-    sha256 "9f28306018cbd6d329e64a36d58256edff76dd996fe423bc957326e578b82a94"
+    url "https://files.pythonhosted.org/packages/a1/98/7e457a3b014976887a050561955c0b76e1e7e2d6e27b78ecef2ef80518f2/anyio-4.16.0.tar.gz"
+    sha256 "59bb03251907983d1603d27c3087ddb1e93299ea2163adcdba37899a4fb12ffb"
   end
 
   resource "attrs" do
@@ -73,18 +87,14 @@ class Untether < Formula
     sha256 "c98b376c2424642224d456b2f70c51402343e008c63d204634665e1a2a2835f5"
   end
 
-  resource "build-cython" do
-    self.name = "cython"
-    url "https://files.pythonhosted.org/packages/f6/de/db48b8870e766cfea809986cc50c1e986c663a9ab7bafd0ac1a2512c4a26/cython-3.2.9.tar.gz"
-    sha256 "d249c9022ab13286b17bd66f30609e800c5f95efeecb06168990c7a66cecde6c"
-    livecheck do
-      skip "lxml requires Cython >=3.2.9,<3.3"
-    end
+  resource "cython" do
+    url "https://files.pythonhosted.org/packages/98/de/dff7f5fcfd06a947b16bbd66568e3e8f291cd9a17c35fd04b43b5a7ad3bf/cython-3.3.2.tar.gz"
+    sha256 "e789d9fd939b74fb8c572fc2b689e3b14bd141ba95243693a546064c8179a1d3"
   end
 
   resource "dunamai" do
-    url "https://files.pythonhosted.org/packages/12/18/020d3b27a10450ddb11429f637404e8ea67ecf4d9fd999d4f1d553f25506/dunamai-1.26.2.tar.gz"
-    sha256 "84ea45eddf9bb4b40df7610b1b22a03137365e6257dbf9d7b72128fdccca564c"
+    url "https://files.pythonhosted.org/packages/18/82/51a4e2ed9a7fef19888e5e0ba9a493c8f1878ab89b10b05cc9564b4f5df8/dunamai-1.26.5.tar.gz"
+    sha256 "b1435d8d2b0aceef240cde8e8f6ba910e85b1aa0e22fa9e21454d2d22fb0a89c"
   end
 
   resource "expandvars" do
@@ -92,13 +102,9 @@ class Untether < Formula
     sha256 "6c5822b7b756a99a356b915dd1267f52ab8a4efaa135963bd7f4bd5d368f71d7"
   end
 
-  resource "build-flit-core" do
-    self.name = "flit-core"
+  resource "flit-core" do
     url "https://files.pythonhosted.org/packages/69/59/b6fc2188dfc7ea4f936cd12b49d707f66a1cb7a1d2c16172963534db741b/flit_core-3.12.0.tar.gz"
     sha256 "18f63100d6f94385c6ed57a72073443e1a71a4acb4339491615d0f16d6ff01b2"
-    livecheck do
-      skip "Keep the source-compatible Flit 3 build backend"
-    end
   end
 
   resource "frozenlist" do
@@ -122,11 +128,8 @@ class Untether < Formula
   end
 
   resource "hatchling" do
-    url "https://files.pythonhosted.org/packages/f6/97/b5312f01a8c6daf729a9d272dd442e0c546dbcc630495788786c4b567ed0/hatchling-1.32.4.tar.gz"
-    sha256 "c4468f73144c054d2aab4ef0f0378c43b9878bf07f8ffd6b79690e970d375f07"
-    livecheck do
-      skip "Keep the modern backend separate from OpenAI's exact build requirement"
-    end
+    url "https://files.pythonhosted.org/packages/7a/f1/e47b937226ae3b093bbd0132eb0b7ee5bfad12c2b5324afd10ae49946b05/hatchling-1.33.0.tar.gz"
+    sha256 "4c422bd4d554fcff5de5b73e9596f85e41e9f97f7e553d8f7595ecb31a627bef"
   end
 
   resource "html5lib" do
@@ -140,23 +143,23 @@ class Untether < Formula
   end
 
   resource "httpcore2" do
-    url "https://files.pythonhosted.org/packages/cb/f3/1db7aa2bc2524062192bb0e0323969492d1883152a232fe36eea65f4e35c/httpcore2-2.13.1.tar.gz"
-    sha256 "e0aa977abe17e69a3b820a24542a6fa88702676d83880b8d194dcd18408e5103"
+    url "https://files.pythonhosted.org/packages/b0/7d/326e14a6cefea596280dabd176cdd5c3dc81eb26e5df68105b74c6015661/httpcore2-2.18.2.tar.gz"
+    sha256 "a794e9d7aecebfa87b67cb0d1b4db07eb307ffb7775c6c95c7f9de2e7b1c791d"
   end
 
   resource "httpx" do
-    url "https://files.pythonhosted.org/packages/b1/df/48c586a5fe32a0f01324ee087459e112ebb7224f646c0b5023f5e79e9956/httpx-0.28.1.tar.gz"
-    sha256 "75e98c5f16b0f35b567856f597f06ff2270a374470a5c2392242528e3e3e42fc"
+    url "https://files.pythonhosted.org/packages/9a/d5/b4d2c4d397b7c0222635cd069098f232fb5cba31f6749e77b339e263b52c/httpx-0.29.0.tar.gz"
+    sha256 "700928ee6c1f4213795e67c47eba8f8553639069fea89199f71d654e38edc593"
   end
 
   resource "httpx2" do
-    url "https://files.pythonhosted.org/packages/d5/44/474bef2a0e9d90f1715d32cb98b0738695ca17ba324095fb2497ed7fbd59/httpx2-2.13.1.tar.gz"
-    sha256 "e48744a19e3af5ee48313d0ce5fe941d5422fae5705ea922a4aabf94d7800dfa"
+    url "https://files.pythonhosted.org/packages/87/14/df83a1a4c537d28c33ad5aaa023e3bfb8d30ba362b11786c13e3424dcf82/httpx2-2.18.2.tar.gz"
+    sha256 "2efbda213d2f2d3dc92516b7269b18f038fde2abdaaec9a57f14fa169fee22db"
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
-    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
+    url "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
+    sha256 "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
   end
 
   resource "jinja2" do
@@ -165,23 +168,23 @@ class Untether < Formula
   end
 
   resource "jiter" do
-    url "https://files.pythonhosted.org/packages/9c/1f/8176d92e001f86505424b41664032ae26a882bc9ca41a32c803f373f9195/jiter-0.17.0.tar.gz"
-    sha256 "03e432f226a453851079fb84cd17c6da9991eab723e28d716f14ae3d906e0c12"
+    url "https://files.pythonhosted.org/packages/9a/20/8c1f26cf52b727ffa85be9d914f43ddc99c9480a92730590e558968ce637/jiter-0.21.0.tar.gz"
+    sha256 "7c16b3907517644790b72a5c1616096caf355a018ef4431273b15493ce0b1eb8"
   end
 
   resource "linkify-it-py" do
-    url "https://files.pythonhosted.org/packages/45/98/7a1a5f31fd5c7ba93e963b168e244b8e3dd705b3d2a718e3c3307583bf57/linkify_it_py-2.2.0.tar.gz"
-    sha256 "907acd2d17ac1fbb9ddb62c8957ccbd6158cac602231a15c3b0cd1e215f03cee"
+    url "https://files.pythonhosted.org/packages/eb/8a/96f4a7347bf753e2b383d4b6234ad3a913549015472884c85ff3705b6663/linkify_it_py-2.2.3.tar.gz"
+    sha256 "a0b0f5a80780d0898e414976c3f1aebba64247f2cdcefaa3f9565a8e1af7a767"
   end
 
   resource "lxml" do
-    url "https://files.pythonhosted.org/packages/23/ad/28ecd7cb894d172f3c9c80a075eeeb2017ac62e3632cee05a5f9493547eb/lxml-6.1.3.tar.gz"
-    sha256 "45222d94ddd511536f3b2f7d9deae3b2339b4ce0f075f1ca25703b07cad9dd21"
+    url "https://files.pythonhosted.org/packages/7c/b6/bf9f4746ced527642368ca56a9afe7f8c640fbf672c0f3d64d90f3d4a11f/lxml-6.2.1.tar.gz"
+    sha256 "6cb01e7459e7a99d0e446ef323ec4e2c50549407d606756d1ed5f3e0dc82b8c6"
   end
 
   resource "markdown-it-py" do
-    url "https://files.pythonhosted.org/packages/06/ff/7841249c247aa650a76b9ee4bbaeae59370dc8bfd2f6c01f3630c35eb134/markdown_it_py-4.2.0.tar.gz"
-    sha256 "04a21681d6fbb623de53f6f364d352309d4094dd4194040a10fd51833e418d49"
+    url "https://files.pythonhosted.org/packages/d6/42/7307c420a8571c10f5a10ecc9f5cccbb433093f4ba69e03f32efb09e05e6/markdown_it_py-4.4.0.tar.gz"
+    sha256 "fd3818d620986c906b06e15cd8d2013a55fe58c948ce1fe6f2ebf926145a0503"
   end
 
   resource "markupsafe" do
@@ -195,23 +198,23 @@ class Untether < Formula
   end
 
   resource "msgspec" do
-    url "https://files.pythonhosted.org/packages/d0/e6/6dcf9306ff3c5e486578f3bf29ed11dfbdbbc2a8bf0caf7e07d392887fda/msgspec-0.22.0.tar.gz"
-    sha256 "0a13624a4969159fe35d8c2a3d377b2b61bbd8585e327440d5e52725affcce38"
+    url "https://files.pythonhosted.org/packages/7b/72/c9d89595763e54800d2c136efadfb65c8ae789bc85b8a0c890358f967667/msgspec-0.23.0.tar.gz"
+    sha256 "a0d57d3ca7734542eb6861e72d974ab051e6cf73ea6b01b263f77170593362be"
   end
 
   resource "multidict" do
-    url "https://files.pythonhosted.org/packages/d6/99/1d4d69c3512d0ddbfa3a1b69cfd9a151012ab2eb4eabbb096201b1f0b7d8/multidict-6.9.1.tar.gz"
-    sha256 "0f06e60fa190aa7abd0914c2a766736fdc8e9f34878c4346338534b73d1b20e2"
+    url "https://files.pythonhosted.org/packages/92/4d/3739e382b5af9b00f9a28e139931dcdb435e846627799766888ade5ffffa/multidict-7.3.0.tar.gz"
+    sha256 "585b872616cf8b13fb406ade703174f8adc7787e947e2819ce7558cb6e56ae1c"
   end
 
   resource "openai" do
-    url "https://files.pythonhosted.org/packages/36/f5/c9accd2d4077b0e56ffb63e9a943a656797c715bbd7c80f13f401865a350/openai-3.26.1.tar.gz"
-    sha256 "4b64060155596aece83aa81d270f326ee081b83da70a0d4b50091a0c60e9151c"
+    url "https://files.pythonhosted.org/packages/b5/6e/ef3676470109552dd10d01c767ac68cb1cdcf8cef4c0ec08509b9920d43c/openai-3.76.1.tar.gz"
+    sha256 "04d08c01d7ed55cee7adb92476b4832f17f153e361acd8c7beb7f719cde89201"
   end
 
   resource "packaging" do
-    url "https://files.pythonhosted.org/packages/7d/fa/3944b40b07da9ce895c0e6303a5ab7d53da063554f534556b134a54d6093/packaging-26.3.tar.gz"
-    sha256 "94edc256424af38762eb31306eed28beb9f0efc50a8837492c9d6fd6004aed79"
+    url "https://files.pythonhosted.org/packages/c3/75/ffb1dc0ed12352139fb4ca0e3fde4325a23e3d0f3f40efe89717bc4f557b/packaging-26.4.tar.gz"
+    sha256 "c4b671c41ddb9bf26e543c37723610d28fb6bf7affc4da17cf048d419d2c062a"
   end
 
   resource "pathspec" do
@@ -230,8 +233,8 @@ class Untether < Formula
   end
 
   resource "pluggy" do
-    url "https://files.pythonhosted.org/packages/f9/e2/3e91f31a7d2b083fe6ef3fa267035b518369d9511ffab804f839851d2779/pluggy-1.6.0.tar.gz"
-    sha256 "7dcc130b76258d33b90f61b658791dede3486c3e6bfb003ee5c9bfb396dd22f3"
+    url "https://files.pythonhosted.org/packages/bf/db/7fc19e6f2dc92a966727031389fc2e08b558f0f25eb7403c1119ad4713cd/pluggy-1.7.0.tar.gz"
+    sha256 "d1eaa46ebb595891b860ab086b4d09c8588af65ebd4361b8e8f4bb8920b90ba8"
   end
 
   resource "poetry-core" do
@@ -250,18 +253,18 @@ class Untether < Formula
   end
 
   resource "pydantic-settings" do
-    url "https://files.pythonhosted.org/packages/68/ca/31c57507b13119d7d3cfa1576dad2911a4861e3be07b579395f4e9d393f9/pydantic_settings-2.15.0.tar.gz"
-    sha256 "694b793e84f766ba76a90ebdefc01d0a9a045dab0382bee70393da93712ad117"
+    url "https://files.pythonhosted.org/packages/5b/4f/bc9ffaa137ad0f0b0391632531e089cb0a6cfc879d7ef3185cfc00af60ab/pydantic_settings-2.16.4.tar.gz"
+    sha256 "673acf91cd87e608bdebb9fe45796ba643714357299f9484642d5601b145b508"
   end
 
   resource "pygments" do
-    url "https://files.pythonhosted.org/packages/49/2e/ced460408999b33da6b31b0021b0f37d329e202d4169aeb164493778f25b/pygments-2.21.0.tar.gz"
-    sha256 "610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c"
+    url "https://files.pythonhosted.org/packages/79/ed/5d12f19e8ad5e6a2ba0e1e10cdb1de6ee77a266065dc893645412aeb82bc/pygments-2.21.1.tar.gz"
+    sha256 "53c6f74de0141a082ac434e208b3f467b4698804b75b40e5e1570f331b04243d"
   end
 
   resource "python-dotenv" do
-    url "https://files.pythonhosted.org/packages/74/26/2fbeedb218a787a5eea551c7532cac4e009f83d689dd2faa0d0353473f86/python_dotenv-1.2.4.tar.gz"
-    sha256 "f0d53e69935a851c0dcc78f3ab7aaccd8cabef0b92382b576b824212902873c0"
+    url "https://files.pythonhosted.org/packages/82/6c/4ad2b1fd498588b670e69dede1e18e9e12674789105b7bf0e373abbd06f2/python_dotenv-1.2.5.tar.gz"
+    sha256 "1167a9181eac99aaee333b23145ef2c9c4f616bb079738aa7f4ccd2bbcaac245"
   end
 
   resource "questionary" do
@@ -275,11 +278,8 @@ class Untether < Formula
   end
 
   resource "setuptools" do
-    url "https://files.pythonhosted.org/packages/6d/44/f5da03a8ef95d369145c5bb53050e7877c9f3d312e128605fd9504829143/setuptools-84.0.0.tar.gz"
-    sha256 "f4695c21257f0d9b537ec2692c941d02ee143b7cc1276941349a546573b2ef73"
-    livecheck do
-      skip "Keep the modern backend separate from html5lib's legacy build SDK"
-    end
+    url "https://files.pythonhosted.org/packages/70/b3/c19426f783614d625699a4b247faf628ea9ab1db228674491767b417f9e1/setuptools-84.2.1.tar.gz"
+    sha256 "3ff8b3b5492a0aa66960f4419365a86b84e013070d4313e4d4a6894f5d64d6bc"
   end
 
   resource "setuptools-scm" do
@@ -318,8 +318,8 @@ class Untether < Formula
   end
 
   resource "tomlkit" do
-    url "https://files.pythonhosted.org/packages/94/96/e07752635b98536177fa1f37671c8f3cdde2e724c6bcf6034b2cfb571565/tomlkit-0.15.1.tar.gz"
-    sha256 "e25bbf38843005246210a12982776f27f99cb9be67160e14434d0c0d21ee1e97"
+    url "https://files.pythonhosted.org/packages/c9/85/4a7c68111c057a6498f5bc721ef93b388b420bb31d7020759f18a5f0c2ec/tomlkit-0.15.3.tar.gz"
+    sha256 "b3c3020ec1a4bd469d12e31fb4da938e7f6ba758cdbec3fd9047db63120eaf81"
   end
 
   resource "trove-classifiers" do
@@ -328,23 +328,13 @@ class Untether < Formula
   end
 
   resource "truststore" do
-    url "https://files.pythonhosted.org/packages/53/a3/1585216310e344e8102c22482f6060c7a6ea0322b63e026372e6dcefcfd6/truststore-0.10.4.tar.gz"
-    sha256 "9d91bd436463ad5e4ee4aba766628dd6cd7010cf3e2461756b3303710eebc301"
+    url "https://files.pythonhosted.org/packages/ee/9f/c5201d42a484c061e528825fc8e2d565f5abd50a4ced6fb7d29c4ec99b2b/truststore-0.10.5.tar.gz"
+    sha256 "30d36967ccaded5cbb38d602c433f53600036c79d502f4533a49b60a03bbefcd"
   end
 
   resource "typer" do
-    url "https://files.pythonhosted.org/packages/03/51/d33db42cc72ffd8c30777547b42d01f0cbf9d95a770457698d0174b3ed71/typer-0.27.3.tar.gz"
-    sha256 "d0396f770a560ab1b0a8504e13b5f254b728cedb05c61cf0359e944e50ce8901"
-  end
-
-  resource "build-uv-build" do
-    self.name = "uv-build"
-    url "https://github.com/astral-sh/uv/archive/3010295ae7ff572de459987ad70db315a62ecd61.tar.gz"
-    version "0.11.32"
-    sha256 "966974756c8fac32372b11d3137b8dc36cdef67af05b589508258c504bdf3d10"
-    livecheck do
-      skip "Untether requires uv-build >=0.9.18,<0.12"
-    end
+    url "https://files.pythonhosted.org/packages/a8/84/3551659d0d3d54c329b8ac35754c17e4e1270f59910c2c1e5a13f7366d29/typer-0.29.5.tar.gz"
+    sha256 "10a9806f2b03a5579ab2ebce39c5daba9c268b61b1a3e485db040ea0e1342e68"
   end
 
   resource "uv-dynamic-versioning" do
@@ -363,8 +353,8 @@ class Untether < Formula
   end
 
   resource "wcwidth" do
-    url "https://files.pythonhosted.org/packages/f0/b4/7830542634bb2d3e62aa3b586a72d5b3b6c91c3168929e7000ef3fed041d/wcwidth-0.9.2.tar.gz"
-    sha256 "ae0ef90b90f6af38b54f1fe6d58662ec33b3cb4b8391958a62416d654231727b"
+    url "https://files.pythonhosted.org/packages/26/a7/47de4acf6d05145685a9c8ac9de666af935a1cf491197e8add76d4c4f21d/wcwidth-0.9.6.tar.gz"
+    sha256 "17ed780897b9dcc95eb71324425b2bc0500a6f4d4f2461db6ac4fd212daa3f3c"
   end
 
   resource "webencodings" do
@@ -382,47 +372,18 @@ class Untether < Formula
     sha256 "03dd38de09bc213e9a8b29761eec33ee1d5318dac0e49d8af36e4d27830e23a7"
   end
 
-  # Lookup keys distinguish build roles while preserving canonical source identities.
-  resource "build-hatchling-openai" do
-    self.name = "hatchling"
-    url "https://files.pythonhosted.org/packages/8f/8a/cc1debe3514da292094f1c3a700e4ca25442489731ef7c0814358816bb03/hatchling-1.27.0.tar.gz"
-    sha256 "971c296d9819abb3811112fc52c7a9751c8d381898f36533bb16f9791e941fd6"
-    livecheck do
-      skip "OpenAI requires exactly Hatchling 1.27.0"
-    end
-  end
-
-  resource "build-setuptools-html5lib" do
-    self.name = "setuptools"
-    url "https://files.pythonhosted.org/packages/18/5d/3bf57dcd21979b887f014ea83c24ae194cfcd12b9e0fda66b957c69d1fca/setuptools-80.9.0.tar.gz"
-    sha256 "f36b47402ecde768dbfafc46e8e4207b4360c654f1f3bb84475f0a28628fb19c"
-    livecheck do
-      skip "Keep the isolated legacy pkg_resources build backend"
-    end
-
-    # Normalize manifest matching while retaining the original pkg_resources build API.
-    patch do
-      url "https://github.com/pypa/setuptools/commit/dd9f436a36486b4cb8a4c70a2321548b0be09b8f.patch?full_index=1"
-      sha256 "0bda8d9d5766efa18bfcf1016a5dd0c57750792522b614ca9638d950fcded55d"
-      type :backport
-      resolves "GHSA-h35f-9h28-mq5c"
-    end
-  end
-
   deny_network_access!
 
   def fetch
     # maturin/PyO3 run offline `cargo metadata`, which needs crates for all targets.
     # jiter's sdist lock file still lists workspace members that are not shipped.
     resource("jiter").stage { system "cargo", "fetch" }
-    %w[build-uv-build watchfiles].each do |name|
-      resource(name).stage { system "cargo", "fetch", "--locked" }
-    end
+    resource("watchfiles").stage { system "cargo", "fetch", "--locked" }
   end
 
   def install
     build_resources = %w[
-      build-flit-core
+      flit-core
       packaging
       pathspec
       pdm-backend
@@ -430,19 +391,20 @@ class Untether < Formula
       pkgconfig
       setuptools
       calver
-      build-cython
+      cython
       tomlkit
       trove-classifiers
       vcs-versioning
       setuptools-scm
       pluggy
-      build-hatchling-openai
+      hatchling
       expandvars
       hatch-fancy-pypi-readme
       hatch-vcs
       dunamai
       markupsafe
       jinja2
+      uv-dynamic-versioning
       wheel
     ]
 
@@ -458,11 +420,6 @@ class Untether < Formula
     build_resources.each do |name|
       venv.pip_install resource(name), build_isolation: false
     end
-    resource("build-uv-build").stage do
-      cd "crates/uv-build" do
-        venv.pip_install Pathname.pwd, build_isolation: false
-      end
-    end
 
     # Only this source-generated universal wheel crosses the build-Python boundary.
     # The original setup.py needs both ast.Str and the legacy pkg_resources SDK.
@@ -476,15 +433,14 @@ class Untether < Formula
     end
     venv.pip_install wheels/"html5lib-1.1-py2.py3-none-any.whl", build_isolation: false
 
-    venv.pip_install resource("openai"), build_isolation: false
-    # Homebrew installs with --ignore-installed; remove the old SDK metadata before replacement.
-    system formula_opt_bin("python@3.14")/"python3.14", "-m", "pip",
-           "--python", libexec/"bin/python", "uninstall", "--yes", "hatchling"
-    venv.pip_install resource("hatchling"), build_isolation: false
-    venv.pip_install resource("uv-dynamic-versioning"), build_isolation: false
-    installed = build_resources.map { |name| resource(name).name }
-    installed += %w[uv-build html5lib openai uv-dynamic-versioning]
-    venv.pip_install resources.reject { |r| installed.include?(r.name) }, build_isolation: false
+    installed_resources = build_resources + %w[build-setuptools-html5lib html5lib]
+    venv.pip_install resources.reject { |r| installed_resources.include?(r.name) }, build_isolation: false
+
+    # untether asks for uv_build.
+    inreplace "pyproject.toml" do |s|
+      s.gsub!(/uv_build[<>=][^"]*/, "hatchling")
+      s.gsub! "uv_build", "hatchling.build"
+    end
     venv.pip_install_and_link buildpath, build_isolation: false
   end
 
