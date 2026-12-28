@@ -2,11 +2,11 @@ class Cloctui < Formula
   include Language::Python::Virtualenv
 
   desc "TUI interface for the CLOC code analysis tool, using the Textual framework"
-  homepage "https://github.com/edward-jazzhands/cloctui"
+  homepage "https://github.com/brent-lidstone/cloctui"
   url "https://files.pythonhosted.org/packages/39/8c/ccab84391cbdd5927ea143e5607b10b767e1340060e52ab201747324f0b4/cloctui-0.2.4.tar.gz"
   sha256 "675d37c0e281d918665c74c76e83d6134585cdab7a744b55620c12bf31427f58"
   license "MIT"
-  head "https://github.com/edward-jazzhands/cloctui.git", branch: "main"
+  head "https://github.com/brent-lidstone/cloctui.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
