@@ -2,11 +2,11 @@ class MlxAudio < Formula
   include Language::Python::Virtualenv
 
   desc "Run audio models on Apple silicon with MLX"
-  homepage "https://github.com/Blaizzy/mlx-audio"
+  homepage "https://github.com/Neywa-Labs/mlx-audio"
   url "https://files.pythonhosted.org/packages/36/f5/f5731122be1d1e689607f8dd67b697fae7d3eaad848ed515f7c28e9450e2/mlx_audio-0.6.13.tar.gz"
   sha256 "f7c7b163499e64a1f825c6970cad8344e30192f1c8cd3d515317194966bebddb"
   license "MIT"
-  head "https://github.com/Blaizzy/mlx-audio.git", branch: "main"
+  head "https://github.com/Neywa-Labs/mlx-audio.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
