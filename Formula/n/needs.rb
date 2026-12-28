@@ -1,12 +1,12 @@
 class Needs < Formula
   desc "Checks if bin(s) are installed, oh and the version too"
-  homepage "https://github.com/NQMVD/needs"
+  homepage "https://github.com/nmb4/needs"
   # v0.8.0 was re-tagged upstream (no Rust source or Cargo.lock changes); pin the tag commit
-  url "https://github.com/NQMVD/needs.git",
+  url "https://github.com/nmb4/needs.git",
       tag:      "v0.8.0",
       revision: "46b12c10c12156cead7a45aef2887a047a7877d4"
   license "GPL-3.0-or-later"
-  head "https://github.com/NQMVD/needs.git", branch: "main"
+  head "https://github.com/nmb4/needs.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
