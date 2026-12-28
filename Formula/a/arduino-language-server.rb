@@ -8,10 +8,11 @@ class ArduinoLanguageServer < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "5bbb70072abe27e06da77de27ce0ea35c9af48788bd3f02ed5ca5d6d2f4b231c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "5bbb70072abe27e06da77de27ce0ea35c9af48788bd3f02ed5ca5d6d2f4b231c"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "5bbb70072abe27e06da77de27ce0ea35c9af48788bd3f02ed5ca5d6d2f4b231c"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "d5417bf893e751be227039faabc057b6460de9b101061296eded4dd1aa4ac202"
+    manifest_sha256 "0fa3f1c2c57bc54fd8ee84b44771ef57eb98cb6e04eaf590b30b6b84d3f97e77"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "6bd6cfb44d51f9384d9201d56455b238cda663fcfe016d866d8e9c40e6302c30"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "6bd6cfb44d51f9384d9201d56455b238cda663fcfe016d866d8e9c40e6302c30"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "02a517d3926e8fe82ff00534357bc3f46fc6e86255029a27a28e3d8b49591186"
+    sha256 cellar: :any,                 x86_64_linux:  "c5dd4bfa4ed2f9406a90185a5c9435f1eac3a5190637df35076d3cd4c4ae4fca"
   end
 
   depends_on "go" => :build
