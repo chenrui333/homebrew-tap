@@ -13,11 +13,11 @@ const { facts, releases, ...rest } = JSON.parse(readFileSync(recorded, "utf8"))
 // Invented releases for conflicts that no real packages have at the moment: { "name@1.0": { requires, dist } }.
 function invent(packages) {
   const data = structuredClone({ facts, releases, ...rest })
-  for (const [id, { requires = [], dist = [], backend = "flit_core.buildapi" }] of Object.entries(packages)) {
+  for (const [id, { requires = [], dist = [], backend = "flit_core.buildapi", plugin = false }] of Object.entries(packages)) {
     const [name, version] = id.split("@")
     const url = `https://files.pythonhosted.org/packages/${name}-${version}.tar.gz`
     data.releases[name] = { ...data.releases[name], [version]: { url, sha256: "0", python: "", uploaded: "2026-01-01T00:00:00Z" } }
-    data.facts[url] = { requires, dist, backend, own_backend: false, imports: [], empty: false }
+    data.facts[url] = { requires, dist, backend, own_backend: false, imports: [], empty: false, hatch_plugin: plugin }
     data.dist[`${name}==${version}`] = dist
   }
   return data
@@ -621,6 +621,23 @@ print(json.dumps([f.ordered, f.installs, f.main.url, f.main.readable, f.main.pyp
   assert.deepEqual(read, [true, ["flit-core", "click", "(main)"], "https://github.com/o/memora/archive/refs/tags/v0.5.7.21.tar.gz", true, false])
 })
 
+test("code-review-graph: a hash of resources and their packages is followed", t => {
+  const text = formula({ resources: ["click@8.5.1", "flit-core@3.12.0", "mdurl@0.1.2"], build: "flit-core", rest: `    edited = { "mdurl" => "src/mdurl" }
+    edited.each do |name, package|
+      resource(name).stage do
+        inreplace "pyproject.toml", "flit_core", package
+        venv.pip_install Pathname.pwd, build_isolation: false
+      end
+    end
+    installed = build_resources + edited.keys
+    venv.pip_install resources.reject { |r| installed.include?(r.name) }, build_isolation: false
+    venv.pip_install_and_link buildpath, build_isolation: false` })
+  const read = python(t, `
+f = tool.Formula(${JSON.stringify(text)})
+print(json.dumps([f.ordered, f.installs, sorted(f.edited)]))`)
+  assert.deepEqual(read, [true, ["flit-core", "mdurl", "click", "(main)"], ["mdurl"]])
+})
+
 test("yarl, propcache and frozenlist: Cython that only the backend in the sdist asks for counts", t => {
   const requires = (code, { backendPath = "packaging", folder = "" } = {}) => python(t, `
 packed = io.BytesIO()
@@ -651,6 +668,33 @@ print(json.dumps(index.facts("https://example.org/yarl-1.25.1.tar.gz", "${folder
   assert.deepEqual(requires(yarl, { backendPath: "" }), declared)
   // h5py only needs mpi4py for a variant that no formula builds.
   assert.deepEqual(requires(yarl.replace("Cython >= 3.1.2", "mpi4py ==4.1.0")), declared)
+})
+
+test("taskdog 0.32.0: hatchling loads every installed plugin, so all of them have to be complete", t => {
+  const facts = python(t, `print(json.dumps([tool.facts_from({"pyproject.toml": text})["hatch_plugin"] for text in (
+    '[project]\\nname = "x"\\n[project.entry-points.hatch]\\nx = "x.hooks"', '[project]\\nname = "x"')]))`)
+  assert.deepEqual(facts, [true, false])
+  const data = invent({
+    "hatchling@2.0": {}, "readme@1.0": { requires: ["hatchling"], plugin: true },
+    "uvdyn@1.0": { requires: ["hatchling"], dist: ["jinja2"], plugin: true }, "jinja2@9.0": { dist: ["markupsafe"] }, "markupsafe@9.0": {},
+    "httpcore@1.0": { requires: ["hatchling", "readme"] }, "example@1.0": { requires: ["hatchling"] }, "uvicorn@1.0": { requires: ["hatchling", "uvdyn"] },
+  })
+  const text = (build, ...packages) => formula({ build, pypi: `${only}extra_packages: %w[hatchling readme uvdyn ${packages.map(id => id.split("@")[0]).join(" ")}]`,
+    resources: ["hatchling@2.0", ...packages.filter(id => id < "j"), "jinja2@9.0", "markupsafe@9.0", ...packages.filter(id => id > "j"), "readme@1.0", "uvdyn@1.0"]
+      .map(id => resource(id, undefined, "", data)) })
+  // markupsafe comes in time for uvicorn, which names uvdyn, but not for httpcore, which only names readme.
+  const build = "hatchling readme jinja2 uvdyn"
+  const bumped = text(build, "httpcore@1.0", "uvicorn@1.0")
+  const { status, output } = run(t, "check", bumped, "", data)
+  assert.equal(status, 1)
+  assert.match(output, /^error: markupsafe has to be installed before httpcore, because hatchling loads all plugins and one needs jinja2$/m)
+  const repaired = run(t, "repair", bumped, text("hatchling readme", "httpcore@1.0"), data)
+  assert.equal(repaired.status, 0, repaired.output)
+  const order = buildList(repaired.text)
+  assert.ok(order.includes("markupsafe") && order.indexOf("markupsafe") < order.indexOf("uvdyn"), `${order}`)
+  assert.equal(run(t, "check", repaired.text, "", data).status, 0)
+  // hatchling only looks for plugins when a package names one.
+  assert.equal(run(t, "check", text(build, "example@1.0", "uvicorn@1.0"), "", data).status, 0)
 })
 
 test("CI compares changed Python formulae with the first parent", t => {

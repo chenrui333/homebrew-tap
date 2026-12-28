@@ -262,6 +262,7 @@ def facts_from(files):
                 if name != "python" and not (isinstance(value, dict) and value.get("optional"))]
     return {"requires": list(dict.fromkeys(r.strip() for r in requires)), "backend": backend,
             "own_backend": "backend-path" in system, "imports": sorted(set(imports)), "dist": dist,
+            "hatch_plugin": "hatch" in project.get("project", {}).get("entry-points", {}),
             "old_flit": "metadata" in project.get("tool", {}).get("flit", {})}
 
 
@@ -533,7 +534,7 @@ class Formula:
             return self.remaining(text)
         result, subtract, rest = [], False, text
         while rest:
-            token = re.match(r'\s*(?:(%w\[.*?\])|"([^"]*)"|\*?([a-z_]\w*)|([+-])|[\[\](),]|\s)\s*', rest)
+            token = re.match(r'\s*(?:(%w\[.*?\])|"([^"]*)"|\*?([a-z_]\w*)(?:\.keys)?|([+-])|[\[\](),]|\s)\s*', rest)
             if not token:
                 raise Unusual(text)
             rest = rest[token.end():]
@@ -597,7 +598,7 @@ class Formula:
                 end += 1
             body = lines[index + 1:end]
             index = end
-            if match := re.fullmatch(r"(.+)\.each (?:do|\{) \|(\w+)\|(?: (.*) \})?", line):
+            if match := re.fullmatch(r"(.+)\.each (?:do|\{) \|(\w+)(?:, \w+)?\|(?: (.*) \})?", line):
                 for name in self.names(match[1]):
                     self.variables[match[2]] = [name]
                     self.follow([(indent + 2, match[3])] if match[3] else body, staged)
@@ -613,7 +614,9 @@ class Formula:
             elif match := re.search(r"\bpip_install(?:_and_link)?(?: |\()(.*)", line):
                 self.install(match[1], staged)
             elif match := re.fullmatch(r"(\w+) = (.*)", line):
-                if re.match(r"%w|\[|resources\b|\w+ [+-] ", match[2]):
+                if re.fullmatch(r'\{ *(?:"[^"]*" => "[^"]*",? *)+\}', match[2]):  # { resource => directory }
+                    self.variables[match[1]] = re.findall(r'"([^"]*)" =>', match[2])
+                elif re.match(r"%w|\[|resources\b|\w+ [+-] ", match[2]):
                     try:
                         self.variables[match[1]] = self.names(match[2])
                     except Unusual:
@@ -808,6 +811,20 @@ class Checker:
                           if n != resource.name]
         return found
 
+    def hatch_plugin(self, name):
+        return any((self.facts(r) or {}).get("hatch_plugin") for r in self.by_name[name])
+
+    def loaded_plugins(self, resource, needed, installed, platform):
+        """What the other Hatch plugins import. hatchling loads all of them as soon as a package names one."""
+        if not any(self.hatch_plugin(tool) for _, tool, _ in needed):
+            return []
+        found = []
+        for name in sorted(filter(self.hatch_plugin, installed)):
+            closure = self.closure(name, Requirement(name), platform)
+            found += [(owner, tool, Requirement(tool)) for owner, tool, _ in closure if owner and tool != resource.name]
+        known = {tool for _, tool, _ in needed}
+        return [item for item in found if item[1] not in known]  # nothing compares versions on import
+
     def findings(self):
         formula, found = self.formula, {}
 
@@ -859,7 +876,9 @@ class Checker:
             if resource is None or not resource.on(platform):
                 continue
             if resource.label not in formula.isolated:
-                for owner, tool, requirement in self.needs(resource, platform):
+                needed = self.needs(resource, platform)
+                loaded = self.loaded_plugins(resource, needed, done, platform)
+                for owner, tool, requirement in needed + loaded:
                     self.tools.add(tool)
                     key = owner.name, str(requirement)
                     self.wanted[tool][key] = requirement
@@ -880,7 +899,9 @@ class Checker:
                         if (owner.name, tool) == ("hatchling", "tomlkit"):  # only for `hatchling version`
                             continue
                         add("order", resource.name, tool,
-                            f"{tool} has to be installed before {resource.name}")
+                            f"{tool} has to be installed before {resource.name}" +
+                            (f", because hatchling loads all plugins and one needs {owner.name}"
+                             if (owner, tool, requirement) in loaded else ""))
                     else:
                         have = versions[tool][-1:] if formula.ordered else [r.version for r in available[tool]]
                         accepted = requirement.specifier & enforced
@@ -1212,6 +1233,10 @@ class Repair:
             resource = formula.labels.get(label)
             needs = [checker.needs(resource, p) for p in PLATFORMS] if resource else []
             before[label] = {tool for found in needs for _, tool, _ in found}
+            if resource and checker.hatch_plugin(resource.name):  # the next build may load it
+                name = resource.name
+                imported = [checker.closure(name, Requirement(name), platform) for platform in PLATFORMS]
+                before[label] |= {tool for found in imported for _, tool, _ in found} - {name}
             present = {formula.labels[n].name for n in labels if n in formula.labels}
             labels += sorted(tool for tool in before[label] - present if tool in formula.labels)
         names = {formula.labels[n].name: n for n in labels if n in formula.labels}
