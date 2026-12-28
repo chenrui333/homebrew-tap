@@ -1,7 +1,7 @@
 class Aic < Formula
   desc "Fetch the latest changelogs for popular AI coding assistants"
-  homepage "https://github.com/arimxyer/aic"
-  url "https://github.com/arimxyer/aic/archive/refs/tags/v2.7.0.tar.gz"
+  homepage "https://github.com/reyamira/aic"
+  url "https://github.com/reyamira/aic/archive/refs/tags/v2.7.0.tar.gz"
   sha256 "1beae995886f56c54c0cfe08a800cdcf304df0dad6819312181415423a905ad1"
   license "MIT"
 
