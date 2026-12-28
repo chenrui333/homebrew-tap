@@ -1,10 +1,10 @@
 class SuperstarryeyesBit < Formula
   desc "CLI/TUI logo designer with ANSI fonts, gradients, shadows, and exports"
-  homepage "https://github.com/superstarryeyes/bit"
-  url "https://github.com/superstarryeyes/bit/archive/refs/tags/v0.5.0.tar.gz"
+  homepage "https://github.com/paulilaaso/bit"
+  url "https://github.com/paulilaaso/bit/archive/refs/tags/v0.5.0.tar.gz"
   sha256 "7994db0bc23133fa8a47fde6145bf9063983d0735e891b7e108d1a544ad3925a"
   license "MIT"
-  head "https://github.com/superstarryeyes/bit.git", branch: "main"
+  head "https://github.com/paulilaaso/bit.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
