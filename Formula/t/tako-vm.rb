@@ -10,10 +10,11 @@ class TakoVm < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "92715b570f962ad07aec4fdbd69062bf03f8fc0187b7188cf4f681dd5c67e7d0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e9455a71673d847f910dd1435b750e228c8b8f44f7c4fe1cb90189f62929e33e"
-    sha256 cellar: :any,                 arm64_linux:   "2fe25fcfc1d7eece444b734cc1ddf3af8a93f6492ce78390a15042b36b44fb1c"
-    sha256 cellar: :any,                 x86_64_linux:  "8e797d6c1661916505bca704edcf9cad25127c314eb3f68c334080768d7f83c9"
+    manifest_sha256 "ff66ce3d37d02af7dd8b337414fc9bf23bd2592c657e3052b872375510b657f0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "216ba1f8675a4f39e6764b423c67df6c45ffd991ea7da848cd1e4451a3211c17"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "6109f8f3683e15a31b59f0828ece6dfefafa8390fadcca6df42f6e9aa4da6728"
+    sha256 cellar: :any,                 arm64_linux:   "e040f629c0ea5b9b63c89ed8b4016a67b722fcbc329e00413bbcc74b94159881"
+    sha256 cellar: :any,                 x86_64_linux:  "058a00ceea2349bdbcc19106209b511f61b7ccc81a15a99cbcbd314127e82782"
   end
 
   depends_on "certifi" => :no_linkage
