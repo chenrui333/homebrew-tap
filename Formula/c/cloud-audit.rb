@@ -27,6 +27,26 @@ class CloudAudit < Formula
   depends_on "pydantic" => :no_linkage
   depends_on "python@3.14"
 
+  # Newer releases of python-dateutil do not build with the legacy setuptools-scm below.
+  pypi_packages exclude_packages: %w[certifi cryptography pydantic],
+                extra_packages:   %w[
+                  calver cython dunamai flit-core hatch-fancy-pypi-readme hatch-vcs hatchling jinja2
+                  markupsafe packaging pathspec pdm-backend pluggy poetry-core python-dateutil==2.9.0.post0
+                  setuptools setuptools-scm tomlkit trove-classifiers uv-dynamic-versioning vcs-versioning
+                  wheel
+                ]
+
+  # The lookup key distinguishes the build role; retain the canonical source-distribution identity.
+  resource "setuptools-scm-legacy" do
+    self.name = "setuptools-scm"
+    url "https://files.pythonhosted.org/packages/98/12/2c1e579bb968759fc512391473340d0661b1a8c96a59fb7c65b02eec1321/setuptools_scm-7.1.0.tar.gz"
+    sha256 "6c508345a771aad7d56ebff0e70628bf2b0ec7573762be9960214730de278f27"
+
+    livecheck do
+      skip "Second setuptools-scm version, for python-dateutil"
+    end
+  end
+
   resource "calver" do
     url "https://files.pythonhosted.org/packages/4a/96/0c57e3e228ffc54074867406b659b197678674f1f0bf600d114965289834/calver-2025.10.20.tar.gz"
     sha256 "c98b376c2424642224d456b2f70c51402343e008c63d204634665e1a2a2835f5"
@@ -95,13 +115,6 @@ class CloudAudit < Formula
   resource "setuptools-scm" do
     url "https://files.pythonhosted.org/packages/3c/87/1ff7adcf6e03021ae58ce401565be3c9b8c739a44d14a8253d38b3754117/setuptools_scm-10.2.3.tar.gz"
     sha256 "f179ed3e2a63cf5823e5ee9aa9ca08386219400443a0553224d72dde3f206b44"
-  end
-
-  # The lookup key distinguishes the build role; retain the canonical source-distribution identity.
-  resource "setuptools-scm-legacy" do
-    self.name = "setuptools-scm"
-    url "https://files.pythonhosted.org/packages/98/12/2c1e579bb968759fc512391473340d0661b1a8c96a59fb7c65b02eec1321/setuptools_scm-7.1.0.tar.gz"
-    sha256 "6c508345a771aad7d56ebff0e70628bf2b0ec7573762be9960214730de278f27"
   end
 
   resource "tomlkit" do
