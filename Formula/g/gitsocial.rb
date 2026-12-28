@@ -1,8 +1,8 @@
 class Gitsocial < Formula
   desc "Git-native cross-forge collaboration platform"
   homepage "https://github.com/gitsocial-org/gitsocial"
-  url "https://github.com/gitsocial-org/gitsocial/archive/refs/tags/v0.28.0.tar.gz"
-  sha256 "7c24bccc0c8ab723343bc3038d03b806039dbedb9fa7512f4bb34f858fb35519"
+  url "https://github.com/gitsocial-org/gitsocial/archive/refs/tags/v0.33.0.tar.gz"
+  sha256 "3474a4c47e87fad7bdae22fed0ca478b7bf85d9756bdd33cdb25083db735f52a"
   license "MIT"
   head "https://github.com/gitsocial-org/gitsocial.git", branch: "main"
 
