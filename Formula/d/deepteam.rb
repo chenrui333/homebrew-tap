@@ -9,10 +9,11 @@ class Deepteam < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any, arm64_tahoe:   "9f06cc2c9707fcf5d8c0817260079d6a7e19c9e6183e9a3eca6ff45215204ff1"
-    sha256 cellar: :any, arm64_sequoia: "b309b535865f56b4c6d9826281876ae4d63d4c03ad1c396f708de012d9261fab"
-    sha256 cellar: :any, arm64_linux:   "07a39024655018d067e9e4d87f7c99118cadb29add411b0b9400ce576302c4be"
-    sha256 cellar: :any, x86_64_linux:  "e7e6e049a190e2f01bd3d4e93a4c4ed651dc5ced013a9b101cd2a1e440e4ea5c"
+    manifest_sha256 "cac5790d4a345f6a2c1d2883d9dc18c06de7ec5bf3fe3b014362cc0a5ec3a498"
+    sha256 cellar: :any, arm64_tahoe:   "9942ac40b2a1182409283cef9df34cf6578bbb6e690f54f5163eaf80d4c60c57"
+    sha256 cellar: :any, arm64_sequoia: "a10018a9f936b777aa7401ebd1fcea13b2fca2c9f3f3a568e4964525cf6d36ae"
+    sha256 cellar: :any, arm64_linux:   "6dd9493a4e9150c3434bc072160112c0891ec0292ce51bfbebb2117553851db3"
+    sha256 cellar: :any, x86_64_linux:  "def0341ad383c998f0d86360fcc4525885b97b5419f4bcd5b8e730a160475097"
   end
 
   depends_on "maturin" => :build
