@@ -7,8 +7,10 @@ class Poop < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "fed1c95224715c5421baf3eccc868c0e6986e1df2998dd3d9e26b039243c5b2c"
+    rebuild 2
+    manifest_sha256 "4bad3709cf618ef862daa639ea344cab5ac571e697409590c57b0c15f4af195a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "d339c26737005542a95e708e622951fea778871cf9e8f19fd88735ffd0ef6bb7"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "f97cff850ac65ea016616baacd08dfe23e5f6deb6530c0765cce0d102186dcf7"
   end
 
   depends_on "zig@0.13" => :build
