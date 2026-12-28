@@ -1,10 +1,10 @@
 class Dgop < Formula
   desc "API & CLI for System & Process Monitoring"
   homepage "https://danklinux.com/"
-  url "https://github.com/AvengeMedia/dgop/archive/refs/tags/v2.2.1.tar.gz"
+  url "https://github.com/duxlabs-dev/dux-gop/archive/refs/tags/v2.2.1.tar.gz"
   sha256 "d21cf48a3e62925347d8d98932f9570f29622bd30703d7baedeb85a5a03bb695"
   license "MIT"
-  head "https://github.com/AvengeMedia/dgop.git", branch: "master"
+  head "https://github.com/duxlabs-dev/dux-gop.git", branch: "master"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
