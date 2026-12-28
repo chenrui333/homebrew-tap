@@ -52,7 +52,10 @@ class TerraformerReview < Formula
     (testpath/"network.json").write <<~JSON
       {"version":1,"provider":"aws","account":"111111111111","region":"us-east-1","collections":[
         {"type":"aws_vpc","status":"complete","resources":[{"id":"vpc-12345678","ownership":"account",
-         "evidence":["caller-account"],"config":{"cidr":"10.0.0.0/16","tenancy":"default"}}]}]}
+         "evidence":["caller-account"],"config":{"cidr":"10.0.0.0/16","tenancy":"default"}}]},
+        {"type":"aws_subnet","status":"complete","resources":[{"id":"subnet-12345678","ownership":"account",
+         "evidence":["caller-account"],"dependencies":["vpc-12345678"],
+         "config":{"cidr":"10.0.1.0/24","vpc_id":"vpc-12345678"}}]}]}
     JSON
     (testpath/"empty.tfstate").write '{"version":4,"resources":[]}'
     adopt = shell_output("#{review} adopt --inventory network.json --state empty.tfstate " \
@@ -67,6 +70,16 @@ class TerraformerReview < Formula
     verdict = shell_output("#{assess} --fail-on incomplete-evidence", 7)
     assert_equal "fail", JSON.parse(verdict).fetch("gates").first.fetch("result")
     refute_match "vpc-12345678", verdict
+
+    # The subnet follows its network, and nothing replaces the source yet.
+    plan = JSON.parse(verdict).fetch("plan")
+    assert_equal(%w[aws_vpc aws_subnet], plan.fetch("waves").map { |wave| wave.fetch("types").first.fetch("type") })
+    assert_includes plan.fetch("retirement_blockers").map { |blocker| blocker.fetch("reason") }, "no_replacement"
+    page = shell_output("#{review} assess --manifest review.json --format html")
+    assert_match "<!doctype html>", page
+    refute_match(/111111111111|(?:vpc|subnet)-12345678/, page)
+    assert_match "--fail-on", shell_output("#{review} assess --manifest review.json --fail-on nonsense 2>&1", 1)
+
     private_report = testpath/"private.json"
     assert_equal 0600, private_report.stat.mode & 0777
     assert_match "vpc-12345678", private_report.read
