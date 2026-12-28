@@ -8,10 +8,11 @@ class GhRepoMan < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "72fa068b50ea2b6755f345d817018724e189c2672c6ac6840767a2e2e36a2185"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "72fa068b50ea2b6755f345d817018724e189c2672c6ac6840767a2e2e36a2185"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "8121d6aa166b2cb0c6a01c1ecd1a89914e11cf3c8d70e1ff849123af22239d8e"
-    sha256 cellar: :any,                 x86_64_linux:  "c7ba9064ba66a51bbee7864238ab907fa9eb055e64ca586991b6a67a591e138d"
+    manifest_sha256 "45af9eda9fcb8ef04e6a4fc09853d71c312b2e526b35bc9c628e3e6c7b9b2f21"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "43d5ee3de32514f38eb9508542268df89312376101983e55bc7481ce31037f09"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "43d5ee3de32514f38eb9508542268df89312376101983e55bc7481ce31037f09"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "f8b2850ce2d23b1b5439c6ca1fe8b15aeea8f7d8713e43e47726191dae287cf0"
+    sha256 cellar: :any,                 x86_64_linux:  "602daf032a77e800fcd7ec645c150dee3cd9a8f2e1aa08af82188d6876e36601"
   end
 
   depends_on "go" => :build
