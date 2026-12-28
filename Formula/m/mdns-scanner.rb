@@ -1,10 +1,10 @@
 class MdnsScanner < Formula
   desc "Scan networks for IPs and hostnames, including mDNS aliases"
-  homepage "https://github.com/CramBL/mdns-scanner"
-  url "https://github.com/CramBL/mdns-scanner/archive/refs/tags/v1.0.2.tar.gz"
+  homepage "https://github.com/CramBK/mdns-scanner"
+  url "https://github.com/CramBK/mdns-scanner/archive/refs/tags/v1.0.2.tar.gz"
   sha256 "44126fa4c8ee783a427c5edbea3422c04d82671583668d363091c43515949165"
   license "MIT"
-  head "https://github.com/CramBL/mdns-scanner.git", branch: "trunk"
+  head "https://github.com/CramBK/mdns-scanner.git", branch: "trunk"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
