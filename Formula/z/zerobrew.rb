@@ -1,10 +1,10 @@
 class Zerobrew < Formula
   desc "Drop-in, faster, experimental Homebrew alternative"
-  homepage "https://github.com/lucasgelfond/zerobrew"
-  url "https://github.com/lucasgelfond/zerobrew/archive/refs/tags/v0.4.2.tar.gz"
+  homepage "https://github.com/zerobrewhq/zerobrew"
+  url "https://github.com/zerobrewhq/zerobrew/archive/refs/tags/v0.4.2.tar.gz"
   sha256 "c5c604cca5bc0feeb5eccb1b12a69af843401fe9f92fb8130921f4af2d304ad7"
   license any_of: ["Apache-2.0", "MIT"]
-  head "https://github.com/lucasgelfond/zerobrew.git", branch: "main"
+  head "https://github.com/zerobrewhq/zerobrew.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
