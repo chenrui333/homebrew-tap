@@ -1,8 +1,8 @@
 class Gitsocial < Formula
   desc "Git-native cross-forge collaboration platform"
   homepage "https://github.com/gitsocial-org/gitsocial"
-  url "https://github.com/gitsocial-org/gitsocial/archive/refs/tags/v0.28.0.tar.gz"
-  sha256 "7c24bccc0c8ab723343bc3038d03b806039dbedb9fa7512f4bb34f858fb35519"
+  url "https://github.com/gitsocial-org/gitsocial/archive/refs/tags/v0.33.0.tar.gz"
+  sha256 "3474a4c47e87fad7bdae22fed0ca478b7bf85d9756bdd33cdb25083db735f52a"
   license "MIT"
   head "https://github.com/gitsocial-org/gitsocial.git", branch: "main"
 
@@ -14,10 +14,11 @@ class Gitsocial < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "ce8f824335d9918e93049d4a747a7b122546725d991621827f2378021e380305"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ce8f824335d9918e93049d4a747a7b122546725d991621827f2378021e380305"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "63ec42b5dc6f12024f6fe247a3a43662c1fb57e6f436c71937c20630d3375948"
-    sha256 cellar: :any,                 x86_64_linux:  "37b66e55386c7e582e49102c60fa61ebfdcce83a9ba22816ea2f168b029ac66d"
+    manifest_sha256 "bb76a1b4157921b432fba4129ae669b6c32076eab3fb4e2458338f93d5e026f8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "33a6fd72b9c12efce02703b32a33261ff1ca315da1fbc890ca446c4326da698a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "33a6fd72b9c12efce02703b32a33261ff1ca315da1fbc890ca446c4326da698a"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "85b7a7a0ac0d4e44f15650343e0a6371a865cb39b71151dca83c08cf14dea70e"
+    sha256 cellar: :any,                 x86_64_linux:  "b6cc9627d10081db1aff1d4cdd519ec2027a7a5e6e128cc6e459e4ad97e43c67"
   end
 
   depends_on "go" => :build
