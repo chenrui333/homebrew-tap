@@ -1,10 +1,10 @@
 class Gsh < Formula
   desc "Battery-included, POSIX-compatible, generative shell"
-  homepage "https://github.com/atinylittleshell/gsh"
-  url "https://github.com/atinylittleshell/gsh/archive/refs/tags/v1.11.1.tar.gz"
+  homepage "https://github.com/kunchenguid/gsh"
+  url "https://github.com/kunchenguid/gsh/archive/refs/tags/v1.11.1.tar.gz"
   sha256 "81b8b80fa450bad0a387808b1fb727cda884c8056dbf51f89ac856b2002fa6ed"
   license "GPL-3.0-only"
-  head "https://github.com/atinylittleshell/gsh.git", branch: "main"
+  head "https://github.com/kunchenguid/gsh.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
