@@ -1,10 +1,11 @@
 class Mcman < Formula
   desc "Powerful Minecraft Server Manager CLI"
   homepage "https://mcman.deniz.blue/"
-  url "https://github.com/ParadigmMC/mcman/archive/refs/tags/0.4.5.tar.gz"
+  url "https://github.com/deniz-blue/mcman/archive/refs/tags/0.4.5.tar.gz"
   sha256 "eed1795604826be9018d00965c34031e2b7e2a25f01ea928066d37816fba4e13"
   license "GPL-3.0-only"
-  head "https://github.com/ParadigmMC/mcman.git", branch: "main"
+  revision 1
+  head "https://github.com/deniz-blue/mcman.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
@@ -26,6 +27,11 @@ class Mcman < Formula
   end
 
   def install
+    # Upstream moved, but the files that `mcman env` writes run programs from the old name.
+    inreplace "res/default_dockerfile", "ghcr.io/paradigmmc/mcman", "ghcr.io/deniz-blue/mcman"
+    inreplace %w[Cargo.toml res/workflows/packwiz.yml res/workflows/test.yml],
+              "https://github.com/ParadigmMC/mcman", "https://github.com/deniz-blue/mcman"
+
     system "cargo", "install", *std_cargo_args
   end
 
@@ -42,5 +48,13 @@ class Mcman < Formula
     TOML
 
     assert_match "Type   : Vanilla", shell_output("#{bin}/mcman info")
+
+    (testpath/".github/workflows").mkpath
+    system bin/"mcman", "env", "docker"
+    assert_match "FROM ghcr.io/deniz-blue/mcman:latest", (testpath/"Dockerfile").read
+    %w[test packwiz].each do |workflow|
+      system bin/"mcman", "env", workflow
+      assert_match "https://github.com/deniz-blue/mcman/releases", (testpath/".github/workflows/#{workflow}.yml").read
+    end
   end
 end
