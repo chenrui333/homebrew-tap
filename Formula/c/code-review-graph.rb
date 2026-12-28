@@ -10,10 +10,11 @@ class CodeReviewGraph < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any, arm64_tahoe:   "4e79d305a09b2c0a82a5bac0ff77842dfcd50fcf007a758da1e28bb4e01131a6"
-    sha256 cellar: :any, arm64_sequoia: "2a4ec3aebc32a000b0b9a416340b2f81d8474175d84f19d48001006ff8bfd820"
-    sha256 cellar: :any, arm64_linux:   "a168e6692890d7d71c2888e0ec60e43222fc788977099ecd25fb2960b455a5c5"
-    sha256 cellar: :any, x86_64_linux:  "1beab86d9064da4c84e4870da489ebec15d5beb1b4dc63af05bd1afa02820f48"
+    manifest_sha256 "8542bc8a84dfaa724d42ed1fbf7b307e336149d2f83cbb65a183c658e80720aa"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "3aad3b1cb56c1f285d675934e42889e34d4e9c8de33317eaaadb12253aa145d7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "591f2e63bbae200079b730a3068cac94cfdb8050feb88336b5c408bb6e988ac2"
+    sha256 cellar: :any,                 arm64_linux:   "825303bd4036b0fc1beb2f16c240208b83c54ddff5b50e878eb3c6bde11c3e56"
+    sha256 cellar: :any,                 x86_64_linux:  "9a5ec256a415a7883d8b51b42c91e1113870ecc605c47b354a4c36e0a4bb6ede"
   end
 
   depends_on "certifi" => :no_linkage
