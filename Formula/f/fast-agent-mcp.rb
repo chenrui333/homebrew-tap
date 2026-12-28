@@ -10,10 +10,11 @@ class FastAgentMcp < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any, arm64_tahoe:   "d88c7f80abdd7bdefff172d3e8e1f5db79341462b90ee617cdb58595df770052"
-    sha256 cellar: :any, arm64_sequoia: "4f34dfd0c86d9478e7202e93306e5b0336e9825640d84418959a02e1dd5801bf"
-    sha256 cellar: :any, arm64_linux:   "4d8b68129bf8867ad768fd81259479796bec56ec32033fdafaa4aaed0a6fae1f"
-    sha256 cellar: :any, x86_64_linux:  "75c8c0d2679d67c7b66be481468f020a490111591b0178a3b1d3e067b668c1c8"
+    manifest_sha256 "9b414725b438c80b403ad6fb78af5f9e383a68da18bd3657b5a7d712fba016f0"
+    sha256 cellar: :any, arm64_tahoe:   "b696f6b7836eb7d845fad5818513f08c0c234d1055d934ec510fa23ed5725c04"
+    sha256 cellar: :any, arm64_sequoia: "9c5a8dcac2b3c421320d6ffa7a61e58395bf4d7e3275498c1a529b8ca8103c51"
+    sha256 cellar: :any, arm64_linux:   "c4fe52e47401795a8efea3393e3cdc41fbe8b6ded4a6490de1c2186a222664a8"
+    sha256 cellar: :any, x86_64_linux:  "749dec6659959ed6d27a69e5eed94b315ed12bcfcf97af02875789ed3af9c295"
   end
 
   depends_on "cmake" => :build
