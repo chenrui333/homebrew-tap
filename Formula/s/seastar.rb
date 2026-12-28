@@ -2,7 +2,7 @@ class Seastar < Formula
   desc "MCP server for Swagger/OpenAPI endpoints"
   homepage "https://github.com/nonscalar/Seastar"
   license "GPL-3.0-or-later"
-  revision 1
+  revision 2
 
   stable do
     url "https://github.com/nonscalar/Seastar/archive/refs/tags/v0.1.0-alpha.1.tar.gz"
@@ -16,11 +16,11 @@ class Seastar < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "a3a4f07b1288d1a29f61443f8b1cb53af655583c4ab93ec826914fc32d94dfc4"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "175cc7aa7cc421288925b7668970f7e7010664fe7aa98f097fcf269244bdc7f4"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "b6dbfbf4f54b6b7befbca62136dc2127c6d6ba85b46fa72c9ff3d3fdb25e3722"
-    sha256 cellar: :any,                 arm64_linux:   "933e7d6ae4e9174bb00d87c19623c8991493580c9c6fc596c7fe22ef592e1aff"
-    sha256 cellar: :any,                 x86_64_linux:  "b19b75afa90af5ba9e67741a63bb7148b82aa737d10149fb203b07201a9647aa"
+    manifest_sha256 "da4a03d68db2e6a7fa9cc65377cb25c47e49a150e50febbe39a132cb2cadef2b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "6234f195c161aa60b005cb7d5cabc77da31939aba6e2e2cb8289c3d13309431f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "f803ad5021cbdc419c5c958b33a38d6a5bbd1b9c84bde0a208ff8e4d0d9d4a06"
+    sha256 cellar: :any,                 arm64_linux:   "de17df6d0023b2fcffddfc0ef7d95a15ec254738e6b30345f32edd2d8a7db90f"
+    sha256 cellar: :any,                 x86_64_linux:  "0f25356fa864497945f0d1687c06102123814bbef67078a6d157461866df92ab"
   end
 
   head do
@@ -36,9 +36,9 @@ class Seastar < Formula
 
   depends_on "libgit2"
 
-  # `seastar new` clones templates into ~/.seastar/templates at runtime; stage a pinned copy instead.
+  # `seastar new` clones templates into ~/.seastar/templates at runtime; the test supplies a pinned copy instead.
   resource "seastar-templates", :test do
-    url "https://github.com/AI314159/seastar-templates/archive/d2294c864ba7d9ce63ed78c3b97ae010304fc508.tar.gz"
+    url "https://github.com/nonscalar/seastar-templates/archive/d2294c864ba7d9ce63ed78c3b97ae010304fc508.tar.gz"
     sha256 "e49af3c8d3de1a47ac3026f036446e33f4a9adbe361080366a4dcf5b86cf2c73"
   end
 
@@ -54,14 +54,27 @@ class Seastar < Formula
     ENV["OPENSSL_DIR"] = formula_opt_prefix(build.head? ? "openssl@3" : "openssl@4")
     ENV["OPENSSL_NO_VENDOR"] = "1"
 
+    # Upstream renamed its account, and anybody can register the old name that `seastar new` clones from.
+    inreplace "src/templater.rs", "https://github.com/AI314159/seastar-templates.git",
+                                  "https://github.com/nonscalar/seastar-templates.git"
+
     system "cargo", "install", *std_cargo_args
   end
 
   test do
-    (testpath/".seastar/templates").install resource("seastar-templates")
+    (testpath/"templates").install resource("seastar-templates")
+    # Stands in for `git clone --depth 1 <address> <directory>`: saves the address and supplies the pinned templates.
+    (testpath/"bin/git").write <<~SH
+      #!/bin/sh
+      echo "$4" >"#{testpath}/address"
+      cp -R "#{testpath}/templates/." "$5"
+    SH
+    chmod 0755, testpath/"bin/git"
+    ENV.prepend_path "PATH", testpath/"bin"
 
     output = shell_output("#{bin}/seastar new --language c test_project 2>&1")
     assert_match "Initialized binary package 'test_project'", output
+    assert_equal "https://github.com/nonscalar/seastar-templates.git", (testpath/"address").read.chomp
   end
 end
 
