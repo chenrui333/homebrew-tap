@@ -6,6 +6,7 @@ class Agentty < Formula
       tag:      "v0.9.85",
       revision: "ed6a85ebffe25d55a4b8c1926cf544f275136f35"
   license "MIT"
+  revision 1
   head "https://github.com/xibe-ai/xibe.git", branch: "master"
 
   livecheck do
