@@ -2,12 +2,12 @@ class Owlex < Formula
   include Language::Python::Virtualenv
 
   desc "MCP server for Codex CLI and Gemini CLI integration with Claude Code"
-  homepage "https://github.com/agentic-mcp-tools/owlex"
-  url "https://github.com/agentic-mcp-tools/owlex/archive/refs/tags/v0.1.10.tar.gz"
+  homepage "https://github.com/agentic-box/owlex"
+  url "https://github.com/agentic-box/owlex/archive/refs/tags/v0.1.10.tar.gz"
   sha256 "6e67d07aa3b3dafee9d7a5b271c3c94e7e507d4deb241891b755cef000ed3c20"
   license "MIT"
   revision 1
-  head "https://github.com/agentic-mcp-tools/owlex.git", branch: "main"
+  head "https://github.com/agentic-box/owlex.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
