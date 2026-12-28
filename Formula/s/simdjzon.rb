@@ -8,9 +8,11 @@ class Simdjzon < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "8886599091f19a682068d1e1c447c99f27e2fd65fd19c3bd9d6cc08e366fee58"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "170679153e6af6b274be89069cf15fee15b1bd503548a34c3cf9d8f30c45ee29"
+    rebuild 2
+    manifest_sha256 "af5278085adcecec6888d5ee896d8460fc37297d34ba8f7aae266f3c5c2cb64b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "bb32d328dbedae6a87d5c432595ba81fa65f8c062e5da45ff659ee4a5de71e72"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "d8de9c513462aa090b0d5f2b92a6761e2b4719365022523f5fd5e8bb35f94932"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "ff29c9f5814d59b1488a249f5e74dbd97486e9c1b4db1202b60b379400d0b903"
   end
 
   depends_on "zig@0.16" => :build
