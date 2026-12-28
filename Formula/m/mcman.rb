@@ -9,11 +9,11 @@ class Mcman < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f5743beea4d6de7ac16f235c0e2d9a338ae32bd7d6306beb542f1cd62bc124ab"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "7dba5d3c7b4a2a388491026a0ddfe72c5f791af804c29e81f31f4dc1a4dfd82f"
-    sha256 cellar: :any,                 arm64_linux:   "c53c233c47a379ce8e21dfe861c302f60875c4cabc578a5dd5f6b8d13244425d"
-    sha256 cellar: :any,                 x86_64_linux:  "03c274f857a173501a89c1006157ecf6a33dd968d126d6508da25defc8def9ad"
+    manifest_sha256 "4c6a69fc49d48ded50059ff37ca1ffe32f6e0591fe056f52d017f9d024a1bfca"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "30e350c48b810d9630dfe992e9ae11e5e17a85527439d0ca98b36ffc3f7e445b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "44d4bb22e5305301b755a1cea8f13b76b9e394a1a13a293c3ecc6019aa24d856"
+    sha256 cellar: :any,                 arm64_linux:   "ff5fc5eb089d13dc78da71c6015df2d527885118f37627813dcd5d1d8c4efef0"
+    sha256 cellar: :any,                 x86_64_linux:  "c513d535d45808590972c96d9c4ed8b2b9909a1090b62d1db022270451b8e895"
   end
 
   depends_on "rust" => :build
