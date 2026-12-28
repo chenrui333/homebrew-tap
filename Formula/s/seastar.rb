@@ -2,7 +2,7 @@ class Seastar < Formula
   desc "MCP server for Swagger/OpenAPI endpoints"
   homepage "https://github.com/nonscalar/Seastar"
   license "GPL-3.0-or-later"
-  revision 1
+  revision 2
 
   stable do
     url "https://github.com/nonscalar/Seastar/archive/refs/tags/v0.1.0-alpha.1.tar.gz"
@@ -36,9 +36,9 @@ class Seastar < Formula
 
   depends_on "libgit2"
 
-  # `seastar new` clones templates into ~/.seastar/templates at runtime; stage a pinned copy instead.
+  # `seastar new` clones templates into ~/.seastar/templates at runtime; the test supplies a pinned copy instead.
   resource "seastar-templates", :test do
-    url "https://github.com/AI314159/seastar-templates/archive/d2294c864ba7d9ce63ed78c3b97ae010304fc508.tar.gz"
+    url "https://github.com/nonscalar/seastar-templates/archive/d2294c864ba7d9ce63ed78c3b97ae010304fc508.tar.gz"
     sha256 "e49af3c8d3de1a47ac3026f036446e33f4a9adbe361080366a4dcf5b86cf2c73"
   end
 
@@ -54,14 +54,27 @@ class Seastar < Formula
     ENV["OPENSSL_DIR"] = formula_opt_prefix(build.head? ? "openssl@3" : "openssl@4")
     ENV["OPENSSL_NO_VENDOR"] = "1"
 
+    # Upstream renamed its account, and anybody can register the old name that `seastar new` clones from.
+    inreplace "src/templater.rs", "https://github.com/AI314159/seastar-templates.git",
+                                  "https://github.com/nonscalar/seastar-templates.git"
+
     system "cargo", "install", *std_cargo_args
   end
 
   test do
-    (testpath/".seastar/templates").install resource("seastar-templates")
+    (testpath/"templates").install resource("seastar-templates")
+    # Stands in for `git clone --depth 1 <address> <directory>`: saves the address and supplies the pinned templates.
+    (testpath/"bin/git").write <<~SH
+      #!/bin/sh
+      echo "$4" >"#{testpath}/address"
+      cp -R "#{testpath}/templates/." "$5"
+    SH
+    chmod 0755, testpath/"bin/git"
+    ENV.prepend_path "PATH", testpath/"bin"
 
     output = shell_output("#{bin}/seastar new --language c test_project 2>&1")
     assert_match "Initialized binary package 'test_project'", output
+    assert_equal "https://github.com/nonscalar/seastar-templates.git", (testpath/"address").read.chomp
   end
 end
 
