@@ -4,6 +4,7 @@ class Dqy < Formula
   url "https://github.com/dandyvica/dqy/archive/refs/tags/v0.5.2.1.tar.gz"
   sha256 "83374237f15e8418e239684636b45b3d3de0233249166bfa3155c57c23d673d8"
   license "MIT"
+  revision 1
   head "https://github.com/dandyvica/dqy.git", branch: "main"
 
   bottle do
@@ -26,7 +27,7 @@ class Dqy < Formula
   end
 
   def install
-    system "cargo", "install", *std_cargo_args
+    system "cargo", "install", "--bin", "dqy", *std_cargo_args
   end
 
   test do
