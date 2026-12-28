@@ -1,10 +1,10 @@
 class HeliusPersonalFinanceTracker < Formula
   desc "Local-first personal finance tracker with CLI and TUI"
-  homepage "https://github.com/STVR393/helius-personal-finance-tracker"
-  url "https://github.com/STVR393/helius-personal-finance-tracker/archive/refs/tags/v1.4.4.tar.gz"
+  homepage "https://github.com/Helius-Finance/helius-finance-tracker"
+  url "https://github.com/Helius-Finance/helius-finance-tracker/archive/refs/tags/v1.4.4.tar.gz"
   sha256 "cb1747212d6e1b22f957f678f594ba242997cbc0d409bd0409bb99f8859ab5c5"
   license "AGPL-3.0-only"
-  head "https://github.com/STVR393/helius-personal-finance-tracker.git", branch: "main"
+  head "https://github.com/Helius-Finance/helius-finance-tracker.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
