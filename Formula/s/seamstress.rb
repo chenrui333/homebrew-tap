@@ -8,8 +8,10 @@ class Seamstress < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "6e0536002238933e96f3b30956b9cb5417a9b7520863963482825f799b76f70d"
+    rebuild 2
+    manifest_sha256 "be635a56216c47cfda4781bbcb30aae9a109d33be4395dfb9dfe591dcc096c37"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "bd168a5fbb86ca81f8ca6dce9cf79cb0c21c78e9f0ac1a7570e82ac549cd7481"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "28900989698fe3789dca19a697ee50062e15ab48ceb6fcdf1f6201ebb9c28ea9"
   end
 
   depends_on "zig@0.13" => :build
