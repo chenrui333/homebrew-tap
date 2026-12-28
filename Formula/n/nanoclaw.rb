@@ -1,11 +1,11 @@
 class Nanoclaw < Formula
   desc "Personal Claude assistant with container-isolated agents"
   homepage "https://nanoclaw.dev"
-  url "https://github.com/qwibitai/nanoclaw/archive/226b520131fbdbdbd2758fbf6ae4b1a2b7cf680f.tar.gz"
+  url "https://github.com/nanocoai/nanoclaw/archive/226b520131fbdbdbd2758fbf6ae4b1a2b7cf680f.tar.gz"
   version "1.1.0"
   sha256 "006a3ed9365f587fde1ba28482893a283a3e204e4c7eab2e6043bd128b14e012"
   license "MIT"
-  head "https://github.com/qwibitai/nanoclaw.git", branch: "main"
+  head "https://github.com/nanocoai/nanoclaw.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
