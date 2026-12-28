@@ -1,10 +1,10 @@
 class ClaudeAgentAcp < Formula
   desc "Use Claude Code from any ACP client such as Zed!"
-  homepage "https://github.com/zed-industries/claude-agent-acp"
+  homepage "https://github.com/agentclientprotocol/claude-agent-acp"
   url "https://registry.npmjs.org/@zed-industries/claude-agent-acp/-/claude-agent-acp-0.23.1.tgz"
   sha256 "b3870a0ef60023360addcefc511225becb865efa085f2778b2c574889789e0cc"
   license "Apache-2.0"
-  head "https://github.com/zed-industries/claude-agent-acp.git", branch: "main"
+  head "https://github.com/agentclientprotocol/claude-agent-acp.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
