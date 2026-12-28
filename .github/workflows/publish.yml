@@ -36,9 +36,9 @@ jobs:
         github.event.pull_request.state == 'open' &&
         !github.event.pull_request.draft))
     runs-on: ubuntu-latest
-    # Publications finish within about 15 minutes. Cap a hung run so it cannot hold a runner and
-    # its PR's queue for the six-hour default.
-    timeout-minutes: 60
+    # Publications finish within about 15 minutes, after up to 38 minutes of waiting for source CI.
+    # Cap a hung run so it cannot hold a runner and its PR's queue for the six-hour default.
+    timeout-minutes: 75
     env:
       PR: ${{ inputs.pr_number || github.event.pull_request.number }}
       PUBLISHED_HEAD_CONTEXT: homebrew-tap/published-bottle-head
@@ -251,7 +251,9 @@ jobs:
             # Homebrew uses the newest tests.yml check suite, regardless of its conclusion/event.
             # Never let an older PR success hide a newer failure, rerun, or non-PR artifact source.
             # gh pagination alone is insufficient if an API response silently omits a page or collection.
-            delays=(5 10 20 30 60 60 60 60 60 60 60 60)
+            # On a busy day formula-conclusion can wait more than 20 minutes for a runner. The growing
+            # delays cover 38 minutes with few reads.
+            delays=(5 10 20 30 60 60 120 180 300 300 600 600)
             for (( attempt = 0; attempt <= ${#delays[@]}; attempt++ )); do
               runs="$(gh_read --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/workflows/tests.yml/runs?head_sha=$source_head&per_page=100")"
               run="$(jq -ce --arg sha "$source_head" --arg repo "$GITHUB_REPOSITORY" --arg branch "$head_branch" '
@@ -534,6 +536,13 @@ jobs:
       - name: Set up Homebrew
         if: steps.pr-details.outputs.publish == 'true'
         id: set-up-homebrew
+        timeout-minutes: 15 # takes about 3 minutes, most of it for cloning homebrew/core
+        env:
+          # A stalled clone would hang until the timeout. Git ends a transfer that stays below 1 kB/s
+          # for a minute, and this action then retries it. Never set this for the push below: git could
+          # give up although GitHub accepted the commit.
+          GIT_HTTP_LOW_SPEED_LIMIT: 1000
+          GIT_HTTP_LOW_SPEED_TIME: 60
         uses: Homebrew/actions/setup-homebrew@1e34f2e2acaa766b7efacb8c26352e6abbb023f9 # 2026.09.13.1
         with:
           core: true
