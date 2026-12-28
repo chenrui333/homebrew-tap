@@ -8,10 +8,8 @@ class GetPortCli < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "6190a1ea582e56aab0a819d18d819985cfc5eec95b6b63f3d1fa1568bc1f29cc"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "56d5d03308b8c19f6dd7ff779e586b90f659dbacd5e2c4b09f1508c066069c09"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "60d8a1abfcb91ebe61d41372fd7d85345d42c5d7dd34ec47770e02cfa3ca94b2"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "0e61f926d735d4d0d81c1e2e224d38d45af877fa196f208c2a4849518019757b"
+    manifest_sha256 "4650f2653647628999dc7a68122779c1879e588c14f97b4b7fcd40bbda42ab5b"
+    sha256 cellar: :any_skip_relocation, all: "c9833eb3afca770aa416182ba40219741a67b45507a367458781a6fab8d9b262"
   end
 
   depends_on "node"
