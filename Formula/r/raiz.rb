@@ -17,13 +17,15 @@ class Raiz < Formula
   end
 
   depends_on "libyaml"
+  depends_on "pydantic" => :no_linkage # for newer typer releases
   depends_on "python@3.14"
   depends_on "rpds-py" => :no_linkage
 
-  pypi_packages exclude_packages: "rpds-py",
+  pypi_packages exclude_packages: %w[pydantic rpds-py],
                 extra_packages:   %w[
-                  calver cython flit-core hatch-fancy-pypi-readme hatch-vcs hatchling packaging pathspec pdm-backend
-                  pluggy poetry-core setuptools setuptools-scm tomlkit trove-classifiers vcs-versioning wheel
+                  calver cython flit-core hatch-fancy-pypi-readme hatch-vcs hatchling packaging pathspec
+                  pdm-backend pluggy poetry-core setuptools setuptools-scm tomlkit trove-classifiers
+                  vcs-versioning wheel
                 ]
 
   resource "annotated-doc" do
