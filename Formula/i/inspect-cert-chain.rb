@@ -1,10 +1,10 @@
 class InspectCertChain < Formula
   desc "Inspect and debug TLS certificate chains (without OpenSSL)"
-  homepage "https://github.com/robjtede/inspect-cert-chain"
-  url "https://github.com/robjtede/inspect-cert-chain/archive/refs/tags/v0.0.44.tar.gz"
+  homepage "https://github.com/x52dev/inspect-cert-chain"
+  url "https://github.com/x52dev/inspect-cert-chain/archive/refs/tags/v0.0.44.tar.gz"
   sha256 "61ea5ec7f6ed0dc26d009083b22ba9e672ca30969ffa6b457fc4cbeaabfaf5db"
   license any_of: ["Apache-2.0", "MIT"]
-  head "https://github.com/robjtede/inspect-cert-chain.git", branch: "main"
+  head "https://github.com/x52dev/inspect-cert-chain.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
