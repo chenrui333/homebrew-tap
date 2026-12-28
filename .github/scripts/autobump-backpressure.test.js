@@ -12,7 +12,7 @@ const shell = workflow.split("      - name: Bump formulae\n")[1].split("\n      
 // Runs the workflow's own shell. demand lists what each backlog reading returns, "" being a failed one;
 // every formula in outdated opens a pull request.
 function autobump(t, { formulae, outdated = formulae, demand, requested = "", runNumber = 0, openPrs = [], cooldowns = "",
-  waiting = "", resume, failures = {}, orphan = "exit 1", python = [] }) {
+  waiting = "", resume, failures = {}, orphan = "exit 1", changedHands = "", python = [] }) {
   const directory = mkdtempSync(join(tmpdir(), "autobump-"))
   t.after(() => rmSync(directory, { recursive: true, force: true }))
   const file = name => join(directory, name)
@@ -51,6 +51,9 @@ console.log(value)`)
   writeFileSync(file("autobump-rejections.js"), `const [command, path, tap, ...rest] = process.argv.slice(2)
 if (command === "list") process.stdout.write(${JSON.stringify(waiting)})
 else require("node:fs").appendFileSync(${JSON.stringify(file("rejected"))}, rest.join("|") + "\\n")`)
+  writeFileSync(file("autobump-source-guard.js"), changedHands === null ? "process.exit(1)"
+    : `require("node:fs").writeFileSync(${JSON.stringify(file("guarded"))}, [process.env.GH_TOKEN, ...process.argv.slice(3)].join(" "))
+process.stdout.write(${JSON.stringify(changedHands)})`)
   for (const helper of ["autobump-formula-failure.js", "autobump-pr-number.jq"]) {
     copyFileSync(join(__dirname, helper), file(helper))
   }
@@ -66,8 +69,8 @@ else require("node:fs").appendFileSync(${JSON.stringify(file("rejected"))}, rest
       ACTIONS_TOKEN: "workflow-token", REQUESTED_FORMULAE: requested, INPUT_FORMULAE: requested || formulae.join(" "),
     },
   })
-  assert.equal(result.status, 0, result.stderr + result.stdout)
-  return { bumped: lines("bumped"), readings: lines("readings"), prepared: lines("prepared"), rejected: lines("rejected"),
+  assert.equal(result.status, changedHands === null ? 1 : 0, result.stderr + result.stdout)
+  return { guarded: (lines("guarded")[0] ?? "").replace(directory, "TAP"), bumped: lines("bumped"), readings: lines("readings"), prepared: lines("prepared"), rejected: lines("rejected"),
     next: lines("bump-rejections/next-formula")[0],
     summary: lines("summary").join("\n"), output: result.stdout }
 }
@@ -147,6 +150,26 @@ test("a bump that needs a person is recorded with its reason, listed later and n
   assert.deepEqual(later.bumped, ["f10"])
   assert.match(later.summary, /^- f1: python-resources since 2026-12-27, next try in 22h: x$/m)
   assert.deepEqual(autobump(t, { requested: "f1", formulae: ["f1"], waiting, demand: [] }).bumped, ["f1"])
+})
+
+test("a formula whose repository changed hands is never bumped, also on request", t => {
+  const changedHands = "f1\told/f1 moved to new/f1: check the new owner\n"
+  const waiting = "f1\tpython-resources since 2026-12-27: x\n"
+  const scheduled = autobump(t, { formulae: ["f1", "f10"], changedHands, waiting, demand: [0] })
+  assert.deepEqual(scheduled.bumped, ["f10"])
+  assert.equal(scheduled.guarded, "workflow-token TAP")
+  assert.match(scheduled.summary, /^- f1: old\/f1 moved to new\/f1: check the new owner$/m)
+
+  const requested = autobump(t, { requested: "f1 f2", formulae: ["f1", "f2"], changedHands, demand: [] })
+  assert.deepEqual(requested.bumped, ["f2"])
+  assert.equal(requested.guarded, "workflow-token TAP f1 f2")
+  assert.match(requested.output, /::warning::Skipping f1: old\/f1 moved/)
+})
+
+test("nothing is bumped while the source repositories cannot be checked", t => {
+  const { bumped, output } = autobump(t, { formulae: ["f1"], changedHands: null, demand: [0] })
+  assert.deepEqual(bumped, [])
+  assert.match(output, /::error::Could not check who holds/)
 })
 
 test("a bump blocked by an orphaned branch is retried once after its removal", t => {
