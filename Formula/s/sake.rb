@@ -17,6 +17,10 @@ class Sake < Formula
 
   depends_on "go" => :build
 
+  on_linux do
+    depends_on "openssh"
+  end
+
   deny_network_access!
 
   def fetch
