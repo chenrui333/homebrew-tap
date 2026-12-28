@@ -1,10 +1,10 @@
 class PassCli < Formula
   desc "Secure CLI password manager with local encrypted storage"
-  homepage "https://github.com/ari1110/pass-cli"
-  url "https://github.com/ari1110/pass-cli/archive/refs/tags/v0.20.0.tar.gz"
+  homepage "https://github.com/reyamira/pass-cli"
+  url "https://github.com/reyamira/pass-cli/archive/refs/tags/v0.20.0.tar.gz"
   sha256 "b52325e56cce83eaf4fea951272037a63ac6c5fc33ad0ad18538cd383ff3f224"
   license "Apache-2.0"
-  head "https://github.com/ari1110/pass-cli.git", branch: "main"
+  head "https://github.com/reyamira/pass-cli.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
