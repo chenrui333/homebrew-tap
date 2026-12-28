@@ -10,11 +10,11 @@ class UserScanner < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "bfae6c76676f5eb63b53143d3b09377a6c2f97bc17f7212f7eacbe2f586c6fa2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "3b33b7460d3dac417c48892f560c4d3592fc4344fcbce170232386d4453b0cc5"
-    sha256 cellar: :any,                 arm64_linux:   "a8678c86b7db7d0a5d4c4ca31cc23b4b8d3ee25c9f908f4bb1db152fd479dabe"
-    sha256 cellar: :any,                 x86_64_linux:  "b7f2d4aa1b4c80eaa86bcff02391f11a5dbcc4aff11de96883ca1ffdc531eaec"
+    manifest_sha256 "769674f5d0685deff0bc68d9108f62affed9b38bf9a91813ed4768f2c2f15b43"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "89b4e6639df142729c6015935255c5ab01bff64d50ea8d3a9595f29c715ecedc"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "28ffe8a5d26fa43e43a7f53821aa6e6c8e260a499195613ffc44964efecda00f"
+    sha256 cellar: :any,                 arm64_linux:   "ee40df3c3293e9c08b0e8fc8e5171bf4dceb5f4aa2719c7e27012ee2fb60bc5d"
+    sha256 cellar: :any,                 x86_64_linux:  "42de10d708f3f5f54d4b929b7d66bf1370883d82e2098c0eff6f41f6756a5700"
   end
 
   depends_on "pkgconf" => :build # for curl-cffi and cffi
