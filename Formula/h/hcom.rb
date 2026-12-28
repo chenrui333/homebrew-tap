@@ -1,16 +1,17 @@
 class Hcom < Formula
   desc "Let AI agents message, watch, and spawn each other across terminals"
   homepage "https://github.com/aannoo/hcom"
-  url "https://github.com/aannoo/hcom/archive/refs/tags/v0.7.31.tar.gz"
-  sha256 "e8b37e9bc0ba24c2328f8243449f71bd0488c9c9e18b313055d9f0849a57248e"
+  url "https://github.com/aannoo/hcom/archive/refs/tags/v0.7.32.tar.gz"
+  sha256 "24e951cbbdab8d312526a496558377f2d69ba6bbb9f45c0bbe5ed9b2652a00ec"
   license "MIT"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "4d361f66a1888f870a0b03943f50e328dd3b043291fb8b31506a4419591dd02d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "0d88a51270b8f98c71253196ec0928531213a2d974e67719bc3362266a1fe8a3"
-    sha256 cellar: :any,                 arm64_linux:   "aaf082dc72312e155d78dce6fef99d671109088b15c0110f6c2aaee23ce35dfb"
-    sha256 cellar: :any,                 x86_64_linux:  "bcfad2583cf2c8def1f2f3c3e3bc94a03dd320861d35ac5a59b4dab0f4d07fe3"
+    manifest_sha256 "436d00b9226f20d262afcb95be55651318431946eefdcfd4cb96667759989b98"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b9249d8bd42a23208d05bbeae7bfa51e59d71a8e290da374ffc521f62c942b4e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "12be8b0f7a37a7b36b23691f042c01a7c934b437ab5eb7e7451c6cd336bc1b72"
+    sha256 cellar: :any,                 arm64_linux:   "4490f295d6b841a276da8d5aec418b23647960ba14cdd2ddb2a7c0217f0b1211"
+    sha256 cellar: :any,                 x86_64_linux:  "c6d0b27ddf1a8695a3d4481b1b462bd7567e64721785946d1851ea0b1782dfb3"
   end
 
   depends_on "rust" => :build
