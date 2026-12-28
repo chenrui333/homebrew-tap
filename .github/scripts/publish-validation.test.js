@@ -943,6 +943,24 @@ test("a newer failed rebuild cannot inherit an earlier successful matrix result"
   assertNotPublished(publish(bottlePr, {sourceRuns: [active], jobs}))
 })
 
+// Publish run 52088614224: formula-conclusion waited 22 minutes for a runner.
+test("publication survives a formula conclusion that waits 22 minutes for a runner", () => {
+  const waited = sleeps => sleeps.reduce((sum, seconds) => sum + seconds, 0)
+  const active = Array(12).fill(queuedTailRun)
+  const result = publish(bottlePr, {jobs: queuedTailJobs, responses: {
+    runs: [...active, sourceRun()].map(run => runPages([run])),
+    "run:42": [...active, sourceRun()],
+  }})
+  assert.equal(result.status, 0, result.stderr + result.stdout)
+  assert.ok(waited(result.sleeps) >= 22 * 60, `${result.sleeps}`)
+  assert.deepEqual(result.effects, ["pull", "attest", "upload", "push", "label", "status"])
+})
+
+test("git gives up on slow transfers only while setting up Homebrew, never during a push", () => {
+  assert.match(workflow.split("      - name: Set up Homebrew\n")[1].split("\n      - name: ")[0], /GIT_HTTP_LOW_SPEED_TIME: 60/)
+  assert.equal(workflow.split("GIT_HTTP_LOW_SPEED_TIME:").length, 2)
+})
+
 test("waiting for label-pr is bounded and never publishes a run that stays active", () => {
   const result = publish(bottlePr, {sourceRuns: [reportingRun], jobs: reportingJobs})
   assertNotPublished(result)
