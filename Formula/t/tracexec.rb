@@ -9,9 +9,9 @@ class Tracexec < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "d8cc5b9654eb267073abc05ca4d434b6781264247693243735f2d508fe06788c"
-    sha256 cellar: :any, arm64_linux:  "22de0c1ee173b4eb7f71311a5f495bd4d0e4c983ed83a9a9155a2e0ae101cbc8"
-    sha256 cellar: :any, x86_64_linux: "a3aec0e7a92c60454041240cb80e29702240aa28bd2e2418ae1df4a6f8aa63b3"
+    manifest_sha256 "6b0b8efb7416b261642397bdcaf4ca9e344d9f49c31351972617fb0efca9cd05"
+    sha256 cellar: :any, arm64_linux:  "d49a9cd41f21c6a546a9c5fda4669bfa9b452a2e264adf33ba031510deee7b48"
+    sha256 cellar: :any, x86_64_linux: "9e1a67e501b2b9220d4bf35bc9186447bb41b727dee5dc17ecaafd112a998b2a"
   end
 
   depends_on "linux-headers@6.8" => :build
