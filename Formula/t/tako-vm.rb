@@ -2,11 +2,11 @@ class TakoVm < Formula
   include Language::Python::Virtualenv
 
   desc "Secure Python code execution in isolated Docker containers"
-  homepage "https://github.com/las7/TakoVM"
-  url "https://github.com/las7/TakoVM/archive/refs/tags/v0.3.1.tar.gz"
+  homepage "https://github.com/Tako-Research/TakoVM"
+  url "https://github.com/Tako-Research/TakoVM/archive/refs/tags/v0.3.1.tar.gz"
   sha256 "426646ae80c0693847513538bf66fe457503ee760ce12b0c9d1f52cda9a506f3"
   license "Apache-2.0"
-  head "https://github.com/las7/TakoVM.git", branch: "main"
+  head "https://github.com/Tako-Research/TakoVM.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
