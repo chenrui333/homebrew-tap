@@ -11,10 +11,12 @@ class SdlNet < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any, arm64_tahoe:   "af133def1163478dfc112ba345d9aa8aaaece9dfdae449189b2def3b8070f31e"
-    sha256 cellar: :any, arm64_sequoia: "bc53800ebe64702051cbd6c7b99b139eff892a881748a56f8bc6012583a4d763"
-    sha256 cellar: :any, x86_64_linux:  "bdf3e96432362ac86d74313abe1d2299b300a38cda96ce0c8505050f02a88a62"
+    rebuild 2
+    manifest_sha256 "7095dc934672616263899d1a3b0135f94760668c706d7c4c9abb807e3f1d9847"
+    sha256 cellar: :any, arm64_tahoe:   "912b5eed7bafee5028e2983f02c164b51f1ea29bd3ebd6c1f541d822de729ade"
+    sha256 cellar: :any, arm64_sequoia: "889f573de6315b3e42d64787e1962b02aa155d8248c22c0ec2563e440f421292"
+    sha256 cellar: :any, arm64_linux:   "675c42e934f4b2620953f30d7ad093ecc6cd1b6783872ff591cacd2874add96c"
+    sha256 cellar: :any, x86_64_linux:  "2a1deb9329b6517adc7f5be8ba47bfb7fbd5b43474421c0cc6d3e48f354314e1"
   end
 
   depends_on "pkgconf" => :build
@@ -23,7 +25,11 @@ class SdlNet < Formula
   deny_network_access!
 
   def install
-    system "./configure", "--disable-sdltest", *std_configure_args
+    args = ["--disable-sdltest"]
+    # The bundled config.guess predates arm64 Linux.
+    args << "--build=aarch64-unknown-linux-gnu" if OS.linux? && Hardware::CPU.arm?
+
+    system "./configure", *args, *std_configure_args
     system "make", "install"
   end
 
