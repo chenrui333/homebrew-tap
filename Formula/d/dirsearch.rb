@@ -11,11 +11,11 @@ class Dirsearch < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "11150cc5c3af9e59e9fe013a335b740e7200c30235eb1cbf52e7dbff7ad32a33"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "5ddb0aad87ba6b2f8235c99a0f2197c74f5738740808e9a249e5db8f73cc4ddd"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "b640a8f30dda3f5f6a4bf4bbaf195537340660e4c734c4a235d362d25b717882"
-    sha256 cellar: :any,                 arm64_linux:   "0ca3f83f1c8cadbc829cfdfc9a9e260b9dc670ec3f5b8b65313547eafd233c3c"
-    sha256 cellar: :any,                 x86_64_linux:  "65f0a55d95cfb36663a8aa625600e0e869dad7e6bbefc79a07cb2c73a0acc34b"
+    manifest_sha256 "664e7f2a645e9563d7a507a88a6c86b14d39591459766430f373e745d0ad07ad"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "02e6e797bcbce602ea67071b88fb696c282feed64998cde605272daa8dbfdbc2"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "0d1cc4babbd2ab81d0ec0845bb08165f1d5817aad92994eb6f05a56ce486d9a5"
+    sha256 cellar: :any,                 arm64_linux:   "42508e6eb990dbe6cf630fd9b6f1d1ba5cc57386534896ed2e59407ad7d84298"
+    sha256 cellar: :any,                 x86_64_linux:  "933bcef13f44647b780d3aa10e073ceae3554f488b4d916fc08668a7aa537ffe"
   end
 
   depends_on "python-setuptools" => :build
