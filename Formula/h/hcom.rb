@@ -1,8 +1,8 @@
 class Hcom < Formula
   desc "Let AI agents message, watch, and spawn each other across terminals"
   homepage "https://github.com/aannoo/hcom"
-  url "https://github.com/aannoo/hcom/archive/refs/tags/v0.7.31.tar.gz"
-  sha256 "e8b37e9bc0ba24c2328f8243449f71bd0488c9c9e18b313055d9f0849a57248e"
+  url "https://github.com/aannoo/hcom/archive/refs/tags/v0.7.32.tar.gz"
+  sha256 "24e951cbbdab8d312526a496558377f2d69ba6bbb9f45c0bbe5ed9b2652a00ec"
   license "MIT"
 
   bottle do
