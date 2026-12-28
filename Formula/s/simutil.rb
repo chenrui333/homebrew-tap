@@ -14,10 +14,11 @@ class Simutil < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256                               arm64_tahoe:   "fe6991db8040f6088265fc169bb156814e5f9ac5c2c5afdb6dd61d31731381d7"
-    sha256                               arm64_sequoia: "c4a3d1b0d2b2dcd27160b59baf92f42ed0afca05acad5a7d7f7efecd2cdf85a2"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "1134c644ce8bfe823788c4367ffb2411b3bf4b1a43d9b4099853d796894aaf85"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "bface47e63b3b128d298053057477b5e4a9b20ab623f43a2190c72099882c480"
+    manifest_sha256 "2d54ee4bbb59581fa70b60b1db820f6a5ffd6ab038c4c4d6531e4e4e4272b7ac"
+    sha256                               arm64_tahoe:   "f8658f4f4447aa08762ebaaa2c6c310de5ad15775c83b07fe8c021a96a345925"
+    sha256                               arm64_sequoia: "05cdf27e9701d90a01c753d22c762d54d6c76f686790a6523d3fbb796ff8c8f8"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "1021d81a4cf49a300ec75e94193c26f532761ec386c62ef0b6254276370f1e85"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "520da66c3d9f150e3e4c5a8d63f64743779b8e735c27dd3c8ff78b22d384497b"
   end
 
   depends_on "dart-sdk"
