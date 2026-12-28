@@ -11,10 +11,12 @@ class SdlMixer < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any, arm64_tahoe:   "7f7145d9f508cd558f7b9849bbc30fcbb5c749847ff67370fb4970319118bc79"
-    sha256 cellar: :any, arm64_sequoia: "56b406996aa0bbb69ff4ab7c6a5e120f60a4ef46569fdfbe4b78e351ace89a75"
-    sha256 cellar: :any, x86_64_linux:  "ebcd692f9e6aae84613b30b4df98551fe879a81695f8a70ef75b8d6be513dc37"
+    rebuild 2
+    manifest_sha256 "da76d40e78ea760518d29360386bac50638c24630d3a09fa4777dbf1b8ddc3c6"
+    sha256 cellar: :any, arm64_tahoe:   "3f1a670fe1ac29318b567197f1258ae9e54ee9aa30e4e716851fbcd6889a4723"
+    sha256 cellar: :any, arm64_sequoia: "85042d636118319b94de00ede75681e5c0b9594be650dce988ff9b5a56d6186e"
+    sha256 cellar: :any, arm64_linux:   "c2ae5a1353fc1a316f0fc4229b494fd2e8425767da57cd0c8efc3fa80b613804"
+    sha256 cellar: :any, x86_64_linux:  "94cee4857f8b41ebfd081c865c93b46198ee29b934c770bb88172c4ba1b94c0c"
   end
 
   depends_on "pkgconf" => :build
@@ -44,6 +46,8 @@ class SdlMixer < Formula
       --disable-music-ogg-shared
       --disable-music-mod-shared
     ]
+    # The bundled config.guess predates arm64 Linux.
+    args << "--build=aarch64-unknown-linux-gnu" if OS.linux? && Hardware::CPU.arm?
 
     system "./configure", *args, *std_configure_args
     system "make", "install"
