@@ -9,11 +9,11 @@ class McpProbe < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "007684b4766b3bfd0603d75ee2d7f4f527b08805bacc81bae74dab0e31ca725c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c1b8cad2a0a1de439c0890c958a92657e971c6956f89cf9f13557d521e329ba7"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "b1ca0acaaed1537a0226f734b7e1aad368f43ba4fafa33e60ec71a1dd6f6cd06"
-    sha256 cellar: :any,                 arm64_linux:   "3c8e2c3208226f34eedb42d821e381c29eb950c082945a2d24b124bae8649ebc"
-    sha256 cellar: :any,                 x86_64_linux:  "840951499bfae85e95f66f76c2e64bc716b67e784c4f705705eab2fd47e6564c"
+    manifest_sha256 "b128313cefacbbc3d90e37d91958d18fd1f9bbf255e44a148c79aad141d87911"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "a82bca544d5562c6c95c27a9e03c94ea2b3a1988bd53b34d5428f7067a7d8908"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "34ed2f71ba50574a3f4fbfb77598fcc59931213a86492df5e998b9209bcc235e"
+    sha256 cellar: :any,                 arm64_linux:   "1688a2f82ee7dfeb660acfbdad4852b1cb15504a95cd9793b0e5b37814f7bb40"
+    sha256 cellar: :any,                 x86_64_linux:  "f01dbc382bd225b0da22d671a7a6a7f2a5bfbe9acf4e7042d70db05da58d1e33"
   end
 
   depends_on "rust" => :build
