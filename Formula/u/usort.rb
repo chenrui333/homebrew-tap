@@ -6,7 +6,7 @@ class Usort < Formula
   url "https://files.pythonhosted.org/packages/66/f4/b10e2c565f6c79a06bb9e8f97834044eec8810897338e529dd537f4ba475/usort-1.1.3.tar.gz"
   sha256 "3928043b4644f35c80e417698b0e89cc7bb51a1b0a021f2ba55ceffb86326398"
   license "MIT"
-  head "https://github.com/facebook/usort.git", branch: "main"
+  head "https://github.com/meta/usort.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
