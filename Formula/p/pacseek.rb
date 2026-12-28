@@ -10,9 +10,9 @@ class Pacseek < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "b2cc46270b0c7ad6d055dc9d9c6d61014e02e1b465fb570adcf69ae669607d71"
-    sha256 cellar: :any, arm64_linux:  "121d2965c288c8a81ce2825422e8192ef341ad3d64315b8177152fe6f066f838"
-    sha256 cellar: :any, x86_64_linux: "42613ab3914e70c0d34844eb6e1ed14f31f0dfeb21781e68ebac10a71b10e753"
+    manifest_sha256 "635ce4c051c75500c566b28794473dbe8fc8b2a321c3cc6b28c7a00faae094b1"
+    sha256 cellar: :any, arm64_linux:  "5c35b6f840bee2932ef1fb4184b2dd5f5e35feaf9a6f1066802b0d1a52630cb3"
+    sha256 cellar: :any, x86_64_linux: "d436134f735af42355f4f24fd4a5f8efe47933c66ecc01c74a8ef8c94513fbbf"
   end
 
   depends_on "go" => :build
