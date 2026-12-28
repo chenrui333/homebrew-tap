@@ -1,11 +1,10 @@
 class Spdr < Formula
   desc "Read-only DDR5 SPD decoder and semantic linter in Rust"
-  homepage "https://github.com/The-Open-Memory-Initiative-OMI/spdr"
-  # Upstream removed its GitHub tags; releases are published on crates.io.
+  homepage "https://github.com/Pactolus-Microelectronics/spdr"
   url "https://static.crates.io/crates/spdr-cli/spdr-cli-0.1.2.crate"
   sha256 "da3aaf1712c6cff8d290e2938164a58c3a3db26ff9545cf5008eb5f3161c4ef8"
   license "Apache-2.0"
-  head "https://github.com/The-Open-Memory-Initiative-OMI/spdr.git", branch: "main"
+  head "https://github.com/Pactolus-Microelectronics/spdr.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
