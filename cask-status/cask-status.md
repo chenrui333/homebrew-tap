@@ -8,6 +8,7 @@ Versions and lifecycle status reflect Homebrew metadata on the report runner.
 | --- | --- | --- | --- |
 | `accomplish` | 0.4.14 | [https://www.accomplish.ai/](<https://www.accomplish.ai/>) | Deprecated: 2026-11-08, discontinued |
 | `agent-sessions` | 8.0.2 | [https://github.com/jazzyalex/agent-sessions](<https://github.com/jazzyalex/agent-sessions>) | Active |
+| `amp-cli` | 0.0.1798416062-g12f8e3 | [https://ampcode.com/](<https://ampcode.com/>) | Active |
 | `atlassian-cli` | 1.3.43 | [https://developer.atlassian.com/cloud/acli/guides/introduction/](<https://developer.atlassian.com/cloud/acli/guides/introduction/>) | Active |
 | `benben` | 0.7.1 | [https://chiselapp.com/user/MistressRemilia/repository/benben/](<https://chiselapp.com/user/MistressRemilia/repository/benben/>) | Active |
 | `cc-hdrm` | 1.6.0 | [https://github.com/rajish/cc-hdrm](<https://github.com/rajish/cc-hdrm>) | Disabled: 2026-09-01, fails&#95;gatekeeper&#95;check |
@@ -20,9 +21,9 @@ Versions and lifecycle status reflect Homebrew metadata on the report runner.
 | `focus-editor` | 0.3.9 | [https://focus-editor.dev/](<https://focus-editor.dev/>) | Active |
 | `guildly` | 0.1.94 | [https://www.tryguildly.com/](<https://www.tryguildly.com/>) | Active |
 | `holaclaw` | 1.7.1 | [https://holaclaw.ai/](<https://holaclaw.ai/>) | Active |
-| `lanes` | 0.50.3 | [https://lanes.sh/](<https://lanes.sh/>) | Active |
+| `lanes` | 0.50.4 | [https://lanes.sh/](<https://lanes.sh/>) | Active |
 | `mightygrep` | 0.14.0 | [https://ksylvestre.itch.io/mightygrep](<https://ksylvestre.itch.io/mightygrep>) | Active |
-| `multica-app` | 0.16.0 | [https://github.com/multica-ai/multica](<https://github.com/multica-ai/multica>) | Active |
+| `multica-app` | 0.17.4 | [https://github.com/multica-ai/multica](<https://github.com/multica-ai/multica>) | Active |
 | `opencode-rune` | 0.0.0-dev-610 | [https://github.com/anomalyco/opencode-rune](<https://github.com/anomalyco/opencode-rune>) | Active |
 | `piebald` | 0.10.0 | [https://piebald.ai/](<https://piebald.ai/>) | Active |
 | `proton-pass-cli` | 2.8.2 | [https://protonpass.github.io/pass-cli/](<https://protonpass.github.io/pass-cli/>) | Active |
