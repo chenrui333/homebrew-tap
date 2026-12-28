@@ -4,7 +4,7 @@ class BiberInspector < Formula
   url "https://github.com/hrasityilmaz/Biber/archive/refs/tags/v0.2.0.tar.gz"
   sha256 "e23b5de32d9c8ce277418c7bf7b71c26ab1a4b9f99ba1fb93d22943fd832bd5d"
   license "MIT"
-  revision 1
+  revision 2
   head "https://github.com/hrasityilmaz/Biber.git", branch: "main"
 
   bottle do
@@ -22,6 +22,8 @@ class BiberInspector < Formula
 
   def install
     system "zig", "build", *std_zig_args(release_mode: :safe)
+    # The build also installs a developer tool that prints struct layouts.
+    rm bin/"sizeof"
   end
 
   test do
