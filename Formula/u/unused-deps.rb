@@ -1,10 +1,10 @@
 class UnusedDeps < Formula
   desc "Determine any unused dependencies in java_library rules"
-  homepage "https://github.com/bazelbuild/buildtools"
-  url "https://github.com/bazelbuild/buildtools/archive/refs/tags/v10.3.0.tar.gz"
+  homepage "https://github.com/bazel-contrib/buildtools"
+  url "https://github.com/bazel-contrib/buildtools/archive/refs/tags/v10.3.0.tar.gz"
   sha256 "702c430e765721c7936e60904bbd61d66a1830940caefc03b8f0df08281a50f1"
   license "Apache-2.0"
-  head "https://github.com/bazelbuild/buildtools.git", branch: "main"
+  head "https://github.com/bazel-contrib/buildtools.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
