@@ -1,10 +1,10 @@
 class OmpManager < Formula
   desc "TUI manager for Oh My Posh themes, fonts, and shell setup"
-  homepage "https://github.com/marlocarlo/omp-manager"
-  url "https://github.com/marlocarlo/omp-manager/archive/refs/tags/v0.1.2.tar.gz"
+  homepage "https://github.com/psmux/omp-manager"
+  url "https://github.com/psmux/omp-manager/archive/refs/tags/v0.1.2.tar.gz"
   sha256 "c65be58e47d2e8348385c4c7df8569375dda2b9797845779cedb7d55447937bc"
   license "MIT"
-  head "https://github.com/marlocarlo/omp-manager.git", branch: "master"
+  head "https://github.com/psmux/omp-manager.git", branch: "master"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
