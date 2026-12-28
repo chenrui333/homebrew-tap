@@ -9,8 +9,8 @@ class Mnamer < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, all: "6044840b060ede4386666ab50fb52723d4b5481f383cc08e11afdcaba1a8b8bb"
+    manifest_sha256 "f08fe1a4ab7780c42e79dc1560988f6a2d5a57d6920c315c06bcb8b565bdc0d2"
+    sha256 cellar: :any_skip_relocation, all: "ccbfbedfa93d8c385809de7cd3e14bfa65f3f08f6e073fe20c795ccc0fae685a"
   end
 
   depends_on "certifi" => :no_linkage
