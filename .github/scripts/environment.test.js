@@ -705,6 +705,55 @@ ${RUN}`)],
   })
 }
 
+// The addresses of a formula before and after its repository moved.
+const oldArchive = "https://github.com/old/alpha/archive/refs/tags/v1.0.tar.gz"
+const newArchive = "https://github.com/New2/beta/archive/refs/tags/v1.0.tar.gz"
+const archive = edit('  url "https://example.org/alpha-1.0.tar.gz"\n',
+  `  homepage "https://github.com/old/alpha"\n  head "https://github.com/old/alpha.git", branch: "main"\n  url "${oldArchive}"\n`)
+const movedArchive = archive.replaceAll("old/alpha", "New2/beta")
+const gitSource = edit(/  url .*\n  sha256 .*\n/.exec(archive)[0], `  url "https://github.com/old/alpha.git",
+      tag:      "v1.0",
+      revision: "${"d".repeat(40)}"
+`, archive)
+const movedGit = gitSource.replaceAll("old/alpha", "New2/beta")
+for (const [name, base, head] of [
+  ["an archive with the same checksum", archive, movedArchive],
+  ["a Git source with the same tag and revision", gitSource, movedGit],
+  ["only its homepage", archive, edit('homepage "https://github.com/old/alpha"', 'homepage "https://example.org"', archive)],
+  ["only its head", archive, edit('alpha.git", branch: "main"', 'beta.git", branch: "dev"', archive)],
+  ["its livecheck too", edit("  bottle do", '  livecheck do\n    url "https://github.com/old/alpha"\n  end\n\n  bottle do', archive),
+    edit("  bottle do", '  livecheck do\n    url "https://github.com/New2/beta"\n  end\n\n  bottle do', movedArchive)],
+]) {
+  test(`a moved source is built and tested on Linux only: ${name}`, async (t) => {
+    assert.deepEqual(await planChange(t, {alpha: [base, head]}), linuxOnly)
+  })
+}
+
+const inInstall = (code, source) => edit('    system "go", "build"\n', `    system "go", "build"\n    ${code}\n`, source)
+for (const [name, base, head] of [
+  ["another checksum", archive, edit("a".repeat(64), "e".repeat(64), movedArchive)],
+  ["another version in the URL", archive, edit("v1.0.tar.gz", "v1.1.tar.gz", movedArchive)],
+  ["another file name", archive, edit("v1.0.tar.gz", "v1.0.zip", movedArchive)],
+  ["another host", archive, edit(newArchive, newArchive.replace("github.com", "codeberg.org"), movedArchive)],
+  ["a repository name that looks like a version", archive, movedArchive.replaceAll("beta", "beta-2.0")],
+  ["no checksum", archive.replace(/  sha256 "a+"\n/, ""), movedArchive.replace(/  sha256 "a+"\n/, "")],
+  ["an address outside the known hosts", packaged, edit("example.org/alpha", "example.com/alpha")],
+  ["another tag", gitSource, edit('"v1.0"', '"v1.1"', movedGit)],
+  ["another revision", gitSource, edit("d".repeat(40), "e".repeat(40), movedGit)],
+  ["no revision", gitSource.replace(/,\n +revision: .*/, ""), movedGit.replace(/,\n +revision: .*/, "")],
+  ["an explicit version", archive, edit("  sha256", '  version "1.1"\n  sha256', movedArchive)],
+  ["a new revision of the formula", archive, edit("  bottle do", "  revision 1\n\n  bottle do", movedArchive)],
+  ["a patch", archive, edit("  bottle do", '  patch do\n    url "https://github.com/New2/beta/commit/1.patch"\n    sha256 "1"\n  end\n\n  bottle do', movedArchive)],
+  ["a resource URL", archive, edit("extra-1.0", "extra-1.1", movedArchive)],
+  ["an installed file that contains the URL", inInstall("inreplace \"a\", \"b\", stable.url", archive), inInstall("inreplace \"a\", \"b\", stable.url", movedArchive)],
+  ["an installed file that contains the homepage", inInstall("ohai homepage", archive), inInstall("ohai homepage", movedArchive)],
+  ["code in the URL", archive, edit(`url "${newArchive}"`, `url (def install; end; "${newArchive}")`, movedArchive)],
+]) {
+  test(`a moved source keeps the macOS builds with ${name}`, async (t) => {
+    assert.deepEqual(await planChange(t, {alpha: [base, head]}), bothPlatforms)
+  })
+}
+
 const macosOnly = edit('  depends_on "go" => :build', '  depends_on "go" => :build\n  depends_on :macos')
 const changedTest = (source) => edit(RUN, '    system bin/"alpha", "--help"\n', source)
 for (const [name, head, base] of [

@@ -6,13 +6,19 @@ require "ripper"
 
 # Prints "true" when two versions of a formula, read as JSON from stdin, install the same package: their code
 # is identical apart from comments, the class's own test, livecheck, deprecate!, disable! and pypi_packages
-# statements, and the livecheck of its resources.
+# statements, and the livecheck of its resources. The class's homepage, head and url may change too, if the url
+# only names a new owner or repository for the same checksum, or for the same Git tag and revision.
 # The formulae come from a pull request, so they are only parsed, never evaluated.
 # It lives here because `brew generate-cask-ci-matrix` rejects a changed Ruby file elsewhere in the tap.
 module TestOnlyChange
   IGNORED_BLOCKS = [:test, :livecheck].freeze
   # Only `brew update-python-resources` and `brew bump-formula-pr` read pypi_packages.
   IGNORED_CALLS = [:deprecate!, :disable!, :pypi_packages].freeze
+  ADDRESS_CALLS = [:homepage, :head, :url].freeze
+  # The host, the owner and repository, and the rest of the address of a repository or of a file in it.
+  REPOSITORY_URL = %r{\Ahttps://(github\.com|gitlab\.com|codeberg\.org)/([\w.-]+/[\w.-]+?)((?:\.git)?|/.+)\z}
+  # Homebrew could read the version from such an owner or repository instead of the rest of the URL.
+  VERSION_LIKE = /\d\.\d|[_-]r\d/i
   LIVECHECK_CALLS = [:url, :regex, :strategy, :skip, :throttle, :formula, :cask].freeze
   LITERALS = [:LIST, :ZLIST, :HASH, :LIT, :SYM, :STR, :INTEGER, :REGX, :TRUE, :FALSE, :NIL].freeze
   # These comments change how Ruby or Sorbet reads the file.
@@ -60,7 +66,7 @@ module TestOnlyChange
     return if !block && !literal?(arguments)
     return if name == :livecheck && !plain_livecheck?(node.children.last)
 
-    allowed = IGNORED_CALLS
+    allowed = IGNORED_CALLS + ADDRESS_CALLS
     allowed = IGNORED_BLOCKS if block
     name if allowed.include?(name)
   end
@@ -91,16 +97,74 @@ module TestOnlyChange
     Date.iso8601(dates.first)
   end
 
-  def ignored_lines(source)
-    # Ruby reads CRLF as a newline, but the text after __END__ is found by line here.
-    raise Doubt if source.include?("\r")
+  # Plain values of literal arguments.
+  def value(node)
+    return node unless node.is_a?(RubyVM::AbstractSyntaxTree::Node)
 
+    [node.type, node.children.map { |child| value(child) }]
+  end
+
+  # The address and the options of each homepage, head and url statement, by the statement's name.
+  def addresses(class_body)
+    calls = statements(class_body).select { |node| ADDRESS_CALLS.include?(ignored_name(node)) }
+    calls.group_by { |node| node.children.first }.transform_values do |nodes|
+      nodes.map do |node|
+        address, options, *rest = node.children[1]&.children&.compact
+        raise Doubt if address&.type != :STR || rest.any?
+
+        pairs = []
+        pairs = options.children.first.children.compact if options
+        [address.children.first, pairs.each_slice(2).to_h { |key, option| [key.children.first, value(option)] }]
+      end
+    end
+  end
+
+  # Whether the code reads an address, such as `stable.url`.
+  def reads_address?(node)
+    return false unless node.is_a?(RubyVM::AbstractSyntaxTree::Node)
+
+    name = node.children.first if node.type == :VCALL
+    name = node.children[1] if [:CALL, :QCALL].include?(node.type)
+    ADDRESS_CALLS.include?(name) || node.children.any? { |child| reads_address?(child) }
+  end
+
+  # Whether both URLs differ only in the owner and repository.
+  def moved?(base, head)
+    old_url, new_url = [base, head].map { |url| url.match(REPOSITORY_URL) }
+    return false if old_url.nil? || new_url.nil? || old_url[1] != new_url[1] || old_url[3] != new_url[3]
+
+    [old_url[2], new_url[2]].none?(VERSION_LIKE)
+  end
+
+  # Linux downloads the source, so an unchanged checksum, or an unchanged tag and revision, proves that it is the
+  # same. The caller has compared the checksum with the rest of the code.
+  def same_source?(base, head)
+    (old_url, old_options), (new_url, new_options), *others = [base, head].flat_map { |body| addresses(body)[:url] }
+    return false if new_url.nil? || others.any? || old_options != new_options
+    return false if [base, head].any? { |body| reads_address?(body) }
+    return true if old_url == new_url
+    return false unless moved?(old_url, new_url)
+    return new_options.key?(:revision) if new_options.key?(:tag)
+
+    !new_url.end_with?(".git") && statements(head).any? do |node|
+      node.type == :FCALL && node.children.first == :sha256
+    end
+  end
+
+  def class_body(source)
     root = RubyVM::AbstractSyntaxTree.parse(source)
     classes = statements(root.children.last).select { |node| node.type == :CLASS }
     raise Doubt if classes.length != 1
 
+    classes.first.children.last.children.last
+  end
+
+  def ignored_lines(source)
+    # Ruby reads CRLF as a newline, but the text after __END__ is found by line here.
+    raise Doubt if source.include?("\r")
+
     lines = source.lines
-    ignored_statements(classes.first.children.last.children.last).map do |node|
+    ignored_statements(class_body(source)).map do |node|
       range = (node.first_lineno..node.last_lineno)
       before = lines.fetch(range.begin - 1).byteslice(0, node.first_column)
       after = lines.fetch(range.end - 1).byteslice(node.last_column..)
@@ -133,7 +197,10 @@ module TestOnlyChange
   end
 
   def same_package?(base, head)
-    package_code(base) == package_code(head)
+    return false if package_code(base) != package_code(head)
+
+    bodies = [base, head].map { |source| class_body(source) }
+    addresses(bodies.first) == addresses(bodies.last) || same_source?(*bodies)
   rescue Doubt, SyntaxError
     false
   end
