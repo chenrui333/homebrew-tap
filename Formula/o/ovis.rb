@@ -15,10 +15,11 @@ class Ovis < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d094f234437d6ce620f2309822fd879bdb5e4392c018a95d48cc460d84b4e1ae"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "4a624e27cb0108aaded9439e2a5acef69844ba37e64750aed69d966273f9b60b"
-    sha256 cellar: :any,                 arm64_linux:   "a3c7437e3be90c9a8a924f6cbe3c6e0d535b16d0b6eee9a5cf281a181ec6de4f"
-    sha256 cellar: :any,                 x86_64_linux:  "1a46386c71f552a8e72ee8023ae33ce370c0a3ac56f1799c3cd8762909b13424"
+    manifest_sha256 "6869f04502ff75392db15b28431349433a966cdfe8b3e1959fb4051578a851f5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "406ab98b6b0ab71f4e289e369090943633688358c6b4fdd6d81198dbb1ddeb10"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "309f56ae4224215e96c5cae8222f9a2f347c4402ceec136bb8596cd9d8f7939b"
+    sha256 cellar: :any,                 arm64_linux:   "05088e5b941b9a8a60b79c3f69e2e624db0b798ce4664d57ab11c2d403dfb853"
+    sha256 cellar: :any,                 x86_64_linux:  "59782be6890f00bb600228c1c3c2582244f8d00879127332cfcf4688bf17d1c4"
   end
 
   depends_on "python@3.14" => :build
