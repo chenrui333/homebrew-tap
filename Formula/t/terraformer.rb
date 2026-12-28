@@ -131,10 +131,13 @@ class Terraformer < Formula
     assess = "#{bin}/terraformer assess --manifest assess.json"
     verdict = shell_output("#{assess} --fail-on blockers --private-report private.json")
     assert_equal "review", JSON.parse(verdict).fetch("readiness")
+    assert_equal 1, JSON.parse(verdict).dig("plan", "now", "destination_owned")
     assert_equal 0600, (testpath/"private.json").stat.mode & 0777
     stale = shell_output("#{assess} --max-age 24h --fail-on stale-evidence", 7)
     assert_equal "incomplete", JSON.parse(stale).fetch("readiness")
-    refute_match(/111111111111|vpc-12345678|east\.tfstate/, verdict + stale)
+    page = shell_output("#{assess} --format html")
+    assert_match "<!doctype html>", page
+    refute_match(/111111111111|vpc-12345678|east\.tfstate/, verdict + stale + page)
 
     # Two states that own one resource block the move. A broken manifest is an error.
     (testpath/"other.tfstate").write (testpath/"east.tfstate").read.sub('"lineage":"east"', '"lineage":"other"')
@@ -146,5 +149,14 @@ class Terraformer < Formula
     assert_equal "blocked", JSON.parse(verdict).fetch("readiness")
     (testpath/"broken.json").write "{"
     assert_match "manifest", shell_output("#{bin}/terraformer assess --manifest broken.json 2>&1", 1)
+
+    # An import without credentials fails. Its report says so and names no profile.
+    shell_output("#{bin}/terraformer import aws --resources=vpc --regions=us-east-1 --profile=absent-profile " \
+                 "--strict --report-format=outcome --report=outcome.json 2>&1", 1)
+    outcome = (testpath/"outcome.json").read
+    refute JSON.parse(outcome).fetch("complete")
+    refute JSON.parse(outcome).fetch("published")
+    refute_match "absent-profile", outcome
+    refute_path_exists testpath/"generated"
   end
 end
