@@ -4,14 +4,15 @@ class ArduinoLanguageServer < Formula
   url "https://github.com/arduino/arduino-language-server/archive/refs/tags/0.7.7.tar.gz"
   sha256 "ac9e63e3bd971ba85cdd33e19d736effde804114156b4bf3c0a969ba2d7395c3"
   license "AGPL-3.0-only"
-  revision 1
+  revision 2
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "5bbb70072abe27e06da77de27ce0ea35c9af48788bd3f02ed5ca5d6d2f4b231c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "5bbb70072abe27e06da77de27ce0ea35c9af48788bd3f02ed5ca5d6d2f4b231c"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "5bbb70072abe27e06da77de27ce0ea35c9af48788bd3f02ed5ca5d6d2f4b231c"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "d5417bf893e751be227039faabc057b6460de9b101061296eded4dd1aa4ac202"
+    manifest_sha256 "0fa3f1c2c57bc54fd8ee84b44771ef57eb98cb6e04eaf590b30b6b84d3f97e77"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "6bd6cfb44d51f9384d9201d56455b238cda663fcfe016d866d8e9c40e6302c30"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "6bd6cfb44d51f9384d9201d56455b238cda663fcfe016d866d8e9c40e6302c30"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "02a517d3926e8fe82ff00534357bc3f46fc6e86255029a27a28e3d8b49591186"
+    sha256 cellar: :any,                 x86_64_linux:  "c5dd4bfa4ed2f9406a90185a5c9435f1eac3a5190637df35076d3cd4c4ae4fca"
   end
 
   depends_on "go" => :build
@@ -43,22 +44,23 @@ class ArduinoLanguageServer < Formula
     YAML
     ENV["ARDUINO_CLI_CONFIG"] = arduino_config
 
-    json = <<~JSON
-      {
-        "jsonrpc": "2.0",
-        "id": 1,
-        "method": "initialize",
-        "params": {
-          "rootUri": null,
-          "capabilities": {}
-        }
-      }
-    JSON
-
-    input = "Content-Length: #{json.bytesize}\r\n\r\n#{json}"
+    # `processId` is required: without it, the server never answers.
+    request = JSON.generate(
+      jsonrpc: "2.0", id: 1, method: "initialize",
+      params: { processId: nil, rootUri: "file://#{testpath}", capabilities: {} }
+    )
     arduino_cli_exe = formula_opt_bin("arduino-cli")/"arduino-cli"
-    output = pipe_output("#{bin}/arduino-language-server -cli " \
-                         "#{arduino_cli_exe} -cli-config #{arduino_config} 2>&1", input, 0)
-    assert_match "Initial board configuration", output
+    server = IO.popen([bin/"arduino-language-server", "-cli", arduino_cli_exe, "-cli-config", arduino_config]
+                      .map(&:to_s), "r+")
+    begin
+      # Keep stdin open until the reply: the server can hang when it closes during startup.
+      server.write "Content-Length: #{request.bytesize}\r\n\r\n#{request}"
+      length = server.gets("\r\n\r\n")[/Content-Length: (\d+)/i, 1].to_i
+      info = JSON.parse(server.read(length)).dig("result", "serverInfo")
+    ensure
+      Process.kill "KILL", server.pid
+      server.close
+    end
+    assert_equal({ "name" => "arduino-language-server", "version" => version.to_s }, info)
   end
 end
