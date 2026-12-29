@@ -1,8 +1,8 @@
 class Nless < Formula
   desc "Excel for your logs — pipe in anything, wrangle it into columns"
   homepage "https://github.com/mpryor/nothing-less"
-  url "https://github.com/mpryor/nothing-less/archive/refs/tags/2.2.0.tar.gz"
-  sha256 "052d28e0fa5c7fc7c6164b5801e5498f047881a06fb3c246dab805485a52d014"
+  url "https://github.com/mpryor/nothing-less/archive/refs/tags/2.4.0.tar.gz"
+  sha256 "39877d5838d3d0fb61cbc7c369fb4455dbc0a164bc899d11270ea32c2fe52f90"
   license "MIT"
   head "https://github.com/mpryor/nothing-less.git", branch: "main"
 
