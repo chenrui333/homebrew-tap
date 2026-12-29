@@ -1,16 +1,16 @@
 class Hyprmoncfg < Formula
   desc "Terminal-first monitor configurator and daemon for Hyprland"
   homepage "https://hyprmoncfg.dev/"
-  url "https://github.com/crmne/hyprmoncfg/archive/refs/tags/v1.31.0.tar.gz"
-  sha256 "b547decdb41e3175e3e04f803a39d97b4bbb44593a908e51801bea79da810a29"
+  url "https://github.com/crmne/hyprmoncfg/archive/refs/tags/v1.31.2.tar.gz"
+  sha256 "2568ded9c65636f0fa9d1c1c8324017c9b0494986755fbd95d4baf2a256b6e84"
   license "MIT"
   head "https://github.com/crmne/hyprmoncfg.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "15f71dfabf92274563fa2670966b2f59d61dae27208b28e4da18dcbb1ab95269"
-    sha256 cellar: :any_skip_relocation, arm64_linux:  "ad575d9aa4f1f60364dead331864ce07c65398bcaefc4ea742e9f563ce77854e"
-    sha256 cellar: :any,                 x86_64_linux: "da75ca93904e78c52645b509c19e5931fb81d5d7c85e9d4c2058d002025f3065"
+    manifest_sha256 "43042446c9ca1012ec30f70607cbd7ee1a545f71a1c61a6b4cd2885e74b38dd1"
+    sha256 cellar: :any_skip_relocation, arm64_linux:  "15832150c376f3ae9d2b4f1ea06109be824cbd7cf5ecc7e0845677af85ef9d3a"
+    sha256 cellar: :any,                 x86_64_linux: "a9b9e2d2e13418cb3de46710e5e2ce8f898dc5f169852d79084b9f37bfa39d7b"
   end
 
   depends_on "go" => :build
