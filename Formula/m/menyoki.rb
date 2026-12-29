@@ -14,11 +14,11 @@ class Menyoki < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "a8dd2888232ceb2b3370aadf285f7fe42cd0908ebc01f181662de4e0f734ff53"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "8af0eb09ad78d77fdaee2b5a3b990a4bd86bfa03c227a94bd62e9ecc5dba4924"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "4a08af22ddccf707b2c9d6cc799c2c39cc989893cecfe5edf0a1be6e9f2c3b59"
-    sha256 cellar: :any,                 arm64_linux:   "8395594140a0250ca2a2591edcc3d6e27b78a91ad5f4507090f48ef16a0511ec"
-    sha256 cellar: :any,                 x86_64_linux:  "d513888798774e587e9094a9c8c92540fcc1268b1eb525d4bd10e4dcfb3eac46"
+    manifest_sha256 "cb1c67df15f1d2cae9b6165b424e2206546b1170ed319b8edf22b5f0840322a0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c4271c7d07e6104626ce6d3ac98455ee5d8a05abed23d23e56bf0757e2165ad8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "90f528ef50f14fc9d2b89f533e2559d03ad2050e61f3e473b15df3683896e3b8"
+    sha256 cellar: :any,                 arm64_linux:   "bf9f874f0b0d4f3f57ff143c0eb6605e054f5fdb8d4a627216cc61d7fab09360"
+    sha256 cellar: :any,                 x86_64_linux:  "52a0a185ce22753aeb0498d5b3552859b3071e47c9ad875187dc84249721a745"
   end
 
   depends_on "pkgconf" => :build
