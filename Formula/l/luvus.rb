@@ -1,8 +1,8 @@
 class Luvus < Formula
   desc "Mission control for AI coding agents"
   homepage "https://luvus.dev"
-  url "https://github.com/RizRiyz/luvus/archive/refs/tags/v0.14.3.tar.gz"
-  sha256 "d51e053d2eccc339fa7a60474de8026b7bcf1b3553402991736f22be0926e3b4"
+  url "https://github.com/RizRiyz/luvus/archive/refs/tags/v0.15.0.tar.gz"
+  sha256 "ce58a00cebd92925da4afecaab39e24246d305e3deeccefa654740aa5398d4a5"
   license "Apache-2.0"
   head "https://github.com/RizRiyz/luvus.git", branch: "main"
 
