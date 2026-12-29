@@ -1,8 +1,8 @@
 class Jikkou < Formula
   desc "Resource as code framework for Apache Kafka"
   homepage "https://www.jikkou.io/"
-  url "https://github.com/streamthoughts/jikkou/archive/refs/tags/v1.0.0.tar.gz"
-  sha256 "bda99c83985d341b06695ea4a7b4cce2b22b662582d1ca01bc018107e179abec"
+  url "https://github.com/streamthoughts/jikkou/archive/refs/tags/v1.1.1.tar.gz"
+  sha256 "3f3f860969ff7161fff41e795c6a0c62e03edc2c48d816b2375b9d0b8880cec6"
   license "Apache-2.0"
   head "https://github.com/streamthoughts/jikkou.git", branch: "main"
 
