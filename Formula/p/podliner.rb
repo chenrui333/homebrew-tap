@@ -12,11 +12,11 @@ class Podliner < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "a79dfb9ac408c887e5e6c2860e72d62fddaf0f92c634354dc7e22f3a2bd4a43e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "5b22bc30da93a26e53273181f8c0515fbffb8e7b35fd3baa00f665cf9dbde0ae"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "21702bf84736b7a5db8cea14e4b965202ab980f5a4fb7c0ae38fc064b8936bed"
-    sha256 cellar: :any,                 arm64_linux:   "0152ec9713b542df0d9d21b9ed877f5fdeb2065d14cf89386346e11994cc4aaa"
-    sha256 cellar: :any,                 x86_64_linux:  "17e558a44d04a703c3fd8c4cfa5abfbab799b1dbed3ca91c0412ce1c1a515e2e"
+    manifest_sha256 "c6cdff356f823827bd05cb059ac4863664a7639e568e366a6da9ef260452dc4a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "bbf9e7e1917982631c6f641ce8f9fff510afc2f70e62ddb3da75dafe1f2d8d76"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "bbf9e7e1917982631c6f641ce8f9fff510afc2f70e62ddb3da75dafe1f2d8d76"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "8ffd3bf31393e0621331d4606925baf5464dc3d2d947de15525cbea4f558dd1e"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "0217d42c3a361b5bd3d2a0320daf7cdc2a9c4ee9b72b209b023f5631dc30bf82"
   end
 
   depends_on "dotnet@10"
