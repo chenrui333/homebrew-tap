@@ -1,18 +1,18 @@
 class Calinator < Formula
   desc "Terminal calendar with Google, Outlook, iCloud and CalDAV sync"
   homepage "https://github.com/smanookian/calinator"
-  url "https://github.com/smanookian/calinator/archive/refs/tags/v0.2.8.tar.gz"
-  sha256 "60d65cee280f0767d96405a6c902d0cfd5b5fbc184e86e47d1aa8413ac78c20a"
+  url "https://github.com/smanookian/calinator/archive/refs/tags/v0.2.12.tar.gz"
+  sha256 "10c5e8b0f5d1e7361401d6cd98084e62c5716df32cf347249c7f28e741f1da58"
   license "MIT"
   head "https://github.com/smanookian/calinator.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "7f3241d9415529fd281a8c9862d23879d6022277adae44ca1de66219379d7a43"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "82dce661ad3c2cafadfb5f7bca80ec7e6b651933213ee8f03224b381f26d9942"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "9abfebf3b3fbd5d7f616a0ada4dfee470066a017dac19cb210d3395683c69e58"
-    sha256 cellar: :any,                 arm64_linux:   "de34b09ae7d1b9711af8d9c2fde3d9af1a217699b2b333e2b33165130054d215"
-    sha256 cellar: :any,                 x86_64_linux:  "3fa7d247763509ba8a013d0ed302bdd94d397f9becefb47444adb408e154218d"
+    manifest_sha256 "dc2fbe12166a67541c8ad0dc5ea2d6a4e5ad4a87f93e1c03fba9370f95e036f7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "bf6234b10fb91625ca3f5a0315a1957fa194253706eac291aeab58d5a574368a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "c67043c2f3736792a0af54bd83c4e1c701e037170920b497a1a616e1ad8a9cd8"
+    sha256 cellar: :any,                 arm64_linux:   "5800b7e00f43330b32bc7cff68390e6c9196056fe04a302222d02ffa12a013a1"
+    sha256 cellar: :any,                 x86_64_linux:  "fcc3584caad3776f9b366387913ea99035a2ee3d14c657ca7b7a60ce7f6583b6"
   end
 
   depends_on "rust" => :build
