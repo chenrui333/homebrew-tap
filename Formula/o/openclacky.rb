@@ -4,18 +4,20 @@ class Openclacky < Formula
   url "https://github.com/clacky-ai/openclacky/archive/refs/tags/v1.5.32.tar.gz"
   sha256 "c4c25160bd4f5bb55f3b91373f880be96f66015aebea6eb0cebc5e57e53867c6"
   license "MIT"
+  revision 1
   head "https://github.com/clacky-ai/openclacky.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "a6f491232b65e443774225d3ba97fc5715895e6713e153594184c9bd4cb49935"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e7d23c362dc35f86681913ebdaa58ba3c55de1fff61f80e027822f5e81a361ee"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e7d23c362dc35f86681913ebdaa58ba3c55de1fff61f80e027822f5e81a361ee"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "2aa0ad03358bda66894fd1b032369c7631164ef08d21a478735faf59f49ed36a"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "2aa0ad03358bda66894fd1b032369c7631164ef08d21a478735faf59f49ed36a"
+    manifest_sha256 "17ebc023c0fbad5b10e8f6e49b0ef6f9117c537af1ae153df7e94b62e1fda7ea"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "3b52b33e25cd0210ee6d8d19173e189487fe54bb1027f6f5d721ea78d49d0fa6"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "3b52b33e25cd0210ee6d8d19173e189487fe54bb1027f6f5d721ea78d49d0fa6"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "8cb41241b71d9bf05430c7b5a352d232779b4ba4e7210c0311388f8eefe8f53d"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "8cb41241b71d9bf05430c7b5a352d232779b4ba4e7210c0311388f8eefe8f53d"
   end
 
-  depends_on "ruby"
+  # TODO: Go back to `ruby` once the gemspec allows Ruby 4.1 (required_ruby_version is "< 4.1").
+  depends_on "ruby@4.0"
 
   deny_network_access!
 
@@ -38,8 +40,10 @@ class Openclacky < Formula
       system "gem", "install", "--local", "--no-document", buildpath/"openclacky-#{version}.gem"
     end
 
+    # Bundled scripts start with `#!/usr/bin/env ruby`, and ruby@4.0 is keg-only.
+    env = { GEM_HOME: ENV["GEM_HOME"], PATH: "#{formula_opt_bin("ruby@4.0")}:$PATH" }
     %w[clacky openclacky clarky].each do |cmd|
-      (bin/cmd).write_env_script libexec/"bin"/cmd, GEM_HOME: ENV["GEM_HOME"]
+      (bin/cmd).write_env_script libexec/"bin"/cmd, env
     end
   end
 
