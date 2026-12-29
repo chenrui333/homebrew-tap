@@ -10,9 +10,9 @@ class Ifstate < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any, arm64_linux:  "8ecbcc4210b5ea2d3bea5021788ad2aaf4e1182861e15989740848be0ad66caf"
-    sha256 cellar: :any, x86_64_linux: "3fffa5fb0a91ce933fc661ecc4e4532d4b6812b3ff3c71ee38383d04f87f4a6c"
+    manifest_sha256 "77552377b5467f8045bb5e0320c7f4ef0f76e3aac30f1e19790ed89b9ad46f11"
+    sha256 cellar: :any, arm64_linux:  "b14ee9b4665a6816db0b362ef202e695b1afa32736755ccf003fb4f9c95ad1de"
+    sha256 cellar: :any, x86_64_linux: "d15e27c1166f00e5a7e31985e14ef213eaecc6ec5c136dc02027a76e5c789916"
   end
 
   depends_on "maturin" => :build # for uv-build
