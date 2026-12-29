@@ -3,10 +3,9 @@ class Krr < Formula
 
   desc "Prometheus-based Kubernetes Resource Recommendations"
   homepage "https://github.com/robusta-dev/krr"
-  url "https://github.com/robusta-dev/krr/archive/refs/tags/v1.31.3.tar.gz"
-  sha256 "c99906bc270bd1ab864c74f41d09b6ec6254413b8c359bc02e3d4b4612da14a5"
+  url "https://github.com/robusta-dev/krr/archive/refs/tags/v2.0.0.tar.gz"
+  sha256 "068d68433e6f4a4ed06d40f289930eaf939cd9f3d820e93206f30e356a3ab180"
   license "MIT"
-  revision 1
   head "https://github.com/robusta-dev/krr.git", branch: "main"
 
   bottle do
@@ -191,8 +190,8 @@ class Krr < Formula
   end
 
   resource "regex" do
-    url "https://files.pythonhosted.org/packages/ea/c3/93184f4accc22cb9d081fc298483da4d2d8be22c546933b423d806fef0e5/regex-2026.12.25.tar.gz"
-    sha256 "2a8f5a70259819ff8c10f2065eb28219e9ae30b2faffd85282203d331636bc4f"
+    url "https://files.pythonhosted.org/packages/be/04/1620d9acec2b464f5d717e317d08536d5066dc925f674cefeec1d537bc63/regex-2026.12.31.tar.gz"
+    sha256 "b6ff5c559a38a51b30680c00c267e80c79ab358ab81efb012ed6f58d4ae6e8a4"
   end
 
   resource "requests" do
