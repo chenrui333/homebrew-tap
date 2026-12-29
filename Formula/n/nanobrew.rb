@@ -1,8 +1,8 @@
 class Nanobrew < Formula
   desc "Fast package manager for macOS and Linux"
   homepage "https://nanobrew.trilok.ai"
-  url "https://github.com/justrach/nanobrew/archive/refs/tags/v0.1.208.tar.gz"
-  sha256 "114b0a9fea1668d88c2a536be754a44a3710c24be30e41e7c5c97dd2226bcf2c"
+  url "https://github.com/justrach/nanobrew/archive/refs/tags/v0.1.216.tar.gz"
+  sha256 "867b2b3a0ec68367314b5f7e2ef088f82126b3203a4b364e9bb50781c7ebcf79"
   license "Apache-2.0"
   head "https://github.com/justrach/nanobrew.git", branch: "main"
 
@@ -21,14 +21,15 @@ class Nanobrew < Formula
     sha256 x86_64_linux:  "a611c4bc08fafa6e9b813531e65a6ac05d628d64884573b9a6ec4a8c108121ce"
   end
 
-  depends_on "zig" => :build
+  # TODO: Use the latest Zig once upstream supports it. Zig 0.17 rejects the `**` operator in this source.
+  depends_on "zig@0.16" => :build
 
   conflicts_with "nb", because: "both install `nb` binaries"
 
   deny_network_access!
 
   def install
-    zig = formula_opt_bin("zig")/"zig"
+    zig = formula_opt_bin("zig@0.16")/"zig"
     system zig, "build", *std_zig_args
     generate_completions_from_executable(bin/"nb", "completions")
   end
