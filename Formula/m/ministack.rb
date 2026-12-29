@@ -3,18 +3,18 @@ class Ministack < Formula
 
   desc "Local AWS service emulator and LocalStack replacement"
   homepage "https://github.com/ministackorg/ministack"
-  url "https://files.pythonhosted.org/packages/d5/fd/36611d49900c66de154f16471865bc8e871df04504762c491f3299431995/ministack-1.6.4.tar.gz"
-  sha256 "5f1f27ae9e1e655bd9624e747d849d391612e2f9af3a658a7a737f21a4160c45"
+  url "https://files.pythonhosted.org/packages/24/fa/2e3d46dbf97422b8c7f9b6f8073ce355f41d5266ede85c21b4310c4bf425/ministack-1.6.5.tar.gz"
+  sha256 "c0641b817fc459f8e4f1f950c3459f53cc8abf0e00778a13b3306f87d70bd9c8"
   license "MIT"
   head "https://github.com/ministackorg/ministack.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "3aea34452895f845a0cb1884312c3584bc67eb94505bca9574271096f249165b"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "9f9f32b90e169e1cf9610dc32c99baa1946f79c2c01f8494ec9271ba65ff21ac"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "dc4e0c42ef69dabb751981c26e16d2f344136cd53e34e31b88bf1208f869177a"
-    sha256 cellar: :any,                 arm64_linux:   "9ca8cf2f424e2464618544ab39f66f6cc3c305815e8ae977d91f4d9caac069bd"
-    sha256 cellar: :any,                 x86_64_linux:  "07d65a33afba9a2c7e7a769feee8cd4891a691fca13699649c5ed9a79733224e"
+    manifest_sha256 "cf82ee3ec079a7e46345379d59d8eb6781c06a0a043ab7472928c4650d4f056d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "7e0642d2e8338a4a042f4daffb3f5dc3f5321b2cd4f811910cee0736b5c7d0a7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "d12f296ed2a0f2a724f85e5ca4ef849a9617fe4d0d55d0123c4c350a894905f1"
+    sha256 cellar: :any,                 arm64_linux:   "4a369be07b33e0de0f6d429971db928e3d75236a3714b5c623545bf8ee59b2f7"
+    sha256 cellar: :any,                 x86_64_linux:  "946dd3c44fbd5d37a2d60bfbd39c75b4cc41bc9b9cb3a3d1984e10ce5c21e88c"
   end
 
   depends_on "libyaml"
