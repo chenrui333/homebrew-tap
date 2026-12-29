@@ -3,16 +3,18 @@ class Pillager < Formula
   homepage "https://github.com/brittonhayes/pillager"
   url "https://github.com/brittonhayes/pillager/archive/refs/tags/v0.12.4.tar.gz"
   sha256 "404368fe6062eb96a251254d83e2cdd2ce4c9249c3ccc9aa15cb0a89f606866a"
-  license "MIT"
+  # The binary links the Sliver client, which is GPL-3.0.
+  license all_of: ["MIT", "GPL-3.0-or-later"]
+  revision 1
   head "https://github.com/brittonhayes/pillager.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "a4357ba824ca80c229cf3e4eb7d14de87bfbc7c0cc59c020457e078aad1562e0"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "6d6d58557e7b3a7f1d2fbae20bdaf00df717f2710e597dfbcb4db4c4b92cd17c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "6d6d58557e7b3a7f1d2fbae20bdaf00df717f2710e597dfbcb4db4c4b92cd17c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "5e8e7f40d0a010aca208a6981396c4f024d394245d7c17fd32b2d02bb552085f"
-    sha256 cellar: :any,                 x86_64_linux:  "4465d7b6fa2099e2e9c9b29e6626e99d8288a55557693810adf304ca4a45f47f"
+    manifest_sha256 "f91d7e2a7e990af30ea34f592f8304ca7185ce9484bc68b5a208ade61b3007c3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "bbd17c8cb6757291ccdbd7ef475e672b647684bccb3423c0d33dccc156a37231"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "bbd17c8cb6757291ccdbd7ef475e672b647684bccb3423c0d33dccc156a37231"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "03070c9b92a2b9db2b3b7d777fdd364c40e75d4dfd78b6f5e8a195f3a302ceb0"
+    sha256 cellar: :any,                 x86_64_linux:  "776a812182660ca99046e554bb03287904a2152763069a8117ac072ea0e231b1"
   end
 
   depends_on "go" => :build
@@ -28,6 +30,19 @@ class Pillager < Formula
     system "go", "build", *std_go_args(ldflags:), "./cmd/pillager"
 
     generate_completions_from_executable(bin/"pillager", shell_parameter_format: :cobra)
+
+    # The licenses of these linked modules require shipping their terms or notices.
+    {
+      "github.com/aws/aws-sdk-go-v2" => %w[LICENSE.txt NOTICE.txt],
+      "github.com/aws/smithy-go"     => %w[LICENSE NOTICE],
+      "github.com/bishopfox/sliver"  => %w[LICENSE],
+      "google.golang.org/grpc"       => %w[LICENSE NOTICE.txt],
+      "gopkg.in/yaml.v2"             => %w[LICENSE LICENSE.libyaml NOTICE],
+    }.each do |mod, files|
+      source = Utils.safe_popen_read("go", "list", "-m", "-f", "{{.Dir}}", mod).chomp
+      (doc/"licenses"/mod).mkpath
+      files.each { |file| cp "#{source}/#{file}", doc/"licenses"/mod }
+    end
   end
 
   test do
