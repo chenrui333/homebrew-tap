@@ -1,18 +1,18 @@
 class GotoSshManager < Formula
   desc "Terminal SSH manager with host groups and themes"
   homepage "https://github.com/grafviktor/goto"
-  url "https://github.com/grafviktor/goto/archive/refs/tags/v1.7.1.tar.gz"
-  sha256 "3c79526d29463b23bcc41a744833366c5f13e7328d5775a2b6c7ab7a9ab1b29f"
+  url "https://github.com/grafviktor/goto/archive/refs/tags/v1.8.0.tar.gz"
+  sha256 "0da3c777d2462837cd1145c807991155fceb90f3a89b1683b83d3a31a2023a96"
   license "MIT"
   head "https://github.com/grafviktor/goto.git", branch: "develop"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "89ba3442f0f8aad1226da886402e3a59efcadd6da8f36ee67d2a11f8bd93b0af"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "afb96d171c5d3933eca01752a05e81787926ccd71bf5527f7b1a8385b7ec711c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "afb96d171c5d3933eca01752a05e81787926ccd71bf5527f7b1a8385b7ec711c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "f7a944f8a67660c7128f7cd1e649ece15859cf505f97f36cc38f92d2c935f09f"
-    sha256 cellar: :any,                 x86_64_linux:  "c70e5ceecf9d1fa2708853e996fb4fad80b19414524a706b5257ad4b954528dc"
+    manifest_sha256 "b59e1da60b4b4f300f7690a2fe7a63c472d299c2169310facf1b531ca2d14030"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "053f02dadada775d3352d65b9d3c7caab6846597fcd46fbc7100d6905a69100f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "053f02dadada775d3352d65b9d3c7caab6846597fcd46fbc7100d6905a69100f"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "d93bf48b3211a6899196d5466c514e1175d64943cf03907867e031cd94c17ceb"
+    sha256 cellar: :any,                 x86_64_linux:  "c70f1a77e351c42e81bff6c8e67ca3376f5370cba3c88c77f7d2222d4bb1220a"
   end
 
   depends_on "go" => :build
