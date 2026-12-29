@@ -1,14 +1,14 @@
 class McpServerAirbnb < Formula
   desc "Search Airbnb using your AI Agent"
   homepage "https://www.openbnb.org/"
-  url "https://registry.npmjs.org/@openbnb/mcp-server-airbnb/-/mcp-server-airbnb-0.4.0.tgz"
-  sha256 "59e6c83f5b5783257087d50a19616424201e83ff36f99d8b70f563ae91912591"
+  url "https://registry.npmjs.org/@openbnb/mcp-server-airbnb/-/mcp-server-airbnb-0.5.0.tgz"
+  sha256 "6c8ca454c404654ff043a190754f504aed62762c3dc378ca7f46e876af40baf6"
   license "MIT"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "0735e1bfa461b5e84a84802da6182f9cddf52e2f57cf1e999d749231d6d0dff6"
-    sha256 cellar: :any_skip_relocation, all: "6911c5ee7b7a3bfdfcc3b81ba817ca9661242356956038f216a8fb1762261ee7"
+    manifest_sha256 "a4dfcddea10384a3ff6a4df014f39e225ea26327c660262d5dbdb04dc704cae3"
+    sha256 cellar: :any_skip_relocation, all: "73b224fa3869fa03d4b3975b744e7ad82dca69db13bd933a276952cafb6446e4"
   end
 
   depends_on "node"
