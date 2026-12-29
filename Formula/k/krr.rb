@@ -10,11 +10,11 @@ class Krr < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "ead5748f3c3615e707337a5fd4c3ef0da489984fab08506c532b5b1b3daa95a8"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b00c7ce16f36595554c19446826d50bd0342034f5830e232b080b7d2a63c27a2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "f43782b4b1cd51a7c6e72fd4f7faeee5eadc42d3894cc1f31ea060b3976dd0d0"
-    sha256 cellar: :any,                 arm64_linux:   "2689948427f6ca15947b67233ea5e75c369872de141ea96fcf0c600047465a15"
-    sha256 cellar: :any,                 x86_64_linux:  "de896ba06d5bd375ef222d882d1957f984b10e3e5814e4dec572ebf7be945e08"
+    manifest_sha256 "868de3c6966793416e7218edbf83157c2cff1048546bc3cb3ef219d13063fa2c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d0196312473553f471425df41b989cb9e554ffa5a9b913d6ec1f0ed469dfbb4c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "6a8b3f4c5a1a8330e96d3d11950b3d7ffc29666a2b2cb095b9a6e1dcff02e2ca"
+    sha256 cellar: :any,                 arm64_linux:   "34e1201cd6aa97fba71602905f5b5aa0976c1182e6db806c73694f052b114236"
+    sha256 cellar: :any,                 x86_64_linux:  "5c18f193016abb4803b907967af51638ae250f736949cc158e4f6678d25d78ad"
   end
 
   depends_on "meson" => :build
