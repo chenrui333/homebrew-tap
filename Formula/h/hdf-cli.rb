@@ -14,10 +14,11 @@ class HdfCli < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f87249061526924c80d731f7ab805b07017bbe8dfd06f46cc4cf410d3710acae"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "f87249061526924c80d731f7ab805b07017bbe8dfd06f46cc4cf410d3710acae"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "f921e62325684f2d04d868aa74ffa6e39baa663168ee8394a697661545a10fa4"
-    sha256 cellar: :any,                 x86_64_linux:  "f8bef666195c0bf0b3d7a703c3ceb628a5f303a335eedcc9738ed0832fad1a16"
+    manifest_sha256 "6d6ec9112ee4244ab35888ba0630e26fb2aafcdafa79bdef598db25f3c2d02f4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e5d591da5e027ff2c47bcc44ba9c26623ba81f37d7a74a476f6bdf3de3cd3410"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "0e786665ff6c0d91858ea53e98812c9f4a6fd88887a7019b4e48922fe7341320"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "8cc5dfb45de40e8a6cb7012f9561cb27e10b5b3c76d083867f539b0e0c39b343"
+    sha256 cellar: :any,                 x86_64_linux:  "42dc94fd4765beaa07fb9986cfe585a25028754159b72e140ef321645a8b9250"
   end
 
   depends_on "go" => :build
