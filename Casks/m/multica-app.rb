@@ -1,9 +1,9 @@
 cask "multica-app" do
   arch arm: "arm64", intel: "x64"
 
-  version "0.17.4"
-  sha256 arm:   "9bb3786dd28c008ae78038055e4e45e33eb39fa2f0f9e962d258eca59e16ebcb",
-         intel: "7d1e29588c04d58104e970cf6c964f9137af12db644c52a2dd9e275743c7822f"
+  version "0.18.0"
+  sha256 arm:   "1777fa9d0fc42396d13bfa8dfd3b88a6d4d3e3acfceb0acb236e6e5af716cb32",
+         intel: "3ee49e56808e4ab2c717d228710274f2c5fc83fbed4e3c922c2f5dd52ab34772"
 
   url "https://github.com/multica-ai/multica/releases/download/v#{version}/multica-desktop-#{version}-mac-#{arch}.zip"
   name "Multica"
