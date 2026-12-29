@@ -1,18 +1,18 @@
 class Sipnab < Formula
   desc "SIP and RTP capture, analysis and security tool"
   homepage "https://sipnab.com/"
-  url "https://github.com/NormB/sipnab/archive/refs/tags/v0.5.304.tar.gz"
-  sha256 "8362ef18d261219ef3444224ab4bfc856cf20856b657cca208019c43104af347"
+  url "https://github.com/NormB/sipnab/archive/refs/tags/v0.6.3.tar.gz"
+  sha256 "09af9d3d4f7b9e4c875a6258870b1245f4e0177431ccf51009eee2ce5ec9e57a"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/NormB/sipnab.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "8decd1d1d3221aa072928ec68df87a9d595597d97a6d1dbe6de5ad5c2d502093"
-    sha256 cellar: :any, arm64_tahoe:   "1a93a2d7073226723e2b4b94ed520ce25a5ae8a45189e5a56e12f1d5ea65fdc6"
-    sha256 cellar: :any, arm64_sequoia: "60067b3a2056505629cfe20d86dcb03bd3489fa6513bce4e12c5728b0d7eeb0e"
-    sha256 cellar: :any, arm64_linux:   "210639cad70bb0c810c1a8b8cfab75e2a1ee45b87f3491392b851dd4857df76e"
-    sha256 cellar: :any, x86_64_linux:  "e59b9f35a4952e1c3cf33a71f6305d5d9fc6ba52447dd651cfacfdb321f26b3c"
+    manifest_sha256 "ec542f3c84939a934c9b1f6ae26153f80f7797d9ca79fb9af536bc852747bba5"
+    sha256 cellar: :any, arm64_tahoe:   "d2d4061b5164b133aa88b05e928a133455a30d42b5cadbcee2baef8cd5302feb"
+    sha256 cellar: :any, arm64_sequoia: "72729f66963a577da7bc8fd1ba02c4f2ea260de6beca50f3cac1b1d4978702ff"
+    sha256 cellar: :any, arm64_linux:   "f9b62a4b38e4482c1a52331929d68bfd70f2b1388c8b3296def3cede2081c5dd"
+    sha256 cellar: :any, x86_64_linux:  "48704122b728f91acc2ec58e85cfc48f2b498e8aff70a3518934790771874a24"
   end
 
   depends_on "cmake" => :build
