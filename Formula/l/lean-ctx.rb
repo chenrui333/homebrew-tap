@@ -1,8 +1,8 @@
 class LeanCtx < Formula
   desc "Context compression, memory, and routing engine for AI agents"
   homepage "https://leanctx.com"
-  url "https://github.com/yvgude/lean-ctx/archive/refs/tags/v3.12.0.tar.gz"
-  sha256 "409dc12a57ddc38577dea2e4cea90ea66f9743e6be0215140d874f716d73157a"
+  url "https://github.com/yvgude/lean-ctx/archive/refs/tags/v3.12.31.tar.gz"
+  sha256 "4f7dbd0ca0062bb8a6f776f9791cf95307e4fcc3bdff7ba4fe4dc1784641a8de"
   license "Apache-2.0"
   head "https://github.com/yvgude/lean-ctx.git", branch: "main"
 
@@ -37,7 +37,8 @@ class LeanCtx < Formula
     # Avoid an expensive single-threaded fat-LTO link on ARM builders.
     ENV["CARGO_PROFILE_RELEASE_LTO"] = "off"
     ENV["CARGO_PROFILE_RELEASE_CODEGEN_UNITS"] = "16"
-    system "cargo", "install", *std_cargo_args(path: "rust")
+    system "cargo", "install", *std_cargo_args(path: "rust/crates/lean-ctx")
+    prefix.install "THIRD_PARTY_NOTICES"
     generate_completions_from_executable(bin/"lean-ctx", "completions")
   end
 
