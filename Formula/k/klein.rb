@@ -4,15 +4,16 @@ class Klein < Formula
   url "https://github.com/Adarsh-codesOP/Klein/archive/refs/tags/v0.6.0.tar.gz"
   sha256 "f3e294063386d5a0eacba0706cdee56b5a476caed2e7d11a7badb5eeb4df5e15"
   license "Apache-2.0"
+  revision 1
   head "https://github.com/Adarsh-codesOP/Klein.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "36c3746af40b52ef4bdcaa837bcf945b5b6ca0abf0c8c739403eb169c7570a80"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "253f1db4dff0232b32c21e115891a8b76cac923d1ae274ff521f87464238bda9"
-    sha256 cellar: :any,                 arm64_linux:   "074948fb93c018a69d3d36aa5efdcb2043934e32234c55fe7947bfdbbe22a775"
-    sha256 cellar: :any,                 x86_64_linux:  "4b5f9c0363a2cbaf8fd616606c3bd34c2a20a7f54309d54ba0324032218a401a"
+    manifest_sha256 "7ebdad80a34d0b0c00998859a65c0cab0cea335f1efae9ce07ab0c14b2635f63"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "52ea78d3461a40d46f87b164edf05008364f5f2605827d7c45c79fcd3f2e86d6"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "03166d815a543286cf4a1e7fb2b421cc625757c2ba6e67813ef8d4cc92c5c0e0"
+    sha256 cellar: :any,                 arm64_linux:   "42d284c15f74fda4530267020c04057ff63e59541533aa526d09a398f034f8ac"
+    sha256 cellar: :any,                 x86_64_linux:  "7ff72fec702182362eafccc50e19cb19fa80f40e4ea7263ce2b9a57050cc0756"
   end
 
   depends_on "rust" => :build
@@ -33,7 +34,7 @@ class Klein < Formula
   end
 
   def install
-    system "cargo", "install", *std_cargo_args
+    system "cargo", "install", "--bin", "klein", *std_cargo_args
   end
 
   test do
