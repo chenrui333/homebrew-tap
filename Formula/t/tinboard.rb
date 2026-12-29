@@ -6,12 +6,13 @@ class Tinboard < Formula
   url "https://files.pythonhosted.org/packages/8d/b8/4362ca8a4c3e85f3a6e8f5bb94895b13d034e810e227822414cd0e5de4be/tinboard-0.15.1.tar.gz"
   sha256 "3d5448a8a6729e1b822c9bb4bb2734ee43d191367a39df40f5c07c196ee26598"
   license "GPL-3.0-or-later"
+  revision 1
   head "https://github.com/davep/tinboard.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "b8279a51ad08b99b8106b84b4d0c1a6ef32e7eb2a3cb5ad0dd366ead11389329"
-    sha256 cellar: :any_skip_relocation, all: "99e93ac82f8c17377cc84c6e97821dadac8a3b4c7f38b7602d561209261a62eb"
+    manifest_sha256 "fd3630212c53cfcafb2234f2e2f614730aeae84dbbdb8247bebecd27470388a5"
+    sha256 cellar: :any_skip_relocation, all: "23a02aecee0d44f9e5832f117a03a3ea61a2ed37e497ba5e1701f1e0b3cc377e"
   end
 
   depends_on "python-setuptools" => :build
@@ -174,6 +175,16 @@ class Tinboard < Formula
     sha256 "552729eabe55170f285954374f29bb03ba6b6dea10910f48785e69cb95215a06"
   end
 
+  # The PyPI archive leaves out the license file of the repository.
+  resource "license" do
+    url "https://raw.githubusercontent.com/davep/tinboard/4219b3da1463bc626a4fc0ea652e6a20661e9b9d/LICENSE"
+    sha256 "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+
+    livecheck do
+      skip "License text, not a package"
+    end
+  end
+
   deny_network_access!
 
   def install
@@ -195,9 +206,10 @@ class Tinboard < Formula
       end
       venv.pip_install Pathname.pwd, build_isolation: false
     end
-    installed = build_resources + ["xdg-base-dirs"]
+    installed = build_resources + ["license", "xdg-base-dirs"]
     venv.pip_install resources.reject { |r| installed.include?(r.name) }, build_isolation: false
     venv.pip_install_and_link buildpath, build_isolation: false
+    resource("license").stage { prefix.install "LICENSE" }
   end
 
   test do
