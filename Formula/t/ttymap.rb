@@ -1,11 +1,12 @@
 class Ttymap < Formula
   desc "Scriptable terminal map viewer with 3D rendering"
   homepage "https://kohei-wada.github.io/ttymap/"
-  url "https://github.com/Kohei-Wada/ttymap/archive/refs/tags/v0.16.0.tar.gz"
-  sha256 "d9a0c11886ac7fb3dfde318d9d5c5cc64c3662b4dee077ff4f0da85450d94295"
-  # The binary embeds the JetBrains Mono font.
+  url "https://github.com/Kohei-Wada/ttymap/archive/refs/tags/v0.20.0.tar.gz"
+  sha256 "6e59ed8d37b5dcbc310efd1b1ba3ba5c85c1e94fa9fddc33dd27693644b2d8da"
+  # The binary embeds the JetBrains Mono font and a table of bridges from OpenStreetMap.
   license all_of: [
     { any_of: ["MIT", "Apache-2.0"] },
+    "ODbL-1.0",
     "OFL-1.1",
   ]
   head "https://github.com/Kohei-Wada/ttymap.git", branch: "main"
@@ -44,10 +45,12 @@ class Ttymap < Formula
     system "cargo", "install", *std_cargo_args(path: "ttymap-app")
     pkgshare.install "runtime/lua", "runtime/init.lua"
     pkgshare.install "ttymap-app/assets/fonts/OFL.txt" => "JetBrainsMono-OFL.txt"
+    pkgshare.install "ttymap-engine/data/bridges-LICENSE.txt"
   end
 
   test do
     assert_match version.to_s, shell_output("#{bin}/ttymap --version")
+    refute_includes (bin/"ttymap").binread, "/ttymap-#{version}/ttymap-lua"
 
     # Run a plugin on a headless screen with the bundled Lua runtime.
     (testpath/"ttymap-pin/lua/plugin/pin.lua").write <<~LUA
