@@ -13,11 +13,11 @@ class Incplot < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "0f9c3aeaeba4d80cdcfd9c2af3fefdf4da5313f42c05ce2e73fca461c0995681"
-    sha256 arm64_tahoe:   "57bc27392e9fd7eef0705931767936dc21731fdff54c889e199dc2e136df5517"
-    sha256 arm64_sequoia: "23ef8bbc0d36daecfead61103cb8702b2ed458f32dbc0624c67aef33bfa6f331"
-    sha256 arm64_linux:   "f8cfddef9d1934245f15c64b895ea20256e58d3b423575cd5ab17704a48c246c"
-    sha256 x86_64_linux:  "32b3c4362a8027dec1bfc0129f9696817319d277b9d37f2476b0028c1ffefff6"
+    manifest_sha256 "36f5f4d07ffa1ec9a9d59111d303c4caf455735237a027f9f904d9706bbc4232"
+    sha256 arm64_tahoe:   "afc31f2c7ac0d4dbd954a3794d5a667166b2bf2f9b84e5700928bbab4c2a2497"
+    sha256 arm64_sequoia: "30174fc9f0c341ef8da064c3029a087dd1a2829c7cc2ef7994ed56e15e2a47df"
+    sha256 arm64_linux:   "f5f299b2aa2f63a75dfef5f1101884a94073a9f8f2f6288227dd8c8a1a82627c"
+    sha256 x86_64_linux:  "5cd4bb1bf67d7dae48b200e88f5fab15ecc2e40a33f106b88c4263dd719a5876"
   end
 
   depends_on "argparse" => :build
