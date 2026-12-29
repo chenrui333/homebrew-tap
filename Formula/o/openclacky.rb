@@ -4,6 +4,7 @@ class Openclacky < Formula
   url "https://github.com/clacky-ai/openclacky/archive/refs/tags/v1.5.32.tar.gz"
   sha256 "c4c25160bd4f5bb55f3b91373f880be96f66015aebea6eb0cebc5e57e53867c6"
   license "MIT"
+  revision 1
   head "https://github.com/clacky-ai/openclacky.git", branch: "main"
 
   bottle do
@@ -15,7 +16,8 @@ class Openclacky < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:  "2aa0ad03358bda66894fd1b032369c7631164ef08d21a478735faf59f49ed36a"
   end
 
-  depends_on "ruby"
+  # TODO: Go back to `ruby` once the gemspec allows Ruby 4.1 (required_ruby_version is "< 4.1").
+  depends_on "ruby@4.0"
 
   deny_network_access!
 
@@ -38,8 +40,10 @@ class Openclacky < Formula
       system "gem", "install", "--local", "--no-document", buildpath/"openclacky-#{version}.gem"
     end
 
+    # Bundled scripts start with `#!/usr/bin/env ruby`, and ruby@4.0 is keg-only.
+    env = { GEM_HOME: ENV["GEM_HOME"], PATH: "#{formula_opt_bin("ruby@4.0")}:$PATH" }
     %w[clacky openclacky clarky].each do |cmd|
-      (bin/cmd).write_env_script libexec/"bin"/cmd, GEM_HOME: ENV["GEM_HOME"]
+      (bin/cmd).write_env_script libexec/"bin"/cmd, env
     end
   end
 
