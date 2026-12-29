@@ -1,8 +1,8 @@
 class Jikkou < Formula
   desc "Resource as code framework for Apache Kafka"
   homepage "https://www.jikkou.io/"
-  url "https://github.com/streamthoughts/jikkou/archive/refs/tags/v1.0.0.tar.gz"
-  sha256 "bda99c83985d341b06695ea4a7b4cce2b22b662582d1ca01bc018107e179abec"
+  url "https://github.com/streamthoughts/jikkou/archive/refs/tags/v1.1.1.tar.gz"
+  sha256 "3f3f860969ff7161fff41e795c6a0c62e03edc2c48d816b2375b9d0b8880cec6"
   license "Apache-2.0"
   head "https://github.com/streamthoughts/jikkou.git", branch: "main"
 
@@ -14,11 +14,11 @@ class Jikkou < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "2be4f91311992112de9c45f96d7f5367e0a37bdcc8c76be632ae4fc03e505350"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2be4f91311992112de9c45f96d7f5367e0a37bdcc8c76be632ae4fc03e505350"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "2f6c31d57b136b5ec37fdeae9699e1b8db584716155c6d7478e1bfada4b55007"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "2f6c31d57b136b5ec37fdeae9699e1b8db584716155c6d7478e1bfada4b55007"
+    manifest_sha256 "0fc26364179b0890721acce2104541dab69b2ac56f896404639d2566fd80ebc2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "a3b4f9b14e28d0c4e14f32a088eb4fd6c05be30ecf1d1c0ca0ad32d7d6393f40"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a3b4f9b14e28d0c4e14f32a088eb4fd6c05be30ecf1d1c0ca0ad32d7d6393f40"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "7a4f1b6eed0aadb6a63a0f2be4aacf1247704ab5d071f11f791fb1dd219b7d37"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "7a4f1b6eed0aadb6a63a0f2be4aacf1247704ab5d071f11f791fb1dd219b7d37"
   end
 
   depends_on "maven" => :build
