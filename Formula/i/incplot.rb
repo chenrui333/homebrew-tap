@@ -1,8 +1,8 @@
 class Incplot < Formula
   desc "Draw Unicode plots in the terminal from JSON, CSV and TSV data"
   homepage "https://github.com/InCom-0/incplot"
-  url "https://github.com/InCom-0/incplot/archive/refs/tags/v1.0.3.tar.gz"
-  sha256 "729e555a3d76ff7b54c6ea3908ae5cd787c6d62066874827aff8f9b8e01b7c52"
+  url "https://github.com/InCom-0/incplot/archive/refs/tags/v1.0.4.tar.gz"
+  sha256 "50708caae1f10e873197f45c13df3c06b059052ddd6c391a73c2a0ea29e4a493"
   license "MIT"
 
   # Upstream also tags dated snapshots.
@@ -47,7 +47,8 @@ class Incplot < Formula
   end
 
   # Upstream tracks the branches of these projects, so they are pinned to the
-  # commits that were current when the release was tagged.
+  # commits that were current when the release was tagged. Only incstd is older, with the unordered_dense
+  # version it asks for: newer commits need `std::views::pairwise`, which Apple's C++ library lacks.
   resource "incerr" do
     url "https://github.com/InCom-0/incerr/archive/2c09c733bdb43d18f89337b4d47e88fab85a08e2.tar.gz"
     version "20260325"
@@ -61,9 +62,9 @@ class Incplot < Formula
   end
 
   resource "incplot-lib" do
-    url "https://github.com/InCom-0/incplot-lib/archive/d552ec1f5b49e7a29b39c1718fab1df7eb0d0708.tar.gz"
-    version "20260619"
-    sha256 "efd0c68c0c0d867e33f355a6eca5c9385abc97c69f5a32ab6d993b67dfeb9c97"
+    url "https://github.com/InCom-0/incplot-lib/archive/8450ea5cf94dc38018d2aa9d4d6452fcde6c911c.tar.gz"
+    version "20261228"
+    sha256 "53116e5e0af463b5db87fb1b8fba7616a92e5ca41abdff67f302fb85c985fb30"
   end
 
   resource "incstd" do
@@ -79,15 +80,15 @@ class Incplot < Formula
   end
 
   resource "otfccxx" do
-    url "https://github.com/InCom-0/otfccxx/archive/d16b56863584aefc45851abf4dfad6b86b771b8a.tar.gz"
-    version "20260515"
-    sha256 "7f4ef888b97131c6cbaab37504d2b0915b2f35c1153005b2c844fcf2312a9f1f"
+    url "https://github.com/InCom-0/otfccxx/archive/0dbfee3cc0a5c85815c62a89a55ccde9ff6f4781.tar.gz"
+    version "20261228"
+    sha256 "b653cd7d0ec510efac7f3ec28a1705ace7ea1b1ca44cf36c8f8835eeed0a9687"
   end
 
   resource "ots" do
-    url "https://github.com/InCom-0/ots_cmake/archive/a91b3b36486d4a24451f7bd7113c7cf13cf6da7e.tar.gz"
-    version "20260619"
-    sha256 "473d0baff8b97fe2ed0933ad9cca57f16a5714685d21ce22a5c20784aa3dc7a1"
+    url "https://github.com/InCom-0/ots_cmake/archive/bcf759acf253c10eeb108e27eb5c633ed38bac9e.tar.gz"
+    version "20261126"
+    sha256 "29ab86ecf5752adae10c4c0aeb2c30a5149b0f3fb63fd22dca64415f0e816dfc"
   end
 
   resource "sqlpp23" do
@@ -116,19 +117,6 @@ class Incplot < Formula
     resources.each do |r|
       r.stage buildpath/"vendor"/r.name
       args << "-DCPM_#{r.name}_SOURCE=#{buildpath}/vendor/#{r.name}"
-    end
-
-    # Short labels lose their last character and can end in broken UTF-8.
-    # TODO: Remove when a release includes https://github.com/InCom-0/incplot-lib/pull/1.
-    inreplace "vendor/incplot-lib/src/private_inc/incplot-lib_private/plot_structures_impl.hpp" do |s|
-      s.gsub! "(realMaxLabelSize + labelWidth - 1 - pureVertical) / labelWidth",
-              "(realMaxLabelSize + labelWidth - 1) / labelWidth"
-      s.gsub! "res_oneLine.append(tmpLine.begin() + startOffset, tmpLine.begin() + startOffset + labelWidth);",
-              <<~CPP
-                auto const first = detail::conv_utf8CharCount_to_charCount(tmpLine, startOffset);
-                auto const last  = detail::conv_utf8CharCount_to_charCount(tmpLine, startOffset + labelWidth);
-                res_oneLine.append(tmpLine, first, last - first);
-              CPP
     end
 
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
