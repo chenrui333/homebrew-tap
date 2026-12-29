@@ -9,11 +9,11 @@ class Wpscan < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "e57842ee94340ecd6a2322e604c5709cad06358cfc5183d8858d99c200cc5bb7"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "37404438b8075a63aeb4af74673d4c3d8a592a5a2ab9a516082ec43e86fc7764"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e77849e943ee8323187c5ce1ee24c4725d8702140d65fdb7dd51f93c8859c272"
-    sha256 cellar: :any,                 arm64_linux:   "652754ae6af16189334dc4f7651a1c274addd452c5ed888e4850889b3437b186"
-    sha256 cellar: :any,                 x86_64_linux:  "aa7f5f402311c26eb7ec98846bef64d646eb75924e88e52a3528875f37061da1"
+    manifest_sha256 "62932d11caaac8000bfc808decc019e7e3e5fca3132fdb7b91c18dce525bc7be"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c2f93bf75a7e803704d340042785440af58a8abc238c6000d754b2584e6b5286"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ce38d5301fb38180240ef29667e64c1ae655853187762e65280b64d902d796ea"
+    sha256 cellar: :any,                 arm64_linux:   "b4ade5cb2f0d0f537660e938193f413608a5e3beba1583666c00d90a8381ecdf"
+    sha256 cellar: :any,                 x86_64_linux:  "c94b7381fcb0d4cad71f298e45ace30ef7a31595b21466d5955e0582eab9cf18"
   end
 
   depends_on "ruby" # Some gems require >= ruby 2.7
