@@ -1,8 +1,8 @@
 class Hygg < Formula
   desc "Simplifying the way you read. Minimalistic Vim-like TUI document reader"
   homepage "https://github.com/kruseio/hygg"
-  url "https://github.com/kruseio/hygg/archive/refs/tags/0.1.24.tar.gz"
-  sha256 "0be91ce2ecceeaebcd40926b3c78f4867c056b93615c2a5ff01b4578d1f4b9dd"
+  url "https://github.com/kruseio/hygg/archive/refs/tags/0.1.27.tar.gz"
+  sha256 "6742c957ca595c68bc94c6c45fd3497ce35eceb03672422494f9428d5ebb9f33"
   license "AGPL-3.0-only"
   head "https://github.com/kruseio/hygg.git", branch: "main"
 
@@ -14,11 +14,11 @@ class Hygg < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "6b7f8e38db853ad52d347c739c4b4bd89679e3e11bd2aa0fca9feea10c34b787"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "9c97dd2db88ab77414f1369eabaef636c535b1c58a2e58aae17190089e5b8d01"
-    sha256 cellar: :any,                 arm64_linux:   "28a892e86d65e066b508bcf1a4239a98f06707e50f010232ae8276e165843242"
-    sha256 cellar: :any,                 x86_64_linux:  "585c5e5baa4c186b4bb93fd2e0f996ddd27795aaf1bc1292d605266079f0f7bc"
+    manifest_sha256 "ffe2ae007bcd75c351232371777cd80f7ba01c98615aea27cc4625082584e717"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "89112cb380cbf15e75f123d493e95504932f6ba6aefee4193488b3f0e26bb16d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "086f6067341f23d2bc05f3258348ea228395419aad4cd9adf4d4f0aca87d909a"
+    sha256 cellar: :any,                 arm64_linux:   "0f4fa4e015a00b720c140ff8e20a6581f540f55bec12f5c5cdd1957c500f6fe9"
+    sha256 cellar: :any,                 x86_64_linux:  "0f2f7019a762c0afe0d1f0f3906c79db27fe0f328eb7ae0d2b51dcb46e4c41fe"
   end
 
   depends_on "rust" => :build
