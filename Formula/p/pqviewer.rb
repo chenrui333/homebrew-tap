@@ -11,11 +11,11 @@ class Pqviewer < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "2db5d6447feeb7d5d1f32a8ae0db515d414106cb30baf2b30f65ffb8e4f3ea3c"
-    sha256 cellar: :any, arm64_tahoe:   "10efe2c887a2e825bfd5ab6ea32c454fe0703d598bba2e4abcca53c2c9228026"
-    sha256 cellar: :any, arm64_sequoia: "0d49c543913b267196eefcde0894bfa132fb46f323480a1c7a58de79d2c0f96e"
-    sha256 cellar: :any, arm64_linux:   "ddd77a7c896a6b32e7eb4a33a3c312755a4044a9de367c02996457df69ab9312"
-    sha256 cellar: :any, x86_64_linux:  "f14c8ec1c82eb0572a121b6cfa3be52a198d76cadf211c3bb541bb502134448e"
+    manifest_sha256 "32a070bd0bf5b8139cd2ed917f7cdfc3a82d913649ccaa967e930939685fdffb"
+    sha256 cellar: :any, arm64_tahoe:   "4db56a0655f4cece2264795fc6e679239a6ee8f06d0d03a87991cf5203dd9efb"
+    sha256 cellar: :any, arm64_sequoia: "9c1a3f9d0ef8368458d45ae5461f68deb722e5f66a87d34e0701f51a85c52953"
+    sha256 cellar: :any, arm64_linux:   "4480b15b3fc8c8a10409a8d1ffcf6f5753eb1eb012d60bcff70c8eeb02eec744"
+    sha256 cellar: :any, x86_64_linux:  "0cf13e86b14cacb9f54630cea114d032af220a6f246a3b62175350475dc41b12"
   end
 
   depends_on "cmake" => :build # for pyarrow
