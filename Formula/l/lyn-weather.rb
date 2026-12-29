@@ -1,8 +1,8 @@
 class LynWeather < Formula
   desc "Weather forecasts and alerts from MET Norway"
   homepage "https://src.timharek.no/tim/lyn"
-  url "https://src.timharek.no/tim/lyn/archive/v1.5.1.tar.gz"
-  sha256 "cde8d1676b30f5b7e26267b3b8ce3be78aee2cfd7d9866e0905ebafa55397a50"
+  url "https://src.timharek.no/tim/lyn/archive/v1.5.2.tar.gz"
+  sha256 "6b06897a194f12c877e7c99d26faa25702ce285468c8a81c66e0996c65b310da"
   license "GPL-3.0-only"
   head "https://src.timharek.no/tim/lyn.git", branch: "main"
 
