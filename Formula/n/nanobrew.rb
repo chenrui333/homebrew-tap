@@ -14,11 +14,11 @@ class Nanobrew < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 arm64_tahoe:   "dcda3471b889fa0c1dd0d9db37b0a784c8b0114bd11b04f77b167152eef068ef"
-    sha256 arm64_sequoia: "876ef73d147ef5ac2e35511cf48a9eee646de39a214b9d8b8f25c3e29170ec1e"
-    sha256 arm64_linux:   "32b7d33f748b906c06b752573be466aaefcac41e5d2361d682a4ac6d6f3a466e"
-    sha256 x86_64_linux:  "a611c4bc08fafa6e9b813531e65a6ac05d628d64884573b9a6ec4a8c108121ce"
+    manifest_sha256 "258ada330aed2b1a3b70472c9896f24edfffef03d0afb2bae29d18b893244981"
+    sha256 arm64_tahoe:   "6a06b9b481ccf333d36c32dbd4a83d9a3f0ba113b71bea37e6ebf506e200b9ca"
+    sha256 arm64_sequoia: "907c06f4aba69817348df8edf65014cfe914c64c08662f6f25e74a13acfbdd35"
+    sha256 arm64_linux:   "4879034e13b83e71ed387b3370ae404b4a21e2f703d0a8512715328885572e2c"
+    sha256 x86_64_linux:  "5b7bf2337be89492a4c0168fad3dc1c71ea4c20156a4ebf065564b1d9428f582"
   end
 
   # TODO: Use the latest Zig once upstream supports it. Zig 0.17 rejects the `**` operator in this source.
