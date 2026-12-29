@@ -11,8 +11,8 @@ class Moneyterm < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "a04334add5d81ffc6dcc572f83a16afd0dadbd36eb1e691c2510c6cb36b4c578"
-    sha256 cellar: :any_skip_relocation, all: "cd46face27cc183686a27ecaf806d14b8320c4dc40c34d899afb26f93f47267e"
+    manifest_sha256 "7519f86f88334a91e030667f43c42d96b34687fe0f3001d7efc1cb15cfb1ce5e"
+    sha256 cellar: :any_skip_relocation, all: "c79e3f4955510b61606461db124646ef649e031e0db37e8e43fb235125ccbb28"
   end
 
   depends_on "python-setuptools" => :build
