@@ -4,14 +4,15 @@ class CapsLog < Formula
   url "https://github.com/nikoladucak/caps-log/archive/refs/tags/1.2.1.tar.gz"
   sha256 "10090ffc24ae28b7c466999d47c46c649daacbac86107d909d78bafef0e012d7"
   license "MIT"
+  revision 1
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "03f1b3267b77cee15251e6ec090f6f94f885b3670de435b7600a8559f130ac81"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "a13b3db4ed786ca31bbb4c82f7b80454061c4f93be48c032fcb3b6ec7fa895c4"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "04adc77c139439cde1402c6d28a6e8c508d727332c0ab35e38c7584679e3fd34"
-    sha256 cellar: :any,                 arm64_linux:   "4e6fe4cd7d44388d58628e0e62d3a2785c1409e920200af58d1652acc0de0d1c"
-    sha256 cellar: :any,                 x86_64_linux:  "130da4e522f871e8cda3c92fa90d1a9dc2893a10d54fe22b0677493006c62090"
+    manifest_sha256 "01e3228419c2a2c1b3e4dd08781b899fc6a882e5202f2fe43616015aa105c453"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "61799c0b0dbfa338264c8f4ff368751047310628843d0cfb7565304180991da6"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "73cfaf760e0dbd3343824724112238110dc106cb3e91d4a8aeb28e48f42deda5"
+    sha256 cellar: :any,                 arm64_linux:   "939977c1b077e3924ad2ec49c0f29321fb5e4517e348aa5502efc61940e0a1d6"
+    sha256 cellar: :any,                 x86_64_linux:  "4053243e7fc79424bb4b9829139aa83ab45abd765efa93ef4e4c76226c820943"
   end
 
   depends_on "cmake" => :build
@@ -50,6 +51,7 @@ class CapsLog < Formula
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
+    doc.install "ftxui/LICENSE" => "LICENSE.ftxui"
   end
 
   test do
