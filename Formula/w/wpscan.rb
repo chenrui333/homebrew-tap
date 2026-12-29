@@ -4,6 +4,7 @@ class Wpscan < Formula
   url "https://github.com/wpscanteam/wpscan/archive/refs/tags/v4.2.1.tar.gz"
   sha256 "31c1c6ff21a0abf7cdb2b1390372ff0028f720c5d3a4cd4878cb5ba3ca7e6bbb"
   license :cannot_represent # Source is public, commercial use requires a paid license
+  revision 1
   head "https://github.com/wpscanteam/wpscan.git", branch: "master"
 
   bottle do
