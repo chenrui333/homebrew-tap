@@ -10,8 +10,9 @@ class Sig < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "15ead51ac8096dcd2bf875b84e94a47ae7ceb21a1e35db38029e9cbfb64761b0"
+    manifest_sha256 "d17d568a7569b83c4c330e23654816ea82d25e6636071d35fca2d191962f6bee"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "4cb60c1309fdb5d73b83f8cb3fcac15cbd5370ff67010344b3517b90ff6b93cf"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "e5079fe2cad2739766d9ad718d93e7851f3dd96672832fef136e05bc5f4a67d3"
   end
 
   depends_on "zig@0.13" => :build
