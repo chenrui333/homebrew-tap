@@ -14,10 +14,11 @@ class LeanCtx < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c4bf972abc8ce294d2628472f61212f855e2d44747e72f06e8590b8c2da94878"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e55cbc569207ca6ae74b6d8976ab17da762b122691c618f12720fd62df968534"
-    sha256 cellar: :any,                 arm64_linux:   "280818336db01e22a470cae2847e98b02f58d520381a88c1e115cc170103fe36"
-    sha256 cellar: :any,                 x86_64_linux:  "42abf44982f25fad498f7928dbf4b746643759df3f902d0806dbedbfee2172cb"
+    manifest_sha256 "95314fd1a7a9c67a66c2597dd4c6b8292cd9c3d0d8331661f0d03eac903d8ee6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "06605caa71756ac2c8d461816dff412cc957ce31cc7d18569b9860446deeeee6"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "499b86c36d82455a7b0e367bc20a9eaa15d2f953172908a89dad408c033b1879"
+    sha256 cellar: :any,                 arm64_linux:   "406b24ed928400700c25ca80cb184e90ffcb3124f63eed75b7a2411775787141"
+    sha256 cellar: :any,                 x86_64_linux:  "eb784b02f3f6ec4f1aec7c2ba919745a3eece59b6b23a72790e1faf9d7fee4af"
   end
 
   depends_on "cmake" => :build
