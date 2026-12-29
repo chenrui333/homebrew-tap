@@ -1,18 +1,18 @@
 class Mcporter < Formula
   desc "TypeScript runtime and command-line toolkit for the Model Context Protocol"
   homepage "https://github.com/openclaw/mcporter"
-  url "https://registry.npmjs.org/mcporter/-/mcporter-0.18.0.tgz"
-  sha256 "271428633ea1d06caa4ae51845ac95cf00b21ca4a2aacfe1315ae0ea501b729c"
+  url "https://registry.npmjs.org/mcporter/-/mcporter-0.20.1.tgz"
+  sha256 "0ed875b36a09552b3403f2e8965b133a66922e4a5d26b11926f8a7264520243b"
   license "MIT"
   head "https://github.com/openclaw/mcporter.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "267f8da0eb40211d386539d4ce7da7e3b5e3649c58ceb2ed17c2422cd851b3ef"
-    sha256 cellar: :any,                 arm64_tahoe:   "b85234c81b0ddb34233b00bd9a8175e319db89f03da187a1a3f3476844757f24"
-    sha256 cellar: :any,                 arm64_sequoia: "b85234c81b0ddb34233b00bd9a8175e319db89f03da187a1a3f3476844757f24"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "a07fb1ef06ab4fa944d7bb4aae1af20e34ecb01fcbf85b0f6b6b02e7dbd78eac"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "bc72adc9a44373ef3b2fd54a20394c704ad75e63e4f5fc26f47ad2de1d9a32b4"
+    manifest_sha256 "b30ca09a81302ad51c05d44fd26fb64e666be2cfb08b733b1c1291fb5cec6e3c"
+    sha256 cellar: :any,                 arm64_tahoe:   "1c36b211690cbf58be47b34609b7206ddcc946ab67e5952c31296673f6b8ace1"
+    sha256 cellar: :any,                 arm64_sequoia: "1c36b211690cbf58be47b34609b7206ddcc946ab67e5952c31296673f6b8ace1"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "5c2108db2ce6f371f637d6faba2d980bf62325fba03e5713b36dc8ab316f3205"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "88d57f4670bb177bd906d036b7c7eb63043af918e6152f146341cb339c69a1c6"
   end
 
   depends_on "node"
