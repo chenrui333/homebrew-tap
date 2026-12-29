@@ -3,8 +3,8 @@ class Ministack < Formula
 
   desc "Local AWS service emulator and LocalStack replacement"
   homepage "https://github.com/ministackorg/ministack"
-  url "https://files.pythonhosted.org/packages/d5/fd/36611d49900c66de154f16471865bc8e871df04504762c491f3299431995/ministack-1.6.4.tar.gz"
-  sha256 "5f1f27ae9e1e655bd9624e747d849d391612e2f9af3a658a7a737f21a4160c45"
+  url "https://files.pythonhosted.org/packages/24/fa/2e3d46dbf97422b8c7f9b6f8073ce355f41d5266ede85c21b4310c4bf425/ministack-1.6.5.tar.gz"
+  sha256 "c0641b817fc459f8e4f1f950c3459f53cc8abf0e00778a13b3306f87d70bd9c8"
   license "MIT"
   head "https://github.com/ministackorg/ministack.git", branch: "main"
 
