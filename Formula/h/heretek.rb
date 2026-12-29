@@ -8,11 +8,11 @@ class Heretek < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "89658d9e808453e0699fe470bb4174e0f0c8276d93b10bf2ea0e5f809fe7a174"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "2a0d3f11d32ab58ab94da571d29be3c30020692476ff037b04ee0d8bf0368b1d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "6db3374986da0f8fb93ae9932c201cd9e5d454dd7330cf825a4402b352369166"
-    sha256 cellar: :any,                 arm64_linux:   "4c1240ca02b622c86a22ca7524dd8076a5e4ce38f7ee5955266dd718cf05ae51"
-    sha256 cellar: :any,                 x86_64_linux:  "b14ee23c46b777257aea46ef0445c79e6eeafc32ae829fd6810dd955ec06e95c"
+    manifest_sha256 "04b89714cd08389bf9579bb35a0694bb6072d893d6087bf84ac63570ac3894a5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "7969ef589722ee90459a278e7fb65fe3d799dd14f2de1507346f023973d5c039"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "b65a135cff36626c7eae53449bd8a129bb03d4abf040e0220e7d9da62c5d0af6"
+    sha256 cellar: :any,                 arm64_linux:   "3b35c76db96ee00665309775674ce2b496f0d8b4f9f8ddb86081ff7c868dd05c"
+    sha256 cellar: :any,                 x86_64_linux:  "46d48440f5503637af3d8ab40c221ab7db21c0985b7b3dd630da49c1a848fad5"
   end
 
   depends_on "rust" => :build
