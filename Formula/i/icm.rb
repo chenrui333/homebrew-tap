@@ -8,11 +8,11 @@ class Icm < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "6e14e01183957d1d7b3468eb84bb3e384cced82553318124d7fd47ce0816333c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e55219ec46be06199938c0d31409e10611cd1cd4ce9323deddeffbf9a0502cdf"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "113e0ff5bae23434b1193ee4d5855d6f49843c9504a84113d7665c0dcb4d8ed9"
-    sha256 cellar: :any,                 arm64_linux:   "b58b0063c71a913d9cac2f5de4d9e292525ba9c8e8bc45e51b9f41a11f3f2c43"
-    sha256 cellar: :any,                 x86_64_linux:  "f88f72bb88d72c46087bcb697bed4ac6edf61ce01880ed3240e2b566ff48c35f"
+    manifest_sha256 "ec08bc7945d724d095a84501c23bd0c2a93216cbd37af49f71795632d9148048"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "4eb44493657c45004b5543fb47d15b7bf8c011b911d14be7b776ce8406702b88"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "761d98af99722097e32513bd62bb505d74c6c8c03915803e19cdd4e8653859df"
+    sha256 cellar: :any,                 arm64_linux:   "312761ac2260a876b96966c9863b48d02fbf6576f143f6a4ae4bd60ae5f9efc2"
+    sha256 cellar: :any,                 x86_64_linux:  "3d4fc160c527c75db0e45bd9243f27b38d965f5aa9c61ae1271a2491b6fd4804"
   end
 
   depends_on "bun" => :build
