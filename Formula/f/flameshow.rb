@@ -5,16 +5,18 @@ class Flameshow < Formula
   homepage "https://github.com/laixintao/flameshow"
   url "https://github.com/laixintao/flameshow/archive/refs/tags/v1.1.5.tar.gz"
   sha256 "b107b05bfe1ff72e742dc78d4ec72493a3d3f9e4b75fc702773863e8c26e49e8"
-  license "MIT"
+  # The flamegraph-textual library is GPL-3.0.
+  license all_of: ["MIT", "GPL-3.0-only"]
+  revision 1
   head "https://github.com/laixintao/flameshow.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "e6d8a17b83cf67d57955dd01478cca2cee7396a958be6d63e0ff64fd26cdb69d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "ad7a80e6e1c6f795154686f98debe790b288ad3b2a2a4aa5532c752fa919af20"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "d2951e3a3f6c45ed08a2ea3d48d123dbbc86ca2e5f5329b8780ada7760d4e08b"
-    sha256 cellar: :any,                 arm64_linux:   "2ba04e9e7946dc8146c9153b9d4aa2e10cefc9e25258c48aae8ce13ca1cdbe13"
-    sha256 cellar: :any,                 x86_64_linux:  "acb6fb9af0564087fcd2c2339c0edc1e03fe50bc4ba1000488ca898471a139ab"
+    manifest_sha256 "7e5153cf8d870ce509899c974f8e9ec702371701dac44a1fdc3908c557a14b7e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "3d9efcd8bf76dbb97a2f8c9f5a8f95c7530cde59897898c5b14ab01a73816714"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "b079222d7dc3908771abd63ed151842eca3b3c11e7c80de521a5f939b1bb0e8d"
+    sha256 cellar: :any,                 arm64_linux:   "c3baf5ac1b6e907070031405ab89a4f3e503b3caceca8c8f7cffc1ef93b6c256"
+    sha256 cellar: :any,                 x86_64_linux:  "02276862ca3474ce78dcf62d97569ff2c20117d2aa30ca02c5de56385885a23b"
   end
 
   # The native parser in protobuf 4 cannot be loaded by Python 3.14 or newer.
@@ -166,6 +168,25 @@ class Flameshow < Formula
     sha256 "cf474b90b07ea932637e17c6b9479de2b2882900b0d311bdaf4f5c000a15a97f"
   end
 
+  # The flamegraph-textual and protobuf packages leave their license texts out.
+  resource "gpl-license" do
+    url "https://raw.githubusercontent.com/spdx/license-list-data/d46e94e2c78ceede1cfc63cfa0396472d2798d4c/text/GPL-3.0-only.txt"
+    sha256 "fb981668c18a279e285fc4d83fba1e836cc84dd4daa73c9697d3cfd2d8aca6e0"
+
+    livecheck do
+      skip "License text, not a package"
+    end
+  end
+
+  resource "protobuf-license" do
+    url "https://raw.githubusercontent.com/protocolbuffers/protobuf/081fbf471d9ee13a1d95c652796655e62d599c07/LICENSE"
+    sha256 "6e5e117324afd944dcf67f36cf329843bc1a92229a8cd9bb573d7a83130fea7d"
+
+    livecheck do
+      skip "License text, not a package"
+    end
+  end
+
   deny_network_access!
 
   def install
@@ -178,8 +199,12 @@ class Flameshow < Formula
     build_resources.each do |name|
       venv.pip_install resource(name), build_isolation: false
     end
-    venv.pip_install resources.reject { |r| build_resources.include?(r.name) }, build_isolation: false
+    packages = resources.reject { |r| [*build_resources, "gpl-license", "protobuf-license"].include?(r.name) }
+    venv.pip_install packages, build_isolation: false
     venv.pip_install_and_link buildpath, build_isolation: false
+
+    resource("gpl-license").stage { (doc/"licenses/flamegraph-textual").install "GPL-3.0-only.txt" => "LICENSE" }
+    resource("protobuf-license").stage { (doc/"licenses/protobuf").install "LICENSE" }
 
     generate_completions_from_executable(bin/"flameshow", shell_parameter_format: :click)
   end
