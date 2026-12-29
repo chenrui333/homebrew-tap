@@ -13,11 +13,11 @@ class ReaderCli < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "82788c7a56f97283ba53f759407fcd9cb3ce2bf5db7c73635bd88795997e8978"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "3c6bd577a3632cdc02fc63e9ad35f63c7835d5a8e996175df5fb9be46b64d955"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "3c6bd577a3632cdc02fc63e9ad35f63c7835d5a8e996175df5fb9be46b64d955"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "d2f077223f07cb1edb48282f5acb908fefb34af849ed47678ce2ecb8bd6dfba0"
-    sha256 cellar: :any,                 x86_64_linux:  "2f7f6bd6c2d311c4e238131c53c5ab1d99407eced38901ecd1cfac614bdbf32d"
+    manifest_sha256 "056e57ee68eadca5e8d3e7f8e13c1ea989ac65ffa68975b80e7f52794c84df3f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b66306cd0cd076936ac7f3a6ebbff90775671e3df03e96df739add8667fdc303"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "b66306cd0cd076936ac7f3a6ebbff90775671e3df03e96df739add8667fdc303"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "43df345e49d42fc530e3bec4321a9b60d50dbd857d63256de02996de9d316db2"
+    sha256 cellar: :any,                 x86_64_linux:  "660851ebef29d28ef4ccec1174b96a5891f752e7bc1a07c5338109105d2ae7b1"
   end
 
   depends_on "go" => :build
