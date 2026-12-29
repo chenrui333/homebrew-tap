@@ -1,8 +1,8 @@
 class Rail < Formula
   desc "Terminal mail client for Gmail and Microsoft 365"
   homepage "https://github.com/vitosans/rail"
-  url "https://github.com/vitosans/rail/archive/refs/tags/v0.11.0.tar.gz"
-  sha256 "9b334987a4e120e550838dc575210cf653d06455c70119df2eebeee4310153d7"
+  url "https://github.com/vitosans/rail/archive/refs/tags/v0.14.3.tar.gz"
+  sha256 "b95eeff1fd057a05b5e1ea47602c7674f0bb4ab05f887dafd374c9f8cdfcdf37"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/vitosans/rail.git", branch: "main"
 
