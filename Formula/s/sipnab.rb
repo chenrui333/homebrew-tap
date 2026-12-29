@@ -1,8 +1,8 @@
 class Sipnab < Formula
   desc "SIP and RTP capture, analysis and security tool"
   homepage "https://sipnab.com/"
-  url "https://github.com/NormB/sipnab/archive/refs/tags/v0.5.304.tar.gz"
-  sha256 "8362ef18d261219ef3444224ab4bfc856cf20856b657cca208019c43104af347"
+  url "https://github.com/NormB/sipnab/archive/refs/tags/v0.6.3.tar.gz"
+  sha256 "09af9d3d4f7b9e4c875a6258870b1245f4e0177431ccf51009eee2ce5ec9e57a"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/NormB/sipnab.git", branch: "main"
 
