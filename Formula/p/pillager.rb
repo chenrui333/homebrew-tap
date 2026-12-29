@@ -10,11 +10,11 @@ class Pillager < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "a4357ba824ca80c229cf3e4eb7d14de87bfbc7c0cc59c020457e078aad1562e0"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "6d6d58557e7b3a7f1d2fbae20bdaf00df717f2710e597dfbcb4db4c4b92cd17c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "6d6d58557e7b3a7f1d2fbae20bdaf00df717f2710e597dfbcb4db4c4b92cd17c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "5e8e7f40d0a010aca208a6981396c4f024d394245d7c17fd32b2d02bb552085f"
-    sha256 cellar: :any,                 x86_64_linux:  "4465d7b6fa2099e2e9c9b29e6626e99d8288a55557693810adf304ca4a45f47f"
+    manifest_sha256 "f91d7e2a7e990af30ea34f592f8304ca7185ce9484bc68b5a208ade61b3007c3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "bbd17c8cb6757291ccdbd7ef475e672b647684bccb3423c0d33dccc156a37231"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "bbd17c8cb6757291ccdbd7ef475e672b647684bccb3423c0d33dccc156a37231"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "03070c9b92a2b9db2b3b7d777fdd364c40e75d4dfd78b6f5e8a195f3a302ceb0"
+    sha256 cellar: :any,                 x86_64_linux:  "776a812182660ca99046e554bb03287904a2152763069a8117ac072ea0e231b1"
   end
 
   depends_on "go" => :build
