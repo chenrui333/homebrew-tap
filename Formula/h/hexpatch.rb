@@ -3,16 +3,18 @@ class Hexpatch < Formula
   homepage "https://etto48.github.io/HexPatch/"
   url "https://github.com/Etto48/HexPatch/archive/refs/tags/v1.13.2.tar.gz"
   sha256 "5399811ba7ea435d450698243319bd7844a9442300f43a5e384106bdd0f3b652"
-  license "AGPL-3.0-only"
+  # The Keystone bindings are GPL-2.0 with an exception that allows the combination with AGPL-3.0.
+  license all_of: ["AGPL-3.0-only", "GPL-2.0-only"]
+  revision 1
   head "https://github.com/Etto48/HexPatch.git", branch: "master"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "b80feedee12b95a84004481a126a2d893e226990ab0e0485f4a0d5a532b4ada6"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "69f8d26d2efe05ca2a6ebfb367463eaee13952a07f35de8676f3e5f153f6c845"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "6d6729444afd53fe1c15d20e5064367c0742981803067eeb0ce867f39d4d39aa"
-    sha256 cellar: :any,                 arm64_linux:   "2570a0830f5f98bdeb4f301977dbcaf7d3b8a0db6518352911687cc641595609"
-    sha256 cellar: :any,                 x86_64_linux:  "479061a22135193f5fec1faf459b5a0325a9134291f29c308a899e7698b9b9d7"
+    manifest_sha256 "9c0f9fa47796280b6705688cf5f48fd27085edbfeeea007f0f51c967dc00cf76"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "2ad361a03a6e8a7e52a2982673ccf878c0f8f6f74a8d7e72c748ae4c2754ba15"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "8b5ad351fd3e7aa5b69f65eb2b46d003af73ec11cd4240bbb01dfd935de2655b"
+    sha256 cellar: :any,                 arm64_linux:   "01c81dac209de70d84a88788a8a906afb45f44f02e9f20f96ef228f60531799a"
+    sha256 cellar: :any,                 x86_64_linux:  "29d0a5d5dfecdd815938b53f7572a39fc2041e56dd6f5c9d9f24f17ce950dfed"
   end
 
   depends_on "pkgconf" => :build
@@ -27,6 +29,18 @@ class Hexpatch < Formula
 
   def install
     system "cargo", "install", "--no-default-features", *std_cargo_args(features: "use_system_keystone")
+
+    # The bindings are linked into the binary, so their terms have to come with it.
+    {
+      "hexpatch-keystone"     => "COPYING",
+      "hexpatch-keystone-sys" => "keystone/EXCEPTIONS-CLIENT",
+    }.each do |crate, file|
+      crate_version = File.read("Cargo.lock")[/^name = "#{crate}"\nversion = "([^"]+)"/, 1]
+      terms = Pathname(ENV.fetch("CARGO_HOME")).glob("registry/src/*/#{crate}-#{crate_version}/#{file}").first
+      odie "#{crate} license not found" if terms.nil?
+      (doc/"licenses"/crate).mkpath
+      cp terms, doc/"licenses"/crate
+    end
   end
 
   test do
