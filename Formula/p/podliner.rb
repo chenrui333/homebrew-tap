@@ -3,20 +3,30 @@ class Podliner < Formula
   homepage "https://github.com/timkicker/podliner"
   url "https://github.com/timkicker/podliner/archive/refs/tags/v2.5.1.tar.gz"
   sha256 "cab818d440ffc9a58a76ca596d8d5034b3d71bbdffcd768cd757baad7747a779"
-  license "GPL-3.0-only"
+  license all_of: [
+    "GPL-3.0-only",
+    "LGPL-2.1-or-later", # LibVLCSharp
+  ]
+  revision 1
   head "https://github.com/timkicker/podliner.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "a79dfb9ac408c887e5e6c2860e72d62fddaf0f92c634354dc7e22f3a2bd4a43e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "5b22bc30da93a26e53273181f8c0515fbffb8e7b35fd3baa00f665cf9dbde0ae"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "21702bf84736b7a5db8cea14e4b965202ab980f5a4fb7c0ae38fc064b8936bed"
-    sha256 cellar: :any,                 arm64_linux:   "0152ec9713b542df0d9d21b9ed877f5fdeb2065d14cf89386346e11994cc4aaa"
-    sha256 cellar: :any,                 x86_64_linux:  "17e558a44d04a703c3fd8c4cfa5abfbab799b1dbed3ca91c0412ce1c1a515e2e"
+    manifest_sha256 "c6cdff356f823827bd05cb059ac4863664a7639e568e366a6da9ef260452dc4a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "bbf9e7e1917982631c6f641ce8f9fff510afc2f70e62ddb3da75dafe1f2d8d76"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "bbf9e7e1917982631c6f641ce8f9fff510afc2f70e62ddb3da75dafe1f2d8d76"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "8ffd3bf31393e0621331d4606925baf5464dc3d2d947de15525cbea4f558dd1e"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "0217d42c3a361b5bd3d2a0320daf7cdc2a9c4ee9b72b209b023f5631dc30bf82"
   end
 
   depends_on "dotnet@10"
   depends_on "mpv"
+
+  # The LibVLCSharp package has no license file.
+  resource "libvlcsharp-license" do
+    url "https://raw.githubusercontent.com/videolan/libvlcsharp/89417b0484fdc20c7efd8134ea7c910c405adc5f/LICENSE"
+    sha256 "20c17d8b8c48a600800dfd14f95d5cb9ff47066a9641ddeab48dc54aec96e331"
+  end
 
   deny_network_access!
 
@@ -48,10 +58,16 @@ class Podliner < Formula
       --output #{libexec}
       --use-current-runtime
       -p:DebugType=None
+      -p:UseAppHost=false
       -p:Version=#{version}
     ]
     system "dotnet", "publish", "Podliner.App/Podliner.App.csproj", *args
-    (bin/"podliner").write_env_script libexec/"Podliner.App", DOTNET_ROOT: formula_dotnet.opt_libexec
+    # macOS kills executables whose name ends in `.app`: https://github.com/dotnet/sdk/issues/45541
+    (bin/"podliner").write_env_script formula_dotnet.opt_bin/"dotnet", libexec/"Podliner.App.dll",
+                                      DOTNET_ROOT: formula_dotnet.opt_libexec
+
+    doc.install "THIRD_PARTY_NOTICES.md"
+    resource("libvlcsharp-license").stage { (doc/"licenses/LibVLCSharp").install "LICENSE" }
   end
 
   def formula_dotnet = Formula["dotnet@10"]
@@ -68,6 +84,7 @@ class Podliner < Formula
   test do
     ENV["DOTNET_SYSTEM_GLOBALIZATION_INVARIANT"] = "1"
     assert_match version.to_s, shell_output("#{bin}/podliner --version")
+    refute_path_exists libexec/"Podliner.App"
     refute_match(/miniaudio|skeychain/, (libexec/"Podliner.App.deps.json").read)
     assert_empty libexec.glob("**/*.{dylib,so}")
 
