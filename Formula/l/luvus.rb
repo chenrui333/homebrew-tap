@@ -8,10 +8,11 @@ class Luvus < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d07c4ce4f716eb3825decd3816715d8df601bd7e49902c09f01cc1a979a3f6e7"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "3054d5f9727b6d7dc84b40ca0029a106c19a01803276f87588ff42fc228e6609"
-    sha256 cellar: :any,                 arm64_linux:   "34a4f965bf33e223ba4df0e99fd2517a0bb925e23fc51fb18472cd41cc18b734"
-    sha256 cellar: :any,                 x86_64_linux:  "71fce1ed693f1e5df3a3372d81a76ec4bdbd676d9ade73b6351b502bf284e1fe"
+    manifest_sha256 "43f6b91aa1aba1a771553a0e91a860326d8024e1dc7efe021dc17954f1f50435"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "9be24cb119557bca4950a21433425468f31242081927dac45ec32c01687a5c0b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "468208c8b02ff57bd9f6123a5dd8e09cbbb87289d78ed6385b1ad9ff6eba2a5a"
+    sha256 cellar: :any,                 arm64_linux:   "3fcdc84df9b6ded933ecd7a9b80383f0eda1fb44cc210d52766686dae8d8ab0a"
+    sha256 cellar: :any,                 x86_64_linux:  "da8dd18a5fd908223078c0dbeebe5bf0b4170643934482f5325e9b3c70683ff3"
   end
 
   depends_on "node" => :build
