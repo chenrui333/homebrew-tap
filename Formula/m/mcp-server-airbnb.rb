@@ -1,8 +1,8 @@
 class McpServerAirbnb < Formula
   desc "Search Airbnb using your AI Agent"
   homepage "https://www.openbnb.org/"
-  url "https://registry.npmjs.org/@openbnb/mcp-server-airbnb/-/mcp-server-airbnb-0.4.0.tgz"
-  sha256 "59e6c83f5b5783257087d50a19616424201e83ff36f99d8b70f563ae91912591"
+  url "https://registry.npmjs.org/@openbnb/mcp-server-airbnb/-/mcp-server-airbnb-0.5.0.tgz"
+  sha256 "6c8ca454c404654ff043a190754f504aed62762c3dc378ca7f46e876af40baf6"
   license "MIT"
 
   bottle do
