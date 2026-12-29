@@ -1,18 +1,18 @@
 class Rail < Formula
   desc "Terminal mail client for Gmail and Microsoft 365"
   homepage "https://github.com/vitosans/rail"
-  url "https://github.com/vitosans/rail/archive/refs/tags/v0.11.0.tar.gz"
-  sha256 "9b334987a4e120e550838dc575210cf653d06455c70119df2eebeee4310153d7"
+  url "https://github.com/vitosans/rail/archive/refs/tags/v0.14.3.tar.gz"
+  sha256 "b95eeff1fd057a05b5e1ea47602c7674f0bb4ab05f887dafd374c9f8cdfcdf37"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/vitosans/rail.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "737f5918192722ddba6f2b884b8c171d60af7e728b0e82b1c46a2065d0c2c36a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "9659e1e663b68768867cfb02e401204a7c54f8775ddf798551d1aa3aef6f0fa6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "70a3852273aa0a3e4e1167cd83d6f9ce274c14fab87d5b3e5de7843f320b87a8"
-    sha256 cellar: :any,                 arm64_linux:   "d16b253caa04c94009cebb84e7ecb88a3a9c360f1249af08972b4690f636a138"
-    sha256 cellar: :any,                 x86_64_linux:  "216834b2a1f58ae41a6a7701f157d98df5e3bbc713495701eee33e1f7fafde7b"
+    manifest_sha256 "6ae2150e1138583e4be9e1a01ee67385989b83ce2a32b5a5e1923e8b6e09d00a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "7c1712f22996810f5e0397d5943e722983d8c07f8468048e97ce3263065c6343"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e3671f1a3c5e1ffb238cb924e770dd0335b5fc0d21153bee16b3855cecf1d211"
+    sha256 cellar: :any,                 arm64_linux:   "e75b27be369e97e05df3e87df4e0dfbc622a79680c138b5a5bea2d7ee55213a3"
+    sha256 cellar: :any,                 x86_64_linux:  "e2817c2b4ec02b7df69d76ac430153aee46605f5a3249c0e6dfa7a78b817a057"
   end
 
   depends_on "rust" => :build
