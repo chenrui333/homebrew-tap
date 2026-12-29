@@ -1,18 +1,18 @@
 class LynWeather < Formula
   desc "Weather forecasts and alerts from MET Norway"
   homepage "https://src.timharek.no/tim/lyn"
-  url "https://src.timharek.no/tim/lyn/archive/v1.5.1.tar.gz"
-  sha256 "cde8d1676b30f5b7e26267b3b8ce3be78aee2cfd7d9866e0905ebafa55397a50"
+  url "https://src.timharek.no/tim/lyn/archive/v1.5.2.tar.gz"
+  sha256 "6b06897a194f12c877e7c99d26faa25702ce285468c8a81c66e0996c65b310da"
   license "GPL-3.0-only"
   head "https://src.timharek.no/tim/lyn.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "6cd8f484cee4a90e781cde8efcf6f54b0cd709843a6fd043a8822dcb82881da6"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f661024681ce36357ddd487d072ebdc5a47c1f5409d17f2dd02b0654fe6beb18"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "f661024681ce36357ddd487d072ebdc5a47c1f5409d17f2dd02b0654fe6beb18"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "34ab1c5a9831f354c0945bebdcbd670280dfdf2f078a78feeae4fab76c24b315"
-    sha256 cellar: :any,                 x86_64_linux:  "69cd0ba31d40e43cf61a21a3171598bad663ff62ddcbac830fc3ff5d8bb16da9"
+    manifest_sha256 "0224017f5dccd61ede5ba711b4f7f8aac10456bdda8fd44232200b0e642407e9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b49cbe7fb4af2ff1240c8ab68a4534ac25c43245b61933c75512574817c75a17"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "b49cbe7fb4af2ff1240c8ab68a4534ac25c43245b61933c75512574817c75a17"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "510c783812c1350d7fd3f833e50aef3bfae6b7e1f3d02fff6896ea29ee09841e"
+    sha256 cellar: :any,                 x86_64_linux:  "a36d661cc1bc4f76151515a0e09702bc1cb09dddd7e75dcb6a141d511ace35b3"
   end
 
   depends_on "go" => :build
