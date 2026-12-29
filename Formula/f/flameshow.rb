@@ -5,7 +5,9 @@ class Flameshow < Formula
   homepage "https://github.com/laixintao/flameshow"
   url "https://github.com/laixintao/flameshow/archive/refs/tags/v1.1.5.tar.gz"
   sha256 "b107b05bfe1ff72e742dc78d4ec72493a3d3f9e4b75fc702773863e8c26e49e8"
-  license "MIT"
+  # The flamegraph-textual library is GPL-3.0.
+  license all_of: ["MIT", "GPL-3.0-only"]
+  revision 1
   head "https://github.com/laixintao/flameshow.git", branch: "main"
 
   bottle do
@@ -166,6 +168,25 @@ class Flameshow < Formula
     sha256 "cf474b90b07ea932637e17c6b9479de2b2882900b0d311bdaf4f5c000a15a97f"
   end
 
+  # The flamegraph-textual and protobuf packages leave their license texts out.
+  resource "gpl-license" do
+    url "https://raw.githubusercontent.com/spdx/license-list-data/d46e94e2c78ceede1cfc63cfa0396472d2798d4c/text/GPL-3.0-only.txt"
+    sha256 "fb981668c18a279e285fc4d83fba1e836cc84dd4daa73c9697d3cfd2d8aca6e0"
+
+    livecheck do
+      skip "License text, not a package"
+    end
+  end
+
+  resource "protobuf-license" do
+    url "https://raw.githubusercontent.com/protocolbuffers/protobuf/081fbf471d9ee13a1d95c652796655e62d599c07/LICENSE"
+    sha256 "6e5e117324afd944dcf67f36cf329843bc1a92229a8cd9bb573d7a83130fea7d"
+
+    livecheck do
+      skip "License text, not a package"
+    end
+  end
+
   deny_network_access!
 
   def install
@@ -178,8 +199,12 @@ class Flameshow < Formula
     build_resources.each do |name|
       venv.pip_install resource(name), build_isolation: false
     end
-    venv.pip_install resources.reject { |r| build_resources.include?(r.name) }, build_isolation: false
+    packages = resources.reject { |r| [*build_resources, "gpl-license", "protobuf-license"].include?(r.name) }
+    venv.pip_install packages, build_isolation: false
     venv.pip_install_and_link buildpath, build_isolation: false
+
+    resource("gpl-license").stage { (doc/"licenses/flamegraph-textual").install "GPL-3.0-only.txt" => "LICENSE" }
+    resource("protobuf-license").stage { (doc/"licenses/protobuf").install "LICENSE" }
 
     generate_completions_from_executable(bin/"flameshow", shell_parameter_format: :click)
   end
