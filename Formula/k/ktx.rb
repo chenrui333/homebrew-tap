@@ -1,8 +1,8 @@
 class Ktx < Formula
   desc "Executable context layer for data and analytics agents"
   homepage "https://github.com/Kaelio/ktx"
-  url "https://registry.npmjs.org/@kaelio/ktx/-/ktx-0.17.1.tgz"
-  sha256 "c4a995937ee556584d04fee47b4bf1883987586c70492f8f1c75df18e547720f"
+  url "https://registry.npmjs.org/@kaelio/ktx/-/ktx-0.18.1.tgz"
+  sha256 "a6df15f2278fe7d9c20e51c9c44a671779cfd903a438ef81b6b39005eec93b1f"
   license "Apache-2.0"
 
   bottle do
@@ -28,8 +28,13 @@ class Ktx < Formula
     os = OS.kernel_name.downcase
     arch = Hardware::CPU.intel? ? "x64" : Hardware::CPU.arch.to_s
     native = OS.linux? ? "#{os}-#{arch}-gnu" : "#{os}-#{arch}"
-    minicore_dir = libexec/"lib/node_modules/@kaelio/ktx/node_modules/snowflake-sdk/dist/lib/minicore/binaries"
+    node_modules = libexec/"lib/node_modules/@kaelio/ktx/node_modules"
+    minicore_dir = node_modules/"snowflake-sdk/dist/lib/minicore/binaries"
     minicore_dir.each_child { |binary| rm binary unless binary.basename.to_s.include?(native) }
+    # better-sqlite3 ships builds for every platform, including musl, and loads the one named like this.
+    (node_modules/"better-sqlite3/prebuilds").each_child do |binary|
+      rm binary if binary.basename.to_s != "#{os}-#{arch}.node"
+    end
 
     bin.install_symlink libexec.glob("bin/*")
   end
@@ -39,5 +44,9 @@ class Ktx < Formula
 
     output = shell_output("#{bin}/ktx not-a-real-command 2>&1", 1)
     assert_match "unknown command 'not-a-real-command'", output
+
+    sqlite = libexec/"lib/node_modules/@kaelio/ktx/node_modules/better-sqlite3"
+    script = "console.log(new (require('#{sqlite}'))(':memory:').prepare('select 6 * 7 as n').get().n)"
+    assert_equal "42", shell_output("#{formula_opt_bin("node")}/node -e \"#{script}\"").strip
   end
 end
