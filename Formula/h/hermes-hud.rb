@@ -10,10 +10,11 @@ class HermesHud < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "53cf91e740fb430e723f5e8aee2820d17a3ae2848e9d42722bd715b66e9a038e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "1ae5021d094103ceff367a5b0daef87c11c484b1bf70e1d9d33dc680df53e2f1"
-    sha256 cellar: :any,                 arm64_linux:   "1aa00167ea433f10b56fb29f598afb95cea075601976d425be0d664b99261bf7"
-    sha256 cellar: :any,                 x86_64_linux:  "3fd35d18036316f69cb9910196b6c518674a04f3e7d17481d90d32de03e44948"
+    manifest_sha256 "594512e7ac6e2ace18adf3f144aaa9601e693657976cca6676ad976b47b5b510"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "9816ee5476f4f43525760f2c765fa14b7b80d8bf7468892f0e8a5dd20384427b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "372d217bbde1a00c589c922dbeac4b14f9f07978978d660ae1928eb4ca263d29"
+    sha256 cellar: :any,                 arm64_linux:   "9bc3faee9fc53582afa8c179f512762302b76e4ec31f86a391be91eeb064f94c"
+    sha256 cellar: :any,                 x86_64_linux:  "01c76d73d0491a9522834e5937fd83d410d7b87e61a9d5bdc952229de7de22c7"
   end
 
   depends_on "cython" => :build
