@@ -3,14 +3,15 @@ class Mcptoon < Formula
 
   desc "Token-efficient MCP client and tool gateway"
   homepage "https://github.com/activeing123/mcptoon"
-  url "https://files.pythonhosted.org/packages/93/83/47b67fe45533490b3a35650b201634f13be3f21fb38a2749209ede19cf3f/mcptoon-0.8.35.tar.gz"
-  sha256 "1bd0956fc443172917c4ada87da39cdb149eb5e6707c98b4a4c8e594e0baa42d"
+  url "https://files.pythonhosted.org/packages/62/58/d8f954fd24488da7f8be844ffffecbbffd91e2a2a34c62e9bae24be1cf82/mcptoon-0.8.61.tar.gz"
+  sha256 "ef9e1b2a91d269d5dafdfc5fabc83eecc9decfa591d8c0e074de94ec8b5f33d0"
   license "Apache-2.0"
   head "https://github.com/activeing123/mcptoon.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, all: "f8e9c11239a30c9f3e0f252d19e6cf8fcd1314edd570ca496471ad704bb1d066"
+    manifest_sha256 "c60e43412436c9489451a9d8bcfd42f31ebba7dbe065143526ab14d506532a7c"
+    sha256 cellar: :any_skip_relocation, all: "60edf513982e02dd316e258d94e251212fe3cb5e1bc1d47c65d7584093b8ea72"
   end
 
   depends_on "python-setuptools" => :build
