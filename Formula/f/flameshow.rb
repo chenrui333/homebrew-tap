@@ -12,11 +12,11 @@ class Flameshow < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "e6d8a17b83cf67d57955dd01478cca2cee7396a958be6d63e0ff64fd26cdb69d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "ad7a80e6e1c6f795154686f98debe790b288ad3b2a2a4aa5532c752fa919af20"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "d2951e3a3f6c45ed08a2ea3d48d123dbbc86ca2e5f5329b8780ada7760d4e08b"
-    sha256 cellar: :any,                 arm64_linux:   "2ba04e9e7946dc8146c9153b9d4aa2e10cefc9e25258c48aae8ce13ca1cdbe13"
-    sha256 cellar: :any,                 x86_64_linux:  "acb6fb9af0564087fcd2c2339c0edc1e03fe50bc4ba1000488ca898471a139ab"
+    manifest_sha256 "7e5153cf8d870ce509899c974f8e9ec702371701dac44a1fdc3908c557a14b7e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "3d9efcd8bf76dbb97a2f8c9f5a8f95c7530cde59897898c5b14ab01a73816714"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "b079222d7dc3908771abd63ed151842eca3b3c11e7c80de521a5f939b1bb0e8d"
+    sha256 cellar: :any,                 arm64_linux:   "c3baf5ac1b6e907070031405ab89a4f3e503b3caceca8c8f7cffc1ef93b6c256"
+    sha256 cellar: :any,                 x86_64_linux:  "02276862ca3474ce78dcf62d97569ff2c20117d2aa30ca02c5de56385885a23b"
   end
 
   # The native parser in protobuf 4 cannot be loaded by Python 3.14 or newer.
