@@ -3,16 +3,21 @@ class Gomuks < Formula
   homepage "https://github.com/gomuks/gomuks"
   url "https://github.com/gomuks/gomuks/archive/refs/tags/v0.2612.0.tar.gz"
   sha256 "f2c9f8eea68e7a0024f82a816ee21c482c6192372e0981eac7578f79d49b4988"
-  license "AGPL-3.0-or-later"
+  license all_of: [
+    "AGPL-3.0-or-later",
+    "GPL-3.0-or-later", # go-blurhash and mauflag
+    "LGPL-3.0-or-later", # libde265 in goheif
+  ]
+  revision 1
   head "https://github.com/gomuks/gomuks.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "962d4a6b3f221bf45a81aa96de19a12592c9a09551eff88550403a671e232669"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "a8736c9288b2351d6e1cc493baec2a58947df05bf9f958fc586ba299db41d608"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "871f28da2bf71753913f5c3137dcca374c8685b62e590f9e75ff43a6cd71f589"
-    sha256 cellar: :any,                 arm64_linux:   "1334edc0f73d1e92e483a775d98848d852b5c30a68b2f21a4d014883abfb97c0"
-    sha256 cellar: :any,                 x86_64_linux:  "a7dfac4533a22405e4740db7aa825beba615d176b502399d0fb76b988a55edaa"
+    manifest_sha256 "dd5b066ba6a99d47982b3d12419a91e4484fdf6246b9c8f89da1b2b9a86da655"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "32ddc81010dbf58756a8ce02e9d80571cd30d190bdb5ce5315fcbce4ec04b01c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "86ad67d8ffd6ee6eab37b1786110927c4e918caf1e450624baf30b7934ea6d49"
+    sha256 cellar: :any,                 arm64_linux:   "fb0be9062910c7fe30a108f01fa7cc1938f49410439c7fa749cbd6c6d2e2f7a6"
+    sha256 cellar: :any,                 x86_64_linux:  "412eb2e9fbb7080ba821b3ac4c9c45caeef44e2027c8fc77d254e5e692d0e4c4"
   end
 
   depends_on "go" => :build
@@ -58,6 +63,19 @@ class Gomuks < Formula
 
     system "go", "build", *std_go_args(ldflags:, tags: "sqlite_fts5"), "./cmd/gomuks"
     system "go", "build", *std_go_args(output: bin/"gomuks-terminal", ldflags:), "./cmd/gomuks-terminal"
+
+    # The licenses of these linked modules require shipping their terms or notices.
+    {
+      "github.com/buckket/go-blurhash"   => %w[LICENSE],
+      "github.com/coreos/go-systemd/v22" => %w[LICENSE NOTICE],
+      "go.mau.fi/goheif"                 => %w[LICENSE libde265/libde265/COPYING],
+      "gopkg.in/yaml.v3"                 => %w[LICENSE NOTICE],
+      "maunium.net/go/mauflag"           => %w[LICENSE],
+    }.each do |mod, files|
+      source = Utils.safe_popen_read("go", "list", "-m", "-f", "{{.Dir}}", mod).chomp
+      (doc/"licenses"/mod).mkpath
+      files.each { |file| cp "#{source}/#{file}", doc/"licenses"/mod }
+    end
   end
 
   def caveats
