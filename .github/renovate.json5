@@ -42,6 +42,15 @@
   ],
   packageRules: [
     {
+      // An action pinned as `# v7` gets a new release as a digest update, so digests wait too. Only github-tags:
+      // GHCR gives no release dates, so Renovate would hold the container digests forever.
+      description: 'Give new GitHub Actions releases 3 days to be found faulty or malicious',
+      matchManagers: ['github-actions', 'custom.regex'],
+      matchDatasources: ['github-tags'],
+      matchUpdateTypes: ['major', 'minor', 'patch', 'digest'],
+      minimumReleaseAge: '3 days',
+    },
+    {
       description: 'Require manual review for GitHub Actions Ubuntu runner updates',
       matchManagers: [
         'github-actions',
@@ -64,6 +73,7 @@
   ],
   vulnerabilityAlerts: {
     enabled: true,
+    minimumReleaseAge: null,
     labels: [
       'security',
     ],
