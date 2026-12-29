@@ -6,15 +6,16 @@ class Pqviewer < Formula
   url "https://files.pythonhosted.org/packages/5d/31/ef414527aabb2c61dcce4b4fc17ff0f3d428a6acca9e0124fd209c16a801/pqviewer-0.2.9.tar.gz"
   sha256 "202ed121451d276c053284f2618a127e7298e2707ad39e73de5837b3f3268ef9"
   license "MIT"
+  revision 1
   head "https://github.com/thread53/pqviewer.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "2db5d6447feeb7d5d1f32a8ae0db515d414106cb30baf2b30f65ffb8e4f3ea3c"
-    sha256 cellar: :any, arm64_tahoe:   "10efe2c887a2e825bfd5ab6ea32c454fe0703d598bba2e4abcca53c2c9228026"
-    sha256 cellar: :any, arm64_sequoia: "0d49c543913b267196eefcde0894bfa132fb46f323480a1c7a58de79d2c0f96e"
-    sha256 cellar: :any, arm64_linux:   "ddd77a7c896a6b32e7eb4a33a3c312755a4044a9de367c02996457df69ab9312"
-    sha256 cellar: :any, x86_64_linux:  "f14c8ec1c82eb0572a121b6cfa3be52a198d76cadf211c3bb541bb502134448e"
+    manifest_sha256 "32a070bd0bf5b8139cd2ed917f7cdfc3a82d913649ccaa967e930939685fdffb"
+    sha256 cellar: :any, arm64_tahoe:   "4db56a0655f4cece2264795fc6e679239a6ee8f06d0d03a87991cf5203dd9efb"
+    sha256 cellar: :any, arm64_sequoia: "9c1a3f9d0ef8368458d45ae5461f68deb722e5f66a87d34e0701f51a85c52953"
+    sha256 cellar: :any, arm64_linux:   "4480b15b3fc8c8a10409a8d1ffcf6f5753eb1eb012d60bcff70c8eeb02eec744"
+    sha256 cellar: :any, x86_64_linux:  "0cf13e86b14cacb9f54630cea114d032af220a6f246a3b62175350475dc41b12"
   end
 
   depends_on "cmake" => :build # for pyarrow
@@ -34,7 +35,7 @@ class Pqviewer < Formula
   pypi_packages exclude_packages: %w[numpy setuptools],
                 extra_packages:   %w[
                   calver flit-core hatch-vcs hatchling libcst packaging pathspec pluggy poetry-core
-                  pyarrow==26.0.1 pyyaml scikit-build-core semantic-version setuptools-rust setuptools-scm
+                  pyarrow==27.0.0 pyyaml scikit-build-core semantic-version setuptools-rust setuptools-scm
                   tomlkit trove-classifiers vcs-versioning
                 ]
 
@@ -104,8 +105,8 @@ class Pqviewer < Formula
   end
 
   resource "pyarrow" do
-    url "https://files.pythonhosted.org/packages/bc/5e/9cb2a56d5e293aab4e2fbecc5b0620d93227d66b8d5a63c554c31e1f80fe/pyarrow-26.0.1.tar.gz"
-    sha256 "93affcbd8a343e98dc19e9ec8fe17271ebf8fe98102d8b7454175074409f8b72"
+    url "https://files.pythonhosted.org/packages/11/9a/a023d0eb0160adc7f84df95a81fc262a22dd59e07baaa2aa5e295dfd158b/pyarrow-27.0.0.tar.gz"
+    sha256 "5566bb16fb1806a440641c263b24cbd1c64fcda29f5f0d4ee625aee3201c27e1"
   end
 
   resource "pygments" do
