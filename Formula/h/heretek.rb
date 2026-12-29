@@ -1,8 +1,8 @@
 class Heretek < Formula
   desc "TUI dashboard for GDB"
   homepage "https://github.com/wcampbell0x2a/heretek"
-  url "https://github.com/wcampbell0x2a/heretek/archive/refs/tags/v0.9.0.tar.gz"
-  sha256 "3ab06a0500e94aa9403cd81abd25f7bc61a7ea19c54f84912816b69067d74d5b"
+  url "https://github.com/wcampbell0x2a/heretek/archive/refs/tags/v0.9.1.tar.gz"
+  sha256 "f194143ed0cab01478264554189931f660a59919f01105570840eb1a264ba386"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/wcampbell0x2a/heretek.git", branch: "master"
 
