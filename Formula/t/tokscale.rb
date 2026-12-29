@@ -18,11 +18,11 @@ class Tokscale < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "18c34fcab7fa28b2808d534bc89b824f5d64f6b400b2befb92ed35466d6bafeb"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "8156f5eddca5ccfeb128f569a2d8210c3480c5046c17ae8d702024ca5d470176"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "90a1162ef1715a5523e07825cbe89420005b14b86c9fdf9758596d4d08796b2e"
-    sha256 cellar: :any,                 arm64_linux:   "2b70ec228943d611e5d34e7f1961c9e766339ba14691a3ddba6b982f2d5fa365"
-    sha256 cellar: :any,                 x86_64_linux:  "6df1cad00ec39440531b94cb1d57c1d641a91f8394f571a3051c3fbef3495fd6"
+    manifest_sha256 "0d47779d6b43a9a62d9fd615b844e115e79e93d0899b3d17e8482fc2cfc9d1f7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "36f7eccbb0547b5d1d8ed0abd6db4b751be68a9636b8b4ca1e20e64f3e824d9b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "829586ae2de53a8e276c04ee5c322df8121c6591cda86e2d3aa8ac7c8c3a6569"
+    sha256 cellar: :any,                 arm64_linux:   "ff771fd2ec9c231d33f9eb64696b16b1ef2f9ff0d7b45ef4ebf2c8ff9df8ff08"
+    sha256 cellar: :any,                 x86_64_linux:  "6a9c0aeb4d0340c6a60a7ac4de0b7bb8cd900952df55896903717df010a7ecb5"
   end
 
   head do
