@@ -9,11 +9,11 @@ class Openclacky < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "a6f491232b65e443774225d3ba97fc5715895e6713e153594184c9bd4cb49935"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e7d23c362dc35f86681913ebdaa58ba3c55de1fff61f80e027822f5e81a361ee"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e7d23c362dc35f86681913ebdaa58ba3c55de1fff61f80e027822f5e81a361ee"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "2aa0ad03358bda66894fd1b032369c7631164ef08d21a478735faf59f49ed36a"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "2aa0ad03358bda66894fd1b032369c7631164ef08d21a478735faf59f49ed36a"
+    manifest_sha256 "17ebc023c0fbad5b10e8f6e49b0ef6f9117c537af1ae153df7e94b62e1fda7ea"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "3b52b33e25cd0210ee6d8d19173e189487fe54bb1027f6f5d721ea78d49d0fa6"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "3b52b33e25cd0210ee6d8d19173e189487fe54bb1027f6f5d721ea78d49d0fa6"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "8cb41241b71d9bf05430c7b5a352d232779b4ba4e7210c0311388f8eefe8f53d"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "8cb41241b71d9bf05430c7b5a352d232779b4ba4e7210c0311388f8eefe8f53d"
   end
 
   # TODO: Go back to `ruby` once the gemspec allows Ruby 4.1 (required_ruby_version is "< 4.1").
