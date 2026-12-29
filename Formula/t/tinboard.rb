@@ -11,8 +11,8 @@ class Tinboard < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "b8279a51ad08b99b8106b84b4d0c1a6ef32e7eb2a3cb5ad0dd366ead11389329"
-    sha256 cellar: :any_skip_relocation, all: "99e93ac82f8c17377cc84c6e97821dadac8a3b4c7f38b7602d561209261a62eb"
+    manifest_sha256 "fd3630212c53cfcafb2234f2e2f614730aeae84dbbdb8247bebecd27470388a5"
+    sha256 cellar: :any_skip_relocation, all: "23a02aecee0d44f9e5832f117a03a3ea61a2ed37e497ba5e1701f1e0b3cc377e"
   end
 
   depends_on "python-setuptools" => :build
