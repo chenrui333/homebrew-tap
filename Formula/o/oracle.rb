@@ -1,10 +1,17 @@
 class Oracle < Formula
   desc "Ask GPT-5 Pro with custom context and files"
   homepage "https://askoracle.dev"
-  url "https://github.com/steipete/oracle/archive/refs/tags/v1.3.0.tar.gz"
-  sha256 "90b976087e2632aa0da82db75a1d1dae8a986ff449917c731153355e9f05ad22"
+  url "https://github.com/steipete/oracle/archive/refs/tags/v0.28.0.tar.gz"
+  sha256 "99618a3d451adc05af1a333e18635742ea489cf9d1762c48007027266e978783"
   license "MIT"
+  version_scheme 1
   head "https://github.com/steipete/oracle.git", branch: "main"
+
+  # The withdrawn 1.x tags from 2025 sort above the current 0.x versions.
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
@@ -15,10 +22,8 @@ class Oracle < Formula
     sha256 cellar: :any,                 x86_64_linux:  "dbae7313df1d6593f89daa6e96baf6836a2f08f869cf7a3975b0a7323196d418"
   end
 
-  depends_on "pkgconf" => :build
-  # pnpm 11+ ignores the `pnpm` field in package.json (overrides, onlyBuiltDependencies),
-  # so the frozen lockfile no longer matches.
-  depends_on "pnpm@10" => :build
+  depends_on "pnpm" => :build
+  depends_on "typescript" => :build
   depends_on "node"
 
   on_macos do
@@ -26,35 +31,31 @@ class Oracle < Formula
   end
 
   on_linux do
-    # node-gyp 8 imports distutils while building sqlite3.
-    depends_on "python-setuptools" => :build
-    depends_on "glib"
-    depends_on "libsecret"
+    depends_on "xsel"
   end
 
   deny_network_access!
 
   def fetch
-    ENV.prepend_path "PATH", formula_opt_bin("pnpm@10")
-    # Native modules are built from source in install, not via prebuilt downloads here.
-    system "pnpm", "fetch", "--ignore-scripts", "--store-dir", buildpath/".pnpm-store"
-    rm_r "node_modules"
+    # Keep the runtime packages apart, so that `install` needs no pruning.
+    mkdir "runtime"
+    cp [".npmrc", "package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml"], "runtime"
+    cd "runtime" do
+      system "pnpm", "install", "--prod", "--frozen-lockfile", "--ignore-scripts"
+    end
+    system "pnpm", "install", "--frozen-lockfile", "--ignore-scripts"
   end
 
   def install
-    ENV["npm_config_build_from_source"] = "true"
-    # Build native modules against Homebrew's Node headers instead of downloading them.
-    ENV["npm_config_nodedir"] = formula_opt_prefix("node")
-    # Apply to every pnpm command: `pnpm prune` has no --offline/--store-dir flags and
-    # would otherwise recreate node_modules from the registry.
-    ENV["npm_config_store_dir"] = (buildpath/".pnpm-store").to_s
-    ENV["npm_config_offline"] = "true"
+    # Use Homebrew's compiler instead of the prebuilt one from npm.
+    system formula_opt_bin("typescript")/"tsc", "-p", "tsconfig.build.json"
+    system "npm", "run", "build:vendor"
 
-    system "pnpm", "install", "--frozen-lockfile"
-    system "pnpm", "run", "build"
-    system "pnpm", "prune", "--prod", "--ignore-scripts"
+    # Drop the prebuilt clipboard programs. `pbcopy` or `xsel` does the work.
+    rm_r buildpath.glob("runtime/node_modules/.pnpm/clipboardy@*/node_modules/clipboardy/fallbacks").fetch(0)
 
-    toasted_notifier = Dir["node_modules/.pnpm/toasted-notifier@*/node_modules/toasted-notifier"].first
+    toasted_notifier = buildpath.glob("runtime/node_modules/.pnpm/toasted-notifier@*/" \
+                                      "node_modules/toasted-notifier").fetch(0)
     if OS.mac?
       bundled_notifier = "path.join( __dirname, '../vendor/mac.noindex/" \
                          "terminal-notifier.app/Contents/MacOS/terminal-notifier' )"
@@ -64,7 +65,7 @@ class Oracle < Formula
     end
     rm_r "#{toasted_notifier}/vendor"
 
-    libexec.install "assets-oracle-icon.png", "dist", "node_modules", "package.json"
+    libexec.install "assets-oracle-icon.png", "dist", "package.json", "runtime/node_modules"
     chmod 0755, libexec/"dist/bin/oracle-cli.js"
     chmod 0755, libexec/"dist/bin/oracle-mcp.js"
 
@@ -75,13 +76,15 @@ class Oracle < Formula
   test do
     assert_match version.to_s, shell_output("#{bin}/oracle --version")
 
-    oracle_home = testpath/".oracle"
-    output = with_env(ORACLE_HOME_DIR: oracle_home.to_s) do
-      shell_output("#{bin}/oracle --prompt 'Homebrew smoke' --dry-run summary")
-    end
+    ENV["ORACLE_HOME_DIR"] = testpath/".oracle"
+    (testpath/"notes.txt").write "The kettle is ready."
+    output = shell_output("#{bin}/oracle --engine browser --prompt 'Homebrew smoke' " \
+                          "--file notes.txt --dry-run json")
 
-    assert_match "[preview] Oracle (#{version})", output
-    assert_match "No files attached", output
-    refute_path_exists oracle_home/"sessions"
+    preview = JSON.parse(output)
+    assert_equal "browser", preview.fetch("engine")
+    assert_match "Homebrew smoke", preview.fetch("composerText")
+    assert_match "The kettle is ready.", preview.fetch("composerText")
+    refute_path_exists testpath/".oracle/sessions"
   end
 end
