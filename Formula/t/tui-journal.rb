@@ -4,6 +4,7 @@ class TuiJournal < Formula
   url "https://github.com/AmmarAbouZor/tui-journal/archive/refs/tags/v0.18.0.tar.gz"
   sha256 "212cfc1dfa83167f5ff4819c11bb2c17e8f5c2a9b2111b9dfd2d1d071c987fbd"
   license "MIT"
+  revision 1
   head "https://github.com/AmmarAbouZor/tui-journal.git", branch: "main"
 
   bottle do
@@ -17,7 +18,7 @@ class TuiJournal < Formula
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  depends_on "libgit2"
+  depends_on "libgit2@1.9" # libgit2-sys 0.18 needs libgit2 1.9
 
   on_linux do
     depends_on "zlib-ng-compat"
@@ -35,6 +36,8 @@ class TuiJournal < Formula
   end
 
   test do
+    require "utils/linkage"
+
     assert_match version.to_s, shell_output("#{bin}/tjournal --version")
 
     (testpath/"config/config.toml").write <<~TOML
@@ -49,5 +52,9 @@ class TuiJournal < Formula
     assert_match "scroll_per_page = 7", output
     assert_match "file_path = \"#{testpath}/entries.json\"", output
     assert_match "history_limit = 10", output
+
+    library = formula_opt_lib("libgit2@1.9")/shared_library("libgit2")
+    assert Utils.binary_linked_to_library?(bin/"tjournal", library),
+           "No linkage with libgit2! Cargo is likely using a vendored version."
   end
 end
