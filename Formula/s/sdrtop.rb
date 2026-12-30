@@ -8,11 +8,11 @@ class Sdrtop < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "3c0a7847ddaaf5c38b2500f7c7182de448d7aa82b1b34aa27f80a9f07d0399b1"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e94fca9e8e5c865f38935145df6a6618bae1a7e38bc29285bb4a3394a6f37bb2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "c0d1963f016373f3c67aafe234da455da5b842478069ba70ecd924049eb16a03"
-    sha256 cellar: :any,                 arm64_linux:   "41b77261014f6e87cfab08506d4792ee49c294d2e1d14f50f94e48c1a57ceea8"
-    sha256 cellar: :any,                 x86_64_linux:  "7756b2737454ade7fd0c7688a925b986444a02fd01ec81280f094651545f45f4"
+    manifest_sha256 "c76922a3dacccba8ac2a18a9c83d494ec3e7972587e4a5607833f5ce0284d884"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "79053db06f029337255c55c280598262c533e2b4e8a9c2c4fa49e8da7c177592"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "b99feaafcebcda4495af64ba6ca01f1d13c8d65031492de5ecd28194fca4cebc"
+    sha256 cellar: :any,                 arm64_linux:   "e50f5aeba2e993e46c92537f34435a1c74859d8882dd9ed8e227bf80da3c4f29"
+    sha256 cellar: :any,                 x86_64_linux:  "c45cd1d8a73fd877abac5f612c042246bc46b0e7d869cde6e4d7aea9a3d1adf0"
   end
 
   depends_on "pkgconf" => :build
