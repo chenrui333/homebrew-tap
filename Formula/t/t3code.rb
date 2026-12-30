@@ -14,11 +14,11 @@ class T3code < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "925687a3366b2716be2954aad4c33b1e2e37418e252c0e8da18b322c02af1d4d"
-    sha256 cellar: :any, arm64_tahoe:   "09041ec1ae5a3aec094369f9d01268c84e77fa43cc608507ff56e22da622ba81"
-    sha256 cellar: :any, arm64_sequoia: "489d6b6f38a6e85bc4b9f535f808db158b9bf0740d753ae55a29067306e0d8e2"
-    sha256 cellar: :any, arm64_linux:   "da6a417225e4f8ffc771334d21515d2bb8b3fe9457c67b7f3606a87340d79f51"
-    sha256 cellar: :any, x86_64_linux:  "fa5752c355141a9b642276c6bf8129a240810677934d242a906eebd4c1a22b4a"
+    manifest_sha256 "fb93af1b70bf87dd1fc6ad6eec28cf8021c4e980cd3b6ea4fedbae18d117559f"
+    sha256 cellar: :any, arm64_tahoe:   "6e4c05ae993f6ef082b53719a6dfa4c2a14c3ed5838c3497e60a3d47235c62bc"
+    sha256 cellar: :any, arm64_sequoia: "6f6579e0e16fc6285071847953398962851d6c8f42c1224ce3654498f71f580d"
+    sha256 cellar: :any, arm64_linux:   "175626da090cc1cac762728d4dbef5ca54b08dcf98a1ccfe2e9ad1382af8f017"
+    sha256 cellar: :any, x86_64_linux:  "c0f9002afe29f5b920b7f5b1755dc0acd1a1b34a4ee406ecec277e709bef50ea"
   end
 
   depends_on "cmake" => :build
