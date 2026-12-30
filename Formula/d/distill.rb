@@ -1,15 +1,14 @@
 class Distill < Formula
   desc "Compress large CLI outputs into concise answers for LLMs"
   homepage "https://github.com/samuelfaj/distill"
-  url "https://github.com/samuelfaj/distill/archive/4a3f17e365566be9c405be43ddc5142d90fcc643.tar.gz"
-  version "1.4.0"
-  sha256 "cb153d92ae9d0b9595383a2d11a15d4d07e72c4dcfd42a987832c1a218e4adb3"
+  url "https://github.com/samuelfaj/distill/archive/refs/tags/v1.5.2.tar.gz"
+  sha256 "f9ca6e593fdfd2da461a9cfd58a2ef03fcdeab8199ac15b6b5256118c6d25790"
   license "MIT"
-  revision 1
-  head "https://github.com/samuelfaj/distill.git", branch: "main"
 
+  # Version 2 is a different program, a coding agent.
   livecheck do
-    skip "no tagged releases"
+    url :stable
+    regex(/^v?(1(?:\.\d+)+)$/i)
   end
 
   bottle do
@@ -21,6 +20,11 @@ class Distill < Formula
   depends_on "node"
 
   deny_network_access!
+
+  def fetch
+    # Upstream's bun.lock is out of date, but its package-lock.json is not.
+    system "npm", "ci", "--ignore-scripts"
+  end
 
   def install
     bun = formula_opt_bin("homebrew/core/bun")/"bun"
@@ -38,9 +42,9 @@ class Distill < Formula
   test do
     assert_match version.to_s, shell_output("#{bin}/distill --version")
 
-    set_output = shell_output("XDG_CONFIG_HOME=#{testpath} #{bin}/distill config provider ollama")
-    assert_equal "provider=ollama\n", set_output
-    assert_equal "ollama\n", shell_output("XDG_CONFIG_HOME=#{testpath} #{bin}/distill config provider")
-    assert_match "\"provider\": \"ollama\"", (testpath/"distill/config.json").read
+    ENV["XDG_CONFIG_HOME"] = testpath
+    assert_equal "provider=external\n", shell_output("#{bin}/distill config provider external")
+    assert_equal "external\n", shell_output("#{bin}/distill config provider")
+    assert_equal "external", JSON.parse((testpath/"distill/config.json").read).fetch("provider")
   end
 end
