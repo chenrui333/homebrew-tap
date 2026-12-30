@@ -1,8 +1,8 @@
 class Packemon < Formula
   desc "Terminal tool for generating and monitoring packets"
   homepage "https://github.com/ddddddO/packemon"
-  url "https://github.com/ddddddO/packemon/archive/refs/tags/v1.8.34.tar.gz"
-  sha256 "9db81c0b39784293d225393f9a67cc77faf8bb6f2449f721ce365f8437f98eaa"
+  url "https://github.com/ddddddO/packemon/archive/refs/tags/v1.8.35.tar.gz"
+  sha256 "262d8350ed313c974f6be8b23cea5796faff8a93f609d1df433cffeb6c7ab137"
   license "BSD-2-Clause"
   head "https://github.com/ddddddO/packemon.git", branch: "main"
 
