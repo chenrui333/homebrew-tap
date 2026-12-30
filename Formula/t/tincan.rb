@@ -8,11 +8,11 @@ class Tincan < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "e9549fb62c319c571e72ceddec4f731dafaf2dae3ac8e541f5ba0ac68cec77c7"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "7e168bf08fde9d3acdf886c420ccc46e63dca7875750f0650675712e6cdb1e21"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a536664c58399842b4d29c067cc95f027e33b65fcdb278b87e52c7ed374dafa6"
-    sha256 cellar: :any,                 arm64_linux:   "f7df7fad887341b847b3d28b3db21c0f0d3d921d492dfc3af2702e985c565b1b"
-    sha256 cellar: :any,                 x86_64_linux:  "6ab60c3f3457a507034517cb85808e37ad879459e1c8d558672693cd67a91676"
+    manifest_sha256 "fb830781ea3ab102b49a7dfb39061ff2c45754109d39670ba00c85fc978f051f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c1096191f96224d79eb4109975b56523ad1ea19cf988e2416cbd96bb25509b95"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "1a1aa8a1981670a1936501361bb4e093cfde35736818e861313a91056c8252ae"
+    sha256 cellar: :any,                 arm64_linux:   "534d6bd1f4c25f089774b90807481eb817726f1e8545f8b7259450bd64723f20"
+    sha256 cellar: :any,                 x86_64_linux:  "39a676acc580cd725205d263520ef07171d9f6a576d42d1b4fbc3814683daeec"
   end
 
   depends_on "pkgconf" => :build
