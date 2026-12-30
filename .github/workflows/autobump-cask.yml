@@ -65,6 +65,7 @@ jobs:
         env:
           HOMEBREW_DEVELOPER: 1
           HOMEBREW_GITHUB_API_TOKEN: ${{ secrets.HOMEBREW_GITHUB_API_TOKEN }}
+          GH_TOKEN: ${{ secrets.HOMEBREW_GITHUB_API_TOKEN }}
           HOMEBREW_TEST_BOT_AUTOBUMP: 1
           INPUT_CASKS: ${{ github.event.inputs.casks || steps.autobump.outputs.autobump_list }}
         run: |
@@ -93,7 +94,7 @@ jobs:
               return 1
             fi
             echo "$report"
-            if ! grep -Eq '^Latest livecheck version:|not accepting updates' <<< "$report"; then
+            if ! grep -Eq '^Latest livecheck version:|not accepting updates|cannot check it' <<< "$report"; then
               echo "brew bump no longer reports the version as this workflow expects."
               return 1
             fi
@@ -111,6 +112,20 @@ jobs:
               --message="Created by \`brew bump\`" "$1"
           }
 
+          # A cask with a throttled livecheck releases so often that a newer version can exist before cask CI gets a
+          # macOS runner, and brew audit then rejects the pull request. The label turns off that check. Cask CI reads
+          # the labels only about a minute after the pull request was opened.
+          skip_livecheck_audit() {
+            local file number
+            number="$(sed -nE "s#^https://github\.com/$GITHUB_REPOSITORY/pull/([0-9]+)\$#\1#p" "$bump_log" | tail -n 1)"
+            file="$(git -C "$tap_path" ls-files ":(glob)Casks/**/${1##*/}.rb")"
+            if [[ -z "$number" || -z "$file" ]] || ! grep -Eq '^ +throttle ' "$tap_path/$file"; then
+              return 0
+            fi
+            gh pr edit "$number" --repo "$GITHUB_REPOSITORY" --add-label ci-skip-livecheck
+          }
+
+          bump_log="$(mktemp)"
           failed_casks=()
           for cask in "${casks[@]}"; do
             if [[ "$cask" == */*/* ]]; then
@@ -126,9 +141,12 @@ jobs:
             git -C "$tap_path" switch --force --detach origin/main
             git -C "$tap_path" reset --hard origin/main
 
-            if ! bump "$qualified_cask"; then
+            if ! bump "$qualified_cask" | tee "$bump_log"; then
               failed_casks+=("$qualified_cask")
               echo "::warning::brew bump failed for $qualified_cask; continuing with the remaining casks."
+            elif ! skip_livecheck_audit "$qualified_cask"; then
+              failed_casks+=("$qualified_cask")
+              echo "::warning::Could not label the pull request for $qualified_cask; add ci-skip-livecheck by hand and rerun all jobs of its cask CI."
             fi
 
             # A failed bump can leave its cask modified or its branch checked

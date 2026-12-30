@@ -13,7 +13,7 @@ const noPullRequests = "Duplicate pull requests:  none\nOpen bump pull requests:
 const macosCask = '  depends_on macos: :ventura\n'
 
 // Runs the workflow's own shell for one cask. Returns the exit status, the output and brew's calls.
-function autobump(t, cask, { output = "", fails = "" } = {}) {
+function autobump(t, cask, { output = "", pullRequestUrl = "", fails = "" } = {}) {
   const directory = mkdtempSync(join(tmpdir(), "autobump-cask-"))
   t.after(() => rmSync(directory, { recursive: true, force: true }))
   const file = name => join(directory, name)
@@ -28,9 +28,11 @@ function autobump(t, cask, { output = "", fails = "" } = {}) {
   command("brew", `if [[ "$1" == "--repository" ]]; then echo "${directory}"; exit; fi
 echo "$*" >> "${file("calls")}"
 [[ "$1" == bump ]] && cat "${file("report")}"
+[[ "$1" == bump-cask-pr || "$*" == *--open-pr* ]] && echo "${pullRequestUrl}"
 [[ "$1" != "${fails}" ]]`)
+  command("gh", `echo "gh $*" >> "${file("calls")}"; [[ "${fails}" != gh ]]`)
   const result = spawnSync("/bin/bash", ["--noprofile", "--norc", "-e", "-c", shell], {
-    encoding: "utf8", env: { PATH: `${directory}:${process.env.PATH}`, INPUT_CASKS: "app" },
+    encoding: "utf8", env: { PATH: `${directory}:${process.env.PATH}`, GITHUB_REPOSITORY: "o/tap", INPUT_CASKS: "app" },
   })
   const calls = existsSync(file("calls")) ? readFileSync(file("calls"), "utf8").trim().split("\n") : []
   return { status: result.status, calls, output: result.stdout + result.stderr }
@@ -63,6 +65,7 @@ for (const [name, output, version] of [
 for (const [name, output] of [
   ["is up to date", report("1.0")],
   ["is deprecated", report("skipped - deprecated")],
+  ["has no version", "==> app\nCask uses `version :latest` so `brew bump` cannot check it.\n"],
   ["is disabled", "==> app\nCask is disabled so not accepting updates.\n"],
   ["already had a pull request for the version", report("2.0", "Duplicate pull requests:  app 2.0 (https://github.com/x/y/pull/1)\n")],
   ["has another open bump", report("2.0", "Duplicate pull requests:  none\nOpen bump pull requests:  app 1.9 (https://github.com/x/y/pull/1)\n")],
@@ -73,6 +76,32 @@ for (const [name, output] of [
     assert.deepEqual(calls, [check])
   })
 }
+
+const pullRequestUrl = "https://github.com/o/tap/pull/7"
+const label = "gh pr edit 7 --repo o/tap --add-label ci-skip-livecheck"
+const throttled = (cask, setting = "days: 1") => `${cask}  livecheck do\n    url :url\n    throttle ${setting}\n  end\n`
+
+test("only the pull request of a cask with a throttled livecheck skips the livecheck audit", t => {
+  const output = report("2.0 (throttled)", noPullRequests)
+  for (const cask of ["  depends_on :linux\n", macosCask]) {
+    for (const setting of ["days: 1", "10"]) {
+      const { status, calls } = autobump(t, throttled(cask, setting), { output, pullRequestUrl })
+      assert.equal(status, 0)
+      assert.equal(calls.at(-1), label)
+    }
+    // A comment is not a throttle.
+    const { calls } = autobump(t, `  # throttle days: 1\n${cask}`, { output, pullRequestUrl })
+    assert.ok(calls.every(call => !call.startsWith("gh")), calls.join("\n"))
+  }
+})
+
+test("without a new pull request nothing is labeled, and a failed label fails the run", t => {
+  const old = report("2.0 (throttled)", `Duplicate pull requests:  app 2.0 (${pullRequestUrl})\n`)
+  assert.deepEqual(autobump(t, throttled(macosCask), { output: old }).calls, [check])
+  const { status, output } = autobump(t, throttled(""), { pullRequestUrl, fails: "gh" })
+  assert.equal(status, 1)
+  assert.match(output, /Could not label the pull request for chenrui333\/tap\/app; add ci-skip-livecheck by hand/)
+})
 
 test("the run fails if a cask cannot be checked, understood or bumped", t => {
   const perArchitecture = report("arm:   2.0\n                          intel: 1.9", noPullRequests)
