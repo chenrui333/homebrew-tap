@@ -4,6 +4,7 @@ class AshAi < Formula
   url "https://github.com/ash-ai-org/ash-ai/archive/refs/tags/%40ash-ai%2Fcli%400.0.25.tar.gz"
   sha256 "87460937f961d99e02ced34b363289a71592dbfa55300f9edf37ff1792be7f90"
   license "MIT"
+  revision 1
   head "https://github.com/ash-ai-org/ash-ai.git", branch: "main"
 
   # The monorepo also tags its libraries, which have higher versions than the CLI.
@@ -23,7 +24,6 @@ class AshAi < Formula
 
   depends_on "pnpm@9" => :build
   depends_on "node@24"
-  depends_on "pcre2"
 
   deny_network_access!
 
@@ -50,15 +50,9 @@ class AshAi < Formula
     system "pnpm", "--offline", "--filter", "@ash-ai/cli", "build"
     system "pnpm", "--offline", "--filter", "@ash-ai/cli", "deploy", "--prod", libexec
 
-    ripgrep_vendor = libexec/"node_modules/@anthropic-ai/claude-agent-sdk/vendor/ripgrep"
-    if ripgrep_vendor.directory?
-      ripgrep_platform = "#{platform_arch}-#{platform_os}"
-      ripgrep_vendor.children.each do |path|
-        next if [ripgrep_platform, "COPYING"].include?(path.basename.to_s)
-
-        rm_r path
-      end
-    end
+    # `pnpm deploy` also installs the proprietary Claude Agent SDK of other packages; the CLI does not use it.
+    rm libexec/"node_modules/@anthropic-ai/claude-agent-sdk"
+    rm_r libexec.glob("node_modules/.pnpm/@anthropic-ai+claude-agent-sdk@*")
 
     sharp_platform = "#{platform_os}-#{platform_arch}"
     sharp_vendor = libexec/"node_modules/.pnpm"
@@ -79,5 +73,6 @@ class AshAi < Formula
   test do
     assert_match version.to_s, shell_output("#{bin}/ash --version")
     assert_match "Container:", shell_output("#{bin}/ash status")
+    assert_empty libexec.glob("node_modules/**/*claude-agent-sdk*", File::FNM_DOTMATCH)
   end
 end
