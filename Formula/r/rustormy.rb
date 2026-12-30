@@ -1,19 +1,18 @@
 class Rustormy < Formula
   desc "Minimal neofetch-like weather CLI"
   homepage "https://github.com/Tairesh/rustormy"
-  url "https://github.com/Tairesh/rustormy/archive/refs/tags/v0.5.3.tar.gz"
-  sha256 "5b0f455259d62f824f4f0b07de4fd524e3f972a63fee383dcd91adb0c59a2b67"
+  url "https://github.com/Tairesh/rustormy/archive/refs/tags/v0.6.0.tar.gz"
+  sha256 "0e58eca90b1c14b84d99ccdaa79d638f1b350cface8ab54e3a3c4405f97ebccf"
   license "MIT"
-  revision 1
   head "https://github.com/Tairesh/rustormy.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "cabef7bd41d810d964c627ce407a162c48b229cb5040bb8ed6a2bd57500f7ee7"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "dbc2a0642ee52bb218877d97e20c8a487675dfaca2744e661b43b187e3e702cf"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "10651f58d9e7b05e2cf2cde5f26f85e364e6f867e0a4c6e25429664dd2e2d3b5"
-    sha256 cellar: :any,                 arm64_linux:   "c0e1b3324ba7c246a752b423ebfb716f98131c90030ec3349b21a1a15f5c5008"
-    sha256 cellar: :any,                 x86_64_linux:  "45ddbe8175dccbc2a1b684f8d477e99a49bfd777f48fe2e36ef378508de9c838"
+    manifest_sha256 "a44e3e3535641de967dc5b1ad073b11dc9d7be3944a3e28a39e5877f18ae6e73"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b9ce9212e9e8291429cbf07575578d9ec7b9a83974462449fb57488354e51507"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "be4695eae958a94ce1dc84755510578fdb7737e77275243aa6965df5d6c07ee1"
+    sha256 cellar: :any,                 arm64_linux:   "a9b4e1a60b393efce85081556083aba743888bfc8a299c309bbd21b6291915bf"
+    sha256 cellar: :any,                 x86_64_linux:  "8b790b058eaa0f3fbd43cd96e35c373ec714919bdd9ba233e8df7d140067defe"
   end
 
   depends_on "pkgconf" => :build
