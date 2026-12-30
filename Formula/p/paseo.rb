@@ -3,7 +3,9 @@ class Paseo < Formula
   homepage "https://github.com/getpaseo/paseo"
   url "https://registry.npmjs.org/@getpaseo/cli/-/cli-0.23.0.tgz"
   sha256 "c8e9b56dc81130c1b1948d69d0a7331d574e0b747aed6b745e11e215f4c3dfe3"
-  license "Apache-2.0"
+  # The bundled @anthropic-ai/claude-agent-sdk is "All rights reserved" by Anthropic.
+  license all_of: ["Apache-2.0", :cannot_represent]
+  revision 1
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
@@ -42,12 +44,30 @@ class Paseo < Formula
       end
     end
 
+    # Do not distribute the proprietary Claude Code program; Paseo only starts the `claude` in PATH.
+    rm_r libexec.glob("lib/node_modules/@getpaseo/cli/node_modules/@anthropic-ai/claude-agent-sdk-*")
+
     bin.install_symlink libexec.glob("bin/*")
+  end
+
+  def caveats
+    <<~EOS
+      Paseo does not include Claude Code, which is proprietary.
+      Claude agents need a separately installed `claude` in your PATH:
+        https://code.claude.com/docs/en/setup
+    EOS
   end
 
   test do
     assert_match version.to_s, shell_output("#{bin}/paseo --version")
     output = shell_output("#{bin}/paseo --not-a-real-option 2>&1", 1)
     assert_match "not-a-real-option", output
+
+    # The Claude provider must load without the program that the Agent SDK brings along.
+    assert_empty libexec.glob("**/@anthropic-ai/claude-agent-sdk-*")
+    provider = libexec/"lib/node_modules/@getpaseo/cli/node_modules/@getpaseo/server" /
+               "dist/server/server/agent/providers/claude/agent.js"
+    script = "import('#{provider}').then(() => console.log('provider loaded'))"
+    assert_match "provider loaded", shell_output("#{formula_opt_bin("node")}/node -e \"#{script}\"")
   end
 end
