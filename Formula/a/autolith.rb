@@ -1,8 +1,8 @@
 class Autolith < Formula
   desc "Live, self-modifying Common Lisp coding agent"
   homepage "https://github.com/lambda-symbolics/autolith"
-  url "https://github.com/lambda-symbolics/autolith/archive/refs/tags/v0.80.0.tar.gz"
-  sha256 "89819c1d8ad8c0532fae3a800ace226cdd305b564ffd61205a9c93d07e522c6d"
+  url "https://github.com/lambda-symbolics/autolith/archive/refs/tags/v0.84.0.tar.gz"
+  sha256 "cb36108b9e9f5d8882d6ba2f2b7651778cd47267a6251656c6cc27668b641384"
   # Autolith is ISC; the other entries cover bundled components.
   # COLL-Attribution, the notice-retention licence of most bundled Lisp libraries, has no SPDX identifier:
   # https://github.com/lambda-symbolics/argo/blob/f46d7804d404274c6fbdc7d6c94f70e95573d4d6/LICENSE.lisp
@@ -75,9 +75,9 @@ class Autolith < Formula
   end
 
   resource "colorlisp" do
-    url "https://github.com/lambda-symbolics/colorlisp/archive/f4420173bd1ac4c2810a9c0dd4ac8ec3c62f224e.tar.gz"
-    version "f4420173bd1ac4c2810a9c0dd4ac8ec3c62f224e"
-    sha256 "89756851c22ed74df1cbf0fc1d6ca021b0e55ef5a8a5fb3cf39ede11b5d1804c"
+    url "https://github.com/lambda-symbolics/colorlisp/archive/f27035abac755b164d92af7c3c35da54be2b4a75.tar.gz"
+    version "f27035abac755b164d92af7c3c35da54be2b4a75"
+    sha256 "1012ab0a86496808745ebeebf0e13f07c22100291fe501154462bd77c75fa304"
 
     livecheck do
       url "https://raw.githubusercontent.com/lambda-symbolics/autolith/refs/tags/v#{LATEST_VERSION}/qlfile"
@@ -87,9 +87,9 @@ class Autolith < Formula
   end
 
   resource "cl-exec-sandbox" do
-    url "https://github.com/lambda-symbolics/cl-exec-sandbox/archive/f66a68297a856a8503c003782be2fbf4d4fb1319.tar.gz"
-    version "f66a68297a856a8503c003782be2fbf4d4fb1319"
-    sha256 "1753555dc581718bb62117bfe653e32125e833e29c444372773e1e0344cd6c18"
+    url "https://github.com/lambda-symbolics/cl-exec-sandbox/archive/435e49c5eff729fa0f7473c0f245b9e950e20503.tar.gz"
+    version "435e49c5eff729fa0f7473c0f245b9e950e20503"
+    sha256 "7cab3999e179c94e3a325753bb40b23d3f4d26f14551844162c06d80b6723168"
 
     livecheck do
       url "https://raw.githubusercontent.com/lambda-symbolics/autolith/refs/tags/v#{LATEST_VERSION}/qlfile"
