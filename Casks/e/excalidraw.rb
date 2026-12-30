@@ -1,9 +1,9 @@
 cask "excalidraw" do
   url_end = on_system_conditional macos: "-arm64.dmg", linux: ".AppImage"
 
-  version "1.0.12"
-  sha256 arm:          "d55631b015eb536815fde70d9f17ed1adf2fab33900d7fceede86770e8c614a1",
-         x86_64_linux: "de4e7d4005d5cf2f97c84806e5dc29aa0f9151f9d8349a3e5cd744d715cdbbc0"
+  version "1.1.0"
+  sha256 arm:          "196cdc4c715bf301a7eea7c64d4f943a338e324440e9f371cfb47b969658a189",
+         x86_64_linux: "7c88d871e877f068ae77a688016f1767e733706b12755801c013f8389d23bedd"
 
   on_macos do
     depends_on arch: :arm64
