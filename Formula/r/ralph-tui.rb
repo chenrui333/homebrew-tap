@@ -1,19 +1,18 @@
 class RalphTui < Formula
   desc "AI agent loop orchestrator"
   homepage "https://ralph-tui.com"
-  url "https://github.com/subsy/ralph-tui/archive/refs/tags/v0.12.0.tar.gz"
-  sha256 "2acc8812f65a6a5fdede1c46f73671435afbadddc83bce0a6b52ed0a0a11bd9a"
+  url "https://github.com/subsy/ralph-tui/archive/refs/tags/v0.12.2.tar.gz"
+  sha256 "53aabfd9dc56e449844ddcfe24445973b0e0e7ac0f618b6c6175306decf88aa9"
   license "MIT"
-  revision 1
   head "https://github.com/subsy/ralph-tui.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "5d34ebee46c28894e66d23282ff65de63787e956a1be5849eb4636036e25897d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "3bb6b1c88a2201eaf48344aa554573b8986362fd14ad4fb43ab0a8ec9d82f085"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "610ac10f98eac903029b79ae215d28dec20f4c688cff50339672e88701c24c11"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "a5b2e4251e4c260ed64dd94fad0d404363ce2f97ea11f69a7e37d4912995edde"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "1c1f87cc9d26857bd57d8e92dcf732c628d2c0bd7a9e1cfe2e199f8f040734d9"
+    manifest_sha256 "87e96609c242f373b4b7ac1b537cff2c1a4423e72eea4ce9a5a3bc0f3e0bd3a0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "7ee8b9acad496e05cb0d121927bbfd96b3d21e68346b155aa5442a55f3df3c3b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "3e1a0ba803d59c230c9fb178f468a3c8dfc1a8ba39652f15ed71ce404c2a4877"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "6cf644912cf66b3467b58dd7901777965cd16118860eac4dd229ccbad43091cc"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "66086bd346d3e75270674354e38477625500a0aa0b03753b75fa5cd6c9654169"
   end
 
   depends_on "bun"
