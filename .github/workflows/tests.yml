@@ -45,7 +45,7 @@ jobs:
     if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
     runs-on: ubuntu-24.04
     container:
-      image: ghcr.io/homebrew/ubuntu24.04:main@sha256:406c996c2c418e0f8ef2d2883646d3304445706c32bcb6b81422e2679735f3c5
+      image: ghcr.io/homebrew/ubuntu24.04:main@sha256:57681d7872fd65fb46c4bc3df7bee2ed90eb6f58237da7601bae8e592ae2fa4a
     env:
       HOMEBREW_SIMULATE_MACOS_ON_LINUX: 1
     outputs:
