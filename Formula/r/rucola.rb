@@ -2,6 +2,7 @@ class Rucola < Formula
   desc "Terminal-based Markdown note manager"
   homepage "https://github.com/Linus-Mussmaecher/rucola"
   license "GPL-3.0-only"
+  revision 1
   head "https://github.com/Linus-Mussmaecher/rucola.git", branch: "main"
 
   stable do
@@ -23,7 +24,7 @@ class Rucola < Formula
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  depends_on "libgit2"
+  depends_on "libgit2@1.9" # libgit2-sys 0.18 needs libgit2 1.9
   depends_on "libssh2"
   depends_on "oniguruma"
   depends_on "openssl@4"
@@ -52,12 +53,15 @@ class Rucola < Formula
   test do
     require "pty"
     require "timeout"
+    require "utils/linkage"
 
     assert_match version.to_s, shell_output("#{bin}/rucola --version")
 
     # Notes are converted to HTML while the vault is indexed.
     (testpath/"vault/Brewnote.md").write "# Shopping\n\nBuy *hops*.\n"
     output = +""
+    # The select screen marks a vault with untracked files in a Git repository.
+    system "git", "init", "--quiet", "vault"
     PTY.spawn({ "TERM" => "xterm-256color" }, "/bin/sh", "-c",
               "stty cols 120 rows 40; exec #{bin}/rucola vault") do |r, w, pid|
       Timeout.timeout(30) do
@@ -88,9 +92,14 @@ class Rucola < Formula
       end
     end
     refute_match "panicked", output
+    assert_match "Git !", output
     html = (testpath/"vault/.html/brewnote.html").read
     assert_match "<title>Brewnote</title>", html
     assert_match "<p>Buy <em>hops</em>.</p>", html
+
+    library = formula_opt_lib("libgit2@1.9")/shared_library("libgit2")
+    assert Utils.binary_linked_to_library?(bin/"rucola", library),
+           "No linkage with libgit2! Cargo is likely using a vendored version."
   end
 end
 
