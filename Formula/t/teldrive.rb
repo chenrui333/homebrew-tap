@@ -4,7 +4,8 @@ class Teldrive < Formula
   url "https://github.com/tgdrive/teldrive/archive/refs/tags/2.0.21.tar.gz"
   sha256 "ba8e98937da76882f03ff54c0a48d449e76be2e82ae3efd78d0ebe808cdd7143"
   license "MIT"
-  head "https://github.com/tgdrive/teldrive.git", branch: "master"
+  revision 1
+  head "https://github.com/tgdrive/teldrive.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
@@ -26,6 +27,21 @@ class Teldrive < Formula
   end
 
   def install
+    # Leave updates to Homebrew, as upstream leaves them to Nix. This covers `teldrive update` and the web interface.
+    message = "installed with Homebrew; run brew upgrade teldrive"
+    inreplace "internal/updater/updater.go" do |s|
+      check = "func (s *Service) inspectEnvironment(allowDev bool) (bool, BlockReason, string) {\n"
+      s.gsub! check, <<~GO
+        #{check.chomp}
+        	if exePath, err := s.resolveExecutablePath(); err == nil && strings.Contains(exePath, "/Cellar/") {
+        		return false, BlockReasonNix, exePath
+        	}
+      GO
+      s.gsub! "running from an immutable Nix store; update via Nix", message
+    end
+    inreplace "cmd/teldrive/update.go", "status.BlockReason)", "\"#{message}\")"
+    inreplace "ui/src/lib/locales.ts", /("update\.blockedNix":\s*)"[^"]*"/,
+              '\1"Installed with Homebrew. Run brew upgrade teldrive to update."'
     system "bun", "run", "--cwd", "ui", "build"
 
     ldflags = %W[
@@ -41,6 +57,7 @@ class Teldrive < Formula
 
   test do
     assert_match "teldrive #{version}", shell_output("#{bin}/teldrive version")
+    assert_match "run brew upgrade teldrive", shell_output("#{bin}/teldrive update --force 2>&1", 1)
 
     (testpath/".teldrive/config.toml").write <<~TOML
       [database]
