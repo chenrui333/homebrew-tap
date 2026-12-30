@@ -1,0 +1,14 @@
+Formula/l/litespeed.rb
+  h_9df9c32c3f321d 7,20,23,27-33,36-37,40-45,69,72-73,75-78,102-103,110-112,117-135
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7035e27f5b2e13aa5833676aaff7f5dc82a40040",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
