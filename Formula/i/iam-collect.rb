@@ -7,8 +7,11 @@ class IamCollect < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, all: "1a8b88de803e784944cce6f1a46f642c2bddd797e55cca4f4641108e7498317a"
+    manifest_sha256 "c27b74e516bff34654ac555b179e2173b1d5cad4b7ebdc405fa7950380906411"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "0dbcf94b602e3fbce832e59f0d5ea9f6fe68614e4ee0f974450358ae732f0abd"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "83a1f3f171140ece088e897a698732c4f68165589fd046f10671745e466eac64"
+    sha256 cellar: :any,                 arm64_linux:   "b3c7894ae8664ca5e6c6d546e7fe0ec50bba29c382fc50753873ece7414dbade"
+    sha256 cellar: :any,                 x86_64_linux:  "43b404e78d06820aa34075c7f8d0def2d6dfa2d174d102ad275e5d1be6e01431"
   end
 
   depends_on "python@3.14" => :build # for node-gyp
