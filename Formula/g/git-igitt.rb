@@ -4,6 +4,7 @@ class GitIgitt < Formula
   url "https://github.com/git-bahn/git-igitt/archive/refs/tags/v0.2.1.tar.gz"
   sha256 "677c3d257ed70e3df672a56714c645a432388a047496fd9ccc1389a11cea008d"
   license "MIT"
+  revision 1
   head "https://github.com/git-bahn/git-igitt.git", branch: "master"
 
   bottle do
@@ -17,7 +18,7 @@ class GitIgitt < Formula
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  depends_on "libgit2"
+  depends_on "libgit2@1.9" # libgit2-sys 0.18 needs libgit2 1.9
   depends_on "oniguruma"
 
   on_linux do
@@ -38,6 +39,8 @@ class GitIgitt < Formula
   end
 
   test do
+    require "utils/linkage"
+
     assert_match version.to_s, shell_output("#{bin}/git-igitt --version")
 
     system "git", "init", "--quiet"
@@ -48,5 +51,9 @@ class GitIgitt < Formula
     output = shell_output("#{bin}/git-igitt model missing 2>&1", 1)
     assert_match "No branching model named 'missing'", output
     refute_match "panicked", output
+
+    library = formula_opt_lib("libgit2@1.9")/shared_library("libgit2")
+    assert Utils.binary_linked_to_library?(bin/"git-igitt", library),
+           "No linkage with libgit2! Cargo is likely using a vendored version."
   end
 end
