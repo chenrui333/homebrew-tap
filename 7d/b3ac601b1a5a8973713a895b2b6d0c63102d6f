@@ -1,0 +1,14 @@
+Formula/h/happy.rb
+  h_9df9c32c3f321d 6-8,66-80,84-91,100-110
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7db3ac601b1a5a8973713a895b2b6d0c63102d6f",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
