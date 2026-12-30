@@ -294,7 +294,7 @@ class T3code < Formula
       const require = createRequire(root);
       assert.equal(typeof require("ffi-rs").load, "function");
       const { InferenceSession, Tensor } = require("onnxruntime-node");
-      const model = "CAg6NwoQCgF4EgF5IghJZGVudGl0eRIBZ1oPCgF4EgoKCAgBEgQKAggBYg8KAXkSCgoICAESBAoCCAFCAhAN";
+      const model = "CAg6NwoQCgF4EgF5IghJZGVudGl0eRIBZ1oPCgF4EgoKCAgBEgQKAggBYg8KAXkSCgoICAESBAoCCAFCAhAN"; // spellchecker:disable-line
       const session = await InferenceSession.create(Buffer.from(model, "base64"), { executionProviders: ["cpu"] });
       assert.equal((await session.run({ x: new Tensor("float32", [42], [1]) })).y.data[0], 42);
       const { FileFinder } = await import(root + "@ff-labs/fff-node/dist/index.js");
