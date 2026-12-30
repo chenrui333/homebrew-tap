@@ -1,18 +1,18 @@
 class Pikpaktui < Formula
   desc "TUI and CLI client for PikPak cloud storage"
   homepage "https://github.com/Bengerthelorf/pikpaktui"
-  url "https://github.com/Bengerthelorf/pikpaktui/archive/refs/tags/v0.0.71.tar.gz"
-  sha256 "1ad139bef49f8aa0005f57de291f9e93ec6ffcf4730fa1990b1dbd828441e366"
+  url "https://github.com/Bengerthelorf/pikpaktui/archive/refs/tags/v0.0.72.tar.gz"
+  sha256 "8f34e3f7a2c20552ca09e63da49a334ea966fa8557a3d510c47f076816d92e1a"
   license "Apache-2.0"
   head "https://github.com/Bengerthelorf/pikpaktui.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "d7cc306dd8b47c4415924c0510d14554dfc1bc51a1c0b0dfbbc166aff4a33004"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "0d47cebdfe3b104319db2f4b76f2c19ce421dd303d8de34bbfc570186183403f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "fbc6c64721b77a2f44ad00b58e64a463c196d2ca5513876e0c62d8fa690f8adf"
-    sha256 cellar: :any,                 arm64_linux:   "74b0355f046c3ff86c36b2bf02937d100fb958a151e19890b59cdb6c7df5858e"
-    sha256 cellar: :any,                 x86_64_linux:  "5fced3071d2cb6fd0c99be3f4956bcf0aa2b645a28633e8c905089a2131c38fc"
+    manifest_sha256 "3107e8924f1130324f6560378c1c760bd02a9ee3841bdd061e56adb137c2cd25"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d51b0ad35d934643dce00fac5ad9dbdedcc2196b3fbd70b79a6d67ba833d7fac"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "667f8a4259e4b851dcedacaad1518012cbd9b32ca8b3051fe5d823b36c9efb98"
+    sha256 cellar: :any,                 arm64_linux:   "86da6cd2348c97dd4d6eaaa76e44bb4ea6e8662f5e7a15b94a9500f3e513ece1"
+    sha256 cellar: :any,                 x86_64_linux:  "80a51d194d153e540fc9232623ee4123a416f706856e6024563d183753fadc5f"
   end
 
   depends_on "rust" => :build
