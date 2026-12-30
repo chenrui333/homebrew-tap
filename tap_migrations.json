@@ -134,6 +134,7 @@
   "netscanner": "homebrew/core",
   "netshow": "homebrew/core",
   "nkt": "homebrew/core",
+  "nless": "homebrew/core",
   "nom": "homebrew/core",
   "notion-mcp-server": "homebrew/core",
   "omnara": "homebrew/core",
