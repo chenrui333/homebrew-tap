@@ -1,11 +1,17 @@
 class OmoAi < Formula
   desc "Standalone Oh My OpenAgent coding agent, Senpi edition"
   homepage "https://github.com/code-yeongyu/oh-my-openagent"
-  url "https://github.com/code-yeongyu/oh-my-openagent/archive/refs/tags/v5.1.111.tar.gz"
-  sha256 "1ab634fd08c450e005aac863a22bed369dd522b6a84b00c6a791e9140c2c6edd"
+  url "https://github.com/code-yeongyu/oh-my-openagent/archive/refs/tags/v5.1.203.tar.gz"
+  sha256 "7175422b914ec2e084f743f7214176cf7f75f425d577292f1ae532c81f322bb0"
   # The launcher/engine are MIT; the bundled OpenAgent plugin is SUL-1.0.
   license :cannot_represent
   head "https://github.com/code-yeongyu/oh-my-openagent.git", branch: "dev"
+
+  # Betas get the same kind of tag as stable versions, but no GitHub release.
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
@@ -18,7 +24,7 @@ class OmoAi < Formula
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  depends_on "zig@0.16" => :build
+  depends_on "zig" => :build
   depends_on "bun"
   depends_on "fd"
   depends_on "node"
@@ -32,16 +38,23 @@ class OmoAi < Formula
     depends_on "socat"
   end
 
+  # Must be the version that upstream's bun.lock has for @opentui/core.
   resource "opentui-native" do
-    url "https://github.com/anomalyco/opentui/archive/6b9863ea7c5fae22bfebb23c242ddcc4c2b0aa0e.tar.gz"
-    sha256 "6f3854e067fd34abc31c1d3360a00ff65ca13df734b34dc09b23137dec5c4e86"
+    url "https://github.com/anomalyco/opentui/archive/refs/tags/v0.9.19.tar.gz"
+    sha256 "5f0f2d5cd4334d75a6c856454576013701f003c9b74a6bff55c65d67580899b6"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/code-yeongyu/oh-my-openagent/refs/tags/v#{LATEST_VERSION}/bun.lock"
+      regex(%r{"@opentui/core@v?(\d+(?:\.\d+)+)"}i)
+      strategy :page_match
+    end
   end
 
   # Upstream builds each @code-yeongyu/senpi npm release from its v<version> tag.
   # `brew bump` re-pins this resource to the release the new launcher locks.
   resource "senpi" do
-    url "https://github.com/code-yeongyu/senpi/archive/refs/tags/v2026.12.13.tar.gz"
-    sha256 "e57677e2ffa44511db1f533fb6b74bd191fd349942f7a7620901370297d85628"
+    url "https://github.com/code-yeongyu/senpi/archive/refs/tags/v2026.12.29-3.tar.gz"
+    sha256 "27348d49011d65e5b9541917ee0a21a42b5c306e71836b0fcc6138dea34945c8"
 
     livecheck do
       url "https://raw.githubusercontent.com/code-yeongyu/oh-my-openagent/refs/tags/v#{LATEST_VERSION}/packages/omo-native/package.json"
@@ -52,28 +65,23 @@ class OmoAi < Formula
   end
 
   resource "sandbox-helper-sources" do
-    url "https://github.com/anthropics/sandbox-runtime/archive/refs/tags/v0.0.73.tar.gz"
-    sha256 "b4b61ce8ed2038e00771e4e3ae733389ea2e41f4821d17926272b603a57393a5"
+    url "https://github.com/anthropics/sandbox-runtime/archive/refs/tags/v0.0.83.tar.gz"
+    sha256 "9bb4cab0985daaf33d9f227539a2e58da4073100d0a71bb9a278b2ec71523190"
   end
 
   resource "designpowers" do
-    url "https://github.com/Owl-Listener/designpowers/archive/cb00757da9d554591fa78d27aa1854d60a05c4f7.tar.gz"
-    sha256 "03c0b5c9e3a143d577812a1d3eac36dfba4104705b8ac79295ad279beb4a5fd8"
+    url "https://github.com/Owl-Listener/designpowers/archive/3870170c68db654261d5d0aaafe9f18e1d68c149.tar.gz"
+    sha256 "4ff70be34e93a91869f0f7b2e0e261aac52dadece10b030c385a657f2e6ceea1"
   end
 
   resource "open-design" do
-    url "https://github.com/nexu-io/open-design/archive/6afe7eae156bfa29251a51fd0636649c257f7444.tar.gz"
-    sha256 "6bf5c781fbc3bd33336ba0ed0e27fec9348c528da833d4d34cd38cc04d4b9f6e"
+    url "https://github.com/nexu-io/open-design/archive/cf58d3857424853f2307c92566c48cdd314c2c12.tar.gz"
+    sha256 "d5dbcea952691a23aa02dd8663b176c4613881466ceb903b1dc8bb004bf35224"
   end
 
   resource "taste-skill" do
-    url "https://github.com/Leonxlnx/taste-skill/archive/b17742737e796305d829b3ad39eda3add0d79060.tar.gz"
-    sha256 "326be442c7a76de4b6013dbca938a182b3c604c402b293da0d1481cff33574b7"
-  end
-
-  resource "ui-ux-pro-max" do
-    url "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/archive/f32d6a61cdf0bfd57404c45854583fd19ff95088.tar.gz"
-    sha256 "414f0fb84f94a470e5af202ab4b0eb643e61f9f4b7a81ea4ac5edfcf1e282169"
+    url "https://github.com/Leonxlnx/taste-skill/archive/bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb.tar.gz"
+    sha256 "fb58ff3c84739e8438184e15917023d93fe3a87eb3eeb98a003f8b3bb79d5411"
   end
 
   deny_network_access!
@@ -92,6 +100,17 @@ class OmoAi < Formula
           https://github.com/code-yeongyu/senpi/archive/refs/tags/v#{locked_engine}.tar.gz
       EOS
     end
+    resource("opentui-native").stage(buildpath/"opentui-native")
+    # OpenTUI's JavaScript cannot load the native library of another version; fail before any dependency download.
+    locked_opentui = (buildpath/"bun.lock").read.scan(%r{"@opentui/core@(\d[^"]*)"}).flatten.uniq
+    native_opentui = JSON.parse((buildpath/"opentui-native/packages/native/package.json").read).fetch("version")
+    if locked_opentui != [native_opentui]
+      odie <<~EOS
+        OpenTUI resource #{native_opentui} does not match locked #{locked_opentui.join(", ")}.
+        Pin the `opentui-native` resource to the version that bun.lock has for @opentui/core:
+          https://github.com/anomalyco/opentui/archive/refs/tags/v<version>.tar.gz
+      EOS
+    end
     system bun, "install", "--frozen-lockfile", "--ignore-scripts"
     cd "packages/lsp-daemon" do
       system "npm", "ci", "--ignore-scripts", "--no-audit", "--no-fund"
@@ -100,10 +119,9 @@ class OmoAi < Formula
       system bun, "install", "--frozen-lockfile", "--ignore-scripts"
       system "cargo", "fetch", *std_cargo_fetch_args
     end
-    resource("opentui-native").stage(buildpath/"opentui-native")
     cd "opentui-native/packages/native" do
       system "sh", "scripts/prepare-zig-deps.sh"
-      system formula_opt_bin("zig@0.16")/"zig", "build", "--fetch"
+      system formula_opt_bin("zig")/"zig", "build", "--fetch"
     end
   end
 
@@ -118,10 +136,10 @@ class OmoAi < Formula
     native_os = OS.mac? ? "macos" : "linux"
     native_target = "#{native_arch}-#{native_os}"
     cd "opentui-native/packages/native" do
-      inreplace "build.zig", "if (target.result.os.tag == .linux and optimize != .Debug)",
-                "if (target.result.os.tag == .macos) lib.headerpad_max_install_names = true;\n    " \
-                "if (target.result.os.tag == .linux and optimize != .Debug)"
-      system formula_opt_bin("zig@0.16")/"zig", "build", "-Doptimize=ReleaseFast", "-j#{ENV.make_jobs}"
+      inreplace "build.zig", "if (target.result.os.tag == .linux and optimize != .debug)",
+                "if (target.result.os.tag == .macos) shared.headerpad_max_install_names = true;\n    " \
+                "if (target.result.os.tag == .linux and optimize != .debug)"
+      system formula_opt_bin("zig")/"zig", "build", "-Doptimize=ReleaseFast", "-j#{ENV.make_jobs}"
       (libexec/"opentui").install "lib/#{native_target}/#{native_name}"
     end
     buildpath.glob("**/node_modules/@opentui/core-*", File::FNM_DOTMATCH).each do |pkg|
@@ -240,7 +258,8 @@ class OmoAi < Formula
       vendor = package/"vendor"
       if OS.linux?
         sdk_version = JSON.parse((package/"package.json").read).fetch("version")
-        odie "Sandbox helper source version mismatch" if sdk_version != "0.0.73"
+        helper_version = resource("sandbox-helper-sources").version.to_s
+        odie "Sandbox helper source version mismatch" if sdk_version != helper_version
         seccomp_arches.each { |cpu| rm_r vendor/"seccomp"/cpu }
         resource("sandbox-helper-sources").stage do
           cp "vendor/build-common.ts", vendor
@@ -252,7 +271,7 @@ class OmoAi < Formula
             # Homebrew supplies libseccomp and the C runtime through shared libraries.
             s.gsub! "'-static', ", ""
           end
-          # Upstream's Bun builder generates both BPF targets and embeds the host filter.
+          # Upstream's Bun builder generates and embeds the BPF filters for the host.
           system bun, "vendor/seccomp/build.ts"
         end
         odie "Source sandbox helper was not built" unless (vendor/"seccomp"/arch/"apply-seccomp").executable?
@@ -301,7 +320,8 @@ class OmoAi < Formula
       Homebrew builds Senpi, its PTY/grep/clipboard addons, and the OMO plugin from pinned sources.
       Frontend submodules are staged from immutable source resources; dependency installation
       happens during fetch, and the registry Senpi engine is replaced by the source-built tree.
-      OpenTUI's real native core is rebuilt from pinned Zig source with relocatable linker padding.
+      OpenTUI's real native core is rebuilt from pinned Zig source with relocatable linker padding,
+      without its optional FFmpeg video decoder.
       On Linux, MessagePack's Node-API accelerator and the matching sandbox-runtime C/BPF
       helper are rebuilt from source; Darwin's sandbox-exec implementation is unchanged.
     EOS
@@ -356,6 +376,20 @@ class OmoAi < Formula
       }
     JS
     assert_match "homebrew-pty", shell_output("#{formula_opt_bin("node")}/node native-pty.mjs")
+    (testpath/"native-opentui.mjs").write <<~JS
+      const { TextRenderable } = await import(Bun.resolveSync("@opentui/core", "#{libexec}"));
+      const { createTestRenderer } = await import(Bun.resolveSync("@opentui/core/testing", "#{libexec}"));
+      // The renderer opens the source-built library and binds every native function.
+      const { renderer, renderOnce, captureCharFrame } = await createTestRenderer({ width: 24, height: 2 });
+      try {
+        renderer.root.add(new TextRenderable(renderer, { content: "homebrew-opentui" }));
+        await renderOnce();
+        console.log(captureCharFrame());
+      } finally {
+        renderer.destroy();
+      }
+    JS
+    assert_match "homebrew-opentui", shell_output("#{formula_opt_bin("bun")}/bun native-opentui.mjs")
     if OS.linux?
       (testpath/"native-msgpack.cjs").write <<~JS
         const { createRequire } = require("node:module");
