@@ -4,21 +4,21 @@ class CapsLog < Formula
   url "https://github.com/nikoladucak/caps-log/archive/refs/tags/1.2.1.tar.gz"
   sha256 "10090ffc24ae28b7c466999d47c46c649daacbac86107d909d78bafef0e012d7"
   license "MIT"
-  revision 1
+  revision 2
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "01e3228419c2a2c1b3e4dd08781b899fc6a882e5202f2fe43616015aa105c453"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "61799c0b0dbfa338264c8f4ff368751047310628843d0cfb7565304180991da6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "73cfaf760e0dbd3343824724112238110dc106cb3e91d4a8aeb28e48f42deda5"
-    sha256 cellar: :any,                 arm64_linux:   "939977c1b077e3924ad2ec49c0f29321fb5e4517e348aa5502efc61940e0a1d6"
-    sha256 cellar: :any,                 x86_64_linux:  "4053243e7fc79424bb4b9829139aa83ab45abd765efa93ef4e4c76226c820943"
+    manifest_sha256 "ba3bcfda822e7870ae4d36cd3890b08529a3dab384bde998275d8735c36ce0c0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c304aeb8e7b1b8779a1945a4ccf5d886a1dd4a4f7dea1e912db104874a3c564b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "627a0ecf4ccbf5b32766be17f4c34f07dc72909a1511d7f8f0f8d47be8e3764d"
+    sha256 cellar: :any,                 arm64_linux:   "1a69761576e289b9240bb9bd8bc59a8f96e48923e53d63a04ad137f1123c904a"
+    sha256 cellar: :any,                 x86_64_linux:  "41fc63da5f55d3493df02a6d774b37f555516f78ea9e31c57e633b779962907d"
   end
 
   depends_on "cmake" => :build
   depends_on "boost"
   depends_on "fmt"
-  depends_on "libgit2"
+  depends_on "libgit2@1.9"
   depends_on "openssl@4"
 
   # The release is written for the FTXUI 5 API, which is older than the `ftxui` formula.
@@ -64,5 +64,19 @@ class CapsLog < Formula
     refute_match "pilsner", entry.binread
     system bin/"caps-log", "--decrypt", *args
     assert_match "* pilsner", entry.read
+
+    touch ["id_brew", "id_brew.pub"]
+    (testpath/"config.ini").write <<~INI
+      log-dir-path=#{testpath}/logs
+
+      [git]
+      enable-git-log-repo=true
+      repo-root=#{testpath}/logs
+      ssh-key-path=#{testpath}/id_brew
+      ssh-pub-key-path=#{testpath}/id_brew.pub
+      main-branch-name=main
+      remote-name=origin
+    INI
+    assert_match "could not find repository", shell_output("#{bin}/caps-log --config config.ini 2>&1", 1)
   end
 end
