@@ -15,11 +15,11 @@ class Lumen < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "9a4cd6cef4b602213c123c01a6257936e9cc4ab75b8d4c4c1c6b0f8d35ec8c00"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "da08dbe49900eed9c4f00becbe52ab76ef884a0eea1a353ba3081ca589a2284b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "165386b043b6d9f2297c3be80aa9442055e7a62f8d3c4ed192426160fabfc91e"
-    sha256 cellar: :any,                 arm64_linux:   "b62883673fe237cd9bf7da9b00bf4c37799681b4a11887eb708972c9e937fcf6"
-    sha256 cellar: :any,                 x86_64_linux:  "495f347628f08eabfac51b75b1d9cd8e7f6752612b9f7ea2e8dc3a9b9f87b7b5"
+    manifest_sha256 "365b2f56a2523ab5c8b211c231784a6858bf53093673250f83d8c8d2738e3847"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "9da727546e11e5ae3cef54b621ec4bf1a371add19c3f53eaea45402e9a722264"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "895eba4575d0daf8582adfc15c9b58ba20399d49b9d86f3bbaf173a20cf44d50"
+    sha256 cellar: :any,                 arm64_linux:   "8a7cc2ff1de22ae67d2b59ff39d0a74d7b00bb53e3df57382ed87c5bdfd1afba"
+    sha256 cellar: :any,                 x86_64_linux:  "100d47475954b8d51c7c3aead1e7b9b70923d85ee7f7bedef1ca562eabe3a09a"
   end
 
   depends_on "pkgconf" => :build
