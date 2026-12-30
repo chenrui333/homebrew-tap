@@ -2,6 +2,7 @@ class Rucola < Formula
   desc "Terminal-based Markdown note manager"
   homepage "https://github.com/Linus-Mussmaecher/rucola"
   license "GPL-3.0-only"
+  revision 1
   head "https://github.com/Linus-Mussmaecher/rucola.git", branch: "main"
 
   stable do
@@ -14,16 +15,16 @@ class Rucola < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "c350c23030025b9796b34f7c0bedd611162b168796554869f89f6c1880eb2f7c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "1d9189fd63cef2c8fb7ea7db47c434736fe031edf046611c31c9fc6462051a2e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "9f5716bd94904ffb92bbb6f535ae13596c857093aeef089b8d8731079a070ef6"
-    sha256 cellar: :any,                 arm64_linux:   "f6bd3abe7091c734933c774e36898b109e5cd50aa5b918e84e82969d3fededa0"
-    sha256 cellar: :any,                 x86_64_linux:  "1e40b5bad91d585e0f604153835c3813f13f5c51a01c7a378aa299657918404d"
+    manifest_sha256 "0d9e1d95ff92e7239ebd37794dc233de64f7cd897b46d58db09c48b5d05e2e34"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "642fdc13587d547ceebec9dd6abe4871b180e0986698d39157046d5e91763bbf"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "791c9fa44500c1e4f6ce401591f0601cae6cf69c80b7c01ea70ce45120b12f29"
+    sha256 cellar: :any,                 arm64_linux:   "94650a76192917e5853b697b6324306b39985a858159575f2dc7c16492e4de66"
+    sha256 cellar: :any,                 x86_64_linux:  "fafc28bd21251e279eb0562ae9de77ca2e6b3ec52dc7c29365b70b7eecfe1cbb"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  depends_on "libgit2"
+  depends_on "libgit2@1.9" # libgit2-sys 0.18 needs libgit2 1.9
   depends_on "libssh2"
   depends_on "oniguruma"
   depends_on "openssl@4"
@@ -52,12 +53,15 @@ class Rucola < Formula
   test do
     require "pty"
     require "timeout"
+    require "utils/linkage"
 
     assert_match version.to_s, shell_output("#{bin}/rucola --version")
 
     # Notes are converted to HTML while the vault is indexed.
     (testpath/"vault/Brewnote.md").write "# Shopping\n\nBuy *hops*.\n"
     output = +""
+    # The select screen marks a vault with untracked files in a Git repository.
+    system "git", "init", "--quiet", "vault"
     PTY.spawn({ "TERM" => "xterm-256color" }, "/bin/sh", "-c",
               "stty cols 120 rows 40; exec #{bin}/rucola vault") do |r, w, pid|
       Timeout.timeout(30) do
@@ -88,9 +92,14 @@ class Rucola < Formula
       end
     end
     refute_match "panicked", output
+    assert_match "Git !", output
     html = (testpath/"vault/.html/brewnote.html").read
     assert_match "<title>Brewnote</title>", html
     assert_match "<p>Buy <em>hops</em>.</p>", html
+
+    library = formula_opt_lib("libgit2@1.9")/shared_library("libgit2")
+    assert Utils.binary_linked_to_library?(bin/"rucola", library),
+           "No linkage with libgit2! Cargo is likely using a vendored version."
   end
 end
 
