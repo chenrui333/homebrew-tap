@@ -1,0 +1,15 @@
+Formula/o/omo-ai.rb
+  h_9df9c32c3f321d 27,43-44,68-69,73-74,78-79,83-84,112-113,124,139-140,142,262,274,323
+  h_9df9c32c3f321d 4-5,10-15,41,45-50,56-57,103-111,141,261,324,379-392
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6cc0e4b55ce7ca0ae4998ff8af60b6725f47f783",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
