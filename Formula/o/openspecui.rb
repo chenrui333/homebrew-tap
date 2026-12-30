@@ -1,8 +1,8 @@
 class Openspecui < Formula
   desc "Visual interface for OpenSpec spec-driven development"
   homepage "https://github.com/jixoai/openspecui"
-  url "https://github.com/jixoai/openspecui/archive/refs/tags/openspecui%4024.0.2.tar.gz"
-  sha256 "cbcc0b62e1fc1c9f1c98d291fa4b7516143cc005cdf957fcb07203c6d35e42d6"
+  url "https://github.com/jixoai/openspecui/archive/refs/tags/openspecui%4024.0.3.tar.gz"
+  sha256 "5e389539a7b4c3a0fe5c924e3f48243ef3b1c1c3d5f0073d814e7c30f2f60b48"
   license "MIT"
   head "https://github.com/jixoai/openspecui.git", branch: "main"
 
