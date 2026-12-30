@@ -1,8 +1,8 @@
 class Oyo < Formula
   desc "Step-through diff viewer"
   homepage "https://github.com/ahkohd/oyo"
-  url "https://github.com/ahkohd/oyo/archive/refs/tags/v0.1.72.tar.gz"
-  sha256 "5ce616b8d6c409055afb6ee31574d580840e2f8a4af80b922326ab1171b7115b"
+  url "https://github.com/ahkohd/oyo/archive/refs/tags/v0.1.73.tar.gz"
+  sha256 "ce2a47a5fa438b2882dfd3854d1148b1b9418f96367dd69769bf79c3eaad1a2a"
   license "MIT"
   head "https://github.com/ahkohd/oyo.git", branch: "main"
 
