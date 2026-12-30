@@ -167,4 +167,4 @@ if (require.main === module) {
   for (const entry of blocked) console.log(entry.join("\t"))
 }
 
-module.exports = { check, lookUp, sources }
+module.exports = { check, graphql, lookUp, sources }

@@ -12,7 +12,7 @@ const shell = workflow.split("      - name: Bump formulae\n")[1].split("\n      
 // Runs the workflow's own shell. demand lists what each backlog reading returns, "" being a failed one;
 // every formula in outdated opens a pull request.
 function autobump(t, { formulae, outdated = formulae, demand, requested = "", runNumber = 0, openPrs = [], cooldowns = "",
-  waiting = "", resume, failures = {}, orphan = "exit 1", changedHands = "", python = [] }) {
+  waiting = "", resume, failures = {}, orphan = "exit 1", changedHands = "" }) {
   const directory = mkdtempSync(join(tmpdir(), "autobump-"))
   t.after(() => rmSync(directory, { recursive: true, force: true }))
   const file = name => join(directory, name)
@@ -21,9 +21,8 @@ function autobump(t, { formulae, outdated = formulae, demand, requested = "", ru
     writeFileSync(file(name), `#!/bin/bash\n${body}\n`)
     chmodSync(file(name), 0o755)
   }
-  command("git", `if [[ "$3" == "ls-files" ]]; then for name in ${python.join(" ")}; do [[ "$4" == */$name.rb ]] && echo $name.rb; done; fi; :`)
-  for (const name of python) writeFileSync(file(`${name}.rb`), "include Language::Python::Virtualenv\n")
-  command("autobump-python.sh", `echo "$(basename "$2" .json)" >> "${file("prepared")}"; echo "https://github.com/$GITHUB_REPOSITORY/pull/1"`)
+  command("git", ":")
+  command("autobump-publish.sh", `echo "$(basename "$2" .json)" >> "${file("prepared")}"; echo "https://github.com/$GITHUB_REPOSITORY/pull/1"`)
   command("autobump-orphaned-branch.sh", orphan)
   // Fails as often as failures lists a log for the formula.
   for (const [name, logs] of Object.entries(failures)) logs.forEach((log, index) => writeFileSync(file(`failure-${name}-${index}`), log))
@@ -34,10 +33,11 @@ echo "$name" >> "${file("bumped")}"
 for failure in "${directory}/failure-$name-"*; do
   if [[ -f "$failure" ]]; then cat "$failure"; mv "$failure" "${file("done")}"; exit 1; fi
 done
+[[ " ${outdated.join(" ")} " == *" $name "* ]] || exit 0
 for argument in "$@"; do
   if [[ "$argument" == --write-pr-to=* ]]; then echo '{}' > "\${argument#*=}/$name.json"; exit; fi
 done
-if [[ " ${outdated.join(" ")} " == *" $name "* ]]; then echo "https://github.com/$GITHUB_REPOSITORY/pull/1"; fi`)
+exit 1`)
   writeFileSync(file("demand"), JSON.stringify(demand))
   writeFileSync(file("macos-demand.js"), `const fs = require("node:fs")
 fs.appendFileSync(${JSON.stringify(file("readings"))}, process.env.GH_TOKEN + "\\n")
@@ -132,8 +132,8 @@ test("an unreadable bump history cools nothing down", t => {
   assert.match(output, /::warning::Could not read the bump history/)
 })
 
-test("a Python formula gets its pull request only after its resources were checked", t => {
-  const { prepared, summary } = autobump(t, { formulae: ["f1", "f2"], python: ["f2"], demand: [0] })
+test("every new version goes through the checks before its pull request", t => {
+  const { prepared, summary } = autobump(t, { formulae: ["f1", "f2"], outdated: ["f2"], demand: [0] })
   assert.deepEqual(prepared, ["f2"])
   assert.match(summary, /Bump commands completed: 2$/m)
 })
@@ -141,9 +141,10 @@ test("a Python formula gets its pull request only after its resources were check
 test("a bump that needs a person is recorded with its reason, listed later and not tried again", t => {
   const reason = "caio needs maturin<2: maturin takes more than a resource, add it by hand"
   const failures = { f1: [`Python resources of f1 2.0 need a person: ${reason}\n`] }
-  const { rejected, summary } = autobump(t, { formulae: ["f1"], python: ["f1"], outdated: [], failures, demand: [0] })
+  const { rejected, summary, output } = autobump(t, { formulae: ["f1"], outdated: [], failures, demand: [0] })
   assert.deepEqual(rejected, [`f1|python-resources|${reason}`])
   assert.ok(summary.includes(`- chenrui333/tap/f1: python-resources: ${reason}`), summary)
+  assert.ok(output.includes(`failure (python-resources: ${reason})`), output)
 
   const waiting = "f1\tpython-resources since 2026-12-27, next try in 22h: x\n"
   const later = autobump(t, { formulae: ["f1", "f10"], waiting, demand: [0] })

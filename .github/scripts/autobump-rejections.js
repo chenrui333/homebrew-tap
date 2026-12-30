@@ -11,7 +11,7 @@ const RETRY_HOURS = 24
 const HOUR = 60 * 60 * 1000
 // Everything else can succeed at the next run without a change: an outage, a late upload or a concurrent push.
 const PERSISTENT = new Set(["python-resources", "python-resolution", "manual-resources", "manual-update",
-  "missing-sdist", "candidate-error"])
+  "missing-sdist", "implausible-release", "candidate-error"])
 
 // blobs: { name: blob SHA of the formula on main }; now: milliseconds.
 function waiting(records, blobs, now) {
