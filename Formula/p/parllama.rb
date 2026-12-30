@@ -10,11 +10,11 @@ class Parllama < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "75f9b9528492cf6b617fcdf9edced7cf9d5456f2d7a879a0bb938a10f377fbb8"
-    sha256 cellar: :any, arm64_tahoe:   "f30360172445ac4256cbf3724c2e683302e82f35c98a00ffb5e83da493e88040"
-    sha256 cellar: :any, arm64_sequoia: "b5e1c300eb51e44f2a0a86831cd90929911ade74b58935bd759b73500b955081"
-    sha256 cellar: :any, arm64_linux:   "2d94f0b8982d83b46ee61ef2af4fe3161f1db8c4af57cbcf9650de6caba3a835"
-    sha256 cellar: :any, x86_64_linux:  "7a2e304ba3f6e6c07d9f9be4202ace317517f405904583a2f7b77bf0022eb020"
+    manifest_sha256 "0ba0a77a27df52bab7b2d866a1d63597a3cac696a025bf20c3d47877f13d1d60"
+    sha256 cellar: :any, arm64_tahoe:   "21c9503fc6bdd2cc1851058dce490f2404377314f1422377b12d40ccba22e8ee"
+    sha256 cellar: :any, arm64_sequoia: "693a1ac5b98f5e4db9cf1785c57420641d6386618bee1d45ca1a06aab386a335"
+    sha256 cellar: :any, arm64_linux:   "65879d9b3e190aa15336b7d7d3747a70bc3a660bec2472c2d0f806dbb73fbc11"
+    sha256 cellar: :any, x86_64_linux:  "6b5d20c5fe484b5c49ccabe5a700a92c478921dc8634a93db68f6bc0423107c8"
   end
 
   depends_on "cmake" => :build # for aws-lc-sys
