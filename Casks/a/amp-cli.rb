@@ -2,11 +2,11 @@ cask "amp-cli" do
   arch arm: "arm64", intel: "x64"
   os macos: "darwin", linux: "linux"
 
-  version "0.0.1798545646-g5306ec"
-  sha256 arm:          "55373a0cbce5a360ec850a90f43b3b3606edc1d30ce1ed68eaf296818d25ded1",
-         intel:        "a6abe48316f187410e26d3fce49125870a89e426af9e1dfe8a3fc230e107306e",
-         arm64_linux:  "c29a05ecff7c73079c81b498f8e0021fed69f01026e96ae5353f55e514791c29",
-         x86_64_linux: "d301cdf31e2dc144f8c1282c26730d1ef35dcd80c771f467e0f1b0dd2f14ddd3"
+  version "0.0.1798646444-g22e454"
+  sha256 arm:          "7ca1089cc4902ce8627b6ed54328422983a473524164dd85baf937e0d5237f78",
+         intel:        "b0c2ceceec857f454585b3de7e8395d8a1bb75f896f7110309f221d7211dd002",
+         arm64_linux:  "a14df4a5532604b965cb43dc9a5acc2f6c99919ee27bc2078a74fdbf37b516f1",
+         x86_64_linux: "16625b02d7451025c27436da553876a4d9e0e73ded0b836340918e3618a46d6f"
 
   url "https://static.ampcode.com/cli/#{version}/amp-#{os}-#{arch}"
   name "Amp CLI"
