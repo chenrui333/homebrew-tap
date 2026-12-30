@@ -1,8 +1,8 @@
 class Zu < Formula
   desc "Minimalist key-value DB with disk persistence and in-memory cache"
   homepage "https://github.com/539hex/zu"
-  url "https://github.com/539hex/zu/archive/refs/tags/v0.5.0-alpha.tar.gz"
-  sha256 "103d820a6ede88b39e442dc3ce57302953a3c7ad9e37d3fd723a756cbe995249"
+  url "https://github.com/539hex/zu/archive/refs/tags/v0.5.1-alpha.tar.gz"
+  sha256 "1bf8d4e8a5642f1d46b3ba3ddfde2c910316b6159edc4757b0dc8b98222fe0e0"
   license "BSD-2-Clause"
 
   # Upstream publishes only prereleases so far.
