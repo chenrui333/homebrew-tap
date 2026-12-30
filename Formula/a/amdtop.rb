@@ -8,8 +8,9 @@ class Amdtop < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any, arm64_linux:  "d30e79ac6b9312552065c8b7410a5a3af9b9a90ac56c4b616d681ed4bb43c41f"
-    sha256 cellar: :any, x86_64_linux: "5b69343805b7d816e1c56558618cf16d816dcf49190ebf7489c20531308612d3"
+    manifest_sha256 "bdee3038f3075cea2fd6616f2eeed266cdb0991c42212ff9bf3f01628f958da2"
+    sha256 cellar: :any, arm64_linux:  "71bedc9c891b77c3b939b5dd94392b9a3964c88ee03c910389aade840ff53f7b"
+    sha256 cellar: :any, x86_64_linux: "791fadc4229ea79f48656373b3f901fc96538189c185ea237efd7d63ef0774eb"
   end
 
   depends_on "pkgconf" => :build
