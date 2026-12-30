@@ -186,7 +186,7 @@ const refused = [
     { resources: ["platformdirs@4.16.0", ...tools], build: names(tools).join(" "), rest: "    resources.each_slice(2) { |pair| venv.pip_install pair, build_isolation: false }" },
     /^install has no plain `build_resources = %w\[\.\.\.\]` list, so these need a place by hand: hatch-fancy-pypi-readme and python-sbom-backend$/m],
   ["a tool with a patch", { resources: ["more-itertools@11.2.1"], build: "flit-core", patched: true },
-    /^more-itertools needs flit_core<5,>=4: flit-core 3\.12\.0 has a patch, another source or a second version/m],
+    /^more-itertools needs flit_core<5,>=4: flit-core 3\.12\.0 has a patch, another source, a second version or a platform block/m],
 ]
 for (const [name, { resources, patched, ...shape }, reason] of refused) {
   test(`repair refuses ${name}, says why and leaves the file alone`, t => {
@@ -695,6 +695,66 @@ test("taskdog 0.32.0: hatchling loads every installed plugin, so all of them hav
   assert.equal(run(t, "check", repaired.text, "", data).status, 0)
   // hatchling only looks for plugins when a package names one.
   assert.equal(run(t, "check", text(build, "example@1.0", "uvicorn@1.0"), "", data).status, 0)
+})
+
+// parllama 0.10.2 (#17123): brew resolved both on Linux and copied them, with the end of their blocks out of line.
+function platformBlock(...resources) {
+  return `  on_linux do\n${resources.map(text => text.replace(/^(?=.)/gm, "  ")).join("\n")}  end\n`
+}
+const copied = text => text.replace(/^(?=.)/gm, "  ").replace(/^ +/, "  ")
+
+test("parllama 0.10.2: copies of resources from a platform block go, and their neighbours are not read as missing", t => {
+  const data = invent({
+    "jeepney@0.9.0": {}, "jinja2@3.1.6": {}, "secretstorage@3.5.0": { dist: ["jeepney"] }, "semantic-version@2.10.0": {},
+    "keyring@1.0": { requires: ["jinja2", "semantic-version"], dist: ['secretstorage; sys_platform == "linux"'] },
+    "app@1.0": { dist: ["keyring"] },
+  })
+  const block = id => resource(id, undefined, "", data)
+  const shape = { url: data.releases.app["1.0"].url, build: "jinja2 semantic-version", pypi: "extra_packages: %w[jinja2 semantic-version]" }
+  const linux = platformBlock(block("jeepney@0.9.0"), block("secretstorage@3.5.0"))
+  const main = ["jinja2@3.1.6", "keyring@1.0", "semantic-version@2.10.0"].map(block)
+  const text = (list, platform = linux) => formula({ ...shape, resources: list }).replace("  pypi_packages", `${platform}\n  pypi_packages`)
+  const old = text(main)
+  const bumped = text([copied(block("jeepney@0.9.0")), main[0], main[1], copied(block("secretstorage@3.5.0")), main[2]])
+  assert.match(bumped, /^ {2}resource "jeepney" do\n {6}url .*\n {6}sha256 .*\n {4}end\n\n {2}resource "jinja2"/m)
+
+  const checked = run(t, "check", bumped, old, data)
+  assert.equal(checked.status, 1)
+  assert.deepEqual(checked.output.match(/^error: .*$/gm), ["jeepney", "secretstorage"].map(name => `error: resource "${name}" is defined more than once`))
+  const { status, output, text: after } = run(t, "repair", bumped, old, data)
+  assert.equal(status, 0, output)
+  assert.equal(after, old)
+  assert.match(output, /^kept jeepney 0\.9\.0 in its platform block$/m)
+
+  // brew writes a changed release like any other resource, and only there.
+  const newer = invent({ "secretstorage@3.6.0": {} })
+  const release = resource("secretstorage@3.6.0", undefined, "", newer)
+  Object.assign(data.releases.secretstorage, newer.releases.secretstorage)
+  Object.assign(data.facts, newer.facts)
+  Object.assign(data.dist, newer.dist)
+  const updated = run(t, "repair", text([main[0], main[1], release, main[2]]), old, data)
+  assert.equal(updated.status, 0, updated.output)
+  assert.equal(updated.text, text(main, platformBlock(block("jeepney@0.9.0"), release)))
+
+  // When macOS needs the package as well, the platform block is wrong.
+  data.facts[data.releases.keyring["1.0"].url].dist = ["secretstorage"]
+  const everywhere = run(t, "repair", bumped, old, data)
+  assert.equal(everywhere.status, 1)
+  assert.match(everywhere.output, /^jeepney is only a resource for linux, but macos needs it now: move it by hand$/m)
+  assert.equal(everywhere.text, bumped)
+})
+
+test("a resource that is there twice for another reason is refused", t => {
+  const shape = { pypi: `${only}extra_packages: %w[click flit-core]`, build: "flit-core" }
+  const twice = formula({ ...shape, resources: ["click@8.5.1", "click@8.5.1", "flit-core@3.12.0"] })
+  const { status, output, text } = run(t, "repair", twice, formula({ ...shape, resources: ["click@8.5.1", "flit-core@3.12.0"] }))
+  assert.equal(status, 1)
+  assert.match(output, /^resource "click" is defined more than once$/m)
+  assert.equal(text, twice)
+  // Two variants of one platform block, as in user-scanner, are fine.
+  const variant = arch => `    on_${arch} do\n${resource("click@8.5.1").replace(/^(?=.)/gm, "    ")}    end\n`
+  const variants = formula({ ...shape, resources: ["flit-core@3.12.0"] }).replace("  pypi_packages", `  on_macos do\n${variant("arm")}${variant("intel")}  end\n\n  pypi_packages`)
+  assert.doesNotMatch(run(t, "check", variants, "").output, /more than once/)
 })
 
 test("CI compares changed Python formulae with the first parent", t => {

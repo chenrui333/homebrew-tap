@@ -392,9 +392,27 @@ def split_filename(filename):
     return (canonicalize_name(match[1]), match[2]) if match else (None, None)
 
 
+def resource_blocks(text):
+    """(label, body, start, end) of every resource block, also when brew indented its end wrongly."""
+    position, found = 0, []
+    while match := re.compile(r'^ *resource "([^"]+)" do\n', re.M).search(text, position):
+        depth = 1
+        for line in re.compile(r"^.*\n", re.M).finditer(text, match.end()):
+            if re.search(r"^(?! *#)(?: *(?:if|unless|case|begin)\b|.*\bdo(?: \|[^|]*\|)?$)", line[0]):
+                depth += 1
+            elif re.fullmatch(r" *end\n", line[0]):
+                depth -= 1
+            if depth == 0:
+                break
+        position = line.end() if depth == 0 else match.end()
+        found.append((match[1], text[match.end():position], match.start(), position))
+    return found
+
+
 class Resource:
-    def __init__(self, label, body, platform, start, end):
+    def __init__(self, label, body, platform, start, end, scoped=False):
         self.label, self.platform, self.start, self.end = label, platform, start, end
+        self.scoped = scoped  # in an `on_linux` or similar block
         url = re.search(r'^ +url "([^"]+)"', body, re.M)
         self.url = url[1] if url else ""
         self.pypi = self.url.startswith(PYPI_FILES)
@@ -438,16 +456,19 @@ class Formula:
         self.text = text
         test = re.search(r"^  test do\n.*?^  end$", text, re.M | re.S)
         platforms = [(m.start(), m.end(), m[2]) for m in
-                     re.finditer(r"^( *)on_(macos|linux)\b[^\n]* do\n.*?^\1end$", text, re.M | re.S)]
+                     re.finditer(r"^( *)on_(\w+)\b[^\n]* do\n.*?^\1end$", text, re.M | re.S)]
+        blocks = resource_blocks(text)
         self.resources = []
-        for m in re.finditer(r'^( *)resource "([^"]+)" do\n(.*?)^\1end\n', text, re.M | re.S):
-            if test and test.start() < m.start() < test.end():
+        for label, body, start, end in blocks:
+            if test and test.start() < start < test.end():
                 continue
-            platform = next((p for start, end, p in platforms if start < m.start() < end), None)
-            self.resources.append(Resource(m[2], m[3], platform, m.start(), m.end()))
+            around = [p for first, last, p in platforms if first < start < last]
+            platform = next((p for p in around if p in ("macos", "linux")), None)
+            self.resources.append(Resource(label, body, platform, start, end, bool(around)))
         self.labels = {r.label: r for r in self.resources}
-        self.code = re.sub(r"^ *#.*\n", "", re.sub(r'^( *)resource "[^"]+" do\n.*?^\1end\n', "", text,
-                                                 flags=re.M | re.S), flags=re.M)
+        ends = [0, *(end for *_, end in blocks)]
+        code = "".join(text[end:start] for end, start in zip(ends, [*(start for *_, start, _ in blocks), len(text)]))
+        self.code = re.sub(r"^ *#.*\n", "", code, flags=re.M)
         self.depends = set(re.findall(r'^ +(?:depends_on|uses_from_macos) "([^"]+)"', text, re.M))
         self.brewed = {}  # {Python package: the formula that provides it}
         for name in sorted(self.depends):
@@ -831,6 +852,10 @@ class Checker:
         def add(kind, package, tool, message):
             found.setdefault((kind, package, tool), Finding(kind, package, tool, message))
 
+        for resource in formula.resources:
+            if not resource.scoped and sum(r.label == resource.label for r in formula.resources) > 1:
+                add("duplicate", resource.label, resource.label,
+                    f"resource \"{resource.label}\" is defined more than once")
         for label in formula.references:
             if label not in formula.labels:
                 add("no-stanza", label, label, f"install uses resource \"{label}\", which has no resource block")
@@ -999,6 +1024,13 @@ class Repair:
         self.added, self.vendored, self.removed = set(), set(), set()
 
     def run(self):
+        moved = self.platform_blocks()
+        try:
+            return self.vendor_and_repair()
+        finally:
+            self.actions = moved + self.actions
+
+    def vendor_and_repair(self):
         text = self.text
         if self.vendor():
             try:
@@ -1009,6 +1041,43 @@ class Repair:
                 self.reset(text)
                 self.actions += kept
         return self.repair()
+
+    def platform_blocks(self):
+        """Undo the copies that brew makes of resources in platform blocks. Returns what was done.
+
+        brew runs on Linux, resolves the resources of `on_linux` as well, and writes all that it resolved to the main
+        list, without looking at the platform blocks. An unchanged resource even keeps the indentation of its block.
+        """
+        actions = []
+        for label in sorted({r.label for r in self.base.resources if r.scoped}):
+            checker = Checker(Formula(self.text), self.index)
+            found = [r for r in checker.formula.resources if r.label == label]
+            copies, blocks = [r for r in found if not r.scoped], [r for r in found if r.scoped]
+            if len(copies) != 1 or not blocks or any(r.label == label and not r.scoped for r in self.base.resources):
+                continue
+            copy, block = copies[0], blocks[0]
+            others = [p for p in PLATFORMS if block.platform and not block.on(p)]
+            listed = [Requirement(entry) for entry in checker.formula.lists["extra_packages"]]
+            listed = [(canonicalize_name(requirement.name), requirement) for requirement in listed]
+            for platform in others:
+                if copy.name in checker.reachable([*(checker.main_requirements(platform) or []), *listed], platform):
+                    raise Unrepairable(f"{label} is only a resource for {block.platform}, but {platform} needs it now: "
+                                       "move it by hand")
+            text = self.text[block.start:block.end]
+            if copy.url != block.url:
+                if len(blocks) > 1 or block.patched or not block.pypi:
+                    raise Unrepairable(f"brew updated {label} outside of its platform block: move the change by hand")
+                for key in ("url", "sha256"):
+                    value = re.search(rf'^ +{key} "([^"]+)"', self.text[copy.start:copy.end], re.M)[1]
+                    text = re.sub(rf'^( +{key} )"[^"]+"', rf'\1"{value}"', text, count=1, flags=re.M)
+            rest = self.text[copy.end:].removeprefix("\n")
+            if block.start < copy.start:
+                self.text = self.text[:block.start] + text + self.text[block.end:copy.start] + rest
+            else:
+                rest = self.text[copy.end:block.start].removeprefix("\n") + text + self.text[block.end:]
+                self.text = self.text[:copy.start] + rest
+            actions.append(f"kept {label} {copy.version} in its platform block")
+        return actions
 
     def repair(self):
         checker, findings = self.inspect()
@@ -1142,12 +1211,12 @@ class Repair:
         An optional change is only for an upper bound of a build, and is left out when it does not suit everybody.
         """
         formula, current = checker.formula, checker.by_name[tool]
-        if len(current) > 1 or any(r.label != tool or not r.pypi or r.kept or r.patched for r in current):
+        if len(current) > 1 or any(r.label != tool or not r.pypi or r.kept or r.patched or r.scoped for r in current):
             if optional:
                 return
             unmet = {o: r for o, r in checker.wanted[tool].items() if not r.specifier.contains(current[0].version)}
             raise Unrepairable(f"{self.demands(tool, unmet)}: {tool} {current[0].version} has a patch, another "
-                               "source or a second version, so change it by hand")
+                               "source, a second version or a platform block, so change it by hand")
         if not current and tool not in self.base.labels:
             if (tool in COMPILED_TOOLS and tool not in self.vendored) or tool in self.base.lists["exclude_packages"]:
                 raise Unrepairable(f"{self.demands(tool, checker.wanted[tool])}: {tool} takes more than a resource, "
@@ -1197,7 +1266,7 @@ class Repair:
     def insert(self, label, stanza):
         """Put a resource block into the alphabetical group that brew maintains."""
         formula = Formula(self.text)
-        group = [r for r in formula.resources if r.platform is None and not r.kept]
+        group = [r for r in formula.resources if not r.scoped and not r.kept]
         after = next((r for r in group if r.label > label), None)
         if after:
             position = after.start
