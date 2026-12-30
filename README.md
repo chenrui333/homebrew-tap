@@ -839,7 +839,6 @@ brew install --cask <tool>
 - `ninjabot`
 - `nino`
 - `nkv`
-- `nless`
 - `nnd`
 - `no-mistakes`
 - `nocc`
