@@ -4,6 +4,7 @@ class Tooka < Formula
   url "https://github.com/Benji377/tooka/archive/refs/tags/v1.2.1.tar.gz"
   sha256 "5c583c1d65bef57810c8c1580c32d83c6bb471e1fdf5338730dfbe7b73e3b69b"
   license "GPL-3.0-only"
+  revision 1
   head "https://github.com/Benji377/tooka.git", branch: "main"
 
   bottle do
@@ -25,11 +26,14 @@ class Tooka < Formula
 
   def install
     system "cargo", "install", *std_cargo_args
-    generate_completions_from_executable(bin/"tooka", shell_parameter_format: :clap)
+    generate_completions_from_executable(bin/"tooka", "completions")
   end
 
   test do
     assert_match version.to_s, shell_output("#{bin}/tooka --version")
     assert_match "No rules found", shell_output("#{bin}/tooka list")
+    assert_match "complete -F _tooka", (bash_completion/"tooka").read
+    assert_match "#compdef tooka", (zsh_completion/"_tooka").read
+    assert_match "complete -c tooka", (fish_completion/"tooka.fish").read
   end
 end
