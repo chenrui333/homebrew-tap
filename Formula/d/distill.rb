@@ -13,7 +13,8 @@ class Distill < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, all: "fd4c8ab38d3b85c0e9abeab4c3745b0ed29bc0e065481b9424ffe355c927c3a7"
+    manifest_sha256 "c2c0a2ed3ca7809fe377e46babe5c75e4e5a80ee2c7ec553563dcbf1c1c36694"
+    sha256 cellar: :any_skip_relocation, all: "01a9d6c3837c489acb54ddfc3b9ad61082df911aeb56db52486056a0b5987533"
   end
 
   depends_on "bun" => :build
