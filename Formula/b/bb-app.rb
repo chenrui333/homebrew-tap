@@ -1,8 +1,8 @@
 class BbApp < Formula
   desc "CLI, local server and host daemon for the bb coding-agent workspace"
   homepage "https://getbb.app"
-  url "https://registry.npmjs.org/bb-app/-/bb-app-0.52.0.tgz"
-  sha256 "7eb9b582e41abbfb28dc283b416ad5ad691a006049b4bce5c789237c08fb7005"
+  url "https://registry.npmjs.org/bb-app/-/bb-app-0.52.1.tgz"
+  sha256 "dd2c2aae56976ac6829f5027a0e18b14e368a9b7d14bcb1fd819818c3e2a133b"
   license "MIT"
 
   bottle do
