@@ -1,8 +1,8 @@
 class Ttymap < Formula
   desc "Scriptable terminal map viewer with 3D rendering"
   homepage "https://kohei-wada.github.io/ttymap/"
-  url "https://github.com/Kohei-Wada/ttymap/archive/refs/tags/v0.20.0.tar.gz"
-  sha256 "6e59ed8d37b5dcbc310efd1b1ba3ba5c85c1e94fa9fddc33dd27693644b2d8da"
+  url "https://github.com/Kohei-Wada/ttymap/archive/refs/tags/v0.22.0.tar.gz"
+  sha256 "048b30f3d6d1737b434f4143ee63667651ba686d9c15110fd542325c6db91cee"
   # The binary embeds the JetBrains Mono font and a table of bridges from OpenStreetMap.
   license all_of: [
     { any_of: ["MIT", "Apache-2.0"] },
@@ -19,11 +19,11 @@ class Ttymap < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "24d7432195f9a1eb53910192f761056d73958026dea7c873121e31624b918d43"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "8e130d26da02a7faad398f9b5cc4bd3ae23886f5dcbc23b5e6f4f7e47c2c7d06"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2bf38677125655d7aefc4a17f4cd58ed2ee97b01aecf195adbd568b6c1b3d5a2"
-    sha256 cellar: :any,                 arm64_linux:   "49f4ecbcf6dc1d71dc958b9a57775878e6d1ebdcd6663be88b3e255c464d5edc"
-    sha256 cellar: :any,                 x86_64_linux:  "4279dfa31915df939c5ee4d5a866c5a0e95bea311796cbcae4beeeb675684e8b"
+    manifest_sha256 "f4d9747b821e806170e75d2cea67edb4b312603c33eba4363e71f0f6d1e4a1f6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "78c971249a512555cba082e4b57fa4a7f6645c383806ba9a6f5f9fab0582076f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "14113272b072567a6a9232dc0e6ecc1f7eaabc5eaf2e6bd7dc4ce2fee6f2da2a"
+    sha256 cellar: :any,                 arm64_linux:   "0f64e844b6ee11d156098fe18654a4ee368ee00a0831f33aa1e21df0588c4883"
+    sha256 cellar: :any,                 x86_64_linux:  "65d9b84c976504e65c5c9facb7f6ee1cbf16753420ffd29faf93cd0b48aefde3"
   end
 
   depends_on "pkgconf" => :build
