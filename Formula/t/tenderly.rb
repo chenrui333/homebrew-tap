@@ -8,11 +8,11 @@ class Tenderly < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "46324a38599846439a4ceda55d0e15f2ae1af2e4afc119be0ade5be2223fd9ed"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "62356ce4ff7ed8a42883410967b293b287f5ada6eff598c372f297cef1ed07d4"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "62356ce4ff7ed8a42883410967b293b287f5ada6eff598c372f297cef1ed07d4"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "5542da39db0a55782d75744574dccbc9f97dd73c8e509b62a06575e7bf32fffd"
-    sha256 cellar: :any,                 x86_64_linux:  "7c79dea4f06b551203d3ead3de8abcf64458da641703af43a401ff7f755e9389"
+    manifest_sha256 "0e8e38a97162ed68c19e6d39bf8d65dd2940e2c3a653e507340c758f90e7d351"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "936fafd58687ab2afd8c0334eef3d31910c9711d96172e0ca2070316904e6473"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "936fafd58687ab2afd8c0334eef3d31910c9711d96172e0ca2070316904e6473"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "a99d965cc59716d84216c8cfd10d2ca4b19d19cd1f41998fa019d2779c60a50d"
+    sha256 cellar: :any,                 x86_64_linux:  "e34d48c9b600dd760d50f8997d4e49d45e3165002522ac5de2b8f42ce2a29c44"
   end
 
   depends_on "go" => :build
