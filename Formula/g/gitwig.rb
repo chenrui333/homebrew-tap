@@ -9,11 +9,11 @@ class Gitwig < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "8ab6e7642587487e393aa738c8a8207300a22b56988ed8a60f9f73c1794613a5"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "a8675843d6fd34dc660b86ecea8a7f38696bda728896746383d1eda553380f33"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "4388b16da5ad0d75a09af70ea085317430f858fca98e3ec5f94825f36ea8d2ff"
-    sha256 cellar: :any,                 arm64_linux:   "1ca8855847b86c2a786f936d1fa986577034bd9ebda3458386f4e8fd0a4784b7"
-    sha256 cellar: :any,                 x86_64_linux:  "92bc265d50dfe9a62b0958b86e78b0cf9f02ae17f7354338f9c9d3ebea194d69"
+    manifest_sha256 "35caefc6580cb832b470e8c5978cdd84fe04cd911e1989677c35a2fff34cb644"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "aa0e2914110b6a86f4fc98975b9b51538af1abef7a0751f5b05cc962f99dda39"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2ca967b7873066da01efaa44e18568d38d633cdb7fa261eee91443f5ed3b03ce"
+    sha256 cellar: :any,                 arm64_linux:   "e5ea9f2fc3c26f2fece2996158c039a593e9289a8504717d6e74f28554f92863"
+    sha256 cellar: :any,                 x86_64_linux:  "cf6f8e5f745c492939abc8830f1bdb9c2b738b6ff06799ea87246664b8280598"
   end
 
   depends_on "pkgconf" => :build
