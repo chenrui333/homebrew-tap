@@ -8,11 +8,11 @@ class Obelisk < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "06dcf89ede9b44d221cf97ceddf228a5488f60908815a16aebb9f40943c88fdc"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "269326279da6cf353bf030ed29f86b6baf8e9a9546ca30ba407e1e11397bed0e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ab8b215d3cc43c75b23624d88e5d38b6a18972240656cf97371f46dfc71b6513"
-    sha256 cellar: :any,                 arm64_linux:   "a1634b1b6aaeec09687681894ea44363e5376dfdf9ee5194862e5dc0a778a15e"
-    sha256 cellar: :any,                 x86_64_linux:  "7097a91d58a23caa852f15427b850fa7b25771e2a15a9cc4dfb9ce3ed3d4cfb8"
+    manifest_sha256 "92e5f5a3354ac7cc6d74a645c974cf1df8e872d4c08b9b699587723ac387272c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "ebb4f1f746056628918f1273021b32728d2211067f307e7cb97fb80250a714f1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "6886d409286003e372d7ad12d771a07a05066e70da51cded028f02c1b37501c8"
+    sha256 cellar: :any,                 arm64_linux:   "a12b484ea22306d830e8cdc8fd785899745a93d6f166ecb7ec5226fc728667a2"
+    sha256 cellar: :any,                 x86_64_linux:  "027e9ec66161df2bec92631a67c99dd0c0b0188b998067599b7806a41351eb45"
   end
 
   depends_on "pkgconf" => :build
