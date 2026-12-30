@@ -1,18 +1,18 @@
 class PlannotatorTui < Formula
   desc "Annotate Markdown in the terminal and send feedback to coding agents"
   homepage "https://github.com/plannotator/plannotator-tui"
-  url "https://github.com/plannotator/plannotator-tui/archive/refs/tags/v0.24.1.tar.gz"
-  sha256 "f0148599432463e49f04aeec5b3b63f2802a895e6fc2c077552149b41c85a0c3"
+  url "https://github.com/plannotator/plannotator-tui/archive/refs/tags/v0.27.1.tar.gz"
+  sha256 "1dbc721b277ca46b3e5d10ec54c0c69c127d377a83e3f40eed6a3fc15350d525"
   license "MIT"
   head "https://github.com/plannotator/plannotator-tui.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "b69e9a4523cdbed7588fc04954f0e4f3a1de814c303f63d8dbd7783d614201c3"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c60b3dc90469babc6b8a18821912513f18e482454d53aa5d9ffc218b3875ce11"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "39d92f19d1be98af6fc0daf2fad8b68cd0c1a4f3c010c9f1b3d0e318b5be9589"
-    sha256 cellar: :any,                 arm64_linux:   "d9c6be76085afcb24dbced2229f32f17cf3030c55bdef6a61c1d4fbc056afd54"
-    sha256 cellar: :any,                 x86_64_linux:  "dc877202afa0fd2b926de08f4e0303a5f3ef0d7062d1ac3b78b09c8b73a9c1d9"
+    manifest_sha256 "99d83aa088ed43a1124ccd8588909e828a6c043c223cb8b2baebac174097b265"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "ea02b63b2a8305467614bac5a743be256c76453ec8b0a7efd1387f0ad481fce0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e3dd272b6b16c31fd699a0e6471acf7ef65605262040507a0be8edc9f9706bb4"
+    sha256 cellar: :any,                 arm64_linux:   "fe33416c4e67f162ba1a154800786ba5e1696448af9d557c2c638b9afb98ba44"
+    sha256 cellar: :any,                 x86_64_linux:  "4aaaee8503b0a75a0d31770879f9a424dafd6d0415e45420b26a5eb33d02c4d8"
   end
 
   depends_on "pkgconf" => :build
