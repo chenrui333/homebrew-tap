@@ -59,6 +59,8 @@ class GitVain < Formula
     output = shell_output("#{bin}/git-vain #{commit_sha} 2>&1")
     # Strip ANSI escape codes like "\x1b[1;4m" or "\x1b[0m"
     stripped = output.gsub(/\x1b\[[0-9;]*m/, "")
-    assert_match(/already at target: \w{38}/, stripped)
+    # git-vain prints each byte of the ID without a leading zero.
+    printed_sha = commit_sha.scan(/../).map { |byte| byte.delete_prefix("0") }.join
+    assert_match "already at target: #{printed_sha}\n", stripped
   end
 end
