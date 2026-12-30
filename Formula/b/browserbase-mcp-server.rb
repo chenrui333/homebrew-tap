@@ -14,6 +14,9 @@ class BrowserbaseMcpServer < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:  "72019e5ecabc5ab7c3b5b2678747bbfa1787c97a3cdc94a02d97f47e92232909"
   end
 
+  # The package moved to `@browserbasehq/mcp`, which upstream no longer maintains either.
+  deprecate! date: "2026-12-30", because: :unmaintained
+
   depends_on "node"
 
   deny_network_access!
