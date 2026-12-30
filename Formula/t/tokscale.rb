@@ -2,11 +2,10 @@ class Tokscale < Formula
   desc "CLI and TUI for AI token usage analytics"
   homepage "https://github.com/junhoyeo/tokscale"
   license "MIT"
-  revision 1
 
   stable do
-    url "https://github.com/junhoyeo/tokscale/archive/refs/tags/v4.27.2.tar.gz"
-    sha256 "758cccbcc67de122104b2035ab5574b3c14bf955386c5dab83ae43700a3c100d"
+    url "https://github.com/junhoyeo/tokscale/archive/refs/tags/v4.30.0.tar.gz"
+    sha256 "eee2738d5aafccc8b0b375637439f41b00b2b5f349afc2b0cd0bd6cf32ab0268"
 
     on_linux do
       depends_on "openssl@4"
@@ -18,11 +17,11 @@ class Tokscale < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "0d47779d6b43a9a62d9fd615b844e115e79e93d0899b3d17e8482fc2cfc9d1f7"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "36f7eccbb0547b5d1d8ed0abd6db4b751be68a9636b8b4ca1e20e64f3e824d9b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "829586ae2de53a8e276c04ee5c322df8121c6591cda86e2d3aa8ac7c8c3a6569"
-    sha256 cellar: :any,                 arm64_linux:   "ff771fd2ec9c231d33f9eb64696b16b1ef2f9ff0d7b45ef4ebf2c8ff9df8ff08"
-    sha256 cellar: :any,                 x86_64_linux:  "6a9c0aeb4d0340c6a60a7ac4de0b7bb8cd900952df55896903717df010a7ecb5"
+    manifest_sha256 "6c721f08517e56865adae8c2d9bbabda43a62295b700b9202d65ec30ab01ec54"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "6346a7e48506fa8962ece393e1d2e0d063c092bc571effa5ae583a992a1e3266"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "3e3d2b82f586de3d0dfe3c1b0f6a25cbbcd05e27b57a8c79028c3724260849d0"
+    sha256 cellar: :any,                 arm64_linux:   "f20cd9de8b906df642bd9fd9e2727643b89e680c51b48c803c30a97b511da547"
+    sha256 cellar: :any,                 x86_64_linux:  "0d5a8d422e8d8fab1e09018cf93e0d50a55a4e6b0671a342986d6075f688c561"
   end
 
   head do
