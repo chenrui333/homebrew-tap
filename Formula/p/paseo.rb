@@ -9,11 +9,11 @@ class Paseo < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "ac4f0038c344364c931a9ff85b4b769246f7b598513ecf0ab1cb19cc1efb3a2a"
-    sha256               arm64_tahoe:   "3dcf3197566249ee6eeaa3c351fcf760f79194bd9eca1af740941c05b4f4975e"
-    sha256               arm64_sequoia: "3dcf3197566249ee6eeaa3c351fcf760f79194bd9eca1af740941c05b4f4975e"
-    sha256 cellar: :any, arm64_linux:   "9610724e086c505ff97872650d46a5a71b758fc5aafdf11ef98330de993b13b6"
-    sha256 cellar: :any, x86_64_linux:  "1d30f0e123b9a34bccb68b432808bd34ac22444704b898931550eb805926fc30"
+    manifest_sha256 "edd9efc9d9a89aa3fcca8cb14f3196d27bcbd9bad56e737ebbc66652bed4a3e2"
+    sha256 cellar: :any, arm64_tahoe:   "fade7daef3890e4a5e1a780cb57e767be81856262a883b9c4d0e7b3079a58ccb"
+    sha256 cellar: :any, arm64_sequoia: "fade7daef3890e4a5e1a780cb57e767be81856262a883b9c4d0e7b3079a58ccb"
+    sha256 cellar: :any, arm64_linux:   "b59dfc63b0f523e9b35fb2a7baf4970f9337bdb593a9c201487c401edcdf2b48"
+    sha256 cellar: :any, x86_64_linux:  "6463cd0913d9f946f30e1a16ae38970758dae86407d3356abb8603cb5c23911e"
   end
 
   depends_on "node"
