@@ -1,0 +1,14 @@
+Formula/o/oh-my-claude.rb
+  h_9df9c32c3f321d 6-8,41-56,76-83,105-116
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "468bd0b40e557db0594ba81840f4d5997ca8c7f1",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
