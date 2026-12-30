@@ -1,17 +1,25 @@
 class Eca < Formula
   desc "Editor-agnostic AI pair programming assistant"
   homepage "https://eca.dev/"
-  url "https://github.com/editor-code-assistant/eca/archive/refs/tags/141.0.tar.gz"
-  sha256 "51616163930dfd9794f8437b526d386480bb83461984f6a18f6e3f10f2640f1e"
+  url "https://github.com/editor-code-assistant/eca/archive/refs/tags/0.184.2.tar.gz"
+  sha256 "4cf08a59de0d93792d4aab3e3bd47388b051a30e3363badfdd5a57e5e1944aff"
   license "Apache-2.0"
+  version_scheme 1
   head "https://github.com/editor-code-assistant/eca.git", branch: "master"
+
+  # The stray tag `141.0` sorts above every real version.
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "7bc02d268b14de553736031609f7ed5887fca24e5fb80dd2b5e6d97237a04434"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "b0fa884f2c8c35b5b6be949e7853daca530a5bb64cd21696936e4afa0d32a765"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "c35c3b0ccf372b30c149f547da653d61520b93501d659f22f75b5cce0c80239b"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "32e3ecc3472f3175f106f85a0430f7a38e7c622df5749f718b8ce64f283eee8a"
+    manifest_sha256 "c1c2a19e683ae4ff6a7e9401ae9d43d38d25f97e8728cce3042ab772d0a91f3b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "7d9f208347eef7a883ae43adf6d6eb8166cbeee773ac272b7b47fc4de93cca3f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "4a56db7664be5cc1b8c47df8755636dfad9508138bcc2da3dcfbde9fdae76cf6"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "5fc6a0271bef87860a41f6fcdbb1bf45c8b74e3b5e17994e30de4c292dfa3ef8"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "68cb99d5ef526f07c86c2af196d42496af66cab55238b95796c0d76f6eba5205"
   end
 
   depends_on "clojure" => :build
@@ -20,8 +28,11 @@ class Eca < Formula
   deny_network_access!
 
   def fetch
-    system "clojure", "-P", "-M:native"
     system "clojure", "-P", "-T:build"
+    # The `clojure` command and the older `tools.build` name repositories differently in Maven's cache.
+    # Resolve the packages with `tools.build`, or the offline build tries to download them again.
+    system "clojure", "-M:build", "-e", "(require '[clojure.tools.build.api :as b])",
+           "-e", "(some? (b/create-basis {:aliases [:native]}))"
   end
 
   def install
