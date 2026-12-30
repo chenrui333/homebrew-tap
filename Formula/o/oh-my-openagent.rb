@@ -1,11 +1,17 @@
 class OhMyOpenagent < Formula
   desc "Multi-model agent orchestration plugin and toolkit for OpenCode and Codex"
   homepage "https://github.com/code-yeongyu/oh-my-openagent"
-  url "https://github.com/code-yeongyu/oh-my-openagent/archive/refs/tags/v5.1.193.tar.gz"
-  sha256 "df37a51f099eebe6d8bd9f7cf7e831e5ec1eb56270fb7cf69e0203a9022edb19"
+  url "https://github.com/code-yeongyu/oh-my-openagent/archive/refs/tags/v5.1.203.tar.gz"
+  sha256 "7175422b914ec2e084f743f7214176cf7f75f425d577292f1ae532c81f322bb0"
   # Sustainable Use License 1.0 permits only free, non-commercial redistribution.
   license :cannot_represent
   head "https://github.com/code-yeongyu/oh-my-openagent.git", branch: "dev"
+
+  # Betas get the same kind of tag as stable versions, but no GitHub release.
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
@@ -18,7 +24,7 @@ class OhMyOpenagent < Formula
 
   depends_on "esbuild" => :build
   depends_on "rust" => :build
-  depends_on "zig@0.16" => :build
+  depends_on "zig" => :build
   depends_on "bun"
   depends_on "node"
 
@@ -42,9 +48,16 @@ class OhMyOpenagent < Formula
     sha256 "f5ae921c9735655f4508861c666a075e5ac9c58b08e91783a5454c7294fa3cd5"
   end
 
+  # Must be the version that upstream's bun.lock has for @opentui/core.
   resource "opentui-native" do
-    url "https://github.com/anomalyco/opentui/archive/6b9863ea7c5fae22bfebb23c242ddcc4c2b0aa0e.tar.gz"
-    sha256 "6f3854e067fd34abc31c1d3360a00ff65ca13df734b34dc09b23137dec5c4e86"
+    url "https://github.com/anomalyco/opentui/archive/refs/tags/v0.9.19.tar.gz"
+    sha256 "5f0f2d5cd4334d75a6c856454576013701f003c9b74a6bff55c65d67580899b6"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/code-yeongyu/oh-my-openagent/refs/tags/v#{LATEST_VERSION}/bun.lock"
+      regex(%r{"@opentui/core@v?(\d+(?:\.\d+)+)"}i)
+      strategy :page_match
+    end
   end
 
   resource "designpowers" do
@@ -65,6 +78,17 @@ class OhMyOpenagent < Formula
   deny_network_access!
 
   def fetch
+    resource("opentui-native").stage(buildpath/"opentui-native")
+    # OpenTUI's JavaScript cannot load the native library of another version; fail before any dependency download.
+    locked_opentui = (buildpath/"bun.lock").read.scan(%r{"@opentui/core@(\d[^"]*)"}).flatten.uniq
+    native_opentui = JSON.parse((buildpath/"opentui-native/packages/native/package.json").read).fetch("version")
+    if locked_opentui != [native_opentui]
+      odie <<~EOS
+        OpenTUI resource #{native_opentui} does not match locked #{locked_opentui.join(", ")}.
+        Pin the `opentui-native` resource to the version that bun.lock has for @opentui/core:
+          https://github.com/anomalyco/opentui/archive/refs/tags/v<version>.tar.gz
+      EOS
+    end
     system formula_opt_bin("bun")/"bun", "install", "--frozen-lockfile", "--ignore-scripts"
     %w[lsp-tools-mcp lsp-daemon omo-codex/plugin].each do |component|
       cd "packages/#{component}" do
@@ -75,10 +99,9 @@ class OhMyOpenagent < Formula
     cd "comment-checker-source" do
       system "cargo", "fetch", *std_cargo_fetch_args
     end
-    resource("opentui-native").stage(buildpath/"opentui-native")
     cd "opentui-native/packages/native" do
       system "sh", "scripts/prepare-zig-deps.sh"
-      system formula_opt_bin("zig@0.16")/"zig", "build", "--fetch"
+      system formula_opt_bin("zig")/"zig", "build", "--fetch"
     end
   end
 
@@ -113,10 +136,10 @@ class OhMyOpenagent < Formula
     native_os = OS.mac? ? "macos" : "linux"
     native_target = "#{native_arch}-#{native_os}"
     cd "opentui-native/packages/native" do
-      inreplace "build.zig", "if (target.result.os.tag == .linux and optimize != .Debug)",
-                "if (target.result.os.tag == .macos) lib.headerpad_max_install_names = true;\n    " \
-                "if (target.result.os.tag == .linux and optimize != .Debug)"
-      system formula_opt_bin("zig@0.16")/"zig", "build", "-Doptimize=ReleaseFast", "-j#{ENV.make_jobs}"
+      inreplace "build.zig", "if (target.result.os.tag == .linux and optimize != .debug)",
+                "if (target.result.os.tag == .macos) shared.headerpad_max_install_names = true;\n    " \
+                "if (target.result.os.tag == .linux and optimize != .debug)"
+      system formula_opt_bin("zig")/"zig", "build", "-Doptimize=ReleaseFast", "-j#{ENV.make_jobs}"
       (libexec/"opentui").install "lib/#{native_target}/#{native_name}"
     end
     buildpath.glob("**/node_modules/@opentui/core-*", File::FNM_DOTMATCH).each do |pkg|
@@ -247,7 +270,8 @@ class OhMyOpenagent < Formula
     (libexec/"HOMEBREW-MODIFICATIONS").write <<~EOS
       Homebrew stages pinned frontend-skill source resources instead of git submodule update
       and installs dependency closures during fetch instead of running npm ci during build.
-      OpenTUI and comment-checker are compiled from pinned public native source.
+      OpenTUI and comment-checker are compiled from pinned public native source, OpenTUI without
+      its optional FFmpeg video decoder.
       On Linux, the locked MessagePack accelerator is compiled from its bundled C++ source
       using the upstream Node-API interface, without disabling native acceleration.
       The locked Senpi X11 clipboard addon is also rebuilt from its delivered C/NAPI source.
@@ -295,6 +319,20 @@ class OhMyOpenagent < Formula
     checker = libexec/"packages/omo-codex/plugin/node_modules/@code-yeongyu/comment-checker/cli.js"
     output = shell_output("#{formula_opt_bin("node")}/node #{checker} < #{testpath}/hook.json 2>&1", 2)
     assert_match "COMMENT/DOCSTRING DETECTED", output
+    (testpath/"native-opentui.mjs").write <<~JS
+      const { TextRenderable } = await import(Bun.resolveSync("@opentui/core", "#{libexec}"));
+      const { createTestRenderer } = await import(Bun.resolveSync("@opentui/core/testing", "#{libexec}"));
+      // The renderer opens the source-built library and binds every native function.
+      const { renderer, renderOnce, captureCharFrame } = await createTestRenderer({ width: 24, height: 2 });
+      try {
+        renderer.root.add(new TextRenderable(renderer, { content: "homebrew-opentui" }));
+        await renderOnce();
+        console.log(captureCharFrame());
+      } finally {
+        renderer.destroy();
+      }
+    JS
+    assert_match "homebrew-opentui", shell_output("#{formula_opt_bin("bun")}/bun native-opentui.mjs")
     if OS.linux?
       (testpath/"native-msgpack.cjs").write <<~JS
         const { createRequire } = require("node:module");
