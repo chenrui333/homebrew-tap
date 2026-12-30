@@ -10,11 +10,11 @@ class Telert < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "f374bb03a252e1fa1dbc540ee3928ec41cc862ec12c2be7aa84a535ca164cb81"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b42297e97bfe811d3b3b62ea024b5ee12b6038f6cd005841994e67760dcb16c9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "81b3d54762daa91143a6ffc341100459bdd21edf4af42d3dd2a9f3db265bd36a"
-    sha256 cellar: :any,                 arm64_linux:   "92014499114195cae0f5c65e28d2fadf226255a3f88b65056e5930e734444404"
-    sha256 cellar: :any,                 x86_64_linux:  "bddc33b38770076cafbf9433ee1c7f66dbb96e7a118eb8e93f63c083db31d832"
+    manifest_sha256 "0ba218f60127530d3046380d2bbc7accbbb082141b0f6b9ecbbf41256d4c92c9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "7b2985758ce22589682ea375874608a6df2450a4876449864ecabf9b3bb6b8ff"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "1691ab599e1ae14fbe98f3b045cc06ae4ba15787a62502298d0166303fe7527d"
+    sha256 cellar: :any,                 arm64_linux:   "971a5a92ff5d83b59a8820dbecd790aa969e4cd9edb077c673af5f593d47b243"
+    sha256 cellar: :any,                 x86_64_linux:  "ae059fb4709434eb59644138d882d65be181a45c741f667022e4c86e94467bf5"
   end
 
   depends_on "certifi"
