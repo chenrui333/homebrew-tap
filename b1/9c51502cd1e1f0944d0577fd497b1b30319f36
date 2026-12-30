@@ -1,0 +1,58 @@
+.github/workflows/clean-up-closed-prs.yml
+  h_9df9c32c3f321d 33
+.github/workflows/style-drift.yml
+  h_9df9c32c3f321d 33
+.github/workflows/tests.yml
+  h_9df9c32c3f321d 48
+Casks/e/excalidraw.rb
+  h_9df9c32c3f321d 4-6
+Casks/m/multica-app.rb
+  h_9df9c32c3f321d 4-6
+Formula/e/eca.rb
+  h_9df9c32c3f321d 4-5,7,10-15,18-22,32-35
+Formula/i/iam-lens.rb
+  h_9df9c32c3f321d 3-5,10-14,17,30-39,45-46,52
+Formula/s/siggy.rb
+  h_9df9c32c3f321d 6
+Formula/s/sub2api.rb
+  h_9df9c32c3f321d 4-5,11-15
+Formula/s/swamp.rb
+  h_9df9c32c3f321d 5-7,14-18,49-51
+Formula/t/t3code.rb
+  h_9df9c32c3f321d 4-5,17-21,30,36,40-45,48,50-78,85-92,110,115,122,126-179,259-260,288-308
+Formula/t/tangent-cli.rb
+  h_9df9c32c3f321d 5-6,12-16
+Formula/t/tapflow.rb
+  h_9df9c32c3f321d 4-5,10-11,32-33,36-41,50-55
+Formula/t/tars.rb
+  h_9df9c32c3f321d 4-5,10-14
+Formula/t/telert.rb
+  h_9df9c32c3f321d 6-7,13-17,23,26-27,41-42,56-57,61-62,66-67,76-77,81-82,101-102,111-112,116-117,131-132,136-137
+Formula/t/tenderly.rb
+  h_9df9c32c3f321d 4-5,11-15
+Formula/t/termide.rb
+  h_9df9c32c3f321d 5-6,11-15
+Formula/t/testronaut.rb
+  h_9df9c32c3f321d 4-5,10-14
+Formula/t/tincan.rb
+  h_9df9c32c3f321d 4-5,11-15
+Formula/t/tokscale.rb
+  h_9df9c32c3f321d 7-8,20-24
+Formula/t/tooka.rb
+  h_9df9c32c3f321d 4-5,11-15
+Formula/v/vapi-mcp-server.rb
+  h_9df9c32c3f321d 4-5,10-11
+Formula/v/voxtype.rb
+  h_9df9c32c3f321d 4-7,12-16,41-57,62-67,88-97
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b19c51502cd1e1f0944d0577fd497b1b30319f36",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
