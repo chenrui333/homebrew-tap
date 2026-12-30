@@ -4,7 +4,7 @@ class CapsLog < Formula
   url "https://github.com/nikoladucak/caps-log/archive/refs/tags/1.2.1.tar.gz"
   sha256 "10090ffc24ae28b7c466999d47c46c649daacbac86107d909d78bafef0e012d7"
   license "MIT"
-  revision 1
+  revision 2
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
@@ -18,7 +18,7 @@ class CapsLog < Formula
   depends_on "cmake" => :build
   depends_on "boost"
   depends_on "fmt"
-  depends_on "libgit2"
+  depends_on "libgit2@1.9"
   depends_on "openssl@4"
 
   # The release is written for the FTXUI 5 API, which is older than the `ftxui` formula.
@@ -64,5 +64,19 @@ class CapsLog < Formula
     refute_match "pilsner", entry.binread
     system bin/"caps-log", "--decrypt", *args
     assert_match "* pilsner", entry.read
+
+    touch ["id_brew", "id_brew.pub"]
+    (testpath/"config.ini").write <<~INI
+      log-dir-path=#{testpath}/logs
+
+      [git]
+      enable-git-log-repo=true
+      repo-root=#{testpath}/logs
+      ssh-key-path=#{testpath}/id_brew
+      ssh-pub-key-path=#{testpath}/id_brew.pub
+      main-branch-name=main
+      remote-name=origin
+    INI
+    assert_match "could not find repository", shell_output("#{bin}/caps-log --config config.ini 2>&1", 1)
   end
 end
