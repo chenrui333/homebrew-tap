@@ -14,6 +14,9 @@ class Kimiflare < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:  "52fdfd94db8a63105985c76d1ba0d6c231247e7af5754b1b0925fe49aec74e8e"
   end
 
+  # Upstream's current package is `autopilot-ai`; `kimiflare` only starts its old 1.x version.
+  deprecate! date: "2026-12-30", because: "was renamed to Autopilot (`autopilot-ai` on npm)"
+
   depends_on "node"
 
   deny_network_access!
