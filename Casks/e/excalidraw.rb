@@ -1,13 +1,13 @@
 cask "excalidraw" do
   url_end = on_system_conditional macos: "-arm64.dmg", linux: ".AppImage"
 
-  version "1.0.11"
-  sha256 arm:          "5578ffa374e7dfca1d5817b0e3a7dd1ded2fe2b523ca37b52b7f09f078569a07",
-         x86_64_linux: "7f59e151c360fe1114b7a412d7d1082a85471eb5592f4e116f93bc4e898e8a6c"
+  version "1.0.12"
+  sha256 arm:          "d55631b015eb536815fde70d9f17ed1adf2fab33900d7fceede86770e8c614a1",
+         x86_64_linux: "de4e7d4005d5cf2f97c84806e5dc29aa0f9151f9d8349a3e5cd744d715cdbbc0"
 
   on_macos do
     depends_on arch: :arm64
-    depends_on macos: :monterey
+    depends_on macos: :ventura
 
     app "Excalidraw.app"
 
