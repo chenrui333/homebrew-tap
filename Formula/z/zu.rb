@@ -1,8 +1,8 @@
 class Zu < Formula
   desc "Minimalist key-value DB with disk persistence and in-memory cache"
   homepage "https://github.com/539hex/zu"
-  url "https://github.com/539hex/zu/archive/refs/tags/v0.5.0-alpha.tar.gz"
-  sha256 "103d820a6ede88b39e442dc3ce57302953a3c7ad9e37d3fd723a756cbe995249"
+  url "https://github.com/539hex/zu/archive/refs/tags/v0.5.1-alpha.tar.gz"
+  sha256 "1bf8d4e8a5642f1d46b3ba3ddfde2c910316b6159edc4757b0dc8b98222fe0e0"
   license "BSD-2-Clause"
 
   # Upstream publishes only prereleases so far.
@@ -13,11 +13,11 @@ class Zu < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "739c32b3d7cbfe3d250f13b480db68e3834c928ac7c12e71b55a3e8352089c9b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "877b47945719dd820e50b5b90a91d836967c0feb1f7f85891321f2a2a0aafcb4"
-    sha256 cellar: :any,                 arm64_linux:   "e8301b70771fd1e4f29efa216548d32250ca65d79d1a1f673b40f63cc9662761"
-    sha256 cellar: :any,                 x86_64_linux:  "d6d9530297511603d9221e8d6c83e1ad35238be0e828e4c444e283b4c1cbc537"
+    manifest_sha256 "f22a91179a8c40825ccb8750b9a4f542c521f130da3e2fe1be48a887cb81e9f7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "33cf50c7d732983762924496548c40d177655f5bd349ccf2f1b115c156466414"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "3c587ae69c575f287d0d0fc99dd30b185f2a8bb9366a8b1a0043917bb1f08d47"
+    sha256 cellar: :any,                 arm64_linux:   "b84495cf8e046926fa1e8d525dad9c05fbee359a3f2b46f74021f936e3650ed6"
+    sha256 cellar: :any,                 x86_64_linux:  "1672243d6e369c41dc4a277d6977dd5977d7ec780fe95706d0160e384843c77a"
   end
 
   on_linux do
