@@ -1,10 +1,9 @@
 class RalphTui < Formula
   desc "AI agent loop orchestrator"
   homepage "https://ralph-tui.com"
-  url "https://github.com/subsy/ralph-tui/archive/refs/tags/v0.12.0.tar.gz"
-  sha256 "2acc8812f65a6a5fdede1c46f73671435afbadddc83bce0a6b52ed0a0a11bd9a"
+  url "https://github.com/subsy/ralph-tui/archive/refs/tags/v0.12.2.tar.gz"
+  sha256 "53aabfd9dc56e449844ddcfe24445973b0e0e7ac0f618b6c6175306decf88aa9"
   license "MIT"
-  revision 1
   head "https://github.com/subsy/ralph-tui.git", branch: "main"
 
   bottle do
