@@ -9,11 +9,11 @@ class Laser < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "36e434fcb1e887c30fcbb2782ed490fa1b2bcdae5e72c1cdb735f402aff0f13b"
-    sha256 arm64_tahoe:   "8d40e6419c81dd3ed38f6772368c9b1f653cf55bafcf82af9bf3973f7e7e02c4"
-    sha256 arm64_sequoia: "7486abaf4dfad242f77dade0e8e63395d7d18d4aaf3c6b116d8c9ae92de0f321"
-    sha256 arm64_linux:   "1c2391d4bf01b8ef46ddcbab5506ca6c7f3c89d5f6842390f6716591f983c393"
-    sha256 x86_64_linux:  "368df49ef04a8f0a72ca83dc065e6125955a124a36ca953ac4fa75ab3b843004"
+    manifest_sha256 "9e57dcac7b22df4c20d2e0eaa8c1dec2b7ad8151e9b4152dc36c467dc939bd4a"
+    sha256 arm64_tahoe:   "698d04f16db3730bba3818c6b73d5351ca736e4195fa41dce9c9a7100d99c555"
+    sha256 arm64_sequoia: "ba68c261a62ab91dd6bb102511ec6941d5807cc8cddb50d75e582fcdbc25986e"
+    sha256 arm64_linux:   "993cdcd51f28f680093a6209b81b4b4643245ee5d3453dbb6ecb2a83a25d36da"
+    sha256 x86_64_linux:  "e54fd556300050b360e59c44f93c2fb14877ccb3d80107e1f8f366fd496e0a3b"
   end
 
   depends_on "cmake" => :build
