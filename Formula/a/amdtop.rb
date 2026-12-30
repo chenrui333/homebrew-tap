@@ -1,8 +1,8 @@
 class Amdtop < Formula
   desc "Monitor AMD GPUs, CPUs and NPUs"
   homepage "https://github.com/lhl/amdtop"
-  url "https://github.com/lhl/amdtop/archive/refs/tags/v0.2.6.tar.gz"
-  sha256 "fda067b61130fdcf01370cd311dec8a4020fc31459de20dede41302e118362db"
+  url "https://github.com/lhl/amdtop/archive/refs/tags/v0.3.1.tar.gz"
+  sha256 "154f2728c93853545ae4d559394a5697457ad0cb68c67463410bf75934cfba26"
   license "Apache-2.0"
   head "https://github.com/lhl/amdtop.git", branch: "main"
 
