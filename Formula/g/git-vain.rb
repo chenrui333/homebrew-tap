@@ -5,17 +5,18 @@ class GitVain < Formula
   version "0.0.0-unstable" # unstable
   sha256 "e8caad399e02cbee57a019d6d939142130e9fa85af881ea83cf9f865dcd29f57"
   license "AGPL-3.0-or-later"
-  revision 1
+  revision 2
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2649a499ccc9fa22c66ec831e6413f0600198828e228d0b7fff349f5cfff7f1c"
+    manifest_sha256 "612fb79a2b64a57ed699a9dd8cd2e3fe8ca92ed1c20c58f49148485bc6e100aa"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "53151127176838980373466f74591f3c758cd0be015e7159b331b57bfc29fd66"
   end
 
   depends_on "chenrui333/tap/zig@0.13" => :build
   depends_on "pkgconf" => :build
   depends_on arch: :arm64 # rpath issue for intel build
-  depends_on "libgit2"
+  depends_on "libgit2@1.9"
   depends_on :macos # linux build is crashing, see https://github.com/chenrui333/homebrew-tap/pull/62/#issuecomment-2617948916
 
   deny_network_access!
