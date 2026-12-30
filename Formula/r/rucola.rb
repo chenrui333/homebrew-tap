@@ -15,11 +15,11 @@ class Rucola < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "c350c23030025b9796b34f7c0bedd611162b168796554869f89f6c1880eb2f7c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "1d9189fd63cef2c8fb7ea7db47c434736fe031edf046611c31c9fc6462051a2e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "9f5716bd94904ffb92bbb6f535ae13596c857093aeef089b8d8731079a070ef6"
-    sha256 cellar: :any,                 arm64_linux:   "f6bd3abe7091c734933c774e36898b109e5cd50aa5b918e84e82969d3fededa0"
-    sha256 cellar: :any,                 x86_64_linux:  "1e40b5bad91d585e0f604153835c3813f13f5c51a01c7a378aa299657918404d"
+    manifest_sha256 "0d9e1d95ff92e7239ebd37794dc233de64f7cd897b46d58db09c48b5d05e2e34"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "642fdc13587d547ceebec9dd6abe4871b180e0986698d39157046d5e91763bbf"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "791c9fa44500c1e4f6ce401591f0601cae6cf69c80b7c01ea70ce45120b12f29"
+    sha256 cellar: :any,                 arm64_linux:   "94650a76192917e5853b697b6324306b39985a858159575f2dc7c16492e4de66"
+    sha256 cellar: :any,                 x86_64_linux:  "fafc28bd21251e279eb0562ae9de77ca2e6b3ec52dc7c29365b70b7eecfe1cbb"
   end
 
   depends_on "pkgconf" => :build
