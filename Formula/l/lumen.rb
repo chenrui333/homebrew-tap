@@ -4,6 +4,7 @@ class Lumen < Formula
   url "https://github.com/jnsahaj/lumen/archive/refs/tags/v2.32.0.tar.gz"
   sha256 "a066e50d8f2f3484ff6566ae66746ea69badb23497d5085e8aecda4a585af027"
   license "MIT"
+  revision 1
   head "https://github.com/jnsahaj/lumen.git", branch: "main"
 
   # Ignore tags like `untagged-c1642d74625a23dfc315`.
@@ -23,7 +24,7 @@ class Lumen < Formula
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  depends_on "libgit2"
+  depends_on "libgit2@1.9" # libgit2-sys 0.18 needs libgit2 1.9
   depends_on "openssl@4"
 
   on_linux do
@@ -52,11 +53,17 @@ class Lumen < Formula
   end
 
   test do
+    require "utils/linkage"
+
     assert_match version.to_s, shell_output("#{bin}/lumen --version")
 
     system "git", "init", "--quiet"
     output = shell_output("#{bin}/lumen draft 2>&1", 1)
     assert_match "diff (staged) is empty", output
     refute_match "panicked", output
+
+    library = formula_opt_lib("libgit2@1.9")/shared_library("libgit2")
+    assert Utils.binary_linked_to_library?(bin/"lumen", library),
+           "No linkage with libgit2! Cargo is likely using a vendored version."
   end
 end
