@@ -10,7 +10,8 @@ class OrbiCli < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, all: "b08e61f08b320f4750a7af1567149901cfd9d630a1e5f6c52aeb5014c71a856a"
+    manifest_sha256 "872490a61827e82b6606c478440181caaf586bf47af5d5f83ed65ba795ada484"
+    sha256 cellar: :any_skip_relocation, all: "7201c49ae4fc5774a8c00f2ef20f2103ce381b57cf344fc41f6b2dea47d9c273"
   end
 
   depends_on "python-setuptools" => :build
