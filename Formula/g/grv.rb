@@ -4,6 +4,7 @@ class Grv < Formula
   url "https://github.com/r4d1um/grv/archive/refs/tags/v0.3.4.tar.gz"
   sha256 "466ca59ffa35541d1476bc3f127441d820b34ce0c44d699a87dcdc4cf1b94459"
   license "GPL-3.0-only"
+  revision 1
   head "https://github.com/r4d1um/grv.git", branch: "master"
 
   bottle do
@@ -17,7 +18,7 @@ class Grv < Formula
 
   depends_on "go" => :build
   depends_on "pkgconf" => :build
-  depends_on "libgit2"
+  depends_on "libgit2@1.9"
   depends_on "ncurses"
   depends_on "readline"
 
