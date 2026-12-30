@@ -1,8 +1,8 @@
 class Purple < Formula
   desc "Terminal SSH config manager and cockpit for your servers"
   homepage "https://github.com/erickochen/purple"
-  url "https://github.com/erickochen/purple/archive/refs/tags/v3.40.0.tar.gz"
-  sha256 "14d205ea20d1547eae0cd3c2a459a03b8bd8e15a157611ec3359881d7cc11aa4"
+  url "https://github.com/erickochen/purple/archive/refs/tags/v4.6.0.tar.gz"
+  sha256 "791b6341b36a738b5e033aa5b7271b2e4c9975999e116a5a3a704d84a4c88edc"
   license "MIT"
   head "https://github.com/erickochen/purple.git", branch: "master"
 
@@ -15,12 +15,7 @@ class Purple < Formula
     sha256 cellar: :any,                 x86_64_linux:  "6d4dd95330cb8127a2a703be1e2287cb14eff544414f883ff37dc406ef0cae9a"
   end
 
-  depends_on "pkgconf" => :build
   depends_on "rust" => :build
-
-  on_linux do
-    depends_on "openssl@4"
-  end
 
   deny_network_access!
 
@@ -29,7 +24,6 @@ class Purple < Formula
   end
 
   def install
-    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@4") if OS.linux?
     system "cargo", "install", *std_cargo_args
   end
 
