@@ -3,8 +3,8 @@ class Opencodex < Formula
   homepage "https://github.com/lidge-jun/opencodex"
   # The compatibility manifest hashes Git-tracked source files.
   url "https://github.com/lidge-jun/opencodex.git",
-      tag:      "v2.100.11",
-      revision: "5c350d013261e84fd1b2d965c5b08976a8b7da24"
+      tag:      "v2.100.39",
+      revision: "00178454828bcd34ce9c81b905e7ffb5bbbca460"
   license "MIT"
   head "https://github.com/lidge-jun/opencodex.git", branch: "main"
 
@@ -74,8 +74,11 @@ class Opencodex < Formula
       system "bun", "run", "build"
     end
     system "bun", "run", "prepare:package"
-    libexec.install "src", "bin", "assets", "package.json", "node_modules", "native-bin"
-    (libexec/"gui").install buildpath/"gui/dist"
+    # Install the files upstream publishes. `native` holds sources and optional programs of its release
+    # build that the CLI runs without; Homebrew installs the license and readme itself.
+    files = JSON.parse((buildpath/"package.json").read)["files"].grep_v(%r{^(native/|LICENSE|README)})
+    files.each { |path| (libexec/path).dirname.install path }
+    libexec.install "package.json", "node_modules", "native-bin"
     # Use brewed Bun and the source-built keyring rather than npm's native payloads.
     rm_r libexec/"node_modules/bun" if (libexec/"node_modules/bun").exist?
     # The wrappers use the declared Homebrew Bun, never npm's scoped runtime payloads.
@@ -105,5 +108,7 @@ class Opencodex < Formula
     assert_match "Invalid port number", shell_output("#{bin}/ocx start --port 0 2>&1", 1)
     assert_match "Only SOCKS5 proxy URLs are supported",
                  shell_output("#{bin}/opencodex start --socks5 socks4://localhost:1080 2>&1", 1)
+    # Upstream's updater leaves source installs alone, so only Homebrew replaces the program.
+    assert_match "installed via source", shell_output("#{bin}/ocx update")
   end
 end
