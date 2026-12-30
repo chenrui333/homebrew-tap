@@ -1,8 +1,8 @@
 class IamLens < Formula
   desc "Google Maps for AWS IAM"
-  homepage "https://github.com/cloud-copilot/iam-lens"
-  url "https://registry.npmjs.org/@cloud-copilot/iam-lens/-/iam-lens-0.1.156.tgz"
-  sha256 "516414854c20d6b661ff9fd51d085b023805ef8cb4a51d104478b969b26e1f5e"
+  homepage "https://github.com/act-security-labs/iam-lens"
+  url "https://registry.npmjs.org/@actsecurity/iam-lens/-/iam-lens-0.1.214.tgz"
+  sha256 "4f3589ee5d75c2874bd32a959373c4b87a6a151cd3f9fda7603204c2a761c517"
   license "AGPL-3.0-or-later"
 
   bottle do
@@ -11,11 +11,9 @@ class IamLens < Formula
     sha256 cellar: :any_skip_relocation, all: "e1036de724f56505552e77447cdddd6f680f071e148c8f4f6908bf12dd70ed7d"
   end
 
+  depends_on "python@3.14" => :build # for node-gyp
   depends_on "iam-collect"
   depends_on "node"
-
-  # Preserve npm's env shebangs so the JavaScript payload stays platform-independent.
-  skip_clean "libexec"
 
   deny_network_access!
 
@@ -26,16 +24,28 @@ class IamLens < Formula
   def install
     system "npm", "install", "--offline", *std_npm_args
     bin.install_symlink libexec.glob("bin/*")
+
+    # `npm install` does not run install scripts here, so build the module for SQLite storage directly.
+    cd libexec/"lib/node_modules/@actsecurity/iam-lens/node_modules/better-sqlite3" do
+      node_gyp = formula_opt_libexec("node")/"lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js"
+      system "node", node_gyp, "rebuild", "--release", "--nodedir=#{formula_opt_prefix("node")}",
+             "--jobs=#{ENV.make_jobs}"
+      mv "build/Release/better_sqlite3.node", "."
+      rm_r "build"
+      (Pathname.pwd/"build/Release").install "better_sqlite3.node"
+    end
   end
 
   test do
     assert_match version.to_s, shell_output("#{bin}/iam-lens --version")
 
-    system "iam-collect", "init"
+    # Opening the SQLite storage loads the compiled module.
+    system "iam-collect", "init", "--sqlite"
 
     output = shell_output("#{bin}/iam-lens simulate --principal arn:aws:iam::123456789012:role/ExampleRole " \
                           "--resource arn:aws:s3:::example-bucket/secret-file.txt " \
                           "--action s3:GetObject 2>&1", 1)
     assert_match "Unable to find account ID for resource", output
+    assert_path_exists testpath/"iam-data.sqlite"
   end
 end
