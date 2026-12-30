@@ -3,8 +3,8 @@ class OrbiCli < Formula
 
   desc "Run coding agents on labeled GitHub issues"
   homepage "https://orbi.build"
-  url "https://files.pythonhosted.org/packages/63/68/fe9c3605cf9e26ed535e408751882cb0a2e666ec1c3b4a29a3e984c10729/orbi_cli-0.7.40.tar.gz"
-  sha256 "bdc295a49534e53d172a2f544a92251efe2784df05d95732992ad527edd0ed8f"
+  url "https://files.pythonhosted.org/packages/95/5d/3b4c1edd4fa259b46e05555e2ee7df5007f9abb9b00bc8a9126cf420c297/orbi_cli-0.7.95.tar.gz"
+  sha256 "28ace097ee9f38f708ea575a0430be365bff0da540601e8443b5f131042b7178"
   license "AGPL-3.0-only"
   head "https://github.com/orbi-build/orbi.git", branch: "main"
 
