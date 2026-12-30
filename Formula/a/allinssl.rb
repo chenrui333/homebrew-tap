@@ -1,8 +1,8 @@
 class Allinssl < Formula
   desc "All-in-one SSL certificate lifecycle management tool"
   homepage "https://allinssl.com/"
-  url "https://github.com/allinssl/allinssl/archive/refs/tags/v1.1.5.tar.gz"
-  sha256 "8d8c9b40f89e2f1ebd126af5f2db835472c8975293057398e6a044b0d7cead90"
+  url "https://github.com/allinssl/allinssl/archive/refs/tags/v1.1.6.tar.gz"
+  sha256 "59ba53e2fc35a4d79ceebe643702b5c8a339c79b9e15283aeeb52a26246f4bd1"
   license "GPL-3.0-only"
   head "https://github.com/allinssl/allinssl.git", branch: "1.1.1"
 
