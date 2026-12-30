@@ -1,8 +1,8 @@
 class Tincan < Formula
   desc "Serverless peer-to-peer voice and text chat for your terminal"
   homepage "https://tincan.rs"
-  url "https://github.com/bilalyazicioglu/tincan-cli/archive/refs/tags/v0.4.2.tar.gz"
-  sha256 "d36aad0f4a4c5c2126dd3ac76caf14706e5381a2138757ec17f2d059979d31f3"
+  url "https://github.com/bilalyazicioglu/tincan-cli/archive/refs/tags/v0.4.3.tar.gz"
+  sha256 "a8a2bb0aaf120d8e579c9d6ea654dd2a065fdd77b92f63fe7d3351d763b6b712"
   license "MIT"
   head "https://github.com/bilalyazicioglu/tincan-cli.git", branch: "main"
 
