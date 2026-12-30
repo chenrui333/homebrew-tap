@@ -4,15 +4,16 @@ class Teldrive < Formula
   url "https://github.com/tgdrive/teldrive/archive/refs/tags/2.0.21.tar.gz"
   sha256 "ba8e98937da76882f03ff54c0a48d449e76be2e82ae3efd78d0ebe808cdd7143"
   license "MIT"
-  head "https://github.com/tgdrive/teldrive.git", branch: "master"
+  revision 1
+  head "https://github.com/tgdrive/teldrive.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "8e649d12e08a202d5bec5b418c875ee079fab2533d76c30c977f41b1e5fcbed4"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "a93abb6260ffefcc80a3cab0604301ce6d28d3bbfeba0efc501112798bc32690"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a93abb6260ffefcc80a3cab0604301ce6d28d3bbfeba0efc501112798bc32690"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "3d355e10b84fcdf83f756e318542c9d7a31f27c988865b0a487af1102b37d103"
-    sha256 cellar: :any,                 x86_64_linux:  "87f77aed8267b1e5a5fd388e433b21b89bce7174735172adcb6e3caf5fb854da"
+    manifest_sha256 "bcb704c733c6960c5a477138d4010dca7ce53927d586874e2dcfa7e81b60087b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "98ace280fa83207e6cf3cb5fd07ad4680d6c6616492593b4fbb44027667c8c1b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "98ace280fa83207e6cf3cb5fd07ad4680d6c6616492593b4fbb44027667c8c1b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "ff4105c069849f1fe7b82edcaea4661c2220e6f4fdff30b3242a49694e9cfd0c"
+    sha256 cellar: :any,                 x86_64_linux:  "b9b7279e81d462740fca16eaf15a43b3db02355a4030e267e7b09d49186ccafc"
   end
 
   depends_on "bun" => :build
@@ -26,6 +27,21 @@ class Teldrive < Formula
   end
 
   def install
+    # Leave updates to Homebrew, as upstream leaves them to Nix. This covers `teldrive update` and the web interface.
+    message = "installed with Homebrew; run brew upgrade teldrive"
+    inreplace "internal/updater/updater.go" do |s|
+      check = "func (s *Service) inspectEnvironment(allowDev bool) (bool, BlockReason, string) {\n"
+      s.gsub! check, <<~GO
+        #{check.chomp}
+        	if exePath, err := s.resolveExecutablePath(); err == nil && strings.Contains(exePath, "/Cellar/") {
+        		return false, BlockReasonNix, exePath
+        	}
+      GO
+      s.gsub! "running from an immutable Nix store; update via Nix", message
+    end
+    inreplace "cmd/teldrive/update.go", "status.BlockReason)", "\"#{message}\")"
+    inreplace "ui/src/lib/locales.ts", /("update\.blockedNix":\s*)"[^"]*"/,
+              '\1"Installed with Homebrew. Run brew upgrade teldrive to update."'
     system "bun", "run", "--cwd", "ui", "build"
 
     ldflags = %W[
@@ -41,6 +57,7 @@ class Teldrive < Formula
 
   test do
     assert_match "teldrive #{version}", shell_output("#{bin}/teldrive version")
+    assert_match "run brew upgrade teldrive", shell_output("#{bin}/teldrive update --force 2>&1", 1)
 
     (testpath/".teldrive/config.toml").write <<~TOML
       [database]
