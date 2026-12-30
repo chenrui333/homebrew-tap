@@ -1,8 +1,8 @@
 class Ttymap < Formula
   desc "Scriptable terminal map viewer with 3D rendering"
   homepage "https://kohei-wada.github.io/ttymap/"
-  url "https://github.com/Kohei-Wada/ttymap/archive/refs/tags/v0.20.0.tar.gz"
-  sha256 "6e59ed8d37b5dcbc310efd1b1ba3ba5c85c1e94fa9fddc33dd27693644b2d8da"
+  url "https://github.com/Kohei-Wada/ttymap/archive/refs/tags/v0.22.0.tar.gz"
+  sha256 "048b30f3d6d1737b434f4143ee63667651ba686d9c15110fd542325c6db91cee"
   # The binary embeds the JetBrains Mono font and a table of bridges from OpenStreetMap.
   license all_of: [
     { any_of: ["MIT", "Apache-2.0"] },
