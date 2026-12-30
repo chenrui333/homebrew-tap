@@ -15,11 +15,11 @@ class Oracle < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "ded9b026c0fbbd884485899d621b09e2e9fb54f8cd0b3f2e200d6f8d6dca8d47"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "eacaba84095126710996d297a2d01ac7cfbbad7a65d939eabb3f76e0cdc2391e"
-    sha256 cellar: :any,                 arm64_linux:   "1941e349e05f04fbfbc5f50c43b18057519fa1d09ddaa621519377e0eaae2bd0"
-    sha256 cellar: :any,                 x86_64_linux:  "dbae7313df1d6593f89daa6e96baf6836a2f08f869cf7a3975b0a7323196d418"
+    manifest_sha256 "b02eae42a8745bf9f0d616fb33318765701febd1bdbd6f3f2088a706986332db"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "da5512ecac1bf7f2dbe136a3d75724dde7bb0aab92ededce8cb331aa0d503a79"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e6540742afc881a9909d3097ee84bcdfbef4e547da5f77d1efdddcbbc8d09374"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "952a85b57f0cdccb48a57b56b251e774a9f67041dafc9fd632e764818718b82e"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "27df7e3d9ec6ea7204944aaa4d1aa3c9e7477242b48a28bfed7a017ac12a2281"
   end
 
   depends_on "pnpm" => :build
