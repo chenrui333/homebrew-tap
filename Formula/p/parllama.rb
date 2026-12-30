@@ -3,8 +3,8 @@ class Parllama < Formula
 
   desc "Terminal UI for Ollama and other LLM providers"
   homepage "https://github.com/paulrobello/parllama"
-  url "https://github.com/paulrobello/parllama/archive/refs/tags/v0.10.1.tar.gz"
-  sha256 "e54804ffb8b15b877ac7906e5fdbacdfa489680928f6096f23fd6ac1f0e246a9"
+  url "https://github.com/paulrobello/parllama/archive/refs/tags/v0.10.2.tar.gz"
+  sha256 "e7060970f8f1c91a693561ea0d557a61ffc4296cad91f905474bf9d7bb6d9689"
   license "MIT"
   head "https://github.com/paulrobello/parllama.git", branch: "main"
 
@@ -55,15 +55,15 @@ class Parllama < Formula
                   langchain-google-community proto-plus protobuf pyparsing uritemplate
                 ],
                 extra_packages:   %w[
-                  aiohappyeyeballs aiohttp aiosignal anyio attrs calver charset-normalizer coherent-licensed distro
-                  dunamai expandvars flit-core frozenlist google-auth h11 hatch-fancy-pypi-readme hatch-vcs
-                  hatchling httpcore httpcore2 httpx httpx2 idna jsonpatch jsonpointer langchain langchain-core
-                  langchain-protocol langgraph langgraph-checkpoint langgraph-prebuilt langgraph-sdk langsmith
-                  meteorjson more-itertools==10.8.0 multidict opentelemetry-api ormsgpack packaging pathspec
-                  pkgconfig pluggy poetry-core propcache pyasn1 pyasn1-modules python-sbom-backend pyyaml requests
-                  requests-toolbelt semantic-version setuptools-rust setuptools-scm sniffio tenacity tomlkit
-                  trove-classifiers truststore urllib3 uuid-utils uv-dynamic-versioning vcs-versioning websockets
-                  xxhash yarl zstandard
+                  aiohappyeyeballs aiohttp aiosignal anyio attrs calver charset-normalizer coherent-licensed
+                  distro dunamai expandvars flit-core==3.12.0 frozenlist google-auth h11
+                  hatch-fancy-pypi-readme hatch-vcs hatchling httpcore httpcore2 httpx httpx2 idna jsonpatch
+                  jsonpointer langchain langchain-core langchain-protocol langgraph langgraph-checkpoint
+                  langgraph-prebuilt langgraph-sdk langsmith meteorjson more-itertools==10.8.0 multidict
+                  opentelemetry-api ormsgpack packaging pathspec pkgconfig pluggy poetry-core propcache pyasn1
+                  pyasn1-modules python-sbom-backend pyyaml requests requests-toolbelt semantic-version
+                  setuptools-rust setuptools-scm sniffio tenacity tomlkit trove-classifiers truststore urllib3
+                  uuid-utils uv-dynamic-versioning vcs-versioning websockets xxhash yarl zstandard
                 ]
 
   resource "aiohappyeyeballs" do
@@ -102,13 +102,13 @@ class Parllama < Formula
   end
 
   resource "boto3" do
-    url "https://files.pythonhosted.org/packages/c3/d0/c29821a6eef35c87803e4932df3d7f10865933a15b3abdf1ff1d5aa80209/boto3-1.45.8.tar.gz"
-    sha256 "0e86307c47e7306b8625554d3c611e5a13024864c7bca670dd25211f20977b22"
+    url "https://files.pythonhosted.org/packages/48/13/e4bf18ed63950fc5a3b4093e887c0979d214405836e6b8d422d2ef5a5f93/boto3-1.45.9.tar.gz"
+    sha256 "01ab4eed3d280e3904c042db9e031f4cb40bfdd0d3d949bb8b69f454300dbef8"
   end
 
   resource "botocore" do
-    url "https://files.pythonhosted.org/packages/01/7a/5d948bf99a02c7a0a0642b8d57c797dbf356c14e5621cba81e66f1b141df/botocore-1.45.8.tar.gz"
-    sha256 "af24fc2f48b7219ebf327d277c0f1be9bced28151f8a3635e98a5c3c8f4f48b6"
+    url "https://files.pythonhosted.org/packages/8f/68/cbab79a297c3d69d450ab69d14e92f839ded4a52602d3ef462b96e7ea763/botocore-1.45.9.tar.gz"
+    sha256 "857414935cdea08675fce33a557246af2cacccb30e9f0017347ab8659ea39e0f"
   end
 
   resource "cachetools" do
@@ -252,8 +252,8 @@ class Parllama < Formula
   end
 
   resource "httpcore2" do
-    url "https://files.pythonhosted.org/packages/b0/7d/326e14a6cefea596280dabd176cdd5c3dc81eb26e5df68105b74c6015661/httpcore2-2.18.2.tar.gz"
-    sha256 "a794e9d7aecebfa87b67cb0d1b4db07eb307ffb7775c6c95c7f9de2e7b1c791d"
+    url "https://files.pythonhosted.org/packages/ee/c4/98a56d2345696b70ce89f794e630dffbeb5629e2aa0387f6ee8974c52f0b/httpcore2-2.18.4.tar.gz"
+    sha256 "f8f285fb4c43aa6225502cedc15e12f0f92f1e1db336299f0e2992df9a925458"
   end
 
   resource "httpx" do
@@ -262,8 +262,8 @@ class Parllama < Formula
   end
 
   resource "httpx2" do
-    url "https://files.pythonhosted.org/packages/87/14/df83a1a4c537d28c33ad5aaa023e3bfb8d30ba362b11786c13e3424dcf82/httpx2-2.18.2.tar.gz"
-    sha256 "2efbda213d2f2d3dc92516b7269b18f038fde2abdaaec9a57f14fa169fee22db"
+    url "https://files.pythonhosted.org/packages/11/98/fa05686ed01cbdae6f85d6bc92448f8c432821096a525763716713825c5a/httpx2-2.18.4.tar.gz"
+    sha256 "7004a5b106745b48a99065df79d62b7718a5ae8808e50ed2dfc11b0609972e19"
   end
 
   resource "huggingface-hub" do
@@ -357,8 +357,8 @@ class Parllama < Formula
   end
 
   resource "langchain-core" do
-    url "https://files.pythonhosted.org/packages/bb/10/89255e189bf69f923d73f2c3a31755282c2f564359f08c11555a2b7080cf/langchain_core-1.9.6.tar.gz"
-    sha256 "da9ae579615a3b4fc03f98d8df7be08d5889efad06a08eb9fc96ab2020fb62ec"
+    url "https://files.pythonhosted.org/packages/9a/f4/b5e2ff45a6e891f07a3d6ecc190eb5ca6734bc09d3c4755fdf3581fbbd61/langchain_core-1.9.8.tar.gz"
+    sha256 "2dbc5bd7a895a6d701fe2f8e000dc7c11427d92d33c59df7e1475389ea7a0867"
   end
 
   resource "langchain-deepseek" do
@@ -437,8 +437,8 @@ class Parllama < Formula
   end
 
   resource "litellm" do
-    url "https://files.pythonhosted.org/packages/40/be/afedc2b2f17a7dbe68de88d80976b2b3a9e68249c0590215470a0840964b/litellm-1.115.0.tar.gz"
-    sha256 "d72cde465cfb2491e6707237ff49eb11e065965ca7e5ee25ba1883c914974594"
+    url "https://files.pythonhosted.org/packages/cd/41/4996d627ebcf9d65fb88abd4ffcd1cf73b09153ca6a0e5e5536453ca466b/litellm-1.115.1.tar.gz"
+    sha256 "819643f6804fe8cafce687a97890d0e8679e0c27afd91ce600acdb41b7a53573"
   end
 
   resource "markdown-it-py" do
@@ -592,8 +592,8 @@ class Parllama < Formula
   end
 
   resource "python-dotenv" do
-    url "https://files.pythonhosted.org/packages/74/26/2fbeedb218a787a5eea551c7532cac4e009f83d689dd2faa0d0353473f86/python_dotenv-1.2.4.tar.gz"
-    sha256 "f0d53e69935a851c0dcc78f3ab7aaccd8cabef0b92382b576b824212902873c0"
+    url "https://files.pythonhosted.org/packages/82/6c/4ad2b1fd498588b670e69dede1e18e9e12674789105b7bf0e373abbd06f2/python_dotenv-1.2.5.tar.gz"
+    sha256 "1167a9181eac99aaee333b23145ef2c9c4f616bb079738aa7f4ccd2bbcaac245"
   end
 
   resource "python-multipart" do
@@ -622,8 +622,8 @@ class Parllama < Formula
   end
 
   resource "regex" do
-    url "https://files.pythonhosted.org/packages/07/c4/4f9c38260e34c1c27d95a58e3a9df2e8a5718aa97a9d909e9bedcb134219/regex-2026.12.23.tar.gz"
-    sha256 "eb23d2a9bb8380da2fd1020325c225f4d1131e748e965fce793b84b6b002fbbd"
+    url "https://files.pythonhosted.org/packages/be/04/1620d9acec2b464f5d717e317d08536d5066dc925f674cefeec1d537bc63/regex-2026.12.31.tar.gz"
+    sha256 "b6ff5c559a38a51b30680c00c267e80c79ab358ab81efb012ed6f58d4ae6e8a4"
   end
 
   resource "requests" do
@@ -682,8 +682,8 @@ class Parllama < Formula
   end
 
   resource "sse-starlette" do
-    url "https://files.pythonhosted.org/packages/e5/74/65d52700401033bd2a0f230f92d909c66e08057a8adbe910acf5ad77bce0/sse_starlette-4.0.1.tar.gz"
-    sha256 "9c17694696fc98f91a5bf2b358c9e2d6c9269e44ad452f4f8feb5c124dcc9e38"
+    url "https://files.pythonhosted.org/packages/78/4b/365ff3ce41d855993c3d8df8e1f1961810464cc68716a322408f39777b92/sse_starlette-5.0.0.tar.gz"
+    sha256 "de880ef8eb8e4385ef5eac4f45a6a017096635e50a18853d4b14cbf8de205695"
   end
 
   resource "starlette" do
@@ -734,16 +734,6 @@ class Parllama < Formula
   resource "truststore" do
     url "https://files.pythonhosted.org/packages/ee/9f/c5201d42a484c061e528825fc8e2d565f5abd50a4ced6fb7d29c4ec99b2b/truststore-0.10.5.tar.gz"
     sha256 "30d36967ccaded5cbb38d602c433f53600036c79d502f4533a49b60a03bbefcd"
-  end
-
-  resource "typing-extensions" do
-    url "https://files.pythonhosted.org/packages/f6/cc/6253133b5bb138fc3306cebfbda2c520f545d36b5be2c7255cc528bb45d6/typing_extensions-4.16.0.tar.gz"
-    sha256 "dc983d19a509c94dba722ee6abd33940f7c05a89e243c47e907eb4db6f1a43e5"
-  end
-
-  resource "typing-inspection" do
-    url "https://files.pythonhosted.org/packages/ff/50/0195198eb1d75bab716bb0a813abea4cc394bfa17a92a189f021a34859af/typing_inspection-0.4.5.tar.gz"
-    sha256 "7f16c411e7930dc79596d42ab44672a3fe5f60eb34b781a1647e7872363120c7"
   end
 
   resource "tzdata" do
