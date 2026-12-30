@@ -2,7 +2,7 @@ class Seastar < Formula
   desc "MCP server for Swagger/OpenAPI endpoints"
   homepage "https://github.com/nonscalar/Seastar"
   license "GPL-3.0-or-later"
-  revision 2
+  revision 3
 
   stable do
     url "https://github.com/nonscalar/Seastar/archive/refs/tags/v0.1.0-alpha.1.tar.gz"
@@ -34,7 +34,7 @@ class Seastar < Formula
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
-  depends_on "libgit2"
+  depends_on "libgit2@1.9" # libgit2-sys 0.18 needs libgit2 1.9
 
   # `seastar new` clones templates into ~/.seastar/templates at runtime; the test supplies a pinned copy instead.
   resource "seastar-templates", :test do
@@ -62,6 +62,26 @@ class Seastar < Formula
   end
 
   test do
+    require "utils/linkage"
+
+    # Dependencies are cloned by libgit2. This one has no Seastar.toml, so the build stops before it needs a compiler.
+    system "git", "init", "--quiet", "hops"
+    (testpath/"hops/hops.c").write "int hops;"
+    system "git", "-C", "hops", "add", "hops.c"
+    system "git", "-C", "hops", "commit", "--quiet", "--message", "hops"
+    (testpath/"app/Seastar.toml").write <<~TOML
+      [package]
+      project_name = "app"
+      compiler = "cc"
+
+      [options]
+
+      [dependencies]
+      hops = "#{testpath}/hops"
+    TOML
+    cd("app") { assert_match "Failed to read config file!", shell_output("#{bin}/seastar build", 1) }
+    assert_equal "int hops;", (testpath/"app/deps/hops/hops.c").read
+
     (testpath/"templates").install resource("seastar-templates")
     # Stands in for `git clone --depth 1 <address> <directory>`: saves the address and supplies the pinned templates.
     (testpath/"bin/git").write <<~SH
@@ -75,6 +95,10 @@ class Seastar < Formula
     output = shell_output("#{bin}/seastar new --language c test_project 2>&1")
     assert_match "Initialized binary package 'test_project'", output
     assert_equal "https://github.com/nonscalar/seastar-templates.git", (testpath/"address").read.chomp
+
+    library = formula_opt_lib("libgit2@1.9")/shared_library("libgit2")
+    assert Utils.binary_linked_to_library?(bin/"seastar", library),
+           "No linkage with libgit2! Cargo is likely using a vendored version."
   end
 end
 
