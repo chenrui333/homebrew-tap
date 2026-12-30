@@ -8,10 +8,11 @@ class Tooka < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "99b92ad267f4e78213f6b415bc6a9d2e91862133cad37eb673f3403e9f4b2348"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "797266806d948d2c198c28a9b5aa09524566eb1c072d80cbc6987bdba5306dc5"
-    sha256 cellar: :any,                 arm64_linux:   "57bc73ebcc6b315df9262f50cfdef369c9eb67085c98b4cacb88f5e2729e4026"
-    sha256 cellar: :any,                 x86_64_linux:  "63a0cbe09239d4a7350e3c406f7cb1023fa3360e4c68d6dcd25496707f638431"
+    manifest_sha256 "714105ff10b47fccea69c219c6fdca5b88e3882464411527a2b034efe8128e73"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "7bf570bbf5beb13a660fb309272bd43bed307437d06745acc09fb79bc74b3abf"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "6a5baf210b6cf5beb9c6fdd06895825687ef788f7a8f84f0736ea41e6743edb2"
+    sha256 cellar: :any,                 arm64_linux:   "3a995fb51ce05fab5e6bdc70ede388476ad0be83d6020109418ff5788328f673"
+    sha256 cellar: :any,                 x86_64_linux:  "68c163efccd5ad975b9925a66e4b590d67c33eed1dc18675d62ac85152b0b579"
   end
 
   depends_on "rust" => :build
