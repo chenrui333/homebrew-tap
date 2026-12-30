@@ -23,7 +23,10 @@ concurrency:
 
 jobs:
   autobump:
-    runs-on: macos-latest
+    # macOS runners are scarce, and most runs find nothing to bump. brew resolves the versions and checksums of
+    # macOS casks on Linux too.
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
     steps:
       - name: Set up Homebrew
         id: set-up-homebrew
@@ -75,6 +78,39 @@ jobs:
             exit 1
           fi
 
+          # On Linux, brew's audit cannot open the disk images and apps of macOS casks, and it fails. For these
+          # casks, let brew find the version and open the pull request without the audit: cask CI runs it on macOS.
+          bump() {
+            local file report version
+            file="$(git -C "$tap_path" ls-files ":(glob)Casks/**/${1##*/}.rb")"
+            if [[ -z "$file" ]] || ! grep -Eq '^  depends_on (:macos|macos:)' "$tap_path/$file"; then
+              brew bump --full-name --no-fork --open-pr --cask "$1"
+              return
+            fi
+
+            if ! report="$(brew bump --full-name --cask "$1")"; then
+              echo "$report"
+              return 1
+            fi
+            echo "$report"
+            if ! grep -Eq '^Latest livecheck version:|not accepting updates' <<< "$report"; then
+              echo "brew bump no longer reports the version as this workflow expects."
+              return 1
+            fi
+            # brew looks for pull requests only if there is a new version.
+            if ! grep -Eq '^Duplicate pull requests: +none$' <<< "$report" ||
+              ! grep -Eq '^Open bump pull requests: +none$' <<< "$report"; then
+              return 0
+            fi
+            version="$(sed -nE 's/^(Latest livecheck|Bump-ready) version: +([^ ]+)( \(throttled\))?$/\2/p' <<< "$report" | tail -n 1)"
+            if [[ -z "$version" ]]; then
+              echo "Expected one new version for all architectures; bump this cask by hand."
+              return 1
+            fi
+            brew bump-cask-pr --version="$version" --no-audit --no-browse --no-fork \
+              --message="Created by \`brew bump\`" "$1"
+          }
+
           failed_casks=()
           for cask in "${casks[@]}"; do
             if [[ "$cask" == */*/* ]]; then
@@ -90,7 +126,7 @@ jobs:
             git -C "$tap_path" switch --force --detach origin/main
             git -C "$tap_path" reset --hard origin/main
 
-            if ! brew bump --full-name --no-fork --open-pr --cask "$qualified_cask"; then
+            if ! bump "$qualified_cask"; then
               failed_casks+=("$qualified_cask")
               echo "::warning::brew bump failed for $qualified_cask; continuing with the remaining casks."
             fi
