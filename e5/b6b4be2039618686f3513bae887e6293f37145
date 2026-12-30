@@ -1,0 +1,15 @@
+Formula/o/oh-my-openagent.rb
+  h_9df9c32c3f321d 27,53-54,104,139-140,142,273-274
+  h_9df9c32c3f321d 4-5,10-15,51,55-60,81-91,141,322-335
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e5b6b4be2039618686f3513bae887e6293f37145",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
