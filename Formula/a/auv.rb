@@ -1,8 +1,8 @@
 class Auv < Formula
   desc "Inspectable command-line computer-use automation"
   homepage "https://github.com/moeru-ai/auv"
-  url "https://github.com/moeru-ai/auv/archive/refs/tags/v0.0.45.tar.gz"
-  sha256 "de9eb51620f7ef9227ee9c1df20f9dfb39ff2cd6b7888a0fc48c96cff4c3cbf7"
+  url "https://github.com/moeru-ai/auv/archive/refs/tags/v0.0.46.tar.gz"
+  sha256 "5146cb8e4d38326049ed586a806fd9d73fc46ceaa84aa87c4bb7618e5d4c7b59"
   license all_of: ["Apache-2.0", "BSD-3-Clause"]
   head "https://github.com/moeru-ai/auv.git", branch: "main"
 
