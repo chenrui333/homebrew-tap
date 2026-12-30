@@ -14,10 +14,11 @@ class OpenhandsAgentCanvas < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any,                 arm64_tahoe:   "5a1e7875ec761213681ecd738eaf31333e601718d22bdb77c4db47d11f2d64cf"
-    sha256 cellar: :any,                 arm64_sequoia: "5a1e7875ec761213681ecd738eaf31333e601718d22bdb77c4db47d11f2d64cf"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "07977bcbb062db0b2d3265066890e0a1edb58cee79ce8e53dbd38075f3b15818"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "0296168334ffbd5b9a8175b287ad13f4f21fea6dab373faa3c6cb25c04006f9c"
+    manifest_sha256 "ce57b7eefdbf729797c476778d45bd321c0eae548f884d9bedd9e01a69328737"
+    sha256 cellar: :any,                 arm64_tahoe:   "1f7b861009535520f7aea60c89bf6fe1d59cfa0655f4bf4bdf57e36739dc51fd"
+    sha256 cellar: :any,                 arm64_sequoia: "1f7b861009535520f7aea60c89bf6fe1d59cfa0655f4bf4bdf57e36739dc51fd"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "b943af564d19229f2ce64a736ade0b259f0aac7473f98b47a31595ae355c46ae"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "d433aeeab42a3bd9bf9a183c4e00e1886d1fc91c986ad146934f0b92a9a7baf0"
   end
 
   depends_on "node"
