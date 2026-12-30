@@ -8,10 +8,11 @@ class AksMcp < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "541c30dca0aa73cdf54b8d316f4329c6b6f2290f452ccb9d7f54902c412d1a00"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "541c30dca0aa73cdf54b8d316f4329c6b6f2290f452ccb9d7f54902c412d1a00"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "b24aafa906a5946060a0cdef10cd3c6f79d2bd414c7f6bb88cf3b2f8f52188b3"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "5ef0e9deef02294e26176c82e2c7b1b5d035b528ac4b77921a1fc868ea6a29bd"
+    manifest_sha256 "2525f652247babb682d775f838cfc3aa79cca2911ec7328c41ccc092fc69727c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "02a03555747c6b45a6f3cd6ab848d597fa540208db082635da16cfe07fc87951"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "02a03555747c6b45a6f3cd6ab848d597fa540208db082635da16cfe07fc87951"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "5296052e081dc82e9fe344b91abffc5e51f2d2ebd2c797bcbf0f1129f942c254"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "9ab0bee7c56f0012f480d0cc39f923ed3ccbca4bc3257d3bf922eb0bcf9a84d1"
   end
 
   depends_on "go" => :build
