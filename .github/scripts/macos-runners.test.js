@@ -7,7 +7,6 @@ const directory = join(__dirname, "../workflows")
 // Hosted macOS runners are the scarcest resource of this tap. Builds and cask tests choose theirs through
 // a matrix; any other job needs a reason here to take one.
 const NEEDS_MACOS = {
-  "autobump-cask.yml": ["autobump"], // brew bump-cask-pr audits and fixes downloaded apps with macOS tools
   "cask-status.yml": ["generate-metadata"], // reports cask versions as macOS resolves them
 }
 
