@@ -1,10 +1,10 @@
 class TypeuiSh < Formula
   desc "Generate design-system skill markdown files for AI providers"
   homepage "https://github.com/bergside/typeui"
-  url "https://github.com/bergside/typeui.sh/archive/refs/tags/v1.0.0.tar.gz"
+  url "https://github.com/bergside/typeui/archive/refs/tags/v1.0.0.tar.gz"
   sha256 "cf1e984555ad40517d61ec5e3ddd5fc6187a380f69663d0db74cb3a719664d45"
   license "MIT"
-  head "https://github.com/bergside/typeui.sh.git", branch: "main"
+  head "https://github.com/bergside/typeui.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
