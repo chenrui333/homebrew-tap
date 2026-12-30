@@ -3,8 +3,8 @@ class AutotoolsLanguageServer < Formula
 
   desc "Language tools for Autotools, support configure.ac, Makefile.am, Makefile"
   homepage "https://github.com/Freed-Wu/autotools-language-server"
-  url "https://files.pythonhosted.org/packages/99/78/379b8e284a833edc4c9e01ba2fe0f74208686d77a1fdceae32325051049c/autotools_language_server-0.1.3.tar.gz"
-  sha256 "1adc7ba8627533c141533d2da974d615a2f58214527759424d1fdfb6f0953401"
+  url "https://files.pythonhosted.org/packages/0b/28/b1f1c2d5e2f85559489f604ea8adb42bf21aae9b50f8c3c20b678646d0d8/autotools_language_server-0.1.4.tar.gz"
+  sha256 "048b793c2f2f3aabee4175a66b3baff7012238b6bbfedfa9e8878a54a11a2b37"
   license "GPL-3.0-or-later"
 
   bottle do
@@ -16,13 +16,13 @@ class AutotoolsLanguageServer < Formula
     sha256 cellar: :any, x86_64_linux:  "8c335d0b09ac386d78108e3009bf35980f064111f37741e63c3cc2b46ce18298"
   end
 
-  depends_on "cython" => :build # for jq
   depends_on "python@3.14"
   depends_on "rpds-py" => :no_linkage
 
+  # jq rejects newer releases of cython.
   pypi_packages extra_packages:   %w[
-                  flit-core hatch-fancy-pypi-readme hatch-vcs hatchling packaging pathspec pluggy
-                  poetry-core setuptools setuptools-scm trove-classifiers vcs-versioning
+                  cython==3.2.3 flit-core hatch-fancy-pypi-readme hatch-vcs hatchling packaging pathspec
+                  pluggy poetry-core setuptools setuptools-scm trove-classifiers vcs-versioning
                 ],
                 exclude_packages: "rpds-py"
 
@@ -32,13 +32,18 @@ class AutotoolsLanguageServer < Formula
   end
 
   resource "cattrs" do
-    url "https://files.pythonhosted.org/packages/a0/ec/ba18945e7d6e55a58364d9fb2e46049c1c2998b3d805f19b703f14e81057/cattrs-26.1.0.tar.gz"
-    sha256 "fa239e0f0ec0715ba34852ce813986dfed1e12117e209b816ab87401271cdd40"
+    url "https://files.pythonhosted.org/packages/23/75/e72b839c3dc869c990b4842f3dba730bdcdf5215f68fc7955edf849a1792/cattrs-26.2.1.tar.gz"
+    sha256 "679132bfdc225c5ee40c024fc42519954767c387f950dc6751946c586bccdc6d"
+  end
+
+  resource "cython" do
+    url "https://files.pythonhosted.org/packages/39/e1/c0d92b1258722e1bc62a12e630c33f1f842fdab53fd8cd5de2f75c6449a9/cython-3.2.3.tar.gz"
+    sha256 "f13832412d633376ffc08d751cc18ed0d7d00a398a4065e2871db505258748a6"
   end
 
   resource "flit-core" do
-    url "https://files.pythonhosted.org/packages/e7/91/add211b38c357bf1b94900b4f79c34661a92be65c0243d2b0a3393c5092d/flit_core-4.1.0.tar.gz"
-    sha256 "62e12b63ead8335b37f59fabb977c7167fe476dafb5e41785dfa8c9aff843bc6"
+    url "https://files.pythonhosted.org/packages/d3/8b/0370578a456986d6995344967a479dd5c9d4e064681550c2a9594bb58b4a/flit_core-4.2.0.tar.gz"
+    sha256 "84e4e4d8fdd45ba2613800a3ebc6834de26d47ec9746efc3719f94181137b460"
   end
 
   resource "hatch-fancy-pypi-readme" do
@@ -52,13 +57,13 @@ class AutotoolsLanguageServer < Formula
   end
 
   resource "hatchling" do
-    url "https://files.pythonhosted.org/packages/f6/97/b5312f01a8c6daf729a9d272dd442e0c546dbcc630495788786c4b567ed0/hatchling-1.32.4.tar.gz"
-    sha256 "c4468f73144c054d2aab4ef0f0378c43b9878bf07f8ffd6b79690e970d375f07"
+    url "https://files.pythonhosted.org/packages/7a/f1/e47b937226ae3b093bbd0132eb0b7ee5bfad12c2b5324afd10ae49946b05/hatchling-1.33.0.tar.gz"
+    sha256 "4c422bd4d554fcff5de5b73e9596f85e41e9f97f7e553d8f7595ecb31a627bef"
   end
 
   resource "jq" do
-    url "https://files.pythonhosted.org/packages/95/ec/3da01457bbd3c6a2fc8fea6736c0b657ffc628e3decbfb1fafcf33dc7dbe/jq-1.12.0.tar.gz"
-    sha256 "729b2d3418c8ca7dccfaa66b9fb7a98bec28474212650d27c5c04358ce26f55c"
+    url "https://files.pythonhosted.org/packages/67/67/bd53dc762c2e7728b7b32bdbe59ecb74ae6bc6b7609e5063e6e44553b44f/jq-1.13.0.tar.gz"
+    sha256 "e62bdddeab3b8a0a404581a7bb6f1e8c4cc6082280870031f746074f4cac52c0"
   end
 
   resource "jsonschema" do
@@ -72,8 +77,8 @@ class AutotoolsLanguageServer < Formula
   end
 
   resource "lsp-tree-sitter" do
-    url "https://files.pythonhosted.org/packages/2f/29/8f7ee3b35b2e18df80d418e657e89b630c0c825226efd55e045e7bf612dd/lsp_tree_sitter-0.2.15.tar.gz"
-    sha256 "ecdfcbb5e7327df16b9d34487c32b54cd8e39d701a0a1c219df672dd68b2672f"
+    url "https://files.pythonhosted.org/packages/0d/82/45482d06f12238f749b5f0e816826d8d70d199368d3ec8453016e3712912/lsp_tree_sitter-0.2.21.tar.gz"
+    sha256 "e4e737be39bf7abcc0e870a100294d0ace40be81ee5b8d27005b1d0c9936ae93"
   end
 
   resource "lsprotocol" do
@@ -82,8 +87,8 @@ class AutotoolsLanguageServer < Formula
   end
 
   resource "packaging" do
-    url "https://files.pythonhosted.org/packages/7d/fa/3944b40b07da9ce895c0e6303a5ab7d53da063554f534556b134a54d6093/packaging-26.3.tar.gz"
-    sha256 "94edc256424af38762eb31306eed28beb9f0efc50a8837492c9d6fd6004aed79"
+    url "https://files.pythonhosted.org/packages/c3/75/ffb1dc0ed12352139fb4ca0e3fde4325a23e3d0f3f40efe89717bc4f557b/packaging-26.4.tar.gz"
+    sha256 "c4b671c41ddb9bf26e543c37723610d28fb6bf7affc4da17cf048d419d2c062a"
   end
 
   resource "pathspec" do
@@ -92,8 +97,8 @@ class AutotoolsLanguageServer < Formula
   end
 
   resource "pluggy" do
-    url "https://files.pythonhosted.org/packages/f9/e2/3e91f31a7d2b083fe6ef3fa267035b518369d9511ffab804f839851d2779/pluggy-1.6.0.tar.gz"
-    sha256 "7dcc130b76258d33b90f61b658791dede3486c3e6bfb003ee5c9bfb396dd22f3"
+    url "https://files.pythonhosted.org/packages/bf/db/7fc19e6f2dc92a966727031389fc2e08b558f0f25eb7403c1119ad4713cd/pluggy-1.7.0.tar.gz"
+    sha256 "d1eaa46ebb595891b860ab086b4d09c8588af65ebd4361b8e8f4bb8920b90ba8"
   end
 
   resource "poetry-core" do
@@ -102,8 +107,8 @@ class AutotoolsLanguageServer < Formula
   end
 
   resource "pygls" do
-    url "https://files.pythonhosted.org/packages/da/2e/7bbe061d175c0baddde8fc9edb908a4c31ba5d9165b8c68e3439c3a9f138/pygls-2.1.1.tar.gz"
-    sha256 "1da03ba9053201bb337dcdd8d121df70feb2a91e1a0dcc74de5da79755b1a201"
+    url "https://files.pythonhosted.org/packages/51/04/6d5571a4963ae8ec2adc958445c40c463c7863fb49ac7af7065729581b9e/pygls-3.0.0.tar.gz"
+    sha256 "dc13873fda9b194120d5b0cb30491fdf77b2ff2b59632fd7f17b04b8814dbbd4"
   end
 
   resource "referencing" do
@@ -112,18 +117,23 @@ class AutotoolsLanguageServer < Formula
   end
 
   resource "setuptools" do
-    url "https://files.pythonhosted.org/packages/6d/44/f5da03a8ef95d369145c5bb53050e7877c9f3d312e128605fd9504829143/setuptools-84.0.0.tar.gz"
-    sha256 "f4695c21257f0d9b537ec2692c941d02ee143b7cc1276941349a546573b2ef73"
+    url "https://files.pythonhosted.org/packages/70/b3/c19426f783614d625699a4b247faf628ea9ab1db228674491767b417f9e1/setuptools-84.2.1.tar.gz"
+    sha256 "3ff8b3b5492a0aa66960f4419365a86b84e013070d4313e4d4a6894f5d64d6bc"
   end
 
   resource "setuptools-scm" do
-    url "https://files.pythonhosted.org/packages/3c/87/1ff7adcf6e03021ae58ce401565be3c9b8c739a44d14a8253d38b3754117/setuptools_scm-10.2.3.tar.gz"
-    sha256 "f179ed3e2a63cf5823e5ee9aa9ca08386219400443a0553224d72dde3f206b44"
+    url "https://files.pythonhosted.org/packages/85/d8/fc143f88819ccf10ba2388ba86732ee2de193e578234e25a783f6cc14bf7/setuptools_scm-10.3.4.tar.gz"
+    sha256 "a69f28bfc245608781205e912faae437c2b2165773afa4e7b979d77447a69dd2"
+  end
+
+  resource "tomlkit" do
+    url "https://files.pythonhosted.org/packages/c9/85/4a7c68111c057a6498f5bc721ef93b388b420bb31d7020759f18a5f0c2ec/tomlkit-0.15.3.tar.gz"
+    sha256 "b3c3020ec1a4bd469d12e31fb4da938e7f6ba758cdbec3fd9047db63120eaf81"
   end
 
   resource "tree-sitter" do
-    url "https://files.pythonhosted.org/packages/f7/03/5600b84aff2e6c4fe80cfebb4063fe2f50299521befe5f6092ab8c082f4a/tree_sitter-0.26.0.tar.gz"
-    sha256 "b40c219edccc4564530c96f8f1556f6202b37cda964d1cbd7bd2b7e68b40a245"
+    url "https://files.pythonhosted.org/packages/6f/ed/07c594be37b6fd8d4b43b1deb7acc03008a613bf0fa6e3e8576ebb5639fe/tree_sitter-0.27.0.tar.gz"
+    sha256 "5ac47f29033af9c01b034f79f0234cde40d73a36976bce05256b3dbf05a2db4b"
   end
 
   resource "tree-sitter-autoconf" do
@@ -132,8 +142,8 @@ class AutotoolsLanguageServer < Formula
   end
 
   resource "trove-classifiers" do
-    url "https://files.pythonhosted.org/packages/c2/e3/7ca82ee24c82d344584abd5b8637b3bd056f2900226e8d82fc22f1184b92/trove_classifiers-2026.6.1.19.tar.gz"
-    sha256 "c5132b4b61a829d11cfbd2d72e97f20a45ed6edb95e45c5efdeb5e00836b2745"
+    url "https://files.pythonhosted.org/packages/bf/93/af436dfaa845cab5d96f0adbc1e4f3730532d37fa249e4eb796fb1d7fc82/trove_classifiers-2026.9.21.13.tar.gz"
+    sha256 "0a9ebc8d4e2f3e8a22848c5258033035bec17a3012ac3fea16dbaa764489eb71"
   end
 
   resource "typing-extensions" do
@@ -142,8 +152,8 @@ class AutotoolsLanguageServer < Formula
   end
 
   resource "vcs-versioning" do
-    url "https://files.pythonhosted.org/packages/3e/97/792a4ef20344f9af3e16098b58b45eb5d6202259b84fc80c43bc000a5e6c/vcs_versioning-2.4.1.tar.gz"
-    sha256 "d4575de3115ec9434393c87c80ffb0eb98a16056bfe2b11ce0f3a97aff67fe0a"
+    url "https://files.pythonhosted.org/packages/ad/e7/2a691db7d076b75d099fdba1a14cd966931f2aeb591e77f6d22f15097326/vcs_versioning-2.6.0.tar.gz"
+    sha256 "22e9159288e2d8bca2fa6f6c31c34c9c66aec157f60e9e526f5d160d2516d60f"
   end
 
   deny_network_access!
@@ -155,16 +165,19 @@ class AutotoolsLanguageServer < Formula
       poetry-core
       packaging
       pathspec
-      pluggy
       trove-classifiers
-      hatchling
       vcs-versioning
       setuptools-scm
+      pluggy
+      cython
+      tomlkit
+      hatchling
       hatch-vcs
       hatch-fancy-pypi-readme
     ]
 
-    ENV.append_path "PYTHONPATH", formula_opt_libexec("cython")/Language::Python.site_packages(python3)
+    # Cython is only needed at build time; skip compiling Cython itself
+    ENV["NO_CYTHON_COMPILE"] = "true"
 
     venv = virtualenv_create(libexec, "python3.14")
     build_resources.each do |name|
@@ -173,14 +186,14 @@ class AutotoolsLanguageServer < Formula
     resources.reject { |resource| build_resources.include?(resource.name) }.each do |resource|
       resource.stage do
         if resource.name == "lsp-tree-sitter"
-          inreplace "pyproject.toml", 'requires = ["uv_build<0.12"]', 'requires = ["setuptools"]'
+          inreplace "pyproject.toml", 'requires = ["uv_build"]', 'requires = ["setuptools"]'
           inreplace "pyproject.toml", 'build-backend = "uv_build"', 'build-backend = "setuptools.build_meta"'
         end
         venv.pip_install Pathname.pwd, build_isolation: false
       end
     end
 
-    inreplace "pyproject.toml", 'requires = ["uv_build<0.12"]', 'requires = ["setuptools"]'
+    inreplace "pyproject.toml", 'requires = ["uv_build"]', 'requires = ["setuptools"]'
     inreplace "pyproject.toml", 'build-backend = "uv_build"', 'build-backend = "setuptools.build_meta"'
     venv.pip_install_and_link buildpath, build_isolation: false
     (venv.site_packages/"autotools_language_server").install "src/autotools_language_server/assets"
