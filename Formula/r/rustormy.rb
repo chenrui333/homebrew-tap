@@ -1,10 +1,9 @@
 class Rustormy < Formula
   desc "Minimal neofetch-like weather CLI"
   homepage "https://github.com/Tairesh/rustormy"
-  url "https://github.com/Tairesh/rustormy/archive/refs/tags/v0.5.3.tar.gz"
-  sha256 "5b0f455259d62f824f4f0b07de4fd524e3f972a63fee383dcd91adb0c59a2b67"
+  url "https://github.com/Tairesh/rustormy/archive/refs/tags/v0.6.0.tar.gz"
+  sha256 "0e58eca90b1c14b84d99ccdaa79d638f1b350cface8ab54e3a3c4405f97ebccf"
   license "MIT"
-  revision 1
   head "https://github.com/Tairesh/rustormy.git", branch: "main"
 
   bottle do
