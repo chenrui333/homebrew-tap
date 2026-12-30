@@ -11,8 +11,8 @@ const bot = ["BrewTestBot", "1589480+BrewTestBot@users.noreply.github.com"]
 const file = "Formula/e/example.rb"
 
 // A tap clone with a remote, a stand-in for python-resources.py, and a gh that records its calls.
-function setup(t, { tool = "echo repaired >> \"$2\"; echo 'added calver 1.0'", openPrs = 0, createFails = false, found = "" } = {}) {
-  const root = mkdtempSync(join(tmpdir(), "autobump-python-"))
+function setup(t, { tool = "echo repaired >> \"$2\"; echo 'added calver 1.0'", guard = "", python = true, openPrs = 0, createFails = false, found = "" } = {}) {
+  const root = mkdtempSync(join(tmpdir(), "autobump-publish-"))
   t.after(() => rmSync(root, { recursive: true, force: true }))
   const path = name => join(root, name)
   const tap = path("tap")
@@ -26,7 +26,7 @@ function setup(t, { tool = "echo repaired >> \"$2\"; echo 'added calver 1.0'", o
   git("config", "user.name", bot[0])
   git("config", "user.email", bot[1])
   mkdirSync(join(tap, "Formula/e"), { recursive: true })
-  writeFileSync(join(tap, file), "version 1\n")
+  writeFileSync(join(tap, file), python ? "include Language::Python::Virtualenv\nversion 1\n" : "version 1\n")
   git("add", ".")
   git("commit", "--quiet", "-m", "base")
   git("push", "--quiet", "origin", "HEAD:refs/heads/main")
@@ -34,8 +34,12 @@ function setup(t, { tool = "echo repaired >> \"$2\"; echo 'added calver 1.0'", o
   git("switch", "--quiet", "--detach", "origin/main")
 
   mkdirSync(path("bin"))
-  for (const name of ["autobump-python.sh", "autobump-orphaned-branch.sh"]) copyFileSync(join(__dirname, name), path(name))
+  for (const name of ["autobump-publish.sh", "autobump-orphaned-branch.sh"]) copyFileSync(join(__dirname, name), path(name))
   writeFileSync(path("tool.sh"), `env > "${path("tool-env")}"\n${tool}\n`)
+  writeFileSync(path("autobump-release-guard.js"), `const fs = require("node:fs"), { GH_TOKEN, HOMEBREW_GITHUB_API_TOKEN } = process.env
+const [oldFile, newFile, version] = process.argv.slice(2)
+fs.writeFileSync(${JSON.stringify(path("guarded"))}, JSON.stringify([fs.readFileSync(oldFile, "utf8"), fs.readFileSync(newFile, "utf8"), version, GH_TOKEN, HOMEBREW_GITHUB_API_TOKEN ?? null]))
+${guard}`)
   executable("bin/python3", `#!/bin/bash\nshift\nexec bash "${path("tool.sh")}" "$@"\n`)
   executable("bin/brew", `#!/bin/bash\necho "brew $*" >> "${path("calls")}"\n`)
   executable("bin/gh", `#!/bin/bash
@@ -59,7 +63,7 @@ ${createFails ? "exit 1" : "echo https://github.com/chenrui333/homebrew-tap/pull
   }
   return {
     path, git, script,
-    bump: () => script("autobump-python.sh", path("proposal.json")),
+    bump: () => script("autobump-publish.sh", path("proposal.json")),
     calls: () => existsSync(path("calls")) ? readFileSync(path("calls"), "utf8") : "",
     remote: branch => git("ls-remote", "origin", `refs/heads/${branch}`).split("\t")[0],
     // Leaves a pushed bump branch behind, with one commit per author.
@@ -87,6 +91,31 @@ test("a repaired bump is one commit under brew's branch, title, body and author"
   assert.equal(tap.git("show", `FETCH_HEAD:${file}`), "version 2\nrepaired")
   assert.equal(readFileSync(tap.path("body"), "utf8"), "Created by `brew bump`\n")
   assert.match(tap.calls(), /^brew audit --formula chenrui333\/tap\/example\ngh pr create .*--base main --head bump-example-2\.0 --title example 2\.0 /)
+})
+
+test("a formula without Python resources is published as brew wrote it, after the check of its release", t => {
+  const tap = setup(t, { python: false })
+  const { status, output } = tap.bump()
+  assert.equal(status, 0, output)
+  tap.git("fetch", "--quiet", "origin", "bump-example-2.0")
+  assert.equal(tap.git("show", `FETCH_HEAD:${file}`), "version 2")
+  assert.doesNotMatch(tap.calls(), /^brew/m)
+  assert.equal(existsSync(tap.path("tool-env")), false)
+  assert.deepEqual(JSON.parse(readFileSync(tap.path("guarded"), "utf8")), ["version 1\n", "version 2\n", "2.0", "workflow-token", null])
+})
+
+test("an implausible release opens nothing, and one that cannot be checked is an infrastructure failure", t => {
+  const refused = setup(t, { guard: `console.log("2.0 is from 2026-06-17, older than our 1.0 from 2026-10-28"); process.exit(1)` })
+  const { status, output } = refused.bump()
+  assert.equal(status, 1)
+  assert.equal(refused.remote("bump-example-2.0"), "")
+  assert.equal(refused.calls(), "")
+  assert.equal(classifyBumpFailure(output), "implausible-release")
+  assert.equal(failureReason(output), "2.0 is from 2026-06-17, older than our 1.0 from 2026-10-28")
+
+  const unknown = setup(t, { guard: `console.log("could not read package metadata: x"); process.exit(75)` }).bump()
+  assert.equal(unknown.status, 1)
+  assert.equal(classifyBumpFailure(unknown.output), "infrastructure")
 })
 
 test("a bump that needs no repair is not audited twice", t => {

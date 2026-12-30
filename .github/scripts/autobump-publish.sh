@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
-# Opens the pull request for a Python formula that `brew bump --write-pr-to` prepared, after python-resources.py
-# checked and repaired its resources, or opens nothing and says why. Prints the pull request's URL on its own line.
+# Opens the pull request for a formula that `brew bump --write-pr-to` prepared, or opens nothing and says why.
+# autobump-release-guard.js first checks that upstream really released the version after ours. python-resources.py
+# then checks and repairs the resources of a Python formula. Prints the pull request's URL on its own line.
 #
-# Usage: autobump-python.sh TAP_DIRECTORY PROPOSAL.json
+# Usage: autobump-publish.sh TAP_DIRECTORY PROPOSAL.json
 set -euo pipefail
 
 tap="$1"
@@ -24,18 +25,31 @@ cp "$tap/$file" "$work/old.rb"
 jq -j --arg name "$name" '.formulae[$name]' "$proposal" >"$work/new.rb"
 cp "$work/new.rb" "$work/repaired.rb"
 
-# Only reads metadata, but it handles files from PyPI: keep the tokens away from it.
-status=0
-env -u GH_TOKEN -u HOMEBREW_GITHUB_API_TOKEN -u ACTIONS_TOKEN \
-	python3 "$scripts/python-resources.py" repair "$work/repaired.rb" --base "$work/old.rb" >"$work/report" || status=$?
-if ((status == 75)); then
-	cat "$work/report"
-	exit 1
-elif ((status != 0)); then
-	sed 's/^/Python resources of '"$title"' need a person: /' "$work/report"
-	exit 1
+# Runs a check that prints its reasons, and stops if it fails. Status 75 means that it could not ask upstream.
+check() {
+	local subject="$1" status=0
+	shift
+	"$@" >"$work/report" || status=$?
+	if ((status == 75)); then
+		cat "$work/report"
+		exit 1
+	elif ((status != 0)); then
+		sed "s/^/$subject of $title need a person: /" "$work/report"
+		exit 1
+	fi
+}
+
+check "Release dates" env -u HOMEBREW_GITHUB_API_TOKEN GH_TOKEN="$ACTIONS_TOKEN" \
+	node "$scripts/autobump-release-guard.js" "$work/old.rb" "$work/new.rb" "$(jq -er .version "$proposal")"
+
+# brew rebuilds Python resources from the runtime dependencies alone, so the build tools can be missing or wrong.
+# Repair them before a pull request exists: a broken one costs four builds.
+if grep -q 'Language::Python::Virtualenv' "$tap/$file"; then
+	# Only reads metadata, but it handles files from PyPI: keep the tokens away from it.
+	check "Python resources" env -u GH_TOKEN -u HOMEBREW_GITHUB_API_TOKEN -u ACTIONS_TOKEN \
+		python3 "$scripts/python-resources.py" repair "$work/repaired.rb" --base "$work/old.rb"
+	sed 's/^/Python resources: /' "$work/report"
 fi
-sed 's/^/Python resources: /' "$work/report"
 
 cp "$work/repaired.rb" "$tap/$file"
 if ! cmp -s "$work/new.rb" "$work/repaired.rb"; then

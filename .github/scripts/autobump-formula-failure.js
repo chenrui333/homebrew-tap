@@ -7,6 +7,7 @@ function classifyBumpFailure(output) {
     return 'upstream-404'
   }
   if (/^Python resources of .* need a person:/m.test(output)) return 'python-resources'
+  if (/^Release dates of .* need a person:/m.test(output)) return 'implausible-release'
   if (/Unable to update resource blocks .* automatically|contains non-PyPI resources/i.test(output)) return 'manual-resources'
   if (/lacks a suitable source distribution/i.test(output)) return 'missing-sdist'
   const infrastructureFailure = [
@@ -32,7 +33,7 @@ function classifyBumpFailure(output) {
 // One line for the job summary: what a person has to know, without opening the log.
 function failureReason(output) {
   const lines = output.split('\n').map(line => line.replace(/\x1b\[[0-9;]*m/g, '').trim())
-  return (lines.find(line => /^Python resources of .* need a person:/.test(line)) ??
+  return (lines.find(line => /^(?:Python resources|Release dates) of .* need a person:/.test(line)) ??
     lines.findLast(line => /^(?:Error|ERROR): /.test(line)) ?? '').replace(/^(?:.*need a person|Error|ERROR): /, '')
 }
 

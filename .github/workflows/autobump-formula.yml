@@ -44,8 +44,8 @@ jobs:
           cp .github/scripts/autobump-formula-failure.js .github/scripts/autobump-pr-number.jq
           .github/scripts/autobump-cooldown.js .github/scripts/macos-demand.js .github/scripts/clone-taps.sh
           .github/scripts/autobump-rejections.js .github/scripts/autobump-orphaned-branch.sh
-          .github/scripts/autobump-python.sh .github/scripts/python-resources.py
-          .github/scripts/autobump-source-guard.js
+          .github/scripts/autobump-publish.sh .github/scripts/python-resources.py
+          .github/scripts/autobump-source-guard.js .github/scripts/autobump-release-guard.js
           "$RUNNER_TEMP/"
 
       - name: Set up Homebrew
@@ -140,20 +140,13 @@ jobs:
             fi
           }
 
-          # brew rebuilds Python resources from the runtime dependencies alone, so the build tools can be
-          # missing or wrong. Check and repair them before a pull request exists: a broken one costs four
-          # builds. Other formulae go straight to a pull request.
+          # Let brew only prepare the pull request, so that autobump-publish.sh can check it first.
           bump() {
-            local name="${1##*/}" file proposals status=0
-            file="$(git -C "$tap_path" ls-files ":(glob)Formula/**/$name.rb")"
-            if [[ -z "$file" ]] || ! grep -q 'Language::Python::Virtualenv' "$tap_path/$file"; then
-              brew bump --full-name --no-fork --open-pr --formula "$1"
-              return
-            fi
+            local name="${1##*/}" proposals status=0
             proposals="$(mktemp -d)"
             brew bump --full-name --no-fork --write-pr-to="$proposals" --formula "$1" || status=$?
             if ((status == 0)) && [[ -f "$proposals/$name.json" ]]; then
-              "$RUNNER_TEMP/autobump-python.sh" "$tap_path" "$proposals/$name.json" || status=$?
+              "$RUNNER_TEMP/autobump-publish.sh" "$tap_path" "$proposals/$name.json" || status=$?
             fi
             rm -rf "$proposals"
             return "$status"
@@ -330,7 +323,7 @@ jobs:
                   skipped_formulae+=("$qualified_formula: $failure_kind${failure_reason:+: $failure_reason}")
                   node "$RUNNER_TEMP/autobump-rejections.js" add "$rejections" "$tap_path" "$formula_name" \
                     "$failure_kind" "$failure_reason" || echo "::warning::Could not record the failed bump."
-                  echo "::warning::Skipping $qualified_formula after a candidate-specific bump failure ($failure_kind); see this group for details."
+                  echo "::warning::Skipping $qualified_formula after a candidate-specific bump failure ($failure_kind${failure_reason:+: $failure_reason}); see this group for details."
                 fi
               fi
               rm -f "$bump_log"
