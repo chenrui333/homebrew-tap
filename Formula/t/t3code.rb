@@ -1,10 +1,9 @@
 class T3code < Formula
   desc "Standalone T3 coding-agent server and browser interface"
   homepage "https://t3.codes"
-  url "https://github.com/pingdotgg/t3code/archive/refs/tags/v0.1.6.tar.gz"
-  sha256 "3cebef4166dab372d731731c99c3f10668eb32e9829f9c495b91da59f4e6124b"
+  url "https://github.com/pingdotgg/t3code/archive/refs/tags/v0.1.18.tar.gz"
+  sha256 "45d356f07dbad7db6ab1e25adcba296fa3895f819643e7ef7a8f619396209a90"
   license "MIT"
-  revision 1
   head "https://github.com/pingdotgg/t3code.git", branch: "main"
 
   # Upstream also tags preview builds such as `mobile-ios-preview-build/<commit>`.
@@ -28,30 +27,69 @@ class T3code < Formula
   depends_on "python@3.14" => :build
   depends_on "rust" => :build
   depends_on "node"
+  depends_on "onnxruntime"
 
   on_linux do
     depends_on "zlib-ng-compat"
   end
 
-  resource "keyring" do
-    url "https://github.com/Brooooooklyn/keyring-node/archive/refs/tags/v1.3.0.tar.gz"
-    sha256 "349be987e7582e6aa26763b2de96c4cbbd0d3cfba2417d9733524589fdbc275f"
-  end
-
+  # `install` checks that each of these is the version in upstream's pnpm-lock.yaml.
   resource "fff" do
     url "https://github.com/dmtrKovalenko/fff/archive/refs/tags/v0.11.0.tar.gz"
     sha256 "6451acd63168af029e3afc28faf534a9389b941d01467027a0e5e7bac180b26d"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/pingdotgg/t3code/refs/tags/v#{LATEST_VERSION}/pnpm-lock.yaml"
+      regex(%r{^\s+['"]?@ff-labs/fff-node@v?(\d+(?:\.\d+)+)}i)
+      strategy :page_match
+    end
   end
 
+  # Not every version has a tag; npm names the commit (`npm view ffi-rs@<version> gitHead`).
   resource "ffi-rs" do
-    url "https://github.com/zhangyuang/node-ffi-rs/archive/9c5ba3452d8cedbb0b30c7ce4dd0138135bd06ea.tar.gz"
-    sha256 "ab4aef41104c3278646b475a4629fa0d0d7c461c36694d5c24f7cc440602212a"
+    url "https://github.com/zhangyuang/node-ffi-rs/archive/d93e1748d68f5f688e9d57cb8efa8e4007ac29f4.tar.gz"
+    version "1.3.7"
+    sha256 "5015ad7c332562ca98ae1a99d816a3428f44e9a26982ed038c6efd5405936e2e"
+
+    livecheck do
+      skip "Must match pnpm-lock.yaml"
+    end
+  end
+
+  resource "onnxruntime-node" do
+    url "https://github.com/microsoft/onnxruntime.git",
+        tag:       "v1.31.1",
+        revision:  "6af1a932e2286d5c58166085d24c68783033edee",
+        only_path: "js/node"
+
+    livecheck do
+      skip "Must match pnpm-lock.yaml"
+    end
+  end
+
+  resource "transcribe-cpp" do
+    url "https://github.com/handy-computer/transcribe.cpp/archive/refs/tags/v0.6.0.tar.gz"
+    sha256 "ae169b69f2406878d61401c2779f7ba33e7de9328b6703362add4aabfcb28253"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/pingdotgg/t3code/refs/tags/v#{LATEST_VERSION}/pnpm-lock.yaml"
+      regex(/^\s+['"]?transcribe-cpp@v?(\d+(?:\.\d+)+)/i)
+      strategy :page_match
+    end
   end
 
   # Build tools acquire source dependencies; the test serves a loopback fixture.
   allow_network_access! [:build, :test]
 
   def install
+    lock = (buildpath/"pnpm-lock.yaml").read
+    { "fff" => "@ff-labs/fff-node", "ffi-rs" => "ffi-rs", "onnxruntime-node" => "onnxruntime-node",
+      "transcribe-cpp" => "transcribe-cpp" }.each do |name, package|
+      locked = lock.scan(/^  '?#{Regexp.escape(package)}@(\d+(?:\.\d+)+)/).flatten.uniq
+      built = resource(name).version.to_s
+      odie "Resource #{name} is #{built}, but pnpm-lock.yaml has #{locked.join(", ")}" if locked != [built]
+    end
+
     ENV["npm_config_build_from_source"] = "true"
     ENV["npm_config_nodedir"] = formula_opt_prefix("node")
     ENV["PYTHON"] = formula_opt_bin("python@3.14")/"python3.14"
@@ -69,29 +107,75 @@ class T3code < Formula
       system "node", formula_opt_libexec("node")/"lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js",
              "rebuild"
       rm_r "prebuilds" if Pathname("prebuilds").exist?
-    end
-    resource("keyring").stage do
-      # The library archive omits Cargo.lock; generate one before the locked source build.
-      system "cargo", "generate-lockfile" unless Pathname("Cargo.lock").exist?
-      system "cargo", "build", "--lib", "--release", "--locked"
-      native = OS.mac? ? "target/release/libnapi_keyring.dylib" : "target/release/libnapi_keyring.so"
-      package_dir = buildpath.glob("node_modules/.pnpm/@napi-rs+keyring-#{native_platform}@1.3.0*").fetch(0)
-      target = package_dir/"node_modules/@napi-rs/keyring-#{native_platform}"
-      cp native, target/"keyring.#{native_platform}.node"
+      rm_r "third_party" # Windows only
     end
     resource("ffi-rs").stage do
       system "cargo", "build", "--lib", "--release", "--locked"
       native = OS.mac? ? "target/release/libffi_rs.dylib" : "target/release/libffi_rs.so"
-      package_dir = buildpath.glob("node_modules/.pnpm/@yuuang+ffi-rs-#{native_platform}@1.3.2*").fetch(0)
+      package_dir = buildpath.glob("node_modules/.pnpm/@yuuang+ffi-rs-#{native_platform}@*").fetch(0)
       target = package_dir/"node_modules/@yuuang/ffi-rs-#{native_platform}"
       cp native, target/"ffi-rs.#{native_platform}.node"
     end
     resource("fff").stage do
       system "cargo", "build", "--lib", "--release", "--locked", "--manifest-path", "crates/fff-c/Cargo.toml"
       name = OS.mac? ? "libfff_c.dylib" : "libfff_c.so"
-      package_dir = buildpath.glob("node_modules/.pnpm/@ff-labs+fff-bin-#{native_platform}@0.11.0*").fetch(0)
+      package_dir = buildpath.glob("node_modules/.pnpm/@ff-labs+fff-bin-#{native_platform}@*").fetch(0)
       target = package_dir/"node_modules/@ff-labs/fff-bin-#{native_platform}"
       cp "target/release/#{name}", target/name
+    end
+    # The npm package contains koffi's source and headers.
+    cd (buildpath/"apps/server/node_modules/koffi").realpath do
+      args = OS.mac? ? ["-d", "NODE_JS_LINK_FLAGS=-Wl,-undefined,dynamic_lookup"] : []
+      system "node", "cnoke.cjs", "-P", ".", "-D", "src/koffi", "--release", *args
+      target = Pathname("../@koromix/koffi-#{platform}/#{platform.tr("-", "_")}/koffi.node")
+      rm target
+      mv "build/koffi/#{platform.tr("-", "_")}/koffi.node", target
+      rm_r target.dirname.dirname/"musl_#{platform_arch}" if OS.linux?
+      rm_r "build"
+    end
+    # Build the Node.js binding against Homebrew's onnxruntime; the npm package has both for every platform.
+    onnxruntime_node = (buildpath/"apps/server/node_modules/onnxruntime-node").realpath
+    rm_r onnxruntime_node/"bin"
+    binding = onnxruntime_node/"bin/napi-v6/#{platform_os}/#{platform_arch}/onnxruntime_binding.node"
+    binding.dirname.mkpath
+    resource("onnxruntime-node").stage do
+      headers = buildpath.glob("node_modules/.pnpm/node-addon-api@*/node_modules/node-addon-api").fetch(0)
+      linker_flags = OS.mac? ? %w[-bundle -undefined dynamic_lookup] : %w[-shared -fPIC]
+      system ENV.cxx, "-std=c++20", *linker_flags, "-DNAPI_VERSION=6", "-DORT_API_MANUAL_INIT",
+             "-I#{formula_opt_include("node")}/node", "-I#{headers}",
+             "-I#{formula_opt_include("onnxruntime")}/onnxruntime", *Dir["**/node/src/*.cc"],
+             "-L#{formula_opt_lib("onnxruntime")}", "-lonnxruntime", "-o", binding
+    end
+    resource("transcribe-cpp").stage do
+      origin = OS.mac? ? loader_path : "$ORIGIN"
+      args = %W[
+        -DCMAKE_INSTALL_RPATH=#{origin}
+        -DCMAKE_PLATFORM_NO_VERSIONED_SONAME=ON
+        -DGGML_CCACHE=OFF
+        -DGGML_NATIVE=OFF
+        -DTRANSCRIBE_BUILD_EXAMPLES=OFF
+        -DTRANSCRIBE_BUILD_SHARED=ON
+        -DTRANSCRIBE_BUILD_TESTS=OFF
+      ]
+      args << if OS.mac?
+        "-DGGML_METAL_EMBED_LIBRARY=ON"
+      else
+        "-DTRANSCRIBE_GGML_BACKEND_DL=ON"
+      end
+      # As in upstream's package: choose the code for the user's CPU at run time.
+      # Not on ARM, whose variants need `-march`, which Homebrew's compiler wrapper removes.
+      args << "-DGGML_CPU_ALL_VARIANTS=ON" if OS.linux? && Hardware::CPU.intel?
+      system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args(install_prefix: buildpath/"transcribe")
+      system "cmake", "--build", "build"
+      system "cmake", "--install", "build"
+
+      # Keep contract.json, which says which JavaScript version the libraries belong to.
+      backend = OS.mac? ? "metal" : "cpu-vulkan"
+      target = buildpath.glob("node_modules/.pnpm/@transcribe-cpp+#{platform}-#{backend}@*" \
+                              "/node_modules/@transcribe-cpp/#{platform}-#{backend}").fetch(0)
+      rm target.glob("*.{dylib,so}")
+      inreplace target/"contract.json", /"vulkan",\s*/, "" if OS.linux?
+      cp (buildpath/"transcribe/lib").glob("lib*.{dylib,so}"), target
     end
     system "cargo", "install", *std_cargo_args(path: "native/resource-monitor", root: libexec/"native")
     system "pnpm", "--filter", "@t3tools/web", "run", "build"
@@ -131,9 +215,6 @@ class T3code < Formula
           // This optional provider's proprietary executables are configured separately, never repackaged.
           if (name.startsWith('@cursor/sdk-')) continue;
           const optional = name in (pkg.optionalDependencies ?? {});
-          // ffi-rs 1.3.2 incorrectly declares its musl optional package as glibc.
-          if (optional && process.platform === 'linux' &&
-              name === `@yuuang/ffi-rs-linux-${process.arch}-musl`) continue;
           const dependency = locate(source, name);
           if (!dependency) {
             if (optional) continue;
@@ -175,7 +256,8 @@ class T3code < Formula
       This is the standalone t3 server and browser UI, not the Electron desktop app.
       Configure agent-provider CLIs and credentials separately. The optional Cursor
       SDK provider's proprietary native executables are not bundled in this source formula.
-      Local terminal, file search, keyring and resource-monitor companions are built from source.
+      The native parts for the terminal, file search, speech recognition and resource
+      monitoring are built from source. Speech recognition uses only the CPU on Linux.
     EOS
   end
 
@@ -203,5 +285,26 @@ class T3code < Formula
       Process.kill "TERM", pid
       Process.wait pid
     end
+
+    # Load each native part; the model has a single step that returns its input.
+    (testpath/"native.mjs").write <<~JS
+      import assert from "node:assert";
+      import { createRequire } from "node:module";
+      const root = "#{libexec}/node_modules/";
+      const require = createRequire(root);
+      assert.equal(typeof require("ffi-rs").load, "function");
+      const { InferenceSession, Tensor } = require("onnxruntime-node");
+      const model = "CAg6NwoQCgF4EgF5IghJZGVudGl0eRIBZ1oPCgF4EgoKCAgBEgQKAggBYg8KAXkSCgoICAESBAoCCAFCAhAN";
+      const session = await InferenceSession.create(Buffer.from(model, "base64"), { executionProviders: ["cpu"] });
+      assert.equal((await session.run({ x: new Tensor("float32", [42], [1]) })).y.data[0], 42);
+      const { FileFinder } = await import(root + "@ff-labs/fff-node/dist/index.js");
+      assert(FileFinder.healthCheckStatic().ok);
+      // Loads its library through koffi.
+      const speech = await import(root + "transcribe-cpp/dist/index.js");
+      assert(speech.getAvailableBackends().some(backend => backend.kind === "cpu"));
+      require("node-pty").spawn("/bin/echo", ["terminal works"], {}).onData(text => process.stdout.write(text));
+    JS
+    assert_match "terminal works", shell_output("#{formula_opt_bin("node")}/node native.mjs")
+    assert_empty libexec.glob("node_modules/**/{*.dll,*.exe,musl_*,*-musl}")
   end
 end
