@@ -3,7 +3,7 @@ class Siggy < Formula
   homepage "https://github.com/johnsideserf/siggy"
   url "https://github.com/johnsideserf/siggy/archive/refs/tags/v1.20.0.tar.gz"
   sha256 "a08174d2ef4afaf8eb26dab097c9eb92161aaee67f415a3e95f8831e91e6a4a5"
-  license "GPL-3.0-only"
+  license "AGPL-3.0-only"
   head "https://github.com/johnsideserf/siggy.git", branch: "master"
 
   bottle do
