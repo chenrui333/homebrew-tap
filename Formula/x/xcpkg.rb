@@ -5,7 +5,7 @@ class Xcpkg < Formula
   version "0.30.0"
   sha256 "69ed7002aa49d9ece103c54f7483ab010bf33aceb5e6a98ab32728b2cbd87434"
   license "Apache-2.0"
-  revision 1
+  revision 2
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
@@ -21,7 +21,7 @@ class Xcpkg < Formula
   depends_on "curl"
   depends_on "jansson"
   depends_on "libarchive"
-  depends_on "libgit2"
+  depends_on "libgit2@1.9"
   depends_on "libyaml"
   depends_on :macos
   depends_on "openssl@4"
@@ -38,5 +38,12 @@ class Xcpkg < Formula
     assert_match version.to_s, shell_output("#{bin}/xcpkg --version")
     assert_match(/^xcpkg\.build\.openssl: 4\./, shell_output("#{bin}/xcpkg about"))
     assert_match "sysinfo.ncpu", shell_output("#{bin}/xcpkg sysinfo")
+
+    system "git", "init", "--quiet", "--initial-branch=master", "repo"
+    (testpath/"repo/hops.yml").write "summary: hops\n"
+    system "git", "-C", "repo", "add", "hops.yml"
+    system "git", "-C", "repo", "commit", "--quiet", "--message", "hops"
+    system bin/"xcpkg", "formula-repo-add", "brew", "file://#{testpath}/repo"
+    assert_equal "summary: hops\n", (testpath/".xcpkg/repos.d/brew/hops.yml").read
   end
 end
