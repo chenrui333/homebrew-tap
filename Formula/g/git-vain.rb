@@ -9,7 +9,8 @@ class GitVain < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2649a499ccc9fa22c66ec831e6413f0600198828e228d0b7fff349f5cfff7f1c"
+    manifest_sha256 "612fb79a2b64a57ed699a9dd8cd2e3fe8ca92ed1c20c58f49148485bc6e100aa"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "53151127176838980373466f74591f3c758cd0be015e7159b331b57bfc29fd66"
   end
 
   depends_on "chenrui333/tap/zig@0.13" => :build
