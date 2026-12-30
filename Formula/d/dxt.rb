@@ -1,6 +1,6 @@
 class Dxt < Formula
-  desc "MCP server for Shadcn UI v4"
-  homepage "https://github.com/anthropics/dxt"
+  desc "Tools for building Desktop Extensions"
+  homepage "https://github.com/modelcontextprotocol/mcpb"
   url "https://registry.npmjs.org/@anthropic-ai/dxt/-/dxt-0.2.6.tgz"
   sha256 "d98427c2178d80d4da6f27a8255c2dbb40da9c59c7c232181435a7e253f3c40e"
   license "MIT"
@@ -12,6 +12,8 @@ class Dxt < Formula
     sha256 cellar: :any_skip_relocation, ventura:       "01775244906d3b038d80dd32357c77a30c920a0e46bd573fa9014aa85db374dc"
     sha256 cellar: :any_skip_relocation, x86_64_linux:  "52a770bacdee13c93b89bd853c1118351208e2e48d575a00fc73aa5faa87bb72"
   end
+
+  deprecate! date: "2026-12-30", because: "was renamed to `mcpb` upstream (`@anthropic-ai/mcpb` on npm)"
 
   depends_on "node"
 
