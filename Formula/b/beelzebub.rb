@@ -1,8 +1,8 @@
 class Beelzebub < Formula
   desc "Secure low code honeypot framework, leveraging AI for System Virtualization"
   homepage "https://beelzebub-honeypot.com/"
-  url "https://github.com/beelzebub-labs/beelzebub/archive/refs/tags/v3.10.3.tar.gz"
-  sha256 "129c53bb2e34e6798323f6763fe25ac2e5ad263cddef13d207535bb543afa15a"
+  url "https://github.com/beelzebub-labs/beelzebub/archive/refs/tags/v3.10.4.tar.gz"
+  sha256 "9301375acbe6470012355c21cd4d666926a5685e759dff81ea030b710d25d8fc"
   license "GPL-3.0-only"
   head "https://github.com/beelzebub-labs/beelzebub.git", branch: "main"
 
