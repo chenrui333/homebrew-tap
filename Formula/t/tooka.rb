@@ -1,8 +1,8 @@
 class Tooka < Formula
   desc "CLI for the Tooka engine"
   homepage "https://github.com/Benji377/tooka"
-  url "https://github.com/Benji377/tooka/archive/refs/tags/v1.2.0.tar.gz"
-  sha256 "6b22bdf7f44163011676cc6b75b4fb592d9c4ab3da968238a1ff039bf2c24e67"
+  url "https://github.com/Benji377/tooka/archive/refs/tags/v1.2.1.tar.gz"
+  sha256 "5c583c1d65bef57810c8c1580c32d83c6bb471e1fdf5338730dfbe7b73e3b69b"
   license "GPL-3.0-only"
   head "https://github.com/Benji377/tooka.git", branch: "main"
 
