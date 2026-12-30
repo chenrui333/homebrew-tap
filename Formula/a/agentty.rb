@@ -3,10 +3,9 @@ class Agentty < Formula
   homepage "https://github.com/xibe-ai/xibe"
   # Upstream renamed agentty to xibe; the old repository no longer contains the source.
   url "https://github.com/xibe-ai/xibe.git",
-      tag:      "v0.9.85",
-      revision: "ed6a85ebffe25d55a4b8c1926cf544f275136f35"
+      tag:      "v0.9.87",
+      revision: "f4c105b3707e5877d76b1578441e7e24290a957c"
   license "MIT"
-  revision 1
   head "https://github.com/xibe-ai/xibe.git", branch: "master"
 
   livecheck do
@@ -16,11 +15,11 @@ class Agentty < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "943e7cc0cefeec8a48e97627aebe0620e3f368cf59ea3f23323f3ae8bb2151d5"
-    sha256               arm64_tahoe:   "01dcc93fe3bc097da4511c9ba5725d197d096d43a05f4bb5b318ea7487f0ee99"
-    sha256               arm64_sequoia: "713d38dc53226d9881916ae1cb521a59ce60620ca11eb3f87b8aed7f13b2bcb6"
-    sha256 cellar: :any, arm64_linux:   "188e90405ee9567224a358763535b1ea696357e196d1a0cd771626823b145452"
-    sha256 cellar: :any, x86_64_linux:  "26187ad2fc8896ddf80280dfc344f483549d4353a95af3808c3112d3f11fc569"
+    manifest_sha256 "d94b8b75a13759bc515d6c62158ac388c5ffc4fb39cf6c58c114fd851c2876aa"
+    sha256               arm64_tahoe:   "5a702b178931cb47a5a81118546274c671d27b5a00bfaf906cc78b75d8d273a8"
+    sha256               arm64_sequoia: "f9b1837748f7df35dbf532a77cc98f3fb4216b8ef791378ae0c65fa99f567c5a"
+    sha256 cellar: :any, arm64_linux:   "4b2ee1e33b12e9b10ee2e65bb11717f705df95e12b7f076ff86017640d6b8e40"
+    sha256 cellar: :any, x86_64_linux:  "1f0ef1a03d346344b71a54402424529be420a5969512170a81c4b402e983081e"
   end
 
   depends_on "cmake" => :build
