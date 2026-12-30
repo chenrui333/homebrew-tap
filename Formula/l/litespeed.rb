@@ -9,11 +9,11 @@ class Litespeed < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any, arm64_tahoe:   "916e4847a386c7c39b7814dfdd863bda910897049adb39c377fedad54a6a405f"
-    sha256 cellar: :any, arm64_sequoia: "6ad9da4c4f96343badd1d3bbb3254a1e42640786302e8e47becd6d303caf0a1c"
-    sha256 cellar: :any, arm64_linux:   "25e43eeaa38c2c03048ba920f0cead9207b31913d5f495b34b8e6087e6b6ef42"
-    sha256 cellar: :any, x86_64_linux:  "24419972e1a6c3819f888a0d1f5fb282c3ac5ea06f53326c208f46b32f4806fb"
+    manifest_sha256 "35f73e8246b07224dab26ffb91f63288c4ab9861a112ff326db3a2530a6298bd"
+    sha256 cellar: :any, arm64_tahoe:   "0d72f72459aa7b4bc51c0ba85a286a79999cf0b1c369f3331fd541243a3815ec"
+    sha256 cellar: :any, arm64_sequoia: "d0328ba933dec62388a10462c2212d1b02f9148283e9f8aa7ebb1868f8accfe7"
+    sha256 cellar: :any, arm64_linux:   "dbbe0b08e8b4958e512d9153f536bd4b4a57cf8982b5ed0a4b9e10ddb2fdbcaf"
+    sha256 cellar: :any, x86_64_linux:  "bce5edbd668b3699a5f51a34e592ac692d2b53238fda0a4942788f4c471cd9d3"
   end
 
   depends_on "zig@0.16" => :build
