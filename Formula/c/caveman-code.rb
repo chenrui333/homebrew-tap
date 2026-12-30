@@ -14,6 +14,8 @@ class CavemanCode < Formula
     sha256 cellar: :any, x86_64_linux:  "67b966e27e86b2e4241af8cecc4b1dfc51133e8aa594699b9fe4c41cf96cc44e"
   end
 
+  deprecate! date: "2026-12-30", because: "was retired on npm; upstream now ships Caveman Code as a Mac app"
+
   depends_on "node"
 
   deny_network_access!
