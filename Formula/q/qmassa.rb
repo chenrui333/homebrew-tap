@@ -14,9 +14,9 @@ class Qmassa < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any, arm64_linux:  "a9added0dc0124a794a8499a658aed391a1228cf1fedaa9d614d13bb0a33b967"
-    sha256 cellar: :any, x86_64_linux: "d0389dc1987d066ae41917bb805566752e398ad676dec97bf5283c5c0a3832ac"
+    manifest_sha256 "a3c0d613e10b5ded91b8b4526483b626a7aecccc7fccff5cfae4d0ed75682d64"
+    sha256 cellar: :any, arm64_linux:  "b4dfc380151fb62c4199ec50575d6e0070d26d83e944974902be8536f9e80bef"
+    sha256 cellar: :any, x86_64_linux: "9d2cda55963a3657dfbe73ed669000d1cb44c381382fd0359511f5f1400a5633"
   end
 
   depends_on "pkgconf" => :build
