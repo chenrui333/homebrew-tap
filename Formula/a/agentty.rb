@@ -3,10 +3,9 @@ class Agentty < Formula
   homepage "https://github.com/xibe-ai/xibe"
   # Upstream renamed agentty to xibe; the old repository no longer contains the source.
   url "https://github.com/xibe-ai/xibe.git",
-      tag:      "v0.9.85",
-      revision: "ed6a85ebffe25d55a4b8c1926cf544f275136f35"
+      tag:      "v0.9.87",
+      revision: "f4c105b3707e5877d76b1578441e7e24290a957c"
   license "MIT"
-  revision 1
   head "https://github.com/xibe-ai/xibe.git", branch: "master"
 
   livecheck do
