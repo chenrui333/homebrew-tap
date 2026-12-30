@@ -7,8 +7,11 @@ class IamLens < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, all: "e1036de724f56505552e77447cdddd6f680f071e148c8f4f6908bf12dd70ed7d"
+    manifest_sha256 "1a27a17421eba5c8aa0557bdefb4d1265db84cbc9268658fdd6cdda009967132"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d77fcaa2315fcf5c4013eb9f5193672157945980252a21a9597ca8ef855f905e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "f1ae7c49b8e2e3fcad3afedf077c67999cede3c3a146300cbcb7bf2ac996a0ba"
+    sha256 cellar: :any,                 arm64_linux:   "5becaabd624c5ef87e3d1b5444193e273dd6fe67af94c2cbf642a892c24f4745"
+    sha256 cellar: :any,                 x86_64_linux:  "bb1f3877513551efdfc4fc9904d8ccf9b428fbe2430b52d545451ee66ddf51d8"
   end
 
   depends_on "python@3.14" => :build # for node-gyp
