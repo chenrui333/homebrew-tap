@@ -2,9 +2,9 @@ class Swamp < Formula
   desc "Deterministic automation framework for AI agents"
   homepage "https://swamp-club.com"
   url "https://git.swamp-club.com/swamp-club/swamp.git",
-      tag:      "v20261213.140045.0-sha.f777b805",
-      revision: "f777b80519ba68e14fce2806a5cd7b8903165ada"
-  version "20261213.140045.0-sha.f777b805"
+      tag:      "v20261230.010257.0-sha.8a5f07ff",
+      revision: "8a5f07ffe6d8dcdb1e14726bf865129054c265d8"
+  version "20261230.010257.0-sha.8a5f07ff"
   # Upstream also grants the additional permissions in COPYING-EXCEPTION.
   license "AGPL-3.0-only"
   head "https://git.swamp-club.com/swamp-club/swamp.git", branch: "main"
@@ -46,7 +46,9 @@ class Swamp < Formula
     end
     # Deno needs optional package metadata; only glibc-native modules can run here.
     rm Dir["deno-cache/npm/registry.npmjs.org/**/*-musl/**/*.node"] if OS.linux?
-    pkgshare.install "main.ts", "deno.json", "deno.lock", "src", "packages", "deno-cache",
+    # `main.ts` loads other modules with `import()`, which fails only at run time if one is missing.
+    pkgshare.install Dir["*.ts"].grep_v(/_test\.ts$/)
+    pkgshare.install "deno.json", "deno.lock", "src", "packages", "deno-cache",
                      "extensions", "COPYING", "COPYING-EXCEPTION", "COPYRIGHT", "LICENSE"
     (pkgshare/".claude").install ".claude/skills"
     # Source mode uses Deno.execPath() for extension workers; no downloaded denort or embedded runtime.
