@@ -2,7 +2,7 @@ class Seastar < Formula
   desc "MCP server for Swagger/OpenAPI endpoints"
   homepage "https://github.com/nonscalar/Seastar"
   license "GPL-3.0-or-later"
-  revision 2
+  revision 3
 
   stable do
     url "https://github.com/nonscalar/Seastar/archive/refs/tags/v0.1.0-alpha.1.tar.gz"
@@ -16,11 +16,11 @@ class Seastar < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "da4a03d68db2e6a7fa9cc65377cb25c47e49a150e50febbe39a132cb2cadef2b"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "6234f195c161aa60b005cb7d5cabc77da31939aba6e2e2cb8289c3d13309431f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "f803ad5021cbdc419c5c958b33a38d6a5bbd1b9c84bde0a208ff8e4d0d9d4a06"
-    sha256 cellar: :any,                 arm64_linux:   "de17df6d0023b2fcffddfc0ef7d95a15ec254738e6b30345f32edd2d8a7db90f"
-    sha256 cellar: :any,                 x86_64_linux:  "0f25356fa864497945f0d1687c06102123814bbef67078a6d157461866df92ab"
+    manifest_sha256 "7fde7d71609cc47c9d8fcda33cdf717a3791696223e294f676b75a4225afda03"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "93705106ac169cff7a4678bd9aa3d8b02c202862a9c22545a65238164d355208"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "01331bf17de108779fc5842a52cc9af5dc3ab3bb860b4220e4470af2d8799ba7"
+    sha256 cellar: :any,                 arm64_linux:   "333e3da6c4ada1338d1d94240345e285b1b78475bd3eb5100040b29db7192c69"
+    sha256 cellar: :any,                 x86_64_linux:  "01be80699dbd46f8bbb95a992f738d8d73e7b1e97d3fbefa212ee1bcfbf1f680"
   end
 
   head do
@@ -34,7 +34,7 @@ class Seastar < Formula
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
-  depends_on "libgit2"
+  depends_on "libgit2@1.9" # libgit2-sys 0.18 needs libgit2 1.9
 
   # `seastar new` clones templates into ~/.seastar/templates at runtime; the test supplies a pinned copy instead.
   resource "seastar-templates", :test do
@@ -62,6 +62,26 @@ class Seastar < Formula
   end
 
   test do
+    require "utils/linkage"
+
+    # Dependencies are cloned by libgit2. This one has no Seastar.toml, so the build stops before it needs a compiler.
+    system "git", "init", "--quiet", "hops"
+    (testpath/"hops/hops.c").write "int hops;"
+    system "git", "-C", "hops", "add", "hops.c"
+    system "git", "-C", "hops", "commit", "--quiet", "--message", "hops"
+    (testpath/"app/Seastar.toml").write <<~TOML
+      [package]
+      project_name = "app"
+      compiler = "cc"
+
+      [options]
+
+      [dependencies]
+      hops = "#{testpath}/hops"
+    TOML
+    cd("app") { assert_match "Failed to read config file!", shell_output("#{bin}/seastar build", 1) }
+    assert_equal "int hops;", (testpath/"app/deps/hops/hops.c").read
+
     (testpath/"templates").install resource("seastar-templates")
     # Stands in for `git clone --depth 1 <address> <directory>`: saves the address and supplies the pinned templates.
     (testpath/"bin/git").write <<~SH
@@ -75,6 +95,10 @@ class Seastar < Formula
     output = shell_output("#{bin}/seastar new --language c test_project 2>&1")
     assert_match "Initialized binary package 'test_project'", output
     assert_equal "https://github.com/nonscalar/seastar-templates.git", (testpath/"address").read.chomp
+
+    library = formula_opt_lib("libgit2@1.9")/shared_library("libgit2")
+    assert Utils.binary_linked_to_library?(bin/"seastar", library),
+           "No linkage with libgit2! Cargo is likely using a vendored version."
   end
 end
 
