@@ -32,7 +32,7 @@ class Eca < Formula
     # The `clojure` command and the older `tools.build` name repositories differently in Maven's cache.
     # Resolve the packages with `tools.build`, or the offline build tries to download them again.
     system "clojure", "-M:build", "-e", "(require '[clojure.tools.build.api :as b])",
-           "-e", '(some? (b/create-basis {:project "deps.edn" :aliases [:native]}))'
+           "-e", "(some? (b/create-basis {:aliases [:native]}))"
   end
 
   def install
