@@ -1,10 +1,17 @@
 class Eca < Formula
   desc "Editor-agnostic AI pair programming assistant"
   homepage "https://eca.dev/"
-  url "https://github.com/editor-code-assistant/eca/archive/refs/tags/141.0.tar.gz"
-  sha256 "51616163930dfd9794f8437b526d386480bb83461984f6a18f6e3f10f2640f1e"
+  url "https://github.com/editor-code-assistant/eca/archive/refs/tags/0.184.2.tar.gz"
+  sha256 "4cf08a59de0d93792d4aab3e3bd47388b051a30e3363badfdd5a57e5e1944aff"
   license "Apache-2.0"
+  version_scheme 1
   head "https://github.com/editor-code-assistant/eca.git", branch: "master"
+
+  # The stray tag `141.0` sorts above every real version.
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
@@ -20,8 +27,11 @@ class Eca < Formula
   deny_network_access!
 
   def fetch
-    system "clojure", "-P", "-M:native"
     system "clojure", "-P", "-T:build"
+    # The `clojure` command and the older `tools.build` name repositories differently in Maven's cache.
+    # Resolve the packages with `tools.build`, or the offline build tries to download them again.
+    system "clojure", "-M:build", "-e", "(require '[clojure.tools.build.api :as b])",
+           "-e", '(some? (b/create-basis {:project "deps.edn" :aliases [:native]}))'
   end
 
   def install
