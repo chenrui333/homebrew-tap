@@ -1,18 +1,18 @@
 class Obelisk < Formula
   desc "Durable and deterministic workflow engine"
   homepage "https://github.com/obeli-sk/obelisk"
-  url "https://github.com/obeli-sk/obelisk/archive/refs/tags/v0.43.0.tar.gz"
-  sha256 "1162cd6975b9fa0a17ff7a5f6fc6934a6309a2c02bf53657bc054177961dac98"
+  url "https://github.com/obeli-sk/obelisk/archive/refs/tags/v0.44.0.tar.gz"
+  sha256 "e7ba833db40c7b9a772f766d8765f331f5e2933e4273fffd95ae564778f7f708"
   license "AGPL-3.0-only"
   head "https://github.com/obeli-sk/obelisk.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "06dcf89ede9b44d221cf97ceddf228a5488f60908815a16aebb9f40943c88fdc"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "269326279da6cf353bf030ed29f86b6baf8e9a9546ca30ba407e1e11397bed0e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ab8b215d3cc43c75b23624d88e5d38b6a18972240656cf97371f46dfc71b6513"
-    sha256 cellar: :any,                 arm64_linux:   "a1634b1b6aaeec09687681894ea44363e5376dfdf9ee5194862e5dc0a778a15e"
-    sha256 cellar: :any,                 x86_64_linux:  "7097a91d58a23caa852f15427b850fa7b25771e2a15a9cc4dfb9ce3ed3d4cfb8"
+    manifest_sha256 "92e5f5a3354ac7cc6d74a645c974cf1df8e872d4c08b9b699587723ac387272c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "ebb4f1f746056628918f1273021b32728d2211067f307e7cb97fb80250a714f1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "6886d409286003e372d7ad12d771a07a05066e70da51cded028f02c1b37501c8"
+    sha256 cellar: :any,                 arm64_linux:   "a12b484ea22306d830e8cdc8fd785899745a93d6f166ecb7ec5226fc728667a2"
+    sha256 cellar: :any,                 x86_64_linux:  "027e9ec66161df2bec92631a67c99dd0c0b0188b998067599b7806a41351eb45"
   end
 
   depends_on "pkgconf" => :build
@@ -48,12 +48,20 @@ class Obelisk < Formula
   def fetch
     system "cargo", "fetch", *std_cargo_fetch_args
 
-    # The default `embed-webui` feature pulls this pinned OCI layer (crates/embedded-assets/webui-version.txt)
-    # in build.rs; prefetch it for `OBELISK_EMBED_ASSETS_DIR`.
-    repo = "getobelisk/webui"
-    layer = "32287ac00295fcf686ae917907f3613f37a2e6be080854aa7639ebf0c392478d"
+    # The default `embed-webui` feature pulls this OCI image in build.rs; prefetch its layer for
+    # `OBELISK_EMBED_ASSETS_DIR`. The source pins the manifest, and the manifest pins the layer.
+    reference = (buildpath/"crates/embedded-assets/webui-version.txt").read
+    repo, digest = reference.match(%r{\Aoci://docker\.io/([^:@]+):[^@]+@sha256:(\h{64})\z})&.captures
+    odie "Unexpected web UI reference: #{reference}" if digest.nil?
+
     token_url = "https://auth.docker.io/token?service=registry.docker.io&scope=repository:#{repo}:pull"
     token = JSON.parse(Utils.safe_popen_read("curl", "-fsSL", token_url)).fetch("token")
+    manifest = Utils.safe_popen_read("curl", "-fsSL", "-H", "Authorization: Bearer #{token}",
+                                     "-H", "Accept: application/vnd.oci.image.manifest.v1+json",
+                                     "https://registry-1.docker.io/v2/#{repo}/manifests/sha256:#{digest}")
+    odie "Web UI manifest checksum mismatch" if Digest::SHA256.hexdigest(manifest) != digest
+
+    layer = JSON.parse(manifest).fetch("layers").last.fetch("digest").delete_prefix("sha256:")
     webui = buildpath/"embed-assets/webui.wasm"
     webui.dirname.mkpath
     system "curl", "-fsSL", "-H", "Authorization: Bearer #{token}", "-o", webui,
