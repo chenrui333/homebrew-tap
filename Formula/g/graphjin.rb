@@ -1,8 +1,8 @@
 class Graphjin < Formula
   desc "AI agent for your databases, APIs, files and code"
   homepage "https://deeporg.io/"
-  url "https://github.com/dosco/deeporg/archive/refs/tags/v4.0.4.tar.gz"
-  sha256 "91941535d4b71fbf018fd7b21b29a29bbd3e610a4e3067cf52bb10b1f617b649"
+  url "https://github.com/dosco/deeporg/archive/refs/tags/v4.0.20.tar.gz"
+  sha256 "bffd13970440fb205da51d0af1c06c9bcd7aa7fcb38da917f394060d73398f12"
   license "Apache-2.0"
   head "https://github.com/dosco/deeporg.git", branch: "master"
 
