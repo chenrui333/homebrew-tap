@@ -1,5 +1,5 @@
 class Travelgrunt < Formula
-  desc "Package manager for Terraform providers"
+  desc "Navigate Terragrunt, Terraform and other Git repository trees"
   homepage "https://github.com/ivanilves/travelgrunt"
   url "https://github.com/ivanilves/travelgrunt/archive/refs/tags/v0.7.1.tar.gz"
   sha256 "ad52294a93d7a06e2c551e0b29b03300790c91cf547440547da48e4406c0af0c"
