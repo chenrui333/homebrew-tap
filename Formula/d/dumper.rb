@@ -1,8 +1,8 @@
 class Dumper < Formula
   desc "CLI utility for creating database backups"
   homepage "https://elkirrs.github.io/dumper/"
-  url "https://github.com/elkirrs/dumper/archive/refs/tags/v1.17.1.tar.gz"
-  sha256 "849c3ba66f6f33de84e761d3e06ab7b5f4e9bb21d96f6ee018ac2d57443ba4f5"
+  url "https://github.com/elkirrs/dumper/archive/refs/tags/v1.18.0.tar.gz"
+  sha256 "2dbdb9c86075ba4afbbcc7b84a4d0a8e4ae1cd66678e8675ef6b1c84118f7360"
   license "MIT"
   head "https://github.com/elkirrs/dumper.git", branch: "main"
 
