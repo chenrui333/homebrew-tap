@@ -1,5 +1,5 @@
 class Htvend < Formula
-  desc "Accelerate your Python functions with cloud GPUs"
+  desc "Record the internet dependencies of a build so it can be repeated offline"
   homepage "https://github.com/continusec/htvend"
   url "https://github.com/continusec/htvend/archive/690220a47f03ec1306f64efadaf63145c28ec0ca.tar.gz"
   version "0.0.1"
