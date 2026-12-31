@@ -1,19 +1,19 @@
 class Localgpt < Formula
-  desc "Local AI assistant with persistent memory, autonomous tasks, and semantic search"
+  desc "Manage 3D world packages and serve them to coding agents over MCP"
   homepage "https://localgpt.app"
   url "https://github.com/localgpt-app/localgpt/archive/refs/tags/v0.7.0.tar.gz"
   sha256 "5555908f6ed7b5dde1dbf2f6e57a8b3e47d1a9eafc18a701f4508adfb381fd96"
   license "Apache-2.0"
-  revision 1
+  revision 2
   head "https://github.com/localgpt-app/localgpt.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "905898404a04227324deaccb3a6b79105e35fbdd4e2f8b1646e37a19450107b6"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "4fea984a3de9c58ba6b2b296eb459819ca5d726d8a2e0d47c475478b75f98e37"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "0f0205e1b607b5fabdcc7bc6be272a6234afb0b2ac34f1058e4d3c09760fab79"
-    sha256 cellar: :any,                 arm64_linux:   "7bedad4ddfcb14ba238740a95354cef8a3c27b0901f38115896c027800d5b0c2"
-    sha256 cellar: :any,                 x86_64_linux:  "14b8657186c1a453e03dc9b0e4e7be3b1176a796b1e673fcbed0b7a94e1ef8bb"
+    manifest_sha256 "1aa7217bd5d68dc3081359a0c4fced80e65674592a735943926607b7e34f2ba6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "1d55ffe8bdf2389eacad392a8cf96062a798270be2b2d855cd43fcb02fe1676e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "1137694ce0cf5dd528da6ab86394ee0e448404061c12629a7028fdef55f371ff"
+    sha256 cellar: :any,                 arm64_linux:   "7e7346f08e786f8efda6fab521dc7fad19a7362b6d7e268dfb45251c4714acf1"
+    sha256 cellar: :any,                 x86_64_linux:  "e98b430b2cc83b8cbb38f648ea93b1319093f501b85527cd5081fca77ab963a1"
   end
 
   depends_on "pkgconf" => :build
@@ -47,13 +47,6 @@ class Localgpt < Formula
 
     system "cargo", "install", *std_cargo_args(path: "crates/cli")
     generate_completions_from_executable(bin/"localgpt", "completion")
-  end
-
-  service do
-    run [opt_bin/"localgpt", "daemon", "start", "--foreground"]
-    keep_alive true
-    log_path var/"log/localgpt.log"
-    error_log_path var/"log/localgpt.log"
   end
 
   test do
