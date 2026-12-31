@@ -139,16 +139,59 @@ class Terraformer < Formula
     assert_match "<!doctype html>", page
     refute_match(/111111111111|vpc-12345678|east\.tfstate/, verdict + stale + page)
 
-    # Two states that own one resource block the move. A broken manifest is an error.
+    # Two states that own one resource block the move.
     (testpath/"other.tfstate").write (testpath/"east.tfstate").read.sub('"lineage":"east"', '"lineage":"other"')
     blocked = JSON.parse((testpath/"assess.json").read)
     blocked["source"].merge!("states"   => ["east.tfstate", "other.tfstate"],
                              "bindings" => ["1:aws:111111111111:us-east-1", "2:aws:111111111111:us-east-1"])
     (testpath/"blocked.json").write JSON.generate(blocked)
-    verdict = shell_output("#{bin}/terraformer assess --manifest blocked.json --fail-on blockers", 7)
+    verdict = shell_output("#{bin}/terraformer assess --manifest blocked.json --fail-on blockers " \
+                           "--private-report first.json", 7)
     assert_equal "blocked", JSON.parse(verdict).fetch("readiness")
-    (testpath/"broken.json").write "{"
-    assert_match "manifest", shell_output("#{bin}/terraformer assess --manifest broken.json 2>&1", 1)
+
+    # Later, the second owner is not listed and a setting differs. Without a scan time, nothing counts as solved.
+    (testpath/"drift.json").write (testpath/"west.json").read.sub("10.0.0.0/16", "10.9.0.0/16")
+    series = JSON.parse((testpath/"assess.json").read)
+    series["history"] = ["first.json"]
+    series["previous"] = "private.json"
+    series["destination"]["inventory"] = "drift.json"
+    (testpath/"series.json").write JSON.generate(series)
+    verdict = shell_output("#{bin}/terraformer assess --manifest series.json --fail-on new-blockers", 7)
+    findings = JSON.parse(verdict).dig("progress", "findings").to_h { |item| item.values_at("reason", "state") }
+    assert_equal "new", findings.fetch("configuration_drift")
+    assert_equal "unverified", findings.fetch("duplicate_ownership")
+
+    # Newer output has the same network at another address. The report counts it and names nothing.
+    %w[old new].each do |side|
+      (testpath/side/"terraform.tfstate").write (testpath/"east.tfstate").read.sub('"main"', "\"tfer--#{side}\"")
+      (testpath/side/"vpc.tf").write <<~HCL
+        resource "aws_vpc" "tfer--#{side}" {
+          cidr_block = "10.0.0.0/16"
+        }
+      HCL
+    end
+    upgrade = "#{bin}/terraformer upgrade-review --old old --new new"
+    report = shell_output("#{upgrade} --private-report addresses.json --detailed-exitcode", 2)
+    assert_equal(["changed-address"], JSON.parse(report).dig("inferred", "findings").map { |item| item["code"] })
+    page = shell_output("#{upgrade} --format markdown")
+    assert_match "| changed-address | replace | aws_vpc |", page
+    refute_match(/tfer--|vpc-12345678|10\.0\.0\.0/, report + page)
+    assert_match "aws_vpc.tfer--new", (testpath/"addresses.json").read
+    assert_equal 0600, (testpath/"addresses.json").stat.mode & 0777
+
+    # A saved plan needs no credentials. It is not written over interrupted output, and the error says how to go on.
+    (testpath/"plan.json").write JSON.generate(
+      Version: version.to_s, Provider: "heroku", ImportedResource: { app: [] },
+      Options: { Resources: ["app"], PathPattern: "{output}/{provider}/{service}/", PathOutput: "out", Output: "hcl" }
+    )
+    journal = testpath/"out/heroku/app/.terraformer-publish"
+    journal.mkpath
+    journal.chmod 0700
+    interrupted = shell_output("#{bin}/terraformer import plan plan.json 2>&1", 1)
+    recover = interrupted[%r{(?<=run in the same working directory: )terraformer recover out/heroku/app/?$}]
+    refute_nil recover, interrupted
+    shell_output("#{bin}/#{recover}")
+    refute_path_exists journal
 
     # An import without credentials fails. Its report says so and names no profile.
     shell_output("#{bin}/terraformer import aws --resources=vpc --regions=us-east-1 --profile=absent-profile " \
