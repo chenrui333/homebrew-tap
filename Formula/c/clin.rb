@@ -1,8 +1,8 @@
 class Clin < Formula
   desc "Terminal note management application"
   homepage "https://github.com/reekta92/clin-rs"
-  url "https://github.com/reekta92/clin-rs/archive/refs/tags/v1.0.2.tar.gz"
-  sha256 "1fc5a5ebbfa704ab2df535fec492410c4216878c0934cabc0c416ee73642e552"
+  url "https://github.com/reekta92/clin-rs/archive/refs/tags/v1.0.3.tar.gz"
+  sha256 "7196996171b7f14c900eb752529237a88731b97b39fa1a37a4269728f04617cd"
   license "GPL-3.0-only"
   head "https://github.com/reekta92/clin-rs.git", branch: "main"
 
