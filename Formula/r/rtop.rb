@@ -1,5 +1,5 @@
 class Rtop < Formula
-  desc "CLI tool to produce MD context files from many sources"
+  desc "Interactive monitor for remote Linux systems over SSH"
   homepage "https://github.com/rapidloop/rtop"
   url "https://github.com/rapidloop/rtop/archive/4dcd50bfc7e307c670048f80a1dc4cdcf4874872.tar.gz"
   version "1.0"
