@@ -3,7 +3,8 @@ class RevancedCli < Formula
   homepage "https://revanced.app/"
   url "https://github.com/ReVanced/revanced-cli/releases/download/v6.0.0/revanced-cli-6.0.0-all.jar"
   sha256 "c25549bc17d59d2eb94fa5f86e60e9b77a02772ca88f7050f8f1276f923a9958"
-  license "MIT"
+  license "GPL-3.0-only"
+  revision 1
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
@@ -13,11 +14,21 @@ class RevancedCli < Formula
 
   depends_on "openjdk"
 
+  resource "license" do
+    url "https://raw.githubusercontent.com/ReVanced/revanced-cli/refs/tags/v6.0.0/LICENSE"
+    sha256 "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+
+    livecheck do
+      formula :parent
+    end
+  end
+
   deny_network_access!
 
   def install
     libexec.install "revanced-cli-#{version}-all.jar" => "revanced-cli.jar"
     bin.write_jar_script libexec/"revanced-cli.jar", "revanced-cli"
+    resource("license").stage { prefix.install "LICENSE" }
   end
 
   test do
