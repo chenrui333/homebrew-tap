@@ -1,8 +1,8 @@
 class Dcv < Formula
   desc "TUI viewer for docker-compose"
   homepage "https://github.com/tokuhirom/dcv"
-  url "https://github.com/tokuhirom/dcv/archive/refs/tags/v0.4.2.tar.gz"
-  sha256 "4c9cffa11689bc0f280282d61b70b4aba7eb7f600525c74e71cc4ec8b9f960be"
+  url "https://github.com/tokuhirom/dcv/archive/refs/tags/v1.1.0.tar.gz"
+  sha256 "339d783b115818585b6db348c80e4025816c2c10ff1162dcff16a27feec950c4"
   license "MIT"
 
   bottle do
