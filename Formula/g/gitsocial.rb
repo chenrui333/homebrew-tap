@@ -14,11 +14,11 @@ class Gitsocial < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "bb76a1b4157921b432fba4129ae669b6c32076eab3fb4e2458338f93d5e026f8"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "33a6fd72b9c12efce02703b32a33261ff1ca315da1fbc890ca446c4326da698a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "33a6fd72b9c12efce02703b32a33261ff1ca315da1fbc890ca446c4326da698a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "85b7a7a0ac0d4e44f15650343e0a6371a865cb39b71151dca83c08cf14dea70e"
-    sha256 cellar: :any,                 x86_64_linux:  "b6cc9627d10081db1aff1d4cdd519ec2027a7a5e6e128cc6e459e4ad97e43c67"
+    manifest_sha256 "a0b687269323f046519930ecaeb192412396502db3b657ed52d3aad784c1029f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "3f15eab7d86f632fc856b3920daecfdfb27b18733f8adf42c75a286bdf01affc"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "3f15eab7d86f632fc856b3920daecfdfb27b18733f8adf42c75a286bdf01affc"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "195ab8178226fd88ecb180de38b1f003f2812ce42892140be33d1e2f4e0d2256"
+    sha256 cellar: :any,                 x86_64_linux:  "bdfb0bfbb895474373060c435d109165977d061c83ce4a3a2a2de62df481ca1a"
   end
 
   depends_on "go" => :build
