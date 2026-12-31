@@ -1,8 +1,8 @@
 class GhRepoMan < Formula
   desc "Manage GitHub repositories interactively from the terminal"
   homepage "https://github.com/2KAbhishek/gh-repo-man"
-  url "https://github.com/2KAbhishek/gh-repo-man/archive/refs/tags/v1.2.4.tar.gz"
-  sha256 "20a19b7b6e676673eff705040ebcc7cbdca2af2042cfe68bbc543ac585a5f4aa"
+  url "https://github.com/2KAbhishek/gh-repo-man/archive/refs/tags/v1.3.0.tar.gz"
+  sha256 "64ea793fea618bc99142c7debcc051853ceb974fde89e367267c8326b8f82e3b"
   license "MIT"
   head "https://github.com/2KAbhishek/gh-repo-man.git", branch: "main"
 
