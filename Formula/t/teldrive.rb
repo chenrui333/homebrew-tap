@@ -1,10 +1,9 @@
 class Teldrive < Formula
   desc "Utility to organize, manage, and sync Telegram files locally"
-  homepage "https://teldrive-docs.pages.dev/"
-  url "https://github.com/tgdrive/teldrive/archive/refs/tags/2.0.21.tar.gz"
-  sha256 "ba8e98937da76882f03ff54c0a48d449e76be2e82ae3efd78d0ebe808cdd7143"
+  homepage "https://tgdrive.github.io/teldrive/"
+  url "https://github.com/tgdrive/teldrive/archive/refs/tags/2.0.22.tar.gz"
+  sha256 "4ef13d927016b75dbdd9e1afa6c265cd794046d175f0eb3e75e246fa01ad9eb7"
   license "MIT"
-  revision 1
   head "https://github.com/tgdrive/teldrive.git", branch: "main"
 
   bottle do
