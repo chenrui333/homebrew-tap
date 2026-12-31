@@ -1,8 +1,8 @@
 class Clin < Formula
   desc "Terminal note management application"
   homepage "https://github.com/reekta92/clin-rs"
-  url "https://github.com/reekta92/clin-rs/archive/refs/tags/v1.0.2.tar.gz"
-  sha256 "1fc5a5ebbfa704ab2df535fec492410c4216878c0934cabc0c416ee73642e552"
+  url "https://github.com/reekta92/clin-rs/archive/refs/tags/v1.0.3.tar.gz"
+  sha256 "7196996171b7f14c900eb752529237a88731b97b39fa1a37a4269728f04617cd"
   license "GPL-3.0-only"
   head "https://github.com/reekta92/clin-rs.git", branch: "main"
 
@@ -13,11 +13,11 @@ class Clin < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "76c62471a4d5e88dc9bc75cb5109ee36554dc935927ce7bac764d7122ccdde5c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "26f43c41bccfecbae3a09e44a2314bab533b0f35afe26eea6c8466510aa46c04"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "8432b960a1d4952726975ab3484418039738fb6c91ee9d058c98262e718082c1"
-    sha256 cellar: :any,                 arm64_linux:   "8ced4f3972eb1dc338fa68284b502e3c37b48734c14dd2d9c667ed3ae9e65d97"
-    sha256 cellar: :any,                 x86_64_linux:  "0214a221ee253b048e857b5dc97d0c09891fdbfbd1eb237f3f15cdc1979733f6"
+    manifest_sha256 "32b17e17cfa887752c13b4c961d06b7cf1d53e8573d8b63184c5ecb1bc8c640d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c2d4e335f0a214063f153a9b28a3d6bb4c20336c257c3e0f6dfb8461d3645891"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "43a4ebd18d2facbd612bb0902c75e9b97324a6e0f55af6da9a592ee7e3d7ec96"
+    sha256 cellar: :any,                 arm64_linux:   "2798178a8c9bb1cceba87861a57888706a9d616f5d0cae252c18703e8f4782eb"
+    sha256 cellar: :any,                 x86_64_linux:  "145e2107d33adcfdd247902fb953ebe2a4cb96f1fb004709914217c5b7fefb4a"
   end
 
   depends_on "rust" => :build
