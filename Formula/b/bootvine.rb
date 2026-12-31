@@ -8,9 +8,9 @@ class Bootvine < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "454852841877f33c2085d586918603fdd3bdb6ea59f3fc9d43f6c3f7f586a8a0"
-    sha256 cellar: :any, arm64_linux:  "6c59db22e4c9b97948124799b9f7c1be052b7031f8e52c3d07c7a377e28c5570"
-    sha256 cellar: :any, x86_64_linux: "384b3376551c0cbba36237e6c7367cd97262259c0772341fca9b26027b51e534"
+    manifest_sha256 "28c5133ef57241396ef1442251f6713d6fd8fd8f9d451e920da5f7cccf93c5a5"
+    sha256 cellar: :any, arm64_linux:  "925098aafb0d4a38c03723ed06d0d7181c9df1656823a911e3e71ed08201ab75"
+    sha256 cellar: :any, x86_64_linux: "9d7cd1d62f9dec871e92f81f2376473bc0ccd3a7482eaee23806d2cffce173f7"
   end
 
   depends_on "pkgconf" => :build
