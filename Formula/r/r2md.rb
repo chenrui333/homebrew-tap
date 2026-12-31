@@ -3,7 +3,7 @@ class R2md < Formula
   homepage "https://github.com/skirdey-inflection/r2md"
   url "https://static.crates.io/crates/r2md/r2md-0.4.4.crate"
   sha256 "a825301857fbc1d40b98910a1b71c08798ebf752ec0dec34b2e726199b448f92"
-  license "Apache-2.0"
+  license "MIT"
   revision 1
 
   bottle do
