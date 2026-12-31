@@ -1,6 +1,6 @@
 class PrDescCli < Formula
   desc "AI-powered PR description generator"
-  homepage "https://github.com/chalet-dev/chalet"
+  homepage "https://github.com/danielddemissie/pr-desc-cli"
   url "https://registry.npmjs.org/pr-desc-cli/-/pr-desc-cli-2.0.3.tgz"
   sha256 "59cb6fbe61187b100db447ebc550f933c527f543245aedbcbf8379b1ee4bce78"
   license "MIT"
