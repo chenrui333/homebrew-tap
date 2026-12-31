@@ -88,5 +88,71 @@ class TerraformerReview < Formula
     # A report that cannot be created leaves nothing behind.
     shell_output("#{review} assess --manifest missing.json --private-report other.json 2>&1", 1)
     refute_path_exists testpath/"other.json"
+
+    # Newer output has the same network at another address. The report counts it and names nothing.
+    %w[old new].each do |side|
+      (testpath/side/"terraform.tfstate").write JSON.generate(
+        version: 4, serial: 1, lineage: "east",
+        resources: [{ mode: "managed", type: "aws_vpc", name: "tfer--#{side}",
+                      provider: 'provider["registry.terraform.io/hashicorp/aws"]',
+                      instances: [{ attributes: { id: "vpc-12345678" } }] }]
+      )
+      (testpath/side/"vpc.tf").write <<~HCL
+        resource "aws_vpc" "tfer--#{side}" {
+          cidr_block = "10.0.0.0/16"
+        }
+      HCL
+    end
+    upgrade = "#{review} upgrade-review --old old --new new"
+    report = shell_output("#{upgrade} --private-report addresses.json --detailed-exitcode", 2)
+    assert_equal(["changed-address"], JSON.parse(report).dig("inferred", "findings").map { |item| item["code"] })
+    page = shell_output("#{upgrade} --format markdown")
+    assert_match "| changed-address | replace | aws_vpc |", page
+    refute_match(/tfer--|vpc-12345678|10\.0\.0\.0/, report + page)
+    assert_match "aws_vpc.tfer--new", (testpath/"addresses.json").read
+    assert_equal 0600, (testpath/"addresses.json").stat.mode & 0777
+
+    # An interrupted import makes the evidence incomplete.
+    (testpath/"new/.terraformer-publish").mkpath
+    gaps = JSON.parse(shell_output("#{upgrade} --detailed-exitcode", 3)).fetch("incomplete_evidence")
+    assert_equal(["interrupted-publication"], gaps.map { |gap| gap["code"] })
+
+    # A later complete scan shows that the drift is solved. After that, a partial scan proves nothing.
+    west = { "111111111111" => "222222222222", "vpc-12345678" => "vpc-87654321" }
+    owner = (testpath/"old/terraform.tfstate").read
+    (testpath/"west.tfstate").write owner.gsub(Regexp.union(west.keys), west).sub('"east"', '"west"')
+    (testpath/"pairs.json").write <<~JSON
+      {"left":{"account":"111111111111","region":"us-east-1"},"right":{"account":"222222222222","region":"us-east-1"},
+       "pairs":[{"logical_id":"network","type":"aws_vpc","left":"vpc-12345678","right":"vpc-87654321"}]}
+    JSON
+    follow = lambda do |month, cidr, status, earlier = {}|
+      scan = <<~JSON
+        {"version":2,"provider":"aws","account":"111111111111","region":"us-east-1",
+         "provenance":{"partition":"aws","endpoint_region":"us-east-1","terraformer_version":"0.23.0",
+          "started_at":"2026-#{month}-01T10:00:00Z","completed_at":"2026-#{month}-01T10:05:00Z",
+          "selected_types":["aws_vpc"],"read_permissions":{"aws_vpc":"ec2:DescribeVpcs"}},
+         "collections":[{"type":"aws_vpc","status":"complete","permission":"ec2:DescribeVpcs","resources":[
+          {"id":"vpc-12345678","ownership":"account","evidence":["caller-account"],
+           "config":{"cidr":"10.0.0.0/16","tenancy":"default","secondary_cidrs":"(not set)"}}]}]}
+      JSON
+      (testpath/"east-#{month}.json").write scan
+      (testpath/"west-#{month}.json").write scan.gsub(Regexp.union(west.keys), west)
+                                                .sub("10.0.0.0/16", cidr).sub('"complete"', "\"#{status}\"")
+      (testpath/"manifest-#{month}.json").write JSON.generate(
+        version: 1, mapping: "pairs.json", **earlier,
+        source:      { inventory: "east-#{month}.json", states: ["old/terraform.tfstate"],
+                       bindings: ["1:aws:111111111111:us-east-1"] },
+        destination: { inventory: "west-#{month}.json", states: ["west.tfstate"],
+                       bindings: ["1:aws:222222222222:us-east-1"] }
+      )
+      verdict = shell_output("#{review} assess --manifest manifest-#{month}.json --private-report #{month}.json")
+      refute_match(/111111111111|222222222222|vpc-\d/, verdict)
+      JSON.parse(verdict).dig("progress", "findings").to_a.to_h { |item| item.values_at("reason", "state") }
+    end
+    follow.call("01", "10.9.0.0/16", "complete")
+    solved = follow.call("02", "10.0.0.0/16", "complete", previous: "01.json")
+    assert_equal({ "configuration_drift" => "solved" }, solved)
+    partial = follow.call("03", "10.0.0.0/16", "incomplete", previous: "02.json", history: ["01.json"])
+    assert_equal({ "configuration_drift" => "unverified", "insufficient_discovery" => "new" }, partial)
   end
 end
