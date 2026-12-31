@@ -1,5 +1,5 @@
 class TangentCli < Formula
-  desc "Stream processing with real languages, not DSLs"
+  desc "Watch cloud audit logs and Macs for break-ins with a local LLM"
   homepage "https://github.com/EthanBlackburn/tangent"
   url "https://github.com/EthanBlackburn/tangent.git",
       tag:      "v0.6.0",
@@ -35,6 +35,15 @@ class TangentCli < Formula
     ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@4")
     ENV.prepend_path "CMAKE_PREFIX_PATH", formula_opt_prefix("openssl@4")
     system "cargo", "install", *std_cargo_args(path: "crates/cli")
+  end
+
+  def caveats
+    on_macos do
+      <<~EOS
+        To watch this Mac, `tangent up` also needs Tangent.app, which this formula does not install:
+          https://github.com/EthanBlackburn/tangent/releases/latest
+      EOS
+    end
   end
 
   test do
