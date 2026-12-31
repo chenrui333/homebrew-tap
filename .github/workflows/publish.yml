@@ -543,7 +543,7 @@ jobs:
           # give up although GitHub accepted the commit.
           GIT_HTTP_LOW_SPEED_LIMIT: 1000
           GIT_HTTP_LOW_SPEED_TIME: 60
-        uses: Homebrew/actions/setup-homebrew@adc387859055a3361ce97cd8b835d79563269a3f # 2026.12.21.1
+        uses: Homebrew/actions/setup-homebrew@8cb84bb24421587dec8b6428eaff69339e71b29c # 2026.12.28.1
         with:
           core: true
           cask: false
@@ -554,7 +554,7 @@ jobs:
 
       - name: Set up git
         if: steps.pr-details.outputs.publish == 'true'
-        uses: Homebrew/actions/git-user-config@adc387859055a3361ce97cd8b835d79563269a3f # 2026.12.21.1
+        uses: Homebrew/actions/git-user-config@8cb84bb24421587dec8b6428eaff69339e71b29c # 2026.12.28.1
         with:
           username: BrewTestBot
 
@@ -899,7 +899,7 @@ jobs:
 
       - name: Push commits
         if: steps.pr-upload.outputs.published_head_sha != '' && steps.push-admission.outputs.held != 'true'
-        uses: Homebrew/actions/git-try-push@adc387859055a3361ce97cd8b835d79563269a3f # 2026.12.21.1
+        uses: Homebrew/actions/git-try-push@8cb84bb24421587dec8b6428eaff69339e71b29c # 2026.12.28.1
         with:
           token: ${{ secrets.HOMEBREW_GITHUB_API_TOKEN }}
           directory: ${{ steps.set-up-homebrew.outputs.repository-path }}
