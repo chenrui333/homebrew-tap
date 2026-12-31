@@ -1,17 +1,17 @@
 class BbApp < Formula
   desc "CLI, local server and host daemon for the bb coding-agent workspace"
   homepage "https://getbb.app"
-  url "https://registry.npmjs.org/bb-app/-/bb-app-0.52.0.tgz"
-  sha256 "7eb9b582e41abbfb28dc283b416ad5ad691a006049b4bce5c789237c08fb7005"
+  url "https://registry.npmjs.org/bb-app/-/bb-app-0.52.1.tgz"
+  sha256 "dd2c2aae56976ac6829f5027a0e18b14e368a9b7d14bcb1fd819818c3e2a133b"
   license "MIT"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "382e0dc36c6ccf8a7382acf3c75b084cfdec3bf2661725a8ca8b75d793a159c7"
-    sha256               arm64_tahoe:   "cb16996d1632de268bb0c94da09fa49d08c8f18694a3a471cdd87b49376402da"
-    sha256               arm64_sequoia: "27c822ae6d107244e0548c0295d8de575f33a47558781938fb0e2034f2bc9119"
-    sha256 cellar: :any, arm64_linux:   "346b78c5f5611824b79f15b503725019dab429a0a470e9ab8c7d170fc4429bda"
-    sha256 cellar: :any, x86_64_linux:  "7b5a5703c3e0b5cdc0922816d4783b8696086c2d62a26eb400d2ddcf5ac4ec87"
+    manifest_sha256 "698cb4d52be142b6787aa14b9fd9e6b8c7017171d302250314f707ac957c80a3"
+    sha256               arm64_tahoe:   "593d3dd881c3b499ec3158167c5516e33f0e3112a36a69d523387e358e1bd6f6"
+    sha256               arm64_sequoia: "46447fd8a1531f84bc9e539ae1d41656265049f8974082d4830c6069385fd0a2"
+    sha256 cellar: :any, arm64_linux:   "55e3318e2b6be73d3fd6d0980a241f20f081fa6f32c79d683420b5007659bd4f"
+    sha256 cellar: :any, x86_64_linux:  "d206c758b0de09fb1e170d9542abda5468b2158b7feeeecbf96de674e5a0b4c8"
   end
 
   head do
