@@ -1,5 +1,5 @@
 class Seastar < Formula
-  desc "MCP server for Swagger/OpenAPI endpoints"
+  desc "Build system for C and C++ inspired by Cargo"
   homepage "https://github.com/nonscalar/Seastar"
   license "GPL-3.0-or-later"
   revision 3
