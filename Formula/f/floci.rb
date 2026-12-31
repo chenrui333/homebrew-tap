@@ -1,8 +1,8 @@
 class Floci < Formula
   desc "Open-source local AWS emulator"
   homepage "https://github.com/floci-io/floci"
-  url "https://github.com/floci-io/floci/archive/refs/tags/2.7.0.tar.gz"
-  sha256 "d37ec7d63cf17132dd99052690df010961985233bf9cbbf135586790470fb017"
+  url "https://github.com/floci-io/floci/archive/refs/tags/2.8.0.tar.gz"
+  sha256 "359448e7af463bff61f8d39b1417d5524250be596fcff53b0b16fd126c758ee7"
   license "MIT"
   head "https://github.com/floci-io/floci.git", branch: "main"
 
@@ -53,8 +53,9 @@ class Floci < Formula
       </settings>
     XML
 
+    # Do not even compile the tests: they are larger than the program and need more memory.
     system formula_opt_bin("maven")/"mvn", "--batch-mode", "--settings", "homebrew-settings.xml",
-           "-DskipTests", "package"
+           "-Dmaven.test.skip=true", "package"
   end
 
   def install
@@ -64,7 +65,7 @@ class Floci < Formula
 
     # Reuse the fetch settings so offline resolution accepts artifacts recorded from the mirror.
     system formula_opt_bin("maven")/"mvn", "--batch-mode", "--offline", "--settings", "homebrew-settings.xml",
-           "-DskipTests", "package"
+           "-Dmaven.test.skip=true", "package"
 
     libexec.install Dir["target/quarkus-app/*"]
     java_home = Language::Java.overridable_java_home_env("25")[:JAVA_HOME]
