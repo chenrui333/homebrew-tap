@@ -1,8 +1,8 @@
 class Clickhousectl < Formula
   desc "CLI for ClickHouse: local and cloud"
   homepage "https://github.com/ClickHouse/clickhousectl"
-  url "https://github.com/ClickHouse/clickhousectl/archive/refs/tags/v0.6.1.tar.gz"
-  sha256 "b6d13da6af36fbd4e464843fc0780c14914f1b587ec826c55ccd7b5046e4f60f"
+  url "https://github.com/ClickHouse/clickhousectl/archive/refs/tags/v1.0.1.tar.gz"
+  sha256 "baa79077d9a91dd566fb3f1f14de2ce12e0aa7666b50fc27104ce03d8ca3a7d0"
   license "Apache-2.0"
   head "https://github.com/ClickHouse/clickhousectl.git", branch: "main"
 
@@ -14,11 +14,11 @@ class Clickhousectl < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "f4629cbc530bffc5cb6f8ca25e2824782d35087832c3b96605abbd549f9bce4e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "8a903a90231a99c68d1588cbeda546aa2c0a9d402f65a9a3fd9f4e03aedef502"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "4cb85647090fa70af7500e9ac071805a415ba457d8b0d9cbb50a0eebc02c8618"
-    sha256 cellar: :any,                 arm64_linux:   "e67d485a7aa6717ebc40a78233e90cfb5d14d61f16f459e5accfc8be116bbb09"
-    sha256 cellar: :any,                 x86_64_linux:  "82b7c9b74b1d351899953b849bce2a6df379a3e947d432c1eac1f5544425c754"
+    manifest_sha256 "e9eeba4e1cf27122a6315f1d84abb4956332e416513a9976d893f5765cf59e96"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "877373e92fdbe4d1c11a471c438e105617878a49b3280994ee9a6537dd65e8f8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "84d9c76d618553f49c3b5a675e9c2b8ed0cb7f3fc6cb1f1b440fbf986632b1dd"
+    sha256 cellar: :any,                 arm64_linux:   "30f9974bc6872b8a1265ec847741a095a325bb2f77df306e2fbcc492f76205f3"
+    sha256 cellar: :any,                 x86_64_linux:  "d898d73fb04c5b5cbc253aca3f3735b8a29b5f1ce3f0a3f5a8b1bf1b7cf382db"
   end
 
   depends_on "rust" => :build
