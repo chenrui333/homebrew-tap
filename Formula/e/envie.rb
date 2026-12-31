@@ -1,5 +1,5 @@
 class Envie < Formula
-  desc "MCP server for Apify"
+  desc "Manage secrets and environment variables without local .env files"
   homepage "https://github.com/ilmari-h/envie"
   url "https://registry.npmjs.org/@envie/cli/-/cli-0.1.4.tgz"
   sha256 "671b653e4b6ab0e06e2364ab3934ef99d1d00c37ede06e1a10803ee2c5a3370c"
