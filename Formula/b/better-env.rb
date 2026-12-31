@@ -1,6 +1,6 @@
 class BetterEnv < Formula
   desc "Secure, Developer-Friendly Alternative to .env"
-  homepage "https://better-env.dev/docs"
+  homepage "https://github.com/HarishChandran3304/better-env"
   url "https://github.com/HarishChandran3304/better-env/archive/refs/tags/v0.1.4.tar.gz"
   sha256 "181642d86edb6639df545e1317286b18cb0d416837b5614bd763983259249298"
   license "MIT"
