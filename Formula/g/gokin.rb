@@ -1,8 +1,8 @@
 class Gokin < Formula
   desc "AI-powered CLI assistant for code"
   homepage "https://gokin.ginkida.dev"
-  url "https://github.com/ginkida/gokin/archive/refs/tags/v0.104.1.tar.gz"
-  sha256 "5d3571acead439456b122f2742522c0d48cc3bf4c9955e0e2a2f3ad76159e767"
+  url "https://github.com/ginkida/gokin/archive/refs/tags/v0.105.2.tar.gz"
+  sha256 "5cdc493a7c306940b87d3c71e6e8c51c6d924315eed24db66d4f917d26af846a"
   license "MIT"
   head "https://github.com/ginkida/gokin.git", branch: "main"
 
