@@ -1,8 +1,8 @@
 class Comchan < Formula
   desc "Minimal serial monitor and plotter for embedded applications"
   homepage "https://github.com/Vaishnav-Sabari-Girish/ComChan"
-  url "https://github.com/Vaishnav-Sabari-Girish/ComChan/archive/refs/tags/v0.16.0.tar.gz"
-  sha256 "b9c42eb8b1e31b5741dd968401e994ce21b58199d1c9b2864b7393235a66bb20"
+  url "https://github.com/Vaishnav-Sabari-Girish/ComChan/archive/refs/tags/v0.17.0.tar.gz"
+  sha256 "ed0a8d8575090596db05f40b214b3b70410d0c6627690f8eac582d189c77bb8b"
   license "MIT"
   head "https://github.com/Vaishnav-Sabari-Girish/ComChan.git", branch: "main"
 
