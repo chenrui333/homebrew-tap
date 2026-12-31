@@ -8,9 +8,9 @@ class Dgop < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "0d46204f9baa2e72dffad10145525e039aacab2ac76c5ba27539037e5181774a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:  "6f20735fbf66455b720bcde09509fb6bf70500624d6d670d031b5621c8c3a9e9"
-    sha256 cellar: :any,                 x86_64_linux: "f20837f4f85e50d2e394131afa35be788038148cbab079cb24a38303ec55e343"
+    manifest_sha256 "71a75df910051b18ba31e6ff3e1878d84c84620fc61c062030a4aed7125b0263"
+    sha256 cellar: :any_skip_relocation, arm64_linux:  "673585b4fde63153c3134a23eb4210e18b749be7627ad6214e57b33e6be2f340"
+    sha256 cellar: :any,                 x86_64_linux: "8849087a63ed2efbc0d7ea81a7d97289f10f3aa77df76466f82eaaca2a8757f3"
   end
 
   depends_on "go" => :build
