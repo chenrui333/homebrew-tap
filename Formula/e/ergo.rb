@@ -8,11 +8,11 @@ class Ergo < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "aa2d00b7bafdd35a08a03dc790c68c4642a8149c9580b95850f891d7c38d4366"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "aa2d00b7bafdd35a08a03dc790c68c4642a8149c9580b95850f891d7c38d4366"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "aa2d00b7bafdd35a08a03dc790c68c4642a8149c9580b95850f891d7c38d4366"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "f4fcca9b1de5a57286dc6edfbeeeccdf34e4b15a88587cad538b7291bd17a502"
-    sha256 cellar: :any,                 x86_64_linux:  "121ef001f8c326a02c2571a9e87c698617377036a9a43528581ec07c83b33f41"
+    manifest_sha256 "0918e4b36da6d3e723f60762783525b5da22dbff65f364f36dd39db53aa4ee1a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "71f3ff7f04476727bb4f6fce611a6cf405f53535d6198b82371627df9c796722"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "71f3ff7f04476727bb4f6fce611a6cf405f53535d6198b82371627df9c796722"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "3b5067c3407be893d3a2dfdd3d6dbaf95a881e318453135bcec5044d4788a5f6"
+    sha256 cellar: :any,                 x86_64_linux:  "6adda0c49b64b1b4f33d5e9039e7df918c1d26d3748c83eda0a250f87a899f23"
   end
 
   depends_on "go" => :build
