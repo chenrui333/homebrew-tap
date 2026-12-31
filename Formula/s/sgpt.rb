@@ -3,7 +3,7 @@ class Sgpt < Formula
   homepage "https://github.com/tbckr/sgpt"
   url "https://github.com/tbckr/sgpt/archive/refs/tags/v2.21.3.tar.gz"
   sha256 "b2b295584850181171ad8ed618028fbb5ad1ea11f02d3d2efe7defe0be78bed4"
-  license "Apache-2.0"
+  license "MIT"
   head "https://github.com/tbckr/sgpt.git", branch: "main"
 
   bottle do
