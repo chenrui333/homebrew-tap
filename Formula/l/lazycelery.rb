@@ -1,5 +1,5 @@
 class Lazycelery < Formula
-  desc "High-performance TUI for Docker container management"
+  desc "Terminal UI for monitoring and managing Celery workers and tasks"
   homepage "https://github.com/fguedes90/lazycelery"
   url "https://github.com/Fguedes90/lazycelery/archive/refs/tags/v0.8.3.tar.gz"
   sha256 "5e9ec7fa7285678eb07fdf88cd9147fb6ed0ec1e77df6f1204661e2275114966"
@@ -20,6 +20,9 @@ class Lazycelery < Formula
   deny_network_access!
 
   def fetch
+    # TODO: Remove once the published lockfile includes the Redis inference fix.
+    # https://github.com/redis-rs/redis-rs/pull/2060
+    system "cargo", "update", "--package", "redis", "--precise", "0.25.5"
     system "cargo", "fetch", *std_cargo_fetch_args
   end
 
