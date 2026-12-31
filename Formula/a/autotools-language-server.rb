@@ -9,11 +9,11 @@ class AutotoolsLanguageServer < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any, arm64_tahoe:   "396a0fa31f1d4f12db0147f311b6afcd9d9ec6493ca5496288091c42d792e910"
-    sha256 cellar: :any, arm64_sequoia: "bb40303bac8d41c686b8ab63781db08f51342cd77ceda4455c84f33416b5a60c"
-    sha256 cellar: :any, arm64_sonoma:  "d2a5961c5454802e448a4a63929672f85abb6560143166e94ccfdd281c281a15"
-    sha256 cellar: :any, arm64_linux:   "282206428f89f8daf0fdc7be67dbd21e2a80b9a7cf414aeb7d7839d71ecafacb"
-    sha256 cellar: :any, x86_64_linux:  "8c335d0b09ac386d78108e3009bf35980f064111f37741e63c3cc2b46ce18298"
+    manifest_sha256 "01869c0434c0d30265018da1c2b8cf1b74abf35bab434d591c99776cab0c58ee"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "6456152a726f5fe1b953c529e739931c03908b4b4faaee526919881803bcc389"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "83fa82c86ac0ea09c48fa094d6a78eb4a837067bb9c4efc6ed06f4a9552ada3c"
+    sha256 cellar: :any,                 arm64_linux:   "e738da8f0478d16ed47eb2d18b099e0ac040cda6ad40f3583a2d757a5fb5f558"
+    sha256 cellar: :any,                 x86_64_linux:  "5d374fcf08c77150f181f364ee350357692db57a36048446d630b2fb38ed61ef"
   end
 
   depends_on "python@3.14"
