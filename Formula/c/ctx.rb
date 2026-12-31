@@ -14,10 +14,11 @@ class Ctx < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "cd9b2ef5a5f997edd57a36ba3f755b18a2a29bf2cfadd0d837d5063d9b23843e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "d33301b65fdce84c5887544242b11738986d83d0c42bf1a6a815b2fbac44d67b"
-    sha256 cellar: :any,                 arm64_linux:   "fd38011235ed2fbbdca48b1a84de119be98555e88e9df24961aa2bbb2d9a7390"
-    sha256 cellar: :any,                 x86_64_linux:  "283734170305491f8f924eedc9183ee46ff6e339ebeca30a639dc78bd918d9fc"
+    manifest_sha256 "a824eadbe0ccf96838970be908a12b6b032ce93a3d90f770e5c4bb574a5167be"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e1245625354adf25b01863c52dc39065ffe097a007e2c19c7142fc428a3c3066"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "933a5306cdcd0585ffc4283643da97f97791fe0e87f48b85a244417b2c2051c0"
+    sha256 cellar: :any,                 arm64_linux:   "1bff53915b634443e2adfd388bf044ac3c0e122bd864280d278ecdf573cb72bf"
+    sha256 cellar: :any,                 x86_64_linux:  "a27c6a8a907ad7c602854c3ae50de7dba71c777b01b705a953835ba51e6f757c"
   end
 
   depends_on "pkgconf" => :build
