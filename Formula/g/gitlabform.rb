@@ -9,11 +9,11 @@ class Gitlabform < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "80b72761c6bf64fe8fe29523c40806ae23ccc6c2fb3c639fbea8d49c806aeb64"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e2c0a973b9d67093e82e28878004ad2387a2f6e39d5ab3ed2091fc2dc682b6dc"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "831617cb6d31a125087b699648c7706fb7cebce05e599209a46ed80d63a199e6"
-    sha256 cellar: :any,                 arm64_linux:   "5bde663b7a829637abeaa131b7b033eb75e1db8b90375f8bc2f46cd5c375d77a"
-    sha256 cellar: :any,                 x86_64_linux:  "20e6443db190a1312db5f3b13488847b5ab555e94bb88f6b45cc443726c91c9d"
+    manifest_sha256 "6afc07684dfa19e56280e7c64546647e34ac043d6b48d7416303bd28399d0242"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "1614f822a7be7e068da07eab4b03d0ff0080fb0a0b83c60d17883a1215f1d4f8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2536329b0aa26cb6d0db51113d8604c4e3ca161a65738a5a774f6b913c099e80"
+    sha256 cellar: :any,                 arm64_linux:   "5ab3c766a9353b34fc1d4010e09a2495e70f5ec4bfece475120f92e5766747ca"
+    sha256 cellar: :any,                 x86_64_linux:  "d4cc6c5919828e2c36c00c0a85f5d726d7908ac4d56b90ac17c8fa59755411e1"
   end
 
   depends_on "maturin" => :build
