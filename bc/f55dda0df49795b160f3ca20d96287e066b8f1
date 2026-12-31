@@ -1,0 +1,15 @@
+Formula/t/terraformer.rb
+  h_9df9c32c3f321d 142,148-149,151-188,190,192-194
+  h_9df9c32c3f321d 189,191
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "bcf55dda0df49795b160f3ca20d96287e066b8f1",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
