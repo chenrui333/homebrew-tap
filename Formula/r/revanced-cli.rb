@@ -8,8 +8,8 @@ class RevancedCli < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, all: "7afd32c7ee5e9cbf7ad9017b055fc759cbcf2a36669d0963f57e7cd49b3b28f9"
+    manifest_sha256 "6dab7fa7313784fd84de6d31f443dfe2fae4012be7ff07f1fd16b8a42e3c99d4"
+    sha256 cellar: :any_skip_relocation, all: "44119fa8fc06af8558e6606277f103a8102459e3e34ee572c3715abbd10a04b8"
   end
 
   depends_on "openjdk"
