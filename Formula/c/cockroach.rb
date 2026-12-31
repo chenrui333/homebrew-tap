@@ -1,8 +1,8 @@
 class Cockroach < Formula
   desc "Distributed SQL database"
   homepage "https://www.cockroachlabs.com"
-  url "https://binaries.cockroachdb.com/cockroach-v19.1.5.src.tgz"
-  sha256 "1e3329a56e5a1729ed3ac4ff0a97943163325dd4825e8c7c8c1d9fd57bfddfde"
+  url "https://binaries.cockroachdb.com/cockroach-v19.1.11.src.tgz"
+  sha256 "9c6d93b0560ad53d2c8699b523849f30ddd5250807fdfa2def09442542ec624d"
   license "Apache-2.0"
   head "https://github.com/cockroachdb/cockroach.git", branch: "master"
 
@@ -21,7 +21,6 @@ class Cockroach < Formula
   end
 
   depends_on "autoconf" => :build
-  depends_on "bison" => :build
   depends_on "cmake" => :build
   # CockroachDB 19.1 vendored go-libedit references runtime.sigtramp, which Go 1.27 rejects.
   depends_on "go@1.26" => :build
@@ -29,7 +28,7 @@ class Cockroach < Formula
   depends_on "xz" => :build
 
   on_linux do
-    depends_on arch: :x86_64 # Cockroach 19.1 vendored Kerberos does not configure on Linux ARM
+    depends_on arch: :x86_64 # The OSS build has not been tried on Linux ARM
     depends_on "ncurses"
   end
 
@@ -40,7 +39,6 @@ class Cockroach < Formula
     # that causes it to loop infinitely when trying to build cockroach. Use
     # the more up-to-date make that Homebrew provides.
     ENV.prepend_path "PATH", formula_opt_libexec("make")/"gnubin"
-    ENV["YACC"] = "#{formula_opt_bin("bison")}/bison -y"
     ENV.append_to_cflags "-fcommon" if OS.linux?
 
     # Current compilers emit warnings that old RocksDB promoted to hard errors.
@@ -93,9 +91,6 @@ class Cockroach < Formula
     inreplace "src/github.com/cockroachdb/cockroach/c-deps/googletest/googletest/CMakeLists.txt",
               "cmake_minimum_required(VERSION 2.6.4)",
               "cmake_minimum_required(VERSION 3.5)"
-    inreplace "src/github.com/cockroachdb/cockroach/c-deps/cryptopp/CMakeLists.txt",
-              "cmake_minimum_required(VERSION 2.8.5 FATAL_ERROR)",
-              "cmake_minimum_required(VERSION 3.5)"
     inreplace "src/github.com/cockroachdb/cockroach/vendor/github.com/knz/strtime/bsdshim.h",
               "#include <time.h>\n\n#define locale_t int",
               "#include <time.h>\n#include <locale.h>\n\n#define locale_t int"
@@ -128,33 +123,15 @@ class Cockroach < Formula
     inreplace "src/github.com/cockroachdb/cockroach/vendor/github.com/knz/go-libedit/unix/sigtramp/sigtramp_other.go",
               "// +build !darwin !amd64",
               "//go:build !darwin\n// +build !darwin"
-    inreplace "src/github.com/cockroachdb/cockroach/c-deps/krb5/src/aclocal.m4",
-              "if test -d \"$srcdir/$ac_config_fragdir\"; then\n  AC_CONFIG_AUX_DIR(K5_TOPDIR/config)",
-              "if test -d \"$srcdir/$ac_config_fragdir\"; then\n  :\n  AC_CONFIG_AUX_DIR(K5_TOPDIR/config)"
-    inreplace "src/github.com/cockroachdb/cockroach/c-deps/krb5/src/aclocal.m4",
-              "],krb5_cv_inet6=yes,krb5_cv_inet6=no)])\nfi",
-              "],krb5_cv_inet6=yes,krb5_cv_inet6=no)\nfi])"
-    inreplace "src/github.com/cockroachdb/cockroach/Makefile",
-              "cd $(KRB5_SRC_DIR)/src && autoreconf",
-              "cd $(KRB5_SRC_DIR)/src && autoheader configure.in && autoconf -o configure configure.in"
-    if OS.linux?
-      inreplace "src/github.com/cockroachdb/cockroach/Makefile",
-                "cd $(KRB5_DIR) && env -u CFLAGS -u CXXFLAGS $(KRB5_SRC_DIR)/src/configure " \
-                "$(xconfigure-flags) --enable-static --disable-shared",
-                "cd $(KRB5_DIR) && env -u CXXFLAGS CFLAGS=\"-g -O2 -fcommon\" " \
-                "$(KRB5_SRC_DIR)/src/configure $(xconfigure-flags) --enable-static --disable-shared"
-    end
-    inreplace "src/github.com/cockroachdb/cockroach/Makefile",
-              'cd $(CRYPTOPP_DIR) && CFLAGS+=" $(aes)" && CXXFLAGS+=" $(aes)" cmake',
-              'cd $(CRYPTOPP_DIR) && CFLAGS+=" $(aes)" && CXXFLAGS+=" $(aes) -std=c++14" cmake'
 
     # Ensure that go modules are not used as cockroachdb does not support them.
     ENV["GO111MODULE"] = "off"
     ENV["CGO_ENABLED"] = "1" if OS.linux? && Hardware::CPU.arm?
 
-    # Build only the OSS components
-    system "make", "buildoss"
-    system "make", "install", "prefix=#{prefix}", "BUILDTYPE=release"
+    # Build only the OSS components. `make install` would build and install the
+    # full version, which contains code under the Cockroach Community License.
+    system "make", "buildoss", "BUILDTYPE=release"
+    bin.install "src/github.com/cockroachdb/cockroach/cockroachoss" => "cockroach"
   end
 
   def caveats
@@ -190,7 +167,9 @@ class Cockroach < Formula
   end
 
   test do
-    assert_match version.to_s, shell_output("#{bin}/cockroach version")
+    output = shell_output("#{bin}/cockroach version")
+    assert_match version.to_s, output
+    assert_match(/^Distribution: OSS$/, output)
 
     key = testpath/"store.key"
     output = shell_output("#{bin}/cockroach gen encryption-key #{key} --size=128")
