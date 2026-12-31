@@ -1,10 +1,12 @@
 class Gitte < Formula
   desc "GTK4/libadwaita Git client for the GNOME desktop written in Rust"
   homepage "https://codeberg.org/ckruse/Gitte"
-  url "https://codeberg.org/ckruse/Gitte/archive/0.11.1.tar.gz"
-  sha256 "da2072f7c0626e10573d4cc9c5661b9ef55b0d50283263f90191b15f036908ca"
-  license "GPL-3.0-or-later"
-  revision 1
+  url "https://codeberg.org/ckruse/Gitte/archive/0.12.0.tar.gz"
+  sha256 "99d83d5e76c9a2d9abbf9add39b69b486c9ed90b1b72b20c10594bbb61f5028c"
+  license all_of: [
+    "AGPL-3.0-or-later",
+    "GPL-3.0-or-later", # two icons from GNOME Builder
+  ]
   head "https://codeberg.org/ckruse/Gitte.git", branch: "main"
 
   bottle do
@@ -29,7 +31,7 @@ class Gitte < Formula
   depends_on "gtk4"
   depends_on "harfbuzz"
   depends_on "libadwaita"
-  depends_on "libgit2@1.9" # libgit2-sys 0.18 needs libgit2 1.9
+  depends_on "libgit2" # libgit2-sys 0.19 needs libgit2 2.0
   depends_on "pango"
   depends_on "xz"
 
@@ -45,6 +47,8 @@ class Gitte < Formula
 
   def install
     ENV["LIBGIT2_NO_VENDOR"] = "1"
+    # Work around superenv breaking aws-lc-sys `-O0` needed to build CPU Jitter RNG
+    ENV["AWS_LC_SYS_NO_JITTER_ENTROPY"] = "1"
 
     system "meson", "setup", "builddir", "-Dcargo-home=#{ENV.fetch("CARGO_HOME")}", *std_meson_args
     system "meson", "compile", "-C", "builddir"
@@ -60,7 +64,7 @@ class Gitte < Formula
     assert_path_exists bin/"gitte"
     assert_predicate bin/"gitte", :executable?
 
-    library = formula_opt_lib("libgit2@1.9")/shared_library("libgit2")
+    library = formula_opt_lib("libgit2")/shared_library("libgit2")
     assert Utils.binary_linked_to_library?(bin/"gitte", library),
            "No linkage with libgit2! Cargo is likely using a vendored version."
   end
