@@ -1,8 +1,8 @@
 class Dgop < Formula
   desc "API & CLI for System & Process Monitoring"
   homepage "https://danklinux.com/"
-  url "https://github.com/duxlabs-dev/dux-gop/archive/refs/tags/v2.2.1.tar.gz"
-  sha256 "d21cf48a3e62925347d8d98932f9570f29622bd30703d7baedeb85a5a03bb695"
+  url "https://github.com/duxlabs-dev/dux-gop/archive/refs/tags/v2.2.2.tar.gz"
+  sha256 "57f44e929468b1509fdf2bf4a98b5864136397ddf067fae68c1214db975dea5a"
   license "MIT"
   head "https://github.com/duxlabs-dev/dux-gop.git", branch: "master"
 
