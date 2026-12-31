@@ -4,6 +4,7 @@ class Dcv < Formula
   url "https://github.com/tokuhirom/dcv/archive/refs/tags/v1.1.0.tar.gz"
   sha256 "339d783b115818585b6db348c80e4025816c2c10ff1162dcff16a27feec950c4"
   license "MIT"
+  revision 1
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
@@ -25,16 +26,11 @@ class Dcv < Formula
   def install
     system "make", "build-helpers"
 
-    ldflags = "-s -w"
+    ldflags = "-s -w -X main.version=#{version}"
     system "go", "build", *std_go_args(ldflags:)
   end
 
   test do
-    require "open3"
-
-    # FIXME: Upstream does not expose a version command; replace this with a version assertion when available.
-    output, status = Open3.capture2e(bin/"dcv", "--not-a-real-option")
-    refute_predicate status, :success?
-    assert_match "not-a-real-option", output
+    assert_match version.to_s, shell_output("#{bin}/dcv --version")
   end
 end
