@@ -8,11 +8,11 @@ class Codemark < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "7dbf06b5393795697d5a3af51ea173064a78f3f8aa7c3cba3a1ea1b536d97305"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "344dce6cd69868d1be38991afafd47850d2b267e9c7454f22f0e76813d1b692a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "60dde4b5e20d8650aa77aa218b9b9c133af1a8ddfa98b55c0d447874c575e830"
-    sha256 cellar: :any,                 arm64_linux:   "1ca840eec181283ce6e9fb4111f0efd9bec265ddaa6fe68a884be8b6068ca42e"
-    sha256 cellar: :any,                 x86_64_linux:  "7a38c7858abb963015907949b869cf7d1447641a2c7ab6f293d3c7f2f8a96325"
+    manifest_sha256 "dfc8e862b65f4007366dd02c93f549e25f9ae4b9bbae7426ac10b991ad4bfd85"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "6c21bedf38b0d4853cca20af5ac07be4902410c0b8d855caa782f2309810972d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "d33e19d0f891f4ce9846534f0f49ab28a75f84ccfb70aeb1ac935eed3948d6ec"
+    sha256 cellar: :any,                 arm64_linux:   "d0c0df8254955ab62af9a977b6deee040430a13d0080536a96fe3b550ff255d3"
+    sha256 cellar: :any,                 x86_64_linux:  "8e652dbff8ae9ca8f442b90f498fb41b5eb46c9074fdfa3a803d9a0495d47c48"
   end
 
   depends_on "cmake" => :build
