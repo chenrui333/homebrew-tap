@@ -1,8 +1,8 @@
 class CrossSeed < Formula
   desc "Fully-automatic cross-seeding with Torznab"
   homepage "https://www.cross-seed.org/"
-  url "https://registry.npmjs.org/cross-seed/-/cross-seed-6.13.9.tgz"
-  sha256 "c5c92366735f9425bb22563c39ec703a9b79bc7f75225d92ed081e6b90a23a69"
+  url "https://registry.npmjs.org/cross-seed/-/cross-seed-6.13.11.tgz"
+  sha256 "46947ff387e76f19503b44999ba6d85414f2031808a13b3214e33514ee6dd20b"
   license "Apache-2.0"
 
   bottle do
