@@ -1,5 +1,5 @@
 class Karmor < Formula
-  desc "Query git repositories with SQL"
+  desc "Command-line client for KubeArmor"
   homepage "https://github.com/kubearmor/kubearmor-client"
   url "https://github.com/kubearmor/kubearmor-client/archive/refs/tags/v1.4.9.tar.gz"
   sha256 "a0491e6ed53e58aaa32214ec644cfc943da4ebc7e4e80373f9ac8782f9020640"
