@@ -4,7 +4,7 @@ class GlslAnalyzer < Formula
   url "https://github.com/nolanderc/glsl_analyzer.git",
       tag:      "v1.7.1",
       revision: "d595fb18c165f9e6c0c99a39dd457b993cfdd9aa"
-  license "MIT"
+  license "GPL-3.0-only"
   revision 1
 
   bottle do
