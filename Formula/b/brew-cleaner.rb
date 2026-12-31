@@ -2,7 +2,7 @@ class BrewCleaner < Formula
   include Language::Python::Virtualenv
 
   desc "Clean up your installed Homebrew formulae"
-  homepage "https://github.com/googlecloudplatform/cloud-run-mcp"
+  homepage "https://github.com/HarshBhatia/brew-cleaner"
   url "https://files.pythonhosted.org/packages/c1/2b/c7b4a23d1030b3e9a7a7b870c4ee5c8d8561e6a14f077c5b17ed3fc8cfef/brew_cleaner-0.1.0.tar.gz"
   sha256 "f1d04ab0e62743ca3a72bc3715c7ec3a5e580dc6a835886ea1d79ed30d298138"
   license "MIT"
