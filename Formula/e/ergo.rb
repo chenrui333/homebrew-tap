@@ -1,8 +1,8 @@
 class Ergo < Formula
   desc "Modern IRC server (daemon/ircd) written in Go"
   homepage "https://github.com/ergochat/ergo"
-  url "https://github.com/ergochat/ergo/archive/refs/tags/v2.19.1.tar.gz"
-  sha256 "7b1f6fac874a75c766ccd41d068f4408ac09aa30e594233afe87e7793d93c587"
+  url "https://github.com/ergochat/ergo/archive/refs/tags/v2.19.3.tar.gz"
+  sha256 "bbefa860403645c2f47c56f4155d20778191fb0a25e15a5d576c2361707d5c6d"
   license "MIT"
   head "https://github.com/ergochat/ergo.git", branch: "master"
 
