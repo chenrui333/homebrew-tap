@@ -1,8 +1,8 @@
 class Ctx < Formula
   desc "Search the coding agent history already on your machine"
   homepage "https://github.com/ctxrs/ctx"
-  url "https://github.com/ctxrs/ctx/archive/refs/tags/v2.3.0.tar.gz"
-  sha256 "0204ab04e5ec2d3ead16f46a4993945691b4293461e37d937a0a1d494dc31760"
+  url "https://github.com/ctxrs/ctx/archive/refs/tags/v2.7.1.tar.gz"
+  sha256 "e09f0cbe258691f37db7bde900f6eccba340b89df6f49e276e36ef96d7565cd1"
   license "Apache-2.0"
   head "https://github.com/ctxrs/ctx.git", branch: "main"
 
