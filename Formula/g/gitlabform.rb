@@ -3,8 +3,8 @@ class Gitlabform < Formula
 
   desc "Specialized configuration as a code tool for GitLab"
   homepage "https://gitlabform.github.io/gitlabform/"
-  url "https://files.pythonhosted.org/packages/2c/3a/666d6d93225b53bbf4ecebd03e1fa4dbb16cbec659aa1fdd4c13cab67f76/gitlabform-6.4.0.tar.gz"
-  sha256 "11af8b05594c071cae948496f41ea4e69626d17f548ce953d7119c3f6d44ff28"
+  url "https://files.pythonhosted.org/packages/b5/2e/2d79a77f5efb9ce24bfd0143dc245aada3c391110ab88e38ed503c6d4f66/gitlabform-6.5.0.tar.gz"
+  sha256 "402d9d6314b5f78e5759798343b36295d88fbe7a14ac1c43d1f9b39f91869ade"
   license "MIT"
 
   bottle do
@@ -27,8 +27,8 @@ class Gitlabform < Formula
   ], exclude_packages: "certifi"
 
   resource "anyio" do
-    url "https://files.pythonhosted.org/packages/a1/98/7e457a3b014976887a050561955c0b76e1e7e2d6e27b78ecef2ef80518f2/anyio-4.16.0.tar.gz"
-    sha256 "59bb03251907983d1603d27c3087ddb1e93299ea2163adcdba37899a4fb12ffb"
+    url "https://files.pythonhosted.org/packages/ce/19/fa55962e25ecd5e897310590262162001f34e4e3b2f411864d1da59e66e1/anyio-4.17.0.tar.gz"
+    sha256 "2515199c94f945303809de7ec0437b677bee5d6e3900542e3b2d3c437aa39a87"
   end
 
   resource "charset-normalizer" do
@@ -57,8 +57,8 @@ class Gitlabform < Formula
   end
 
   resource "graphql-core" do
-    url "https://files.pythonhosted.org/packages/0d/11/511b9487dd338a9cd98a8040a1f20feaa99b2f2e4921c049cb9cbbff2870/graphql_core-3.3.2.tar.gz"
-    sha256 "15d6eee7d4364fbc202833bc6bd0d504004d8ae7c0aaf620fa884d8e437622f2"
+    url "https://files.pythonhosted.org/packages/a5/f2/5b2fbac967cfee6463b45cbd43d46c1363d99b2a16caad35bcea7d240e6d/graphql_core-3.3.3.tar.gz"
+    sha256 "f35094b21e7e905baeaa3be3b510c48d635413588c3a44d73154c66433ec0b8c"
   end
 
   resource "h11" do
@@ -167,8 +167,8 @@ class Gitlabform < Formula
   end
 
   resource "python-gitlab" do
-    url "https://files.pythonhosted.org/packages/0e/ec/f588a0be755c3b9d2699e5ed2c3cc20260359ec26ef7450a7320a45ab7c6/python_gitlab-9.0.1.tar.gz"
-    sha256 "e494d3b727cf6ca4a398e65b7122b867c769bbd2d0a2ae5dcbe3331511c58c82"
+    url "https://files.pythonhosted.org/packages/ec/0b/03a4495c2c5884e4a314f16c7dbfe22007e779606c275569bbac33b67b84/python_gitlab-9.1.0.tar.gz"
+    sha256 "1042639bd1422bff8231472bfb708166ce4f7252bf7c78efe1e5f6033267bffa"
   end
 
   resource "requests" do
@@ -304,12 +304,15 @@ class Gitlabform < Formula
 
     (testpath/"config.yml").write <<~YAML
       config_version: 4
+      gitlab:
+        url: "http://127.0.0.1:1"
+        token: "brewtest"
       project_settings:
         "*/*":
           merge_requests_access_level: "enabled"
     YAML
 
-    output = shell_output("#{bin}/gitlabform -c config.yml --noop ALL_DEFINED 2>&1", 1)
+    output = shell_output("#{bin}/gitlabform -c config.yml --noop --skip-version-check ALL_DEFINED 2>&1", 1)
     assert_match "GitLab test request failed", output
   end
 end
