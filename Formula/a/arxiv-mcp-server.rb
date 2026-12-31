@@ -5,7 +5,7 @@ class ArxivMcpServer < Formula
   homepage "https://github.com/blazickjp/arxiv-mcp-server"
   url "https://files.pythonhosted.org/packages/5a/af/e42ea7d2c3f8168ee735aea67dcbc38c9d14850b92bb552777007826099f/arxiv_mcp_server-0.8.4.tar.gz"
   sha256 "28aa05599255082d6e5f739138b4823769bd8cf391fea7788b42f522484251f6"
-  license "MIT"
+  license "Apache-2.0"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
