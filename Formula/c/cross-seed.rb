@@ -1,16 +1,17 @@
 class CrossSeed < Formula
   desc "Fully-automatic cross-seeding with Torznab"
   homepage "https://www.cross-seed.org/"
-  url "https://registry.npmjs.org/cross-seed/-/cross-seed-6.13.9.tgz"
-  sha256 "c5c92366735f9425bb22563c39ec703a9b79bc7f75225d92ed081e6b90a23a69"
+  url "https://registry.npmjs.org/cross-seed/-/cross-seed-6.13.11.tgz"
+  sha256 "46947ff387e76f19503b44999ba6d85414f2031808a13b3214e33514ee6dd20b"
   license "Apache-2.0"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "0c4a3bd377b24e0d4f878d6e4d9e7a938ec34a2c5ef8192df7d7cd6265ac11ad"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "b6f2175695e5e0219c9ae108e6eb192f4fd7358c93dc34e0069fdf93b372693b"
-    sha256 cellar: :any,                 arm64_linux:   "269ada74682712dee60135def85add9c93d386baf002fc68ed0748da5a7cdab1"
-    sha256 cellar: :any,                 x86_64_linux:  "748f9ac55677cca2cc0762aeb1ee7b11e360db5a3cd8f828d5c8234b1e3509f7"
+    manifest_sha256 "f70ce8c17e85af17f86525ac47701c71cf0fd22ec1dba13f292d6370f1181181"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "960ae55787a9d06fb660ce82d2eaab6a1ad3d0159b8c47d801c4cfec00b61302"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "49c3e5b2648b54ef5fe5a8ed5dc66ac560cc3b20dd45e867d4dfc170029f51a0"
+    sha256 cellar: :any,                 arm64_linux:   "136fb1832dce510b0459a84b87341acb38c03bc29693465ec2f8baea72a5fd77"
+    sha256 cellar: :any,                 x86_64_linux:  "8903f4eeb49b3acf155e0abcd1a045555aab0d62dc4e1f53b94993c1f07d9be1"
   end
 
   depends_on "node@24"
