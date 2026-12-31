@@ -11,11 +11,11 @@ class Gitte < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "369ff01da7a45ea0cc3dedbb179a22ebde86ff184239a75bbf3de688af7b8061"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "7e3ddcc70b93491a13c09af25c985ed1a9f99acdda1da742afe32324c4cee47c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "f33b6540bb12d3eefb21c56bedd92909e785c75fdd1ca3c7c4fe2e3ffb020a01"
-    sha256 cellar: :any,                 arm64_linux:   "10c9f9c9ebf619efda79c7d1f2573352ee01c0d3b6e8818662cea9fb13b2a2d0"
-    sha256 cellar: :any,                 x86_64_linux:  "bc6c728753de44752609be1f89854fb0a26d66e9266c48a94352fa9f5ff36fd1"
+    manifest_sha256 "93959de84bb7f9a9b8a04c3d726293d462ee4a4c1717628dd6a97b3c0f3fcf54"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "ee67689c81e73cd3ac13fe3bccacb5c69b5154c5ab6328a9e88b51ffdad43615"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "49b5a65f7c55f5eeeae0a96aa7f36489c4dc5425fced56df6f0d309fb87337b2"
+    sha256 cellar: :any,                 arm64_linux:   "b146012ce2815290853ec1bd745b74fc4e11e48fc64831a38ea37c76ee154942"
+    sha256 cellar: :any,                 x86_64_linux:  "67c24cede9cfe227f1e79e047ebfa7894ae88f2a831bbbc078eca935bfa7df56"
   end
 
   depends_on "desktop-file-utils" => :build
