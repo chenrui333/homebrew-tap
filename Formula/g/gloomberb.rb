@@ -1,8 +1,8 @@
 class Gloomberb < Formula
   desc "Extensive financial terminal, in your terminal"
   homepage "https://github.com/gloom-sh/gloomberb"
-  url "https://github.com/gloom-sh/gloomberb/archive/refs/tags/v0.21.9.tar.gz"
-  sha256 "e432bdc582440541840ec52d488a034d1cef6e61d6797cc06a2bc879a37e931c"
+  url "https://github.com/gloom-sh/gloomberb/archive/refs/tags/v0.21.11.tar.gz"
+  sha256 "731b988741397de66444b486edd359cadc4767228d70ec79d7514d6add355e34"
   license "MIT"
 
   livecheck do
