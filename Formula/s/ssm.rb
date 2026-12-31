@@ -3,7 +3,7 @@ class Ssm < Formula
   homepage "https://github.com/lfaoro/ssm"
   url "https://github.com/lfaoro/ssm/archive/refs/tags/2.6.1.tar.gz"
   sha256 "808482609217d7010cbcc003135d9e9cea6be561c796325ab5b9c11f04df8e70"
-  license "BSD-3-Clause"
+  license "MIT"
   head "https://github.com/lfaoro/ssm.git", branch: "main"
 
   bottle do
