@@ -1,10 +1,10 @@
 class Localgpt < Formula
-  desc "Local AI assistant with persistent memory, autonomous tasks, and semantic search"
+  desc "Manage 3D world packages and serve them to coding agents over MCP"
   homepage "https://localgpt.app"
   url "https://github.com/localgpt-app/localgpt/archive/refs/tags/v0.7.0.tar.gz"
   sha256 "5555908f6ed7b5dde1dbf2f6e57a8b3e47d1a9eafc18a701f4508adfb381fd96"
   license "Apache-2.0"
-  revision 1
+  revision 2
   head "https://github.com/localgpt-app/localgpt.git", branch: "main"
 
   bottle do
@@ -47,13 +47,6 @@ class Localgpt < Formula
 
     system "cargo", "install", *std_cargo_args(path: "crates/cli")
     generate_completions_from_executable(bin/"localgpt", "completion")
-  end
-
-  service do
-    run [opt_bin/"localgpt", "daemon", "start", "--foreground"]
-    keep_alive true
-    log_path var/"log/localgpt.log"
-    error_log_path var/"log/localgpt.log"
   end
 
   test do
