@@ -3,7 +3,7 @@ class Mcpd < Formula
   homepage "https://github.com/mozilla-ai/mcpd"
   url "https://github.com/mozilla-ai/mcpd/archive/refs/tags/v0.10.1.tar.gz"
   sha256 "3fb498195ba36ccf11908517892d0c4082c7cb05915db87fb56c016104e93561"
-  license "MIT"
+  license "Apache-2.0"
   head "https://github.com/mozilla-ai/mcpd.git", branch: "main"
 
   bottle do
