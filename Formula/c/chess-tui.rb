@@ -3,7 +3,7 @@ class ChessTui < Formula
   homepage "https://github.com/thomas-mauran/chess-tui"
   url "https://github.com/thomas-mauran/chess-tui/archive/refs/tags/2.9.0.tar.gz"
   sha256 "6ffe4c1b7177ed3a546c0b1b82f22f595c16de3989404e49041aacf7624a7584"
-  license "MIT"
+  license "GPL-3.0-or-later"
   revision 1
   head "https://github.com/thomas-mauran/chess-tui.git", branch: "main"
 
