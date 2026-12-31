@@ -1,8 +1,8 @@
 class Collie < Formula
   desc "Mobile web interface for the coding agents in your terminal"
   homepage "https://github.com/AltanS/collie"
-  url "https://github.com/AltanS/collie/archive/refs/tags/v1.33.3.tar.gz"
-  sha256 "e968fb9a96e771b80167785058ad3534eb5876eddf9e61f361115de5598d3e65"
+  url "https://github.com/AltanS/collie/archive/refs/tags/v1.34.0.tar.gz"
+  sha256 "d29122471eb43d713605822cdc8404c530262cd23ae1a2493ab7a12323e33ccd"
   license "MIT"
   head "https://github.com/AltanS/collie.git", branch: "main"
 
