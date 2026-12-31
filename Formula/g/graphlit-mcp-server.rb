@@ -1,5 +1,5 @@
 class GraphlitMcpServer < Formula
-  desc "Cloudflare MCP Server"
+  desc "MCP server for the Graphlit platform"
   homepage "https://www.graphlit.com/"
   url "https://registry.npmjs.org/graphlit-mcp-server/-/graphlit-mcp-server-1.0.20260112001.tgz"
   sha256 "b95527f3243cb910c7b4c65b6b76ad49d4d617df1dcace6416985fe83a98ce22"
