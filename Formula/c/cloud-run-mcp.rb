@@ -3,7 +3,7 @@ class CloudRunMcp < Formula
   homepage "https://github.com/googlecloudplatform/cloud-run-mcp"
   url "https://registry.npmjs.org/@google-cloud/cloud-run-mcp/-/cloud-run-mcp-1.14.0.tgz"
   sha256 "df4d778cbd9698879d487cfbad5fe37a5d60629f94e597f5b98236a6b3e639d4"
-  license "MIT"
+  license "Apache-2.0"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
