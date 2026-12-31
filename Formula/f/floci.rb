@@ -1,18 +1,18 @@
 class Floci < Formula
   desc "Open-source local AWS emulator"
   homepage "https://github.com/floci-io/floci"
-  url "https://github.com/floci-io/floci/archive/refs/tags/2.7.0.tar.gz"
-  sha256 "d37ec7d63cf17132dd99052690df010961985233bf9cbbf135586790470fb017"
+  url "https://github.com/floci-io/floci/archive/refs/tags/2.8.0.tar.gz"
+  sha256 "359448e7af463bff61f8d39b1417d5524250be596fcff53b0b16fd126c758ee7"
   license "MIT"
   head "https://github.com/floci-io/floci.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "cccf96999630ce7fff2689054c3fa471d260bb9a7858c28df8751eaf99f8e7b9"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "02103f39c1fb4dc48828b160dbb1244ad76cd25deb6f8eef7ad26ca1fd9737a3"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "02103f39c1fb4dc48828b160dbb1244ad76cd25deb6f8eef7ad26ca1fd9737a3"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "6f66c01aa7107f60429f3850b30ec69b33add83317706405c39c7c16a78806ec"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "6f66c01aa7107f60429f3850b30ec69b33add83317706405c39c7c16a78806ec"
+    manifest_sha256 "90065d7b6c13a571806cdff18c703585e0674dec93de34317dbb896a31e5db88"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "fa53e3817dd6fb2741278b05cc1382d18433f4d5aadfa28d8b26a0c0db8a11d8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "fa53e3817dd6fb2741278b05cc1382d18433f4d5aadfa28d8b26a0c0db8a11d8"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "1a37cf0c6f808631adda142af55742c00ae224a246c902ff37a27c933ca99f04"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "1a37cf0c6f808631adda142af55742c00ae224a246c902ff37a27c933ca99f04"
   end
 
   depends_on "maven" => :build
@@ -53,8 +53,9 @@ class Floci < Formula
       </settings>
     XML
 
+    # Do not even compile the tests: they are larger than the program and need more memory.
     system formula_opt_bin("maven")/"mvn", "--batch-mode", "--settings", "homebrew-settings.xml",
-           "-DskipTests", "package"
+           "-Dmaven.test.skip=true", "package"
   end
 
   def install
@@ -64,7 +65,7 @@ class Floci < Formula
 
     # Reuse the fetch settings so offline resolution accepts artifacts recorded from the mirror.
     system formula_opt_bin("maven")/"mvn", "--batch-mode", "--offline", "--settings", "homebrew-settings.xml",
-           "-DskipTests", "package"
+           "-Dmaven.test.skip=true", "package"
 
     libexec.install Dir["target/quarkus-app/*"]
     java_home = Language::Java.overridable_java_home_env("25")[:JAVA_HOME]
