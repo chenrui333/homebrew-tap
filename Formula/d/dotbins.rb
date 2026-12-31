@@ -1,7 +1,7 @@
 class Dotbins < Formula
   include Language::Python::Virtualenv
 
-  desc "TUI typing trainer inspired by monkeytype with a focus on customization"
+  desc "Keep command-line tool binaries up to date in your dotfiles"
   homepage "https://github.com/basnijholt/dotbins"
   url "https://files.pythonhosted.org/packages/1f/89/73122758e062846a3bb99713dee822be1a9220c1f0eb54473d4318d53b73/dotbins-2.11.0.tar.gz"
   sha256 "3bc20b9bbd39844c05fe805d0fd2dbc4ea3a9eda60eb8b9c6624f07bdafd1ff0"
