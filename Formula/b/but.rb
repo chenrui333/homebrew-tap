@@ -1,19 +1,19 @@
 class But < Formula
   desc "Standalone GitButler command-line Git client"
   homepage "https://docs.gitbutler.com/cli-overview"
-  url "https://github.com/gitbutlerapp/gitbutler/archive/refs/tags/release/0.23.7.tar.gz"
-  sha256 "3504eed69ecd396292194fc11e718d12d4cbc0f72a6ea59265ba202b088215b6"
+  url "https://github.com/gitbutlerapp/gitbutler/archive/refs/tags/release/0.23.8.tar.gz"
+  sha256 "21156e517ad7bf1edce91883bd88d13295c70c0a24eac844a1f1e5a7b1bd1cce"
   # Functional Source License 1.1 with a future MIT grant, not current MIT.
   license :cannot_represent
   head "https://github.com/gitbutlerapp/gitbutler.git", branch: "master"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "f6aba0d1108b38d859d42b456795915feb49f325de54e31adae4810e59fa7068"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "7292bcc0fca0eed56ee2341bd7273efbb8d41ed24d5be2efdada3218434dbe1a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "bca0439fb6feadef7c680e193d2ef014b0b26ad4c2762358b06e43d5eea89845"
-    sha256 cellar: :any,                 arm64_linux:   "98451ee043b0fa44f92baccb8b109018b0973e882895fb4e139fec0c036ed6f4"
-    sha256 cellar: :any,                 x86_64_linux:  "e75359628de6ae2d73b004a4cb8b232c68f35c5ef804ea92555f31b36aac2805"
+    manifest_sha256 "8aaa1b2d1bdba79a6cdf77f275a775acea81c4b4e5e60bec3d0d6e09883a76dc"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "44ea400074fd6dca3183c87aaffb710c1c53e2456016b99db655517558cde11b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2fbb0d4b05bef29f0ac5b120a249ed5fd4a28a17b897ed273b5adc203ee4b8e6"
+    sha256 cellar: :any,                 arm64_linux:   "a19088ace87c57bd6d53434fbe619c0df277d014fe4e5949470861e8ecec778d"
+    sha256 cellar: :any,                 x86_64_linux:  "5ee376f9d74fd0460e22ddfb17a06902cbf5b4411c8686f7d3323b89fe15d34d"
   end
 
   depends_on "openssl@4" => :build
