@@ -14,10 +14,10 @@ class Cockroach < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e7ff60f49d6ee2c15c10ebebe1ae119e961092def8c6f5ab8b422cd5d5ac39c9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a52c95a2930c47717e7d48a6a09638379696bedf06f2ddd170297ee4166994bd"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "3dabb8a366d155ad19ebaaa6a408f1c8df979401285fbfd568faa98668792be1"
-    sha256                               x86_64_linux:  "f6c35960e7a574aeb35c4ef4328e8cfbad3db18b6a477af926d28c7d76faee02"
+    manifest_sha256 "262d4df30a549d37e7dc49f3fc56030c53e92603c27cd1f2f224fa2d3153a1a4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c48dc18ed30994f16318e7e444aab306029fc09a6e848dc0b58823d6ea49d400"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ec284dd021860db434f1e3b0953d3fa633ba946adb00901bae3199ec16ccfeef"
+    sha256 cellar: :any,                 x86_64_linux:  "b6522986febebe1132f882fb04cb53be06c620079021c7bf221c840d9c48b955"
   end
 
   depends_on "autoconf" => :build
