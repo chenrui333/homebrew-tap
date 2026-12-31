@@ -1,16 +1,16 @@
 class Bootvine < Formula
   desc "Live tree of systemd boot and shutdown jobs on the console"
   homepage "https://codeberg.org/wvhulle/bootvine"
-  url "https://codeberg.org/wvhulle/bootvine/archive/v0.5.0.tar.gz"
-  sha256 "15bb6d800b3c295dd50cb488933a0a030edbe7e42aaab1a1a87fc9782eeb7763"
+  url "https://codeberg.org/wvhulle/bootvine/archive/v0.6.0.tar.gz"
+  sha256 "605e9d40d0e94c6ab9873623eae5e1db8bf9ac3e5a9f1aff48ffc3f98d97eba0"
   license "GPL-3.0-or-later"
   head "https://codeberg.org/wvhulle/bootvine.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "454852841877f33c2085d586918603fdd3bdb6ea59f3fc9d43f6c3f7f586a8a0"
-    sha256 cellar: :any, arm64_linux:  "6c59db22e4c9b97948124799b9f7c1be052b7031f8e52c3d07c7a377e28c5570"
-    sha256 cellar: :any, x86_64_linux: "384b3376551c0cbba36237e6c7367cd97262259c0772341fca9b26027b51e534"
+    manifest_sha256 "28c5133ef57241396ef1442251f6713d6fd8fd8f9d451e920da5f7cccf93c5a5"
+    sha256 cellar: :any, arm64_linux:  "925098aafb0d4a38c03723ed06d0d7181c9df1656823a911e3e71ed08201ab75"
+    sha256 cellar: :any, x86_64_linux: "9d7cd1d62f9dec871e92f81f2376473bc0ccd3a7482eaee23806d2cffce173f7"
   end
 
   depends_on "pkgconf" => :build
