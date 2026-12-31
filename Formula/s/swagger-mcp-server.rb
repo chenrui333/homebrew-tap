@@ -3,7 +3,7 @@ class SwaggerMcpServer < Formula
   homepage "https://github.com/gulbaki/swagger-mcp-server"
   url "https://registry.npmjs.org/swagger-mcp-server/-/swagger-mcp-server-1.0.3.tgz"
   sha256 "dffa5d9e6b5982251b90ee049d48fc9ef1e8aee4be2c8b389566e7aac7ede51f"
-  license "MIT"
+  license "ISC"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
