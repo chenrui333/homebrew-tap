@@ -4,7 +4,7 @@ class Hf < Formula
   homepage "https://sorairolake.github.io/hf/book/index.html"
   url "https://github.com/sorairolake/hf/archive/refs/tags/v0.6.0.tar.gz"
   sha256 "a7bf875dedd673fba5bd69418ca197eeaa7c8772ee57601bbbc01bd9e0d3bad1"
-  license "Apache-2.0"
+  license any_of: ["Apache-2.0", "MIT"]
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
