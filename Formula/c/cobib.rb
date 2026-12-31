@@ -1,7 +1,7 @@
 class Cobib < Formula
   include Language::Python::Virtualenv
 
-  desc "CLI/TUI logo designer with ANSI fonts, gradients, shadows, and exports"
+  desc "Manage bibliographies from the console"
   homepage "https://cobib.gitlab.io/cobib/cobib.html"
   url "https://files.pythonhosted.org/packages/5a/d5/b9540684e64654870752dbf45d6d678561bb3331b166c234a878a84fd605/cobib-6.0.3.tar.gz"
   sha256 "3c357e5d2a0c937de58089279c6b3079cb14a88503989b75ec3867e970ace98e"
