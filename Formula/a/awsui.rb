@@ -1,7 +1,7 @@
 class Awsui < Formula
   include Language::Python::Virtualenv
 
-  desc "Modern Textual-powered AWS UI"
+  desc "Run command-line tools and AI agents in verified AWS contexts"
   homepage "https://junminhong.github.io/awsui/"
   url "https://files.pythonhosted.org/packages/24/eb/1524b5f1e3259633b2deb402e685618589362ce54f45c7a71355ced1f52d/awsui-0.2.0.tar.gz"
   sha256 "10077e708878a988b6476b73a34f5e01a6cb609434a400012bda6de00a3593bd"
