@@ -1,8 +1,8 @@
 class Haloy < Formula
   desc "Manage deployments on your own infrastructure"
   homepage "https://haloy.dev/"
-  url "https://github.com/haloydev/haloy/archive/refs/tags/v0.1.0-beta.79.tar.gz"
-  sha256 "8ecc26a4bb0739f71bd39df3b5c7e12c6dbec3ae596f0a39804dd41b3446986a"
+  url "https://github.com/haloydev/haloy/archive/refs/tags/v0.1.0-beta.80.tar.gz"
+  sha256 "757e9b7ee39489925fcf2e4d178e7727b73b7d52ce760db4738586be4db0cea7"
   license "MIT"
   head "https://github.com/haloydev/haloy.git", branch: "main"
 
