@@ -3,7 +3,7 @@ class Newsjack < Formula
   homepage "https://github.com/elvisun/newsjack"
   url "https://registry.npmjs.org/newsjack/-/newsjack-0.1.26.tgz"
   sha256 "ffe11ba84ced382a05c877f31c24f00e2f195fbfd2512f2636e22cfd66db296f"
-  license "Apache-2.0"
+  license "MIT"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
