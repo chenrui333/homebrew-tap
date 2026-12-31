@@ -15,6 +15,8 @@ class Chatlog < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:  "9355464eabe88f5d41ad0d5462cc44520a89b99dd976401cf957ef0cc3bced2f"
   end
 
+  deprecate! date: "2026-12-31", because: "was withdrawn by its author"
+
   depends_on "go" => :build
 
   deny_network_access!
