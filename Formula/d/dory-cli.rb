@@ -16,6 +16,8 @@ class DoryCli < Formula
 
   depends_on "node"
 
+  conflicts_with "dory", because: "both install `dory` binaries"
+
   deny_network_access!
 
   def prepare_package_json
