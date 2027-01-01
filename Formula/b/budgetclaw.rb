@@ -1,17 +1,17 @@
 class Budgetclaw < Formula
   desc "Local spend monitor for Claude Code"
   homepage "https://github.com/RoninForge/budgetclaw"
-  url "https://github.com/RoninForge/budgetclaw/archive/refs/tags/v1.7.169.tar.gz"
-  sha256 "be3899a5def288b4a0ccb83bd70b526f4cca5d9da0b79733b369eebdec258f05"
+  url "https://github.com/RoninForge/budgetclaw/archive/refs/tags/v1.7.170.tar.gz"
+  sha256 "96488eada4bc195843e2aadb69e1219af2526e0f2928e288161d861ea0eb6448"
   license "MIT"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "6ffe24f59d04eb4a3701f27e9aa1fdca48049e70023911a88f9ebdcbf8164974"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e92dfaa1ffb19724680f79587b4b9325275048ebb272b8cad0e224ace5f94507"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "b8ce850fd9512174d28278a0d42d35c361265bf6fa49861e58e69f51adee4154"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "bd01f169e6242af3dcb71c130def0a0ede520ed343172d200d0664c936e307ec"
-    sha256 cellar: :any,                 x86_64_linux:  "ff39c63898ed4313245b47d240e3eec3d193109ca6d9ef8a9c415e46fa89aacb"
+    manifest_sha256 "dca6fdb17f272c4ae702a9ec64cbc291f6a9466a3b7447cf7825d2f1b0b1c732"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "1079f31c55e165a08ba166914e1e5c90584193a78a502fb3b8a7aeff2e7df7e0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "c008c63b7211c9ad955b8228cba51d31e8ecc123949ccebf44e7311c389101ce"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "0472390614c7005019f6bad276dca4a9778d57aca306e286f1fd25ffff167f96"
+    sha256 cellar: :any,                 x86_64_linux:  "73b9d6308605056c86c2f2581b0cb30716895e90426fbb176a5871691277656e"
   end
 
   depends_on "go" => :build
