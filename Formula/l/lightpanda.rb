@@ -13,11 +13,11 @@ class Lightpanda < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "1fbf8f321bfe9b17ee5661a5d17964e31d9fff4ed3b9d644c85f80f8c3122bd7"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "792eb0773911e31b265f6042a008d4f96b3761b5a45ee377565888f5ade73bd7"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "1c21f57c06d758a1a2e4e13a842bcc032d416f2512488b52ed163ab9be5eb1f9"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "e86f8a117fa5d6635696fbb06c80ec9ac4d383e43aa39fecfd0daebc1746d92f"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "aeb855448b049fd9ecabd8d04e0297c00e6532c714305099b791f4a93f7c0922"
+    manifest_sha256 "e612f7c08644f5380f2dc44dc22c76a748b2bcaf576b5b942b2c71c34b6bf5d9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "1b5f3ca441aeab566563bc6ebbeb58778055468cebe6b809cf11d19649fba95c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "c64f24cb3adb6c4d0d0f87b5c67389fe4a3d2063272bbc0c286e643193f309df"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "893aef519489cfd1d4554e9e358753b0c5867921a81c0eb41791fa95251a8d28"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "1d413e2723831dbe6dbb820c475cee39622974c3f0867f4b43f53370a34d75d6"
   end
 
   depends_on "rust" => :build
