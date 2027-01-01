@@ -1,8 +1,8 @@
 class Sqd < Formula
   desc "SQL-like document editor"
   homepage "https://github.com/overthinkinglabs/sqd"
-  url "https://github.com/overthinkinglabs/sqd/archive/refs/tags/v0.2.3.tar.gz"
-  sha256 "57bf15a862b36e4a33e6407972ecbaa04e6571f156d7db44d8123e40bd69bfea"
+  url "https://github.com/overthinkinglabs/sqd/archive/refs/tags/v0.2.4.tar.gz"
+  sha256 "aef2fd485ae2af4c0da84723cd8b3b3adad2e32ffbaba198b0c01cbd28aac0f1"
   license "MIT"
   head "https://github.com/overthinkinglabs/sqd.git", branch: "main"
 
