@@ -1,8 +1,8 @@
 class MinimaxCode < Formula
   desc "Terminal coding agent with MiniMax and bring-your-own-key models"
   homepage "https://github.com/MiniMax-AI/minimax-code"
-  url "https://github.com/MiniMax-AI/minimax-code/archive/refs/tags/v0.8.5.tar.gz"
-  sha256 "4e24f0edb224e1004b349c01ac019de07cde566871bf4cd4d05d0837ee37e3ff"
+  url "https://github.com/MiniMax-AI/minimax-code/archive/refs/tags/v0.9.4.tar.gz"
+  sha256 "0b9ceb9adb19b5599bac730246b725fd1ab7daaaa7806103c34cc3219a760205"
   license "MIT"
   head "https://github.com/MiniMax-AI/minimax-code.git", branch: "main"
 
