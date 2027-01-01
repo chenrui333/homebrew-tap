@@ -10,8 +10,8 @@ class Rexi < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "88d8c01e6f9801567c7bd8a60c6cf6bb50074d04b02137efafbc37ed17f91bb8"
-    sha256 cellar: :any_skip_relocation, all: "ebe82d3a66e8f06f6aa33230f5e859eb54fe925a1df296cd4dbce04331b1f568"
+    manifest_sha256 "f55b21ccc660453c1872c306b6720398f2d0bb58ae858d904cf0d5744ba6e3a3"
+    sha256 cellar: :any_skip_relocation, all: "d14ff4e6618dff4c03fda1be12b86cee40994d8d8666d6b8651e459261a5a1e8"
   end
 
   depends_on "python-setuptools" => :build
