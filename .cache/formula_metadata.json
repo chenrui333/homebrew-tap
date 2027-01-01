@@ -731,6 +731,12 @@
     "last_release": "2026-03-08",
     "stars": 379
   },
+  "github:HarshBhatia/brew-cleaner": {
+    "forks": 0,
+    "last_commit": "2025-08-23",
+    "last_release": null,
+    "stars": 12
+  },
   "github:HaseebKhalid1507/Myx": {
     "forks": 13,
     "last_commit": "2026-08-13",
@@ -1109,6 +1115,12 @@
     "last_release": "2026-12-21",
     "stars": 8542
   },
+  "github:Neywa-Labs/mlx-vlm": {
+    "forks": 1025,
+    "last_commit": "2026-12-28",
+    "last_release": "2026-12-21",
+    "stars": 6066
+  },
   "github:NishantJoshi00/pmx": {
     "forks": 0,
     "last_commit": "2025-10-10",
@@ -1469,6 +1481,12 @@
     "last_release": "2025-09-14",
     "stars": 78
   },
+  "github:Tako-Research/TakoVM": {
+    "forks": 14,
+    "last_commit": "2026-12-22",
+    "last_release": "2026-11-15",
+    "stars": 91
+  },
   "github:Tanq16/ai-context": {
     "forks": 12,
     "last_commit": "2025-07-30",
@@ -1762,6 +1780,18 @@
     "last_commit": "2025-08-22",
     "last_release": "2025-08-22",
     "stars": 2
+  },
+  "github:act-security-labs/iam-collect": {
+    "forks": 3,
+    "last_commit": "2026-12-26",
+    "last_release": "2026-12-26",
+    "stars": 96
+  },
+  "github:act-security-labs/iam-lens": {
+    "forks": 24,
+    "last_commit": "2026-12-26",
+    "last_release": "2026-12-26",
+    "stars": 291
   },
   "github:actionbook/actionbook": {
     "forks": 89,
@@ -3179,6 +3209,12 @@
     "last_release": null,
     "stars": 41
   },
+  "github:danielddemissie/pr-desc-cli": {
+    "forks": 0,
+    "last_commit": "2025-10-27",
+    "last_release": "2025-10-27",
+    "stars": 5
+  },
   "github:danielgatis/imgcat": {
     "forks": 21,
     "last_commit": "2026-07-23",
@@ -3472,6 +3508,12 @@
     "last_commit": "2026-02-22",
     "last_release": "2026-02-22",
     "stars": 200
+  },
+  "github:dosco/deeporg": {
+    "forks": 210,
+    "last_commit": "2026-12-31",
+    "last_release": "2026-12-31",
+    "stars": 3267
   },
   "github:dosco/graphjin": {
     "forks": 186,
@@ -6010,6 +6052,12 @@
     "last_commit": "2026-02-25",
     "last_release": "2026-02-02",
     "stars": 2491
+  },
+  "github:modelcontextprotocol/mcpb": {
+    "forks": 213,
+    "last_commit": "2026-12-13",
+    "last_release": "2025-12-04",
+    "stars": 2211
   },
   "github:moeru-ai/auv": {
     "forks": 17,
