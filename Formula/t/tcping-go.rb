@@ -8,11 +8,11 @@ class TcpingGo < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "19407a6d208aaae63a7f6209a39ef0edd4ae30d21b34913cfa62b971fbf2b9a2"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e1e82c838339f8a11daabcaee12bd78204606fc87dd6723db931d642066eb5c9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e1e82c838339f8a11daabcaee12bd78204606fc87dd6723db931d642066eb5c9"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "6708a951061c3498c90c37c3c8b1d806285dd747f7dcee50dc4ffbdf34b40c15"
-    sha256 cellar: :any,                 x86_64_linux:  "ddc482f61af25a61d98fa878d7792f91809ec611a7bd521d565b6d7805011f29"
+    manifest_sha256 "695b1dfaa2cbfd8fd6b1efe0173c3d7febcb5c101708c1d052238af38ec4f830"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "a1ca2d66524cdef5f4d3d88c358827cb550cb9807bdb1fd313ba736de65b101d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a1ca2d66524cdef5f4d3d88c358827cb550cb9807bdb1fd313ba736de65b101d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "65660d52fc796e7ffaab0cd24b329f312208f3800d5236be8a289be6c9674c31"
+    sha256 cellar: :any,                 x86_64_linux:  "0727eea50669c32869fdc425ef2ce1d3ae877062fa76221c47f611ac09337ef1"
   end
 
   depends_on "go" => :build
