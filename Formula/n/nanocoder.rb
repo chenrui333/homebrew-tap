@@ -1,17 +1,18 @@
 class Nanocoder < Formula
   desc "Local-first AI coding agent for the terminal"
   homepage "https://github.com/Nano-Collective/nanocoder"
-  url "https://registry.npmjs.org/@nanocollective/nanocoder/-/nanocoder-1.32.0.tgz"
-  sha256 "e7ce0a55cb42ac2c18a4b9c2d7a510e6bedca524a38301ffb35b7e82c97c7a10"
+  url "https://registry.npmjs.org/@nanocollective/nanocoder/-/nanocoder-1.33.0.tgz"
+  sha256 "24d406848b3a8a86bc0d6aad5dbfe5e197bed1a76e3deb60ef48348a54b5c0b1"
   license "MIT"
   head "https://github.com/Nano-Collective/nanocoder.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any,                 arm64_tahoe:   "2c07a0df5b0eac308fbb48297b5978555280f5aae4917369d8709b5051e127de"
-    sha256 cellar: :any,                 arm64_sequoia: "2c07a0df5b0eac308fbb48297b5978555280f5aae4917369d8709b5051e127de"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "e20fbb8bf6d0f8caeb199c97106cdeba9d56fcaf9e70219eccbfb2e2150ee0ba"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "f40166a50862e8f17bdd00daed85b013f745cadeee106d28de57c23daa1d0fe4"
+    manifest_sha256 "e226acfd13b9ec9b66ba4b4dcfdf2d378888f77a04d682f83c4f66544f4d44d0"
+    sha256 cellar: :any,                 arm64_tahoe:   "03aeb4080206ddfe0050b8b8e207ac57882b0285624033a9247ec0f6434679e0"
+    sha256 cellar: :any,                 arm64_sequoia: "03aeb4080206ddfe0050b8b8e207ac57882b0285624033a9247ec0f6434679e0"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "51ccd4e0add4293af63ad42ec3b8653d7de7f469ce0c742f99338a501635b149"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "f848f0338c61e4b954479e58f7e112adb6ee66b655ee1e95fbbeb2025f5cf4f6"
   end
 
   depends_on "node"
@@ -39,7 +40,7 @@ class Nanocoder < Formula
   def install
     prepare_package_json
     rm_r buildpath/"npm-fetch" if (buildpath/"npm-fetch").exist?
-    inreplace "dist/utils/ripgrep-path.js",
+    inreplace "dist/utils/fs/ripgrep-path.js",
               "const { rgPath } = await import('@vscode/ripgrep');",
               "const rgPath = '#{formula_opt_bin("ripgrep")}/rg';"
     system "npm", "install", "--offline", *std_npm_args
