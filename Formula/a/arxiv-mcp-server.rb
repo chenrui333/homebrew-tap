@@ -9,11 +9,11 @@ class ArxivMcpServer < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "097b5cef0b2338e9b077854e54266aeae372ade5dd815cd87ae0fecba66e4c38"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "0df3d2cdf7dafcd0c8ac7df4048b08c2f7b0c423905c3b47a7962ce0e48c5bab"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "bb229eab96dde69ab2b39d73ea17fb23212b65e65998f06d52c3bac8162585b9"
-    sha256 cellar: :any,                 arm64_linux:   "5982b228daf2eda626f4f2804c83db6f7dc66292c072e59ba26574b172b599c2"
-    sha256 cellar: :any,                 x86_64_linux:  "231f94603c4ba873abf9f275f65fd95472ea3f194ff44601282a654b5d80c806"
+    manifest_sha256 "e4c2f1d57274be958087d5bffcbd8b0dbe1ef414f39b74442afeca1633c460bc"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d9156716bcfac77dcc0ca015fefb3fa6233337aec8c59d60f35f354feff46439"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "0aea872a93307bf226c75609f9b156ea213c20330826dff81cebad118d165347"
+    sha256 cellar: :any,                 arm64_linux:   "90a4cc3558b976dd2bf83874e84b1dec499594d1f3ead46cf14885d184c4952a"
+    sha256 cellar: :any,                 x86_64_linux:  "a6a99b19a062e3da48cfcfef1d997917e6e4619598fc0be4e447c1f1b84d4d5e"
   end
 
   depends_on "pkgconf" => :build
