@@ -1,8 +1,8 @@
 class Haloy < Formula
   desc "Manage deployments on your own infrastructure"
   homepage "https://haloy.dev/"
-  url "https://github.com/haloydev/haloy/archive/refs/tags/v0.1.0-beta.79.tar.gz"
-  sha256 "8ecc26a4bb0739f71bd39df3b5c7e12c6dbec3ae596f0a39804dd41b3446986a"
+  url "https://github.com/haloydev/haloy/archive/refs/tags/v0.1.0-beta.80.tar.gz"
+  sha256 "757e9b7ee39489925fcf2e4d178e7727b73b7d52ce760db4738586be4db0cea7"
   license "MIT"
   head "https://github.com/haloydev/haloy.git", branch: "main"
 
@@ -13,11 +13,11 @@ class Haloy < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "d928783040e5283263c3ecf78a180af1acba2aac2d64d188f79e84c78e526ab2"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "a4767f1afea00d46a96c916cdb49990ae26e694cd62b0ba22d30b02d2dc3291e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a4767f1afea00d46a96c916cdb49990ae26e694cd62b0ba22d30b02d2dc3291e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "4e3cd880e1676cc0282d86b722835bb5e22139dec5614400527da9a45ef72268"
-    sha256 cellar: :any,                 x86_64_linux:  "2a4400c2759cc14f7f4e5a84497d8a23668b3c9f754fddaacc2ac52f78da5476"
+    manifest_sha256 "ccc8af46b802c74524dd7081dc5acbff9c65c258dcabe01d495b798de3df70d3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "2711b1447ed72a2c58058bad24ce161b10016e7f38af592464a23ea0ae029356"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2711b1447ed72a2c58058bad24ce161b10016e7f38af592464a23ea0ae029356"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "fdfcae3499ba099d82c94ba61c13504d2e8670b7523ebc1b6f54be12214dc5c9"
+    sha256 cellar: :any,                 x86_64_linux:  "b01a2a65d22edc18d8e0e910f3b45a045b84db24e979ed3f5db3d4a077f8eca1"
   end
 
   depends_on "go" => :build
