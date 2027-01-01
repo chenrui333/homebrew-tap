@@ -3,8 +3,8 @@ class ArxivMcpServer < Formula
 
   desc "MCP Server for ArXiv"
   homepage "https://github.com/blazickjp/arxiv-mcp-server"
-  url "https://files.pythonhosted.org/packages/5a/af/e42ea7d2c3f8168ee735aea67dcbc38c9d14850b92bb552777007826099f/arxiv_mcp_server-0.8.4.tar.gz"
-  sha256 "28aa05599255082d6e5f739138b4823769bd8cf391fea7788b42f522484251f6"
+  url "https://files.pythonhosted.org/packages/ce/e8/524729fe1409cd197e236a5713872dbe9f17afa7a4605135a83b2a96c43d/arxiv_mcp_server-0.8.5.tar.gz"
+  sha256 "bb11d331f99f046df64038ea4db6e9f907c534f4d84c526d48fd9a4eb0a88e62"
   license "Apache-2.0"
 
   bottle do
@@ -255,8 +255,8 @@ class ArxivMcpServer < Formula
   end
 
   resource "sse-starlette" do
-    url "https://files.pythonhosted.org/packages/78/4b/365ff3ce41d855993c3d8df8e1f1961810464cc68716a322408f39777b92/sse_starlette-5.0.0.tar.gz"
-    sha256 "de880ef8eb8e4385ef5eac4f45a6a017096635e50a18853d4b14cbf8de205695"
+    url "https://files.pythonhosted.org/packages/36/52/46ebdd901cbd91ff03a000a10ab632d2b97a57aff59c712e981f23f24ee8/sse_starlette-5.0.1.tar.gz"
+    sha256 "78e5b6f2924cc1a2879421048b418fad44e67ed3a099f27154a2ba3628976990"
   end
 
   resource "starlette" do
