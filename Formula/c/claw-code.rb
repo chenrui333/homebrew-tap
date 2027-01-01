@@ -1,18 +1,18 @@
 class ClawCode < Formula
   desc "Claude-compatible coding agent built from the Claw Rust workspace"
   homepage "https://github.com/ultraworkers/claw-code"
-  url "https://github.com/ultraworkers/claw-code/archive/refs/tags/v0.1.387.tar.gz"
-  sha256 "f4b3a80255ec804f34194cf486170777e4dd94f491f78e99a767ca1478e15100"
+  url "https://github.com/ultraworkers/claw-code/archive/refs/tags/v0.1.388.tar.gz"
+  sha256 "c9b59a26e18bfc31e895b2d67aa62ee7cb116fe6dbf0c027ab0d8f3859f11f7f"
   license "MIT"
   head "https://github.com/ultraworkers/claw-code.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "a96aeb99225ef53a2992db6b36bd42f590cb6ac4e91410f9826ff074bcc46dc3"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e482b5b9ee8dc07e5a82014acdd826281f85fd32b2b9aebd01f753eb94856404"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "213edc33eb131a52e63a4fb368dc0b5a59aa50da9391482b1b2a093319efb4c8"
-    sha256 cellar: :any,                 arm64_linux:   "7bce1f67cb0b26a14add75b18dd767591ad85194acfadf7db2e40f115b015b6f"
-    sha256 cellar: :any,                 x86_64_linux:  "a5c6fd4077b1790a8f842c84dce9b77d067c4ac314c4d76a19034542c535b678"
+    manifest_sha256 "8f89356e2a2a7d49f7b0ae5811fed950e2db2fd4e3259473cd5765eec6a99fcf"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "aab7a850257f9e2e82fea2e7a72af4ebee0b67ed69bc4fbce1856facd68f53f2"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "c03d68b03ff7c26221f399f70e3719ba000b74eaf1e174f89a7aaf2fc8bf26fc"
+    sha256 cellar: :any,                 arm64_linux:   "ad3a6fba0b61c9c761a55164f504846b59d44626e26bed9a8db5c45c983dbc9f"
+    sha256 cellar: :any,                 x86_64_linux:  "f7c470f923398c14370a75a5d589aa6fe4fea98eb55655f91f36c0430800d89b"
   end
 
   depends_on "rust" => :build
