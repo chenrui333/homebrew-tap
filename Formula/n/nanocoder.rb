@@ -8,10 +8,11 @@ class Nanocoder < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any,                 arm64_tahoe:   "2c07a0df5b0eac308fbb48297b5978555280f5aae4917369d8709b5051e127de"
-    sha256 cellar: :any,                 arm64_sequoia: "2c07a0df5b0eac308fbb48297b5978555280f5aae4917369d8709b5051e127de"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "e20fbb8bf6d0f8caeb199c97106cdeba9d56fcaf9e70219eccbfb2e2150ee0ba"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "f40166a50862e8f17bdd00daed85b013f745cadeee106d28de57c23daa1d0fe4"
+    manifest_sha256 "e226acfd13b9ec9b66ba4b4dcfdf2d378888f77a04d682f83c4f66544f4d44d0"
+    sha256 cellar: :any,                 arm64_tahoe:   "03aeb4080206ddfe0050b8b8e207ac57882b0285624033a9247ec0f6434679e0"
+    sha256 cellar: :any,                 arm64_sequoia: "03aeb4080206ddfe0050b8b8e207ac57882b0285624033a9247ec0f6434679e0"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "51ccd4e0add4293af63ad42ec3b8653d7de7f469ce0c742f99338a501635b149"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "f848f0338c61e4b954479e58f7e112adb6ee66b655ee1e95fbbeb2025f5cf4f6"
   end
 
   depends_on "node"
