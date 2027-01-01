@@ -4,6 +4,7 @@ class Tetrigo < Formula
   url "https://github.com/Broderick-Westrope/tetrigo/archive/refs/tags/v0.2.0.tar.gz"
   sha256 "0347e2739e6fd7fc37667eb8873030f700d26e824d124d73ff8eb49c910946a8"
   license "GPL-3.0-or-later"
+  revision 1
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
@@ -23,6 +24,8 @@ class Tetrigo < Formula
   end
 
   def install
+    ENV["CGO_ENABLED"] = "1" if OS.linux? && Hardware::CPU.arm?
+
     system "go", "build", *std_go_args, "./cmd/tetrigo"
   end
 
@@ -33,5 +36,11 @@ class Tetrigo < Formula
     output, status = Open3.capture2e(bin/"tetrigo", "--not-a-real-option")
     refute_predicate status, :success?
     assert_match "not-a-real-option", output
+
+    # The game creates its database before it rejects the invalid configuration.
+    (testpath/"config.toml").write "invalid"
+    output = shell_output("#{bin}/tetrigo menu --db=scores.db --config=config.toml 2>&1", 1)
+    assert_match "getting config", output
+    assert_match "leaderboard", (testpath/"scores.db").binread
   end
 end
