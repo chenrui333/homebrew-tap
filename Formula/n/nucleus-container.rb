@@ -3,7 +3,7 @@ class NucleusContainer < Formula
   homepage "https://github.com/sig-id/nucleus"
   url "https://github.com/sig-id/nucleus/archive/refs/tags/v0.12.1.tar.gz"
   sha256 "89750d5b463d31ef2f9d2934b2df928f3a251969c9972b57d1ae1a4867e5f13a"
-  license "Apache-2.0"
+  license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/sig-id/nucleus.git", branch: "main"
 
   bottle do
