@@ -4,7 +4,7 @@ class MinimaxCode < Formula
   url "https://github.com/MiniMax-AI/minimax-code/archive/refs/tags/v0.9.4.tar.gz"
   sha256 "0b9ceb9adb19b5599bac730246b725fd1ab7daaaa7806103c34cc3219a760205"
   license "MIT"
-  revision 1
+  revision 2
   head "https://github.com/MiniMax-AI/minimax-code.git", branch: "main"
 
   bottle do
@@ -33,6 +33,12 @@ class MinimaxCode < Formula
   resource "mcode-tools-javascript" do
     url "https://registry.npmjs.org/@minimax-ai/code/-/code-0.3.11.tgz"
     sha256 "d2e160be6081dd69b48da661bc6f9a6e049d258cbd0b3121ef1185d7ece52662"
+  end
+
+  # The npm package of saxes, which is compiled into the bundle, lacks its license text.
+  resource "saxes-license" do
+    url "https://raw.githubusercontent.com/lddubeau/saxes/v6.0.0/LICENSE"
+    sha256 "0fac2374380621b22e6b50451057721a9c52935b02d16d106a9f04897f061d0e"
   end
 
   deny_network_access!
@@ -115,9 +121,14 @@ class MinimaxCode < Formula
       path[%r{.*node_modules/(?:@[^/]+/)?[^/]+}]
     end
     bundled.uniq.each do |package|
-      texts = buildpath.glob("#{package}/{LICENSE,LICENCE,COPYING,NOTICE}*", File::FNM_CASEFOLD)
-      (libexec/"licenses"/package.delete_prefix("node_modules/").tr("/", "+")).install texts if texts.any?
+      # Match names in any case; `glob` is case-sensitive on Linux. Some packages have the text in the README only.
+      files = (buildpath/package).children.select(&:file?)
+      texts = files.select { |file| file.basename.to_s.match?(/\A(licen[cs]e|copying|notice)/i) }
+      texts = files.select { |file| file.basename.to_s.match?(/\Areadme/i) } if texts.empty?
+      odie "Missing license text: #{package}" if texts.empty?
+      (libexec/"licenses"/package.delete_prefix("node_modules/").tr("/", "+")).install texts
     end
+    resource("saxes-license").stage { (libexec/"licenses/saxes").install "LICENSE" }
     rm metafile
     %w[pi-mono sandbox-runtime].each do |name|
       (libexec/"licenses"/name).install "third_party/#{name}/LICENSE"
