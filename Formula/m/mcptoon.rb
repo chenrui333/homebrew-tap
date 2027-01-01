@@ -10,8 +10,8 @@ class Mcptoon < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "c60e43412436c9489451a9d8bcfd42f31ebba7dbe065143526ab14d506532a7c"
-    sha256 cellar: :any_skip_relocation, all: "60edf513982e02dd316e258d94e251212fe3cb5e1bc1d47c65d7584093b8ea72"
+    manifest_sha256 "6d945d7d68e8878b6837f0c0f29d8676f746132a16e2c6cb218085dd67c6c862"
+    sha256 cellar: :any_skip_relocation, all: "f891884e91581b2999b7c56f0bea1351d1062bce7613624df8736cf14c474118"
   end
 
   depends_on "python-setuptools" => :build
