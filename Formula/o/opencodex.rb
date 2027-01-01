@@ -3,8 +3,8 @@ class Opencodex < Formula
   homepage "https://github.com/lidge-jun/opencodex"
   # The compatibility manifest hashes Git-tracked source files.
   url "https://github.com/lidge-jun/opencodex.git",
-      tag:      "v2.100.40",
-      revision: "57eb67c58e3e9f5bfa92ddf74f89a341dadd59ee"
+      tag:      "v2.100.41",
+      revision: "aa93cfc79e2e00c228f59c5df476d10d17a9d9ae"
   license "MIT"
   head "https://github.com/lidge-jun/opencodex.git", branch: "main"
 
