@@ -1,8 +1,8 @@
 class MdnsScanner < Formula
   desc "Scan networks for IPs and hostnames, including mDNS aliases"
   homepage "https://github.com/CramBK/mdns-scanner"
-  url "https://github.com/CramBK/mdns-scanner/archive/refs/tags/v1.0.2.tar.gz"
-  sha256 "44126fa4c8ee783a427c5edbea3422c04d82671583668d363091c43515949165"
+  url "https://github.com/CramBK/mdns-scanner/archive/refs/tags/v1.0.3.tar.gz"
+  sha256 "6d85f2f69908a546b2a21983da5c6a0b4a99de95acb79877c391ca041c1d521e"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/CramBK/mdns-scanner.git", branch: "trunk"
 
