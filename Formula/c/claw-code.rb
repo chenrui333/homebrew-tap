@@ -8,11 +8,11 @@ class ClawCode < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "989c7e83def3e6c2648fa90e7051517e6d74ef955eb4ff56b1f701f3df3f7ff5"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "7eb9adbcf87826662cd36bb1bd1092ba078f3ed16771011141c14d1ea76848ca"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "641dae9887f7e58bf37a7864fe6b3f785e8a756ae4c436757be343ff02cfe637"
-    sha256 cellar: :any,                 arm64_linux:   "06bdf65929ae71d7a58aeb5571d38ba808fd1bf305c0e2a3ccee7be1668345f3"
-    sha256 cellar: :any,                 x86_64_linux:  "96104e4dd0a9228659c467c00a696a8e8fa276e25ceb6c047f6d06740706cee6"
+    manifest_sha256 "a96aeb99225ef53a2992db6b36bd42f590cb6ac4e91410f9826ff074bcc46dc3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e482b5b9ee8dc07e5a82014acdd826281f85fd32b2b9aebd01f753eb94856404"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "213edc33eb131a52e63a4fb368dc0b5a59aa50da9391482b1b2a093319efb4c8"
+    sha256 cellar: :any,                 arm64_linux:   "7bce1f67cb0b26a14add75b18dd767591ad85194acfadf7db2e40f115b015b6f"
+    sha256 cellar: :any,                 x86_64_linux:  "a5c6fd4077b1790a8f842c84dce9b77d067c4ac314c4d76a19034542c535b678"
   end
 
   depends_on "rust" => :build
