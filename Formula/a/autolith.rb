@@ -1,8 +1,8 @@
 class Autolith < Formula
   desc "Live, self-modifying Common Lisp coding agent"
   homepage "https://github.com/lambda-symbolics/autolith"
-  url "https://github.com/lambda-symbolics/autolith/archive/refs/tags/v0.84.0.tar.gz"
-  sha256 "cb36108b9e9f5d8882d6ba2f2b7651778cd47267a6251656c6cc27668b641384"
+  url "https://github.com/lambda-symbolics/autolith/archive/refs/tags/v0.85.0.tar.gz"
+  sha256 "a6f62c76d52cebcd139355ffd0b0d5a6427c8e5e11178a439c1d7d217bb17bbe"
   # Autolith is ISC; the other entries cover bundled components.
   # COLL-Attribution, the notice-retention licence of most bundled Lisp libraries, has no SPDX identifier:
   # https://github.com/lambda-symbolics/argo/blob/f46d7804d404274c6fbdc7d6c94f70e95573d4d6/LICENSE.lisp
