@@ -34,8 +34,8 @@ class Openspecui < Formula
     sha256 "217d16ccbe7e544dd18ad95e24fb8eba0f9cf1d208a50c0c764b3af222467e2a"
   end
 
-  # Build tools acquire source dependencies; CLI configuration validation stays offline.
-  allow_network_access! :build
+  # Build tools acquire source dependencies; the test only talks to its own server on loopback.
+  allow_network_access! [:build, :test]
 
   def install
     ENV["npm_config_build_from_source"] = "true"
@@ -113,5 +113,24 @@ class Openspecui < Formula
     # macOS's standard Homebrew sandbox denies native recursive filesystem watchers.
     # Reject invalid listen configuration before watchers or a network listener can start.
     shell_output("#{bin}/openspecui --port=-1 2>&1", 1)
+
+    # Each major version accepts a single `openspec` series, so a new series in homebrew/core breaks it.
+    # The update preview answers "unavailable" unless the installed `openspec` is accepted.
+    ENV["OPENSPEC_TELEMETRY"] = "0"
+    (testpath/"project/openspec/specs").mkpath
+    (testpath/"project/openspec/changes").mkpath
+    (testpath/"project/openspec/config.yaml").write "schema: spec-driven\n"
+    port = free_port
+    # Upstream's `--no-watcher` is parsed as a negation and rejected; the camel-case form works.
+    pid = spawn bin/"openspecui", "--no-open", "--noWatcher", "--port", port.to_s, (testpath/"project").to_s,
+                out: (testpath/"server.log").to_s, err: (testpath/"server.log").to_s
+    begin
+      output = shell_output("curl --fail --silent --show-error --retry 20 --retry-connrefused --retry-delay 1 " \
+                            "http://127.0.0.1:#{port}/trpc/agentIntegrations.updatePlanPreview")
+      assert_equal "executed", JSON.parse(output).dig("result", "data", "kind"), output
+    ensure
+      Process.kill("TERM", pid)
+      Process.wait(pid)
+    end
   end
 end
