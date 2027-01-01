@@ -1,18 +1,18 @@
 class Gobgp < Formula
   desc "CLI tool for GoBGP"
   homepage "https://osrg.github.io/gobgp/"
-  url "https://github.com/osrg/gobgp/archive/refs/tags/v4.12.0.tar.gz"
-  sha256 "f461d12c3660130d49bcf7635ce5cf21e238c344a1f01c038b7801b37cadc96c"
+  url "https://github.com/osrg/gobgp/archive/refs/tags/v4.13.0.tar.gz"
+  sha256 "151d2858bace6354dc3c27dfd2ef00e252dfc559cfd0459f4ee7459cfa5db0d5"
   license "Apache-2.0"
   head "https://github.com/osrg/gobgp.git", branch: "master"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "400a3910d08e5b21b4d0399299b5bba008260cec0cfb92f97c09b1b840e9982a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f665d71f2a7036db38866b897efb28b7c7ac8825e179fa3c3969fa37b1dcadb3"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "17959790932eda2df3d3555a3eb5029147309dcfa73c67aa5e9282c65facabae"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "42d45e8e3e1f98a12d7ba84c936526e6696bb63bf4cd512893a217724ad78712"
-    sha256 cellar: :any,                 x86_64_linux:  "9c0303e7c9e145782bf068a676258a07dcc17f94b668134a51ffb601ca0be27d"
+    manifest_sha256 "b8e2a3a88ec440d4721f369df027f3c06fa65b129ad6cc6341ee02e05e5ee5f3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "61632a75b3a2969ee62f58c55daddcd988c45c3e1110741acaff070ca4b101f9"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "88fd108d19fc2c6ba348c39d251173ea3c4a80197ee2d475b95301b88199f17e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "d6274b3dec05774efde3d65f0e15eb8697f5af60d866b31e0de6e239b9b4f511"
+    sha256 cellar: :any,                 x86_64_linux:  "1184882022ce8483ed13e4917c77a37bdce3e931594036656531d663a9bc7f63"
   end
 
   depends_on "go" => :build
