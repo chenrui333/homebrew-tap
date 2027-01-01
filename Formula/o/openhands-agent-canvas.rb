@@ -1,8 +1,8 @@
 class OpenhandsAgentCanvas < Formula
   desc "Web control center for OpenHands agents"
   homepage "https://github.com/OpenHands/OpenHands"
-  url "https://github.com/OpenHands/OpenHands/archive/refs/tags/v1.60.0.tar.gz"
-  sha256 "9d618a12ff28e7b7014fd4937720131d56cbcf98f0c4d73b1188a8a4274344a9"
+  url "https://github.com/OpenHands/OpenHands/archive/refs/tags/v1.60.1.tar.gz"
+  sha256 "25df48ffa54853c3b8d89419d19e103145b016454cf02a86794846b32b3bf514"
   license "MIT"
   head "https://github.com/OpenHands/OpenHands.git", branch: "main"
 
