@@ -3,25 +3,27 @@ class Rexi < Formula
 
   desc "Terminal UI for testing regular expressions"
   homepage "https://github.com/royreznik/rexi"
-  url "https://files.pythonhosted.org/packages/a4/c1/7c9f96ce0db56a42d96fdbf8d0c9c1729fdfd5de31cf541f2cc6a545ab3c/rexi-1.3.0.tar.gz"
-  sha256 "60a9bb5b158039997af7ae983faec67790e6e686788379bdcbe28820fa51cc02"
+  url "https://files.pythonhosted.org/packages/87/a0/b143d698dd5666bb631e8e2d43fbd763a842ff5e14e48bf725955a96771d/rexi-1.3.1.tar.gz"
+  sha256 "2e56d92e234c98d0b0dfd4aca8fd93b76bee7c182e5ec03e12eba393b804fc98"
   license "MIT"
   head "https://github.com/royreznik/rexi.git", branch: "master"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "88d8c01e6f9801567c7bd8a60c6cf6bb50074d04b02137efafbc37ed17f91bb8"
-    sha256 cellar: :any_skip_relocation, all: "ebe82d3a66e8f06f6aa33230f5e859eb54fe925a1df296cd4dbce04331b1f568"
+    manifest_sha256 "f55b21ccc660453c1872c306b6720398f2d0bb58ae858d904cf0d5744ba6e3a3"
+    sha256 cellar: :any_skip_relocation, all: "d14ff4e6618dff4c03fda1be12b86cee40994d8d8666d6b8651e459261a5a1e8"
   end
 
   depends_on "python-setuptools" => :build
   depends_on "pydantic" => :no_linkage
   depends_on "python@3.15"
 
+  # click and mdurl reject newer releases of flit-core.
   pypi_packages exclude_packages: %w[pydantic setuptools],
                 extra_packages:   %w[
-                  calver flit-core hatch-fancy-pypi-readme hatch-vcs hatchling packaging pathspec pdm-backend
-                  pluggy poetry-core python-sbom-backend setuptools-scm tomlkit trove-classifiers vcs-versioning
+                  calver flit-core==3.12.0 hatch-fancy-pypi-readme hatch-vcs hatchling packaging pathspec
+                  pdm-backend pluggy poetry-core python-sbom-backend setuptools-scm tomlkit trove-classifiers
+                  vcs-versioning
                 ]
 
   resource "annotated-doc" do
@@ -157,11 +159,6 @@ class Rexi < Formula
   resource "typer" do
     url "https://files.pythonhosted.org/packages/a8/84/3551659d0d3d54c329b8ac35754c17e4e1270f59910c2c1e5a13f7366d29/typer-0.29.5.tar.gz"
     sha256 "10a9806f2b03a5579ab2ebce39c5daba9c268b61b1a3e485db040ea0e1342e68"
-  end
-
-  resource "typing-extensions" do
-    url "https://files.pythonhosted.org/packages/f6/cc/6253133b5bb138fc3306cebfbda2c520f545d36b5be2c7255cc528bb45d6/typing_extensions-4.16.0.tar.gz"
-    sha256 "dc983d19a509c94dba722ee6abd33940f7c05a89e243c47e907eb4db6f1a43e5"
   end
 
   resource "vcs-versioning" do
