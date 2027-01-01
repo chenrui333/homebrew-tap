@@ -3,7 +3,7 @@ class Fresh < Formula
   homepage "https://getfresh.dev/"
   url "https://github.com/sinelaw/fresh/archive/refs/tags/v0.5.13.tar.gz"
   sha256 "a14a1d122f0fafe461ec3946b37629fbe318593c6598b4f7d3dba80aafd3b1cc"
-  license "GPL-2.0-only"
+  license "GPL-3.0-or-later"
   head "https://github.com/sinelaw/fresh.git", branch: "master"
 
   bottle do
