@@ -1,8 +1,8 @@
 class Spdr < Formula
   desc "Read-only DDR5 SPD decoder and semantic linter in Rust"
   homepage "https://github.com/Pactolus-Microelectronics/spdr"
-  url "https://static.crates.io/crates/spdr-cli/spdr-cli-0.1.2.crate"
-  sha256 "da3aaf1712c6cff8d290e2938164a58c3a3db26ff9545cf5008eb5f3161c4ef8"
+  url "https://static.crates.io/crates/spdr-cli/spdr-cli-0.1.3.crate"
+  sha256 "b7878ba774fa26272e19505b095a64b60d6965adcd771ed49bfb005651885168"
   license "Apache-2.0"
   head "https://github.com/Pactolus-Microelectronics/spdr.git", branch: "main"
 
