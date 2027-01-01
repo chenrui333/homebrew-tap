@@ -4,6 +4,7 @@ class Webhix < Formula
   url "https://github.com/GaIsBax/Webhix/archive/refs/tags/v0.1.1.tar.gz"
   sha256 "f54e48d03b2ee783b5659766f3b069aad432afa1faa6370a62b13d0ae3299bcc"
   license "AGPL-3.0-only"
+  revision 1
   head "https://github.com/GaIsBax/Webhix.git", branch: "main"
 
   bottle do
@@ -24,10 +25,19 @@ class Webhix < Formula
   end
 
   def install
+    ENV["CGO_ENABLED"] = "1" if OS.linux? && Hardware::CPU.arm?
+
     system "go", "build", *std_go_args, "./cmd/webhix"
   end
 
   test do
     assert_match "webhix", shell_output("#{bin}/webhix --help 2>&1")
+
+    # The server creates its database before it rejects the invalid address.
+    ENV["WEBHIX_ADDR"] = "invalid"
+    ENV["WEBHIX_DB_PATH"] = testpath/"data"
+    output = shell_output("#{bin}/webhix serve 2>&1", 1)
+    assert_match "successfully migrated database", output
+    assert_path_exists testpath/"data/webhix.db"
   end
 end
