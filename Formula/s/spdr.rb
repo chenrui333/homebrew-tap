@@ -8,10 +8,11 @@ class Spdr < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "ef0bedee8607d71f67159750296b86f0b697d6c3f154542cb64bb744fbb5dde6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2e8fe14cd00dc11a18d1e205de361ce127ab2b1e932ce38b32e87f0429eea0e3"
-    sha256 cellar: :any,                 arm64_linux:   "754d51f4c778f9e47d1906d0df353d1b8c30a68e90ce725bb9379066fd53bd11"
-    sha256 cellar: :any,                 x86_64_linux:  "7e0e2a0e8562e3495109bd3d9e4967cba762f99de07e6e73cc156532b0fbe736"
+    manifest_sha256 "6b36f020d236d4f488d21691344efafed9476488fd9041d740651fb81eb97c4b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "8548a22bb3560baddaa0a0fa919a7b59911347de49e331ac8d82441f16dbbacb"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "4dd7735528357dee358ce530bca0a5db482b2e2b01a8b0c10159b5a20b1383d7"
+    sha256 cellar: :any,                 arm64_linux:   "0556c654f0fefa91103ef1a8751ff0c82a10989337192a5dc039d91d629831e1"
+    sha256 cellar: :any,                 x86_64_linux:  "672fbeb4667ac7d2a6ae0f2af586d1c62d4a1bdd51ad47929ce16687e56a4018"
   end
 
   depends_on "rust" => :build
