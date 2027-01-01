@@ -8,9 +8,9 @@ class Kido < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "c7dbcdfa705c01d977a4c399f2876516060e1dda16f8c5861fe6dd000715843e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe: "5b9eb3a2cbad7c04e9217ea6a1815f70147493ef2deed05b92e77d60e4037797"
-    sha256 cellar: :any,                 arm64_linux: "eb498f9bb18b1b3add0cb99e004a6007f41b772731b5786f3c64fc0867c14fed"
+    manifest_sha256 "53e56c3a9d1083afd2247d1b10b63fd828abd1d5c731641445d2fe66feda16dd"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe: "152a50568a1c89133e7e80a251baba4ae4de7dd12ec0ac85013a3f0ac98b4f40"
+    sha256 cellar: :any,                 arm64_linux: "3e75f073f0b450acf3eaa2c69323dcbb66c9621b77ae862934a637ab574d4f34"
   end
 
   depends_on "go" => :build
