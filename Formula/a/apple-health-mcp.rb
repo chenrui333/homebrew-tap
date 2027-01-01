@@ -7,10 +7,11 @@ class AppleHealthMcp < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e7f20aafd2e52a36e132ce2c0f1c50f5a0d7461b1d425ac82de30d294e37a98a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2da6ee38e88933e5515ffcac911682ebb8c67142fa509e9d9979b386be8e94b1"
-    sha256 cellar: :any,                 arm64_linux:   "098bd7ee7ea4c8047599898e04b6d5e6757c4acf3652ff98d77906066b2616f0"
-    sha256 cellar: :any,                 x86_64_linux:  "45efea46f7e88822abf758af4ef3439dc779a85b2bd41d74f98080936cf5474e"
+    manifest_sha256 "37eea1f0ef448cbfe12e5e9c2175d114562a4bd53ef3e4c1db5c59617d528674"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "450234a1c1b43525f6ed8220a71afad59d98a99c0f07b8359ae300d71dc9de8b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a0ede1aad459c7945de93324fea8f21a614adcc6fc3c3ec9d974c53ea9764360"
+    sha256 cellar: :any,                 arm64_linux:   "aca9fbc5f01997d51c75dc7251a0c53d287cba93ca87cced9fe2569cd94f18de"
+    sha256 cellar: :any,                 x86_64_linux:  "2d5c7205b842bad6aed3b3b53288c7259d753dde0046b3a83ef709af3415a0ce"
   end
 
   depends_on "node"
