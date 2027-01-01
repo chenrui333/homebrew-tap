@@ -10,8 +10,8 @@ class Mastui < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "732a3596dbe6ee9dfc8f5fcc46f08356c5cb674f185d1e4734bd97f5ebcbbed2"
-    sha256 cellar: :any_skip_relocation, all: "5438f008a3738d585c906877b9533c2a8395ec963d687d393f37b9d54ff4ed26"
+    manifest_sha256 "dbfe20883958527e6e2c31330955d01abbe2a770375752520e7c985ca509605f"
+    sha256 cellar: :any_skip_relocation, all: "5ae012bae734d4ad6beeb49779c806ad5b29f87ea464d659137390a0703c304e"
   end
 
   depends_on "python-setuptools" => :build
