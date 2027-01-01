@@ -3,8 +3,8 @@ class FastAgentMcp < Formula
 
   desc "Define, Prompt and Test MCP enabled Agents and Workflows"
   homepage "https://fast-agent.ai/"
-  url "https://files.pythonhosted.org/packages/ba/d4/6534d95cbcb0b63e96182f44cdd7863003f1429cb24436aee309b29f4adf/fast_agent_mcp-0.11.9.tar.gz"
-  sha256 "3b36f504011eae3614c4b84208031e0f87c7cd7f3374baec286d1e8f15d325d9"
+  url "https://files.pythonhosted.org/packages/66/b3/3c5e8cdd0d98d63cb89395ab5dec1aeb3c0306c4b9834434a3e0efdc6d96/fast_agent_mcp-0.11.10.tar.gz"
+  sha256 "d84ef0b8c5cd8a81d75c9b2f40afd62e2547fb361860e486f68686d718841a20"
   license "Apache-2.0"
   head "https://github.com/evalstate/fast-agent.git", branch: "main"
 
@@ -888,8 +888,8 @@ class FastAgentMcp < Formula
   end
 
   resource "wcwidth" do
-    url "https://files.pythonhosted.org/packages/26/a7/47de4acf6d05145685a9c8ac9de666af935a1cf491197e8add76d4c4f21d/wcwidth-0.9.6.tar.gz"
-    sha256 "17ed780897b9dcc95eb71324425b2bc0500a6f4d4f2461db6ac4fd212daa3f3c"
+    url "https://files.pythonhosted.org/packages/43/a6/114e50f93bd51e33ab779669147a48df337a1f3e7baf03a4e20000a5ce36/wcwidth-0.9.7.tar.gz"
+    sha256 "162be8bf3bde0e5400e0bac6de3ae27a2b817d9fe6c64f31586b1c6a3cf7d17a"
   end
 
   resource "websockets" do
