@@ -8,11 +8,11 @@ class Tetrigo < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 2
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "04103e300f06fe3e92813d8017891d37c83da87c64bacda897a4192521691ab3"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "51c83dd61310ae4555202fd77ee58978e746a0a4635d7ce5c9e737caa4bc9504"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "3c066c7082e5ae3a53f05c0c1f988810133dc4ab8fb76fea328d275a4020af28"
-    sha256 cellar: :any,                 x86_64_linux:  "1a389f00a79c6ecc55e1a680580c6e3a6918e028b08952cdd6ccb9b5fd378258"
+    manifest_sha256 "c6e75eba6ee6552edf87c5676ea39957765e4d82162b8621f4cc627dd6cef85f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "4f43c1278c0a6c8f62795e98c87490748003b2cb93cadd6631e5b41b14a1d983"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "de2b0dcfaae17d1bc228c30bce86425b6a0f459bd1d95496b1ad416d91f10c6d"
+    sha256 cellar: :any,                 arm64_linux:   "27c55632b3293a3d53dfafb2df2fc69c915683a3f4b2b4df4d0c50e211512d6f"
+    sha256 cellar: :any,                 x86_64_linux:  "1403e0efe720ce8c215f838510cb2ba06c1dba38cd59cea0251d111f81d4ec02"
   end
 
   depends_on "go" => :build
