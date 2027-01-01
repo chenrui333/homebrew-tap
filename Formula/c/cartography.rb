@@ -15,11 +15,11 @@ class Cartography < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "4f73671836fbd6c0e53f062ddee3ec05d29815fdafe718b306e62f2c7d30bcfb"
-    sha256 cellar: :any, arm64_tahoe:   "42eac86caecdafac4f24a34719f85894f8cbb8af4de5d907e13232ba969dfdea"
-    sha256 cellar: :any, arm64_sequoia: "445b6977cabb50c43c46b33186eb4ecf812c06af65751c076d5fe662246bd7ab"
-    sha256 cellar: :any, arm64_linux:   "9a7733d6220475ed6b784c0ee52ac6dfe6ed53555cc6b175de3d2c87e36ec929"
-    sha256 cellar: :any, x86_64_linux:  "08b7cf3c21f42a568a47adf0ae9c0920a6f6fc6491ab76ac34a0493bb3647a6f"
+    manifest_sha256 "af80a566cc141c736b249a9fef5ef7f0652061924bce10b8730a415dd4494310"
+    sha256 cellar: :any, arm64_tahoe:   "72d3cf89690d5f535ef9adbe58604527974d9fc47fe8ba72f794369f41d60575"
+    sha256 cellar: :any, arm64_sequoia: "f49bba77aac92411829bb1ce3b4cc382ca8fc5ee6b66c4b0814c781f3051dcd2"
+    sha256 cellar: :any, arm64_linux:   "afba9c4ef430ff05dc78517ef50e92994b886f9b74e42e492ae39c311a690640"
+    sha256 cellar: :any, x86_64_linux:  "927d796004f3a16b73cccff7183f682223474a4c54402fa60a606cc6891c4cb3"
   end
 
   depends_on "maturin" => :build
