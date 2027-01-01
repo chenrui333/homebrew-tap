@@ -1,10 +1,9 @@
 class Lightpanda < Formula
   desc "Headless browser designed for AI and automation"
   homepage "https://github.com/lightpanda-io/browser"
-  url "https://github.com/lightpanda-io/browser/archive/refs/tags/1.0.11.tar.gz"
-  sha256 "098e6eb0f8df07c4eefe4f65bd48b08a0c82f7bc3708170eb2cbd4f3dcd109a3"
+  url "https://github.com/lightpanda-io/browser/archive/refs/tags/1.0.12.tar.gz"
+  sha256 "972e328d63b56fcc24fb6569d60193b179743e94d1c40e4e0995a29af0f44bd6"
   license "AGPL-3.0-or-later"
-  revision 1
   head "https://github.com/lightpanda-io/browser.git", branch: "main"
 
   livecheck do
