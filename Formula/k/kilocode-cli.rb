@@ -74,6 +74,16 @@ class KilocodeCli < Formula
     generate_completions_from_executable(bin/"kilo", "completion", shell_parameter_format: :none, shells: [:bash])
   end
 
+  def caveats
+    <<~EOS
+      When you are signed in to a personal Kilo account, Kilo uploads your whole
+      sessions to its server, including prompts, answers and the contents of files it
+      reads. It also does this when you use another model provider. To stop this, set
+      this variable in the environment that starts `kilo`:
+        KILO_DISABLE_SESSION_INGEST=1
+    EOS
+  end
+
   service do
     run [opt_bin/"kilo", "serve", "--hostname", "127.0.0.1", "--port", "4096"]
     keep_alive true
