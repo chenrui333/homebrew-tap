@@ -1,17 +1,18 @@
 class Xled < Formula
   desc "Transform tabular data using regular expressions"
   homepage "https://github.com/excelano/xled"
-  url "https://github.com/excelano/xled/archive/refs/tags/v0.13.2.tar.gz"
-  sha256 "19298b6005dd1c2d64aeec7ebdf27272f54bb5ca4b41251f96f195665c796790"
+  url "https://github.com/excelano/xled/archive/refs/tags/v0.13.3.tar.gz"
+  sha256 "e31a0be6c6bb2d0527058ecb52cbeda085bc1a6d8157e6c256dafcdcf4dca122"
   license "MIT"
   head "https://github.com/excelano/xled.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "3efc66527b312efd8635bab01b54d2ab3882f07556f67b85024dd4d1a824b7a0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "18b24b9756d2fa161754dced550135e1d6efb5fad01ac5b03eafe3c61a8de9f9"
-    sha256 cellar: :any,                 arm64_linux:   "118c34236e0a2f9072959c44b18b7b51f44efa2a57ec95d88e488f6f21a99ecc"
-    sha256 cellar: :any,                 x86_64_linux:  "f4a13aca35b740bfaf2bda9c8b1b8275dda23fc780b9453233a246d0f593ce56"
+    manifest_sha256 "c07dbb024c5c21ef9dcab616260f75cc8e382d0702ffe5e9fe4e24825fcfef62"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b8a477734f62f0fa689eecd70dcb522611cbb3a7f8ab850cbb68c1130df8ec29"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "8c6c5b38e4d67dbee6516dccd6caa00993489f83c578ad912f757a0cb1ce9ec0"
+    sha256 cellar: :any,                 arm64_linux:   "93b8d926ffbbb90c04a7ddac2df1b5f51ec53450e4d20d0dc335c18bc091b6b3"
+    sha256 cellar: :any,                 x86_64_linux:  "6091bfdd8772115f40843fac7e5f7019a07a0b61f7e1ef2ebd65f3c4f382fad5"
   end
 
   depends_on "rust" => :build
