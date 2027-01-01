@@ -8,11 +8,11 @@ class IflowCli < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256               arm64_tahoe:   "8826d1c201088d8fbdbc50006310b7e58af868247513288310674ad5e0e40b9d"
-    sha256               arm64_sequoia: "bf5de7fbe3f4bb92003f97fa2ffd763bd09d9e92cb1d3438634fe53243b5359e"
-    sha256 cellar: :any, arm64_linux:   "286361a5e111d0db2d1634946fd8efcb776d81446cb8e81deaaef10ef806e5c1"
-    sha256 cellar: :any, x86_64_linux:  "d9bde3d2794d9dc2df34ffecd75355fd9841868a03acee6d7069fd8f4320d18b"
+    manifest_sha256 "4144adce5e48aa09f2c82ca74b45f89ab4ff93cf51f77607ae1d5c1dad9551b8"
+    sha256               arm64_tahoe:   "71114d6e8454f8a23b02f1354cee87938409652251a1d497f2631f236a1c89fe"
+    sha256               arm64_sequoia: "fb869923af4fdf14c49316fa9ada17e44597fd1660dd6bcda85df00478071abb"
+    sha256 cellar: :any, arm64_linux:   "dee2790395f47bf02b107f68a7b440cae57e3487477068c9683d66c5b04ad6cf"
+    sha256 cellar: :any, x86_64_linux:  "7896a120d3e6ff4738c27e75cbfb8c6684cc57981c7cba902a3658239810ad4e"
   end
 
   deprecate! date: "2027-01-01", because: "was announced to shut down on 2026-04-17 and has no published source code"
