@@ -1,16 +1,16 @@
 class Kido < Formula
   desc "Run macOS command-line tools in small Darwin virtual machines"
   homepage "https://kido.sh/"
-  url "https://github.com/kido-sh/kido/archive/refs/tags/v0.7.0.tar.gz"
-  sha256 "96bd611a1acd37da5b2e4fec55a47ee7ef7144b6aeafa3c4bfa3a440d6c46557"
+  url "https://github.com/kido-sh/kido/archive/refs/tags/v0.8.0.tar.gz"
+  sha256 "a78c0059471be70cac70ff22576844e1684ec91011e1dc4319c23dc6eccce257"
   license "Apache-2.0"
   head "https://github.com/kido-sh/kido.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "08065daeb16f5654f2ab79682db0832e4fdce7c61f0c1e35a23eeff2b6103d20"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe: "b9c2a8a87da162eec1687c5708ca72fb6bea0ea507619fc5c043e05a5b1fe632"
-    sha256 cellar: :any,                 arm64_linux: "5169438b658772cfdbbe77d05b920c4ffcfe49e66e46ad40c6f740ca7b66bb28"
+    manifest_sha256 "c7dbcdfa705c01d977a4c399f2876516060e1dda16f8c5861fe6dd000715843e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe: "5b9eb3a2cbad7c04e9217ea6a1815f70147493ef2deed05b92e77d60e4037797"
+    sha256 cellar: :any,                 arm64_linux: "eb498f9bb18b1b3add0cb99e004a6007f41b772731b5786f3c64fc0867c14fed"
   end
 
   depends_on "go" => :build
