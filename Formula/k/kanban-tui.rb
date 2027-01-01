@@ -3,8 +3,8 @@ class KanbanTui < Formula
 
   desc "Task manager with a kanban board terminal UI"
   homepage "https://github.com/Zaloog/kanban-tui"
-  url "https://files.pythonhosted.org/packages/22/7a/f2e5902a0a916b5d0e7b9719c63c2d7ceab4275865a40c36bbf33cb6bc25/kanban_tui-0.22.1.tar.gz"
-  sha256 "1a4b5cbe4125de9cedb05331673c781526269c1f09f5159b2b5bbfee228f6c23"
+  url "https://files.pythonhosted.org/packages/bd/02/0cceeb037d9eb471eac94409eaf27c81270d9eb69f83d3aebcc092029c01/kanban_tui-0.23.0.tar.gz"
+  sha256 "6b6b9d3611cb4bb0f0043daa35809c480ebdc32fffbbbd1d9f1fbe1d1cd4d5ab"
   license "MIT"
   head "https://github.com/Zaloog/kanban-tui.git", branch: "main"
 
@@ -18,10 +18,12 @@ class KanbanTui < Formula
   depends_on "pydantic" => :no_linkage
   depends_on "python@3.15"
 
+  # click, mdurl and tomli-w reject newer releases of flit-core.
   pypi_packages exclude_packages: %w[pydantic setuptools],
                 extra_packages:   %w[
-                  calver flit-core hatch-fancy-pypi-readme hatch-vcs hatchling packaging pathspec pluggy
-                  poetry-core python-sbom-backend setuptools-scm tomlkit trove-classifiers vcs-versioning
+                  calver flit-core==3.12.0 hatch-fancy-pypi-readme hatch-vcs hatchling packaging pathspec
+                  pluggy poetry-core python-sbom-backend setuptools-scm tomlkit trove-classifiers
+                  vcs-versioning
                 ]
 
   resource "calver" do
@@ -120,8 +122,8 @@ class KanbanTui < Formula
   end
 
   resource "python-dotenv" do
-    url "https://files.pythonhosted.org/packages/74/26/2fbeedb218a787a5eea551c7532cac4e009f83d689dd2faa0d0353473f86/python_dotenv-1.2.4.tar.gz"
-    sha256 "f0d53e69935a851c0dcc78f3ab7aaccd8cabef0b92382b576b824212902873c0"
+    url "https://files.pythonhosted.org/packages/82/6c/4ad2b1fd498588b670e69dede1e18e9e12674789105b7bf0e373abbd06f2/python_dotenv-1.2.5.tar.gz"
+    sha256 "1167a9181eac99aaee333b23145ef2c9c4f616bb079738aa7f4ccd2bbcaac245"
   end
 
   resource "python-sbom-backend" do
@@ -172,16 +174,6 @@ class KanbanTui < Formula
   resource "trove-classifiers" do
     url "https://files.pythonhosted.org/packages/bf/93/af436dfaa845cab5d96f0adbc1e4f3730532d37fa249e4eb796fb1d7fc82/trove_classifiers-2026.9.21.13.tar.gz"
     sha256 "0a9ebc8d4e2f3e8a22848c5258033035bec17a3012ac3fea16dbaa764489eb71"
-  end
-
-  resource "typing-extensions" do
-    url "https://files.pythonhosted.org/packages/f6/cc/6253133b5bb138fc3306cebfbda2c520f545d36b5be2c7255cc528bb45d6/typing_extensions-4.16.0.tar.gz"
-    sha256 "dc983d19a509c94dba722ee6abd33940f7c05a89e243c47e907eb4db6f1a43e5"
-  end
-
-  resource "typing-inspection" do
-    url "https://files.pythonhosted.org/packages/ff/50/0195198eb1d75bab716bb0a813abea4cc394bfa17a92a189f021a34859af/typing_inspection-0.4.5.tar.gz"
-    sha256 "7f16c411e7930dc79596d42ab44672a3fe5f60eb34b781a1647e7872363120c7"
   end
 
   resource "tzdata" do
