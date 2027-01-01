@@ -5,6 +5,7 @@ class Discordo < Formula
   version "unstable-2026-04-13"
   sha256 "69751db8d3bec788ad76c8da01675315fad8201d3601fbb39349c1c3b4f266b3"
   license "GPL-3.0-only"
+  revision 1
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
@@ -29,6 +30,8 @@ class Discordo < Formula
   end
 
   def install
+    ENV["CGO_ENABLED"] = "1" if OS.linux? && Hardware::CPU.arm?
+
     system "go", "build", *std_go_args
   end
 
@@ -39,5 +42,31 @@ class Discordo < Formula
     output, status = Open3.capture2e(bin/"discordo", "--not-a-real-option")
     refute_predicate status, :success?
     assert_match "not-a-real-option", output
+
+    return unless OS.linux?
+
+    require "pty"
+    require "timeout"
+
+    # Without a display, a working clipboard backend reports that X11 is missing.
+    ENV.delete "DISPLAY"
+    ENV.delete "WAYLAND_DISPLAY"
+    log = testpath/"discordo.log"
+    PTY.spawn({ "TERM" => "xterm-256color", "DISCORDO_TOKEN" => "test" }, "/bin/sh", "-c",
+              "stty cols 120 rows 40; exec #{bin}/discordo --config-path c.toml --log-path #{log}") do |r, _w, pid|
+      reader = Thread.new do
+        loop { r.readpartial(4096) }
+      rescue EOFError, Errno::EIO
+        nil
+      end
+      Timeout.timeout(30) do
+        sleep 0.1 until log.exist? && log.read.include?("failed to init clipboard")
+      end
+    ensure
+      Process.kill "KILL", pid
+      Process.wait pid
+      reader&.join
+    end
+    assert_match "Failed to initialize the X11 display", log.read
   end
 end
