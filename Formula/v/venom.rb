@@ -5,6 +5,7 @@ class Venom < Formula
   url "https://github.com/ovh/venom/archive/refs/tags/v1.3.0.tar.gz"
   sha256 "de7ef1f7794d0aa3e3dceb55cc54e44d4a52594bf1e9af0e9c73f85e6071cfd3"
   license "Apache-2.0"
+  revision 1
   head "https://github.com/ovh/venom.git", branch: "master"
 
   bottle do
@@ -25,6 +26,8 @@ class Venom < Formula
   end
 
   def install
+    ENV["CGO_ENABLED"] = "1" if OS.linux? && Hardware::CPU.arm?
+
     ldflags = "-X github.com/ovh/venom.Version=#{version}"
     system "go", "build", *std_go_args(ldflags:), "./cmd/venom"
 
@@ -54,5 +57,32 @@ class Venom < Formula
        \t• Test-echo PASS
       final status: PASS
     EOS
+
+    (testpath/"schema.sql").write "CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT);"
+    (testpath/"fixtures/users.yml").write <<~YAML
+      - id: 1
+        name: brew
+    YAML
+    (testpath/"fixtures.yml").write <<~YAML
+      name: Fixtures
+      testcases:
+        - name: load
+          steps:
+            - type: dbfixtures
+              database: sqlite3
+              dsn: test.db
+              schemas: [schema.sql]
+              folder: fixtures
+        - name: query
+          steps:
+            - type: sql
+              driver: sqlite
+              dsn: test.db
+              commands: ["SELECT name FROM users"]
+              assertions:
+                - result.queries.queries0.rows.rows0.name ShouldEqual brew
+    YAML
+    output = shell_output("#{bin}/venom run fixtures.yml").gsub(/\e\[(\d+)m/, "")
+    assert_match "final status: PASS", output
   end
 end
