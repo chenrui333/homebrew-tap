@@ -8,11 +8,11 @@ class MinimaxCode < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "0034bcf415f833f96c285314b8d2fb9b74ce15ff3d75fd8f7e067939e4e1b69f"
-    sha256 cellar: :any, arm64_tahoe:   "3ac832970238350c671fba5872628a55e5a80e5cc0de4d12e3bfd9b73079f9d3"
-    sha256 cellar: :any, arm64_sequoia: "422faf6edad89936a1bcb5117539acbe68f5e559455019c53dfdcea302abbd73"
-    sha256 cellar: :any, arm64_linux:   "76d9a1697018e956774288977ee1618664a01fe1d6aaddf6046dc0b46501eaad"
-    sha256 cellar: :any, x86_64_linux:  "1216aafb82d63472dd8157b470a122560bdbb3972e6fd63b93a1cfc18d71435d"
+    manifest_sha256 "7a24b872f4c3dc4c7928a0f3c76ca1a97d4fc61ae8cbb4a1aa2584892665bb76"
+    sha256 cellar: :any, arm64_tahoe:   "514cb6af047d705dd5ebaf162d2d67a0c892c85f63858457f8364883406a1e73"
+    sha256 cellar: :any, arm64_sequoia: "a5f5c6ad89935bc0b6bdcb655fef66a082dc5f9d893e1d4370de6e3759da8fc3"
+    sha256 cellar: :any, arm64_linux:   "95061eaa61f21f79b7903f7e421b9b0490aada21c150a7f41a9fc719e7c1d1e2"
+    sha256 cellar: :any, x86_64_linux:  "3e5d27ca3748d8e3445c8df4ffe9f00ecaa950de85be2b7133835b235ff78a16"
   end
 
   depends_on "bun" => :build
