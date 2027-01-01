@@ -1,8 +1,8 @@
 class AppleHealthMcp < Formula
   desc "MCP server for Apple Health"
   homepage "https://github.com/neiltron/apple-health-mcp"
-  url "https://registry.npmjs.org/@neiltron/apple-health-mcp/-/apple-health-mcp-1.4.5.tgz"
-  sha256 "f4252273cf9e03735cc03aac0eac95de0a81951aa1b43772ed77c6a815d92ec9"
+  url "https://registry.npmjs.org/@neiltron/apple-health-mcp/-/apple-health-mcp-1.4.7.tgz"
+  sha256 "7b186b57bcafbb8a87df8c1241c72c578dd74ba030db091cf6b6f3ed3a1904e4"
   license "MIT"
 
   bottle do
