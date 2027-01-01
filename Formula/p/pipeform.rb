@@ -10,11 +10,11 @@ class Pipeform < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 2
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "66a1e19a6fd7d98df503e453199eeb6dd87782e678a31ae6edc68ae8888ca5b8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "edec7c60e03c7282e12f3d06e0e0f5f6fab8c34a44c12bc773e60b99fa45711e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "71883159fc8e87d95e5de139b6778a1aecd841d68d0fcea86f39b2a8f2a5fb84"
-    sha256 cellar: :any,                 x86_64_linux:  "089d9eff0bb80df31a3947c4e8b5e49aeb7c35c93d1fc9e92d7332d4f9e5fc8c"
+    manifest_sha256 "3301472e5257f6b64741efe577ca3c89dea3e1b8092fb937f886c450caab4f32"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "2a2ea11efd024d2f3a72e4a84f5e84f8958d5ede3a1bb0d0bc01a73ac23ddf07"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "9d3c6a7966af961ac299f3e7a0928f4f812e47bfc70142a81e3e1e8c04ecc9b0"
+    sha256 cellar: :any,                 arm64_linux:   "fa6cd9b79942dfdce07f9237b49a4eb66b7624c53774bb4ce6299a10a75ebfd5"
+    sha256 cellar: :any,                 x86_64_linux:  "a8cda09fc912dbfc9194f068bc306b0c48856f7f75ca0250b39e091e3300eca8"
   end
 
   depends_on "go" => :build
