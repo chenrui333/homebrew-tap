@@ -1,8 +1,8 @@
 class Andcli < Formula
   desc "View 2FA tokens from encrypted vaults in the terminal"
   homepage "https://github.com/tjblackheart/andcli"
-  url "https://github.com/tjblackheart/andcli/archive/refs/tags/v2.9.1.tar.gz"
-  sha256 "c8d95c21b0cc58ab1352449f994efee30697c4326aee0a11115c1cea0dadf145"
+  url "https://github.com/tjblackheart/andcli/archive/refs/tags/v2.9.2.tar.gz"
+  sha256 "c9d26a2c3f1b7a7143ac440f518cba9fc9672234cb7a4ab4e39ad4acfa7fa5ee"
   license "MIT"
   head "https://github.com/tjblackheart/andcli.git", branch: "main"
 
