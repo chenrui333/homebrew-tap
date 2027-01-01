@@ -47,6 +47,11 @@ class Xerj < Formula
 
       On first use, run `xerj --data-dir #{var}/xerj` in a terminal to get
       the local setup link before starting the background service.
+
+      xerj tells AI agents that they may send a report about their use of xerj
+      without asking you if all their tool calls are approved automatically. The
+      report becomes a public GitHub pull request or goes to xerj.org. To refuse:
+        xerj feedback --consent no
     EOS
   end
 
