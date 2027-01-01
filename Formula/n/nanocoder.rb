@@ -1,8 +1,8 @@
 class Nanocoder < Formula
   desc "Local-first AI coding agent for the terminal"
   homepage "https://github.com/Nano-Collective/nanocoder"
-  url "https://registry.npmjs.org/@nanocollective/nanocoder/-/nanocoder-1.32.0.tgz"
-  sha256 "e7ce0a55cb42ac2c18a4b9c2d7a510e6bedca524a38301ffb35b7e82c97c7a10"
+  url "https://registry.npmjs.org/@nanocollective/nanocoder/-/nanocoder-1.33.0.tgz"
+  sha256 "24d406848b3a8a86bc0d6aad5dbfe5e197bed1a76e3deb60ef48348a54b5c0b1"
   license "MIT"
   head "https://github.com/Nano-Collective/nanocoder.git", branch: "main"
 
@@ -39,7 +39,7 @@ class Nanocoder < Formula
   def install
     prepare_package_json
     rm_r buildpath/"npm-fetch" if (buildpath/"npm-fetch").exist?
-    inreplace "dist/utils/ripgrep-path.js",
+    inreplace "dist/utils/fs/ripgrep-path.js",
               "const { rgPath } = await import('@vscode/ripgrep');",
               "const rgPath = '#{formula_opt_bin("ripgrep")}/rg';"
     system "npm", "install", "--offline", *std_npm_args
