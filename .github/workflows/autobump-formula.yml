@@ -175,6 +175,9 @@ jobs:
           if [[ "$last_run" != "$((GITHUB_RUN_NUMBER - 1))" ]]; then
             resume=""
           fi
+          # These install the proprietary Claude Code program, and publishing makes a bottle public before its
+          # pull request is merged. Remove a formula once its recipe leaves the program out.
+          paused_formulae=(claude-agent-acp happy ktx oh-my-claude sudocode task-master-ai tdd-guard vibe-log-cli)
           waiting_formulae=()
           waiting=""
           deferred_formulae=0
@@ -191,6 +194,7 @@ jobs:
               echo "::warning::Could not read the rejected bumps; trying every formula."
               waiting=""
             fi
+            waiting="$(printf '%s\tpaused: installs the proprietary Claude Code program\n' "${paused_formulae[@]}")"$'\n'"$waiting"
             # Continue where the last run stopped, so limited runs cover the list without overlap. If
             # that is unknown, start at a point that differs between runs.
             start=$((GITHUB_RUN_NUMBER * 618034 % 1000000 * ${#formulae[@]} / 1000000))
@@ -347,6 +351,7 @@ jobs:
             echo "- Formulae deferred to a later run because macOS runners are backed up: $deferred_formulae"
             echo "- Frequently bumped formulae waiting out their cooldown: ${#cooling_formulae[@]}"
             echo "- Formulae that wait for a person: ${#waiting_formulae[@]}"
+            echo "- Paused in scheduled runs because of the proprietary Claude Code program: ${paused_formulae[*]}"
             if ((${#waiting_formulae[@]} > 0)); then
               printf '\n### Waiting for a person\n\n'
               printf -- '- %s\n' "${waiting_formulae[@]}"

@@ -153,6 +153,16 @@ test("a bump that needs a person is recorded with its reason, listed later and n
   assert.deepEqual(autobump(t, { requested: "f1", formulae: ["f1"], waiting, demand: [] }).bumped, ["f1"])
 })
 
+test("a paused formula is left out of scheduled runs, named in every summary and bumped on request", t => {
+  const waiting = "ktx\tcandidate-error since 2026-12-27, next try in 22h: x\n"
+  const scheduled = autobump(t, { formulae: ["f1", "happy", "ktx", "ktx-tool"], waiting, demand: [0] })
+  assert.deepEqual(scheduled.bumped, ["f1", "ktx-tool"])
+  assert.match(scheduled.summary, /^- happy: paused: installs the proprietary Claude Code program$/m)
+  assert.match(scheduled.summary, /^- ktx: paused: /m)
+  assert.match(scheduled.summary, /^- Paused in scheduled runs [^\n]*: claude-agent-acp happy ktx /m)
+  assert.deepEqual(autobump(t, { requested: "ktx", formulae: ["ktx"], demand: [] }).bumped, ["ktx"])
+})
+
 test("a formula whose repository changed hands is never bumped, also on request", t => {
   const changedHands = "f1\told/f1 moved to new/f1: check the new owner\n"
   const waiting = "f1\tpython-resources since 2026-12-27: x\n"
