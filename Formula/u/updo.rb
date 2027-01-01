@@ -1,8 +1,8 @@
 class Updo < Formula
   desc "Website monitoring tool with a terminal interface"
   homepage "https://github.com/Owloops/updo"
-  url "https://github.com/Owloops/updo/archive/refs/tags/v0.6.3.tar.gz"
-  sha256 "98a11d602d3345fa3bff30520ee166fae2cf6b584e8a61484f594050f3457721"
+  url "https://github.com/Owloops/updo/archive/refs/tags/v0.7.0.tar.gz"
+  sha256 "e5733e9095f97f53fa8200d4905f5b5989d343b58c0ffefa7180f9c56edc9c06"
   license "MIT"
   head "https://github.com/Owloops/updo.git", branch: "main"
 
@@ -57,8 +57,8 @@ class Updo < Formula
     TOML
 
     output = shell_output("#{bin}/updo monitor --simple --config updo.toml --skip Skipped", 1)
-    assert_match "UPDO http://127.0.0.1:1:", output
-    assert_match "status=0 (DOWN)", output
+    assert_match "updo http://127.0.0.1:1\n", output
+    assert_match(/^down seq=1 time=\d+ms status=0 uptime=0\.0%$/, output)
     assert_match "1 checks, 0 successful (0.0%)", output
     refute_match "127.0.0.1:2", output
   end
