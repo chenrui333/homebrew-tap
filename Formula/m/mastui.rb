@@ -3,8 +3,8 @@ class Mastui < Formula
 
   desc "Mastodon client for the terminal with multi-column timelines"
   homepage "https://github.com/kimusan/mastui"
-  url "https://github.com/kimusan/mastui/archive/refs/tags/v1.14.2.tar.gz"
-  sha256 "70e6559eaaafe12a31f9e494d82cacb627a216837cd9f2b1cea6fc51f151421f"
+  url "https://github.com/kimusan/mastui/archive/refs/tags/v1.15.0.tar.gz"
+  sha256 "ea825b6e4814ecfd78ec6de7ad9d7baa9376538e8308665610b5674577555fc2"
   license "MIT"
   head "https://github.com/kimusan/mastui.git", branch: "main"
 
@@ -19,15 +19,17 @@ class Mastui < Formula
   depends_on "pillow" => :no_linkage
   depends_on "python@3.15"
 
+  # mdurl and typing-extensions reject newer releases of flit-core.
   pypi_packages exclude_packages: %w[certifi pillow setuptools],
                 extra_packages:   %w[
-                  calver flit-core hatch-fancy-pypi-readme hatch-vcs hatchling packaging pathspec pluggy
-                  poetry-core python-sbom-backend setuptools-scm tomlkit trove-classifiers vcs-versioning
+                  calver flit-core==3.12.0 hatch-fancy-pypi-readme hatch-vcs hatchling packaging pathspec
+                  pluggy poetry-core python-sbom-backend setuptools-scm tomlkit trove-classifiers
+                  vcs-versioning
                 ]
 
   resource "anyio" do
-    url "https://files.pythonhosted.org/packages/a1/98/7e457a3b014976887a050561955c0b76e1e7e2d6e27b78ecef2ef80518f2/anyio-4.16.0.tar.gz"
-    sha256 "59bb03251907983d1603d27c3087ddb1e93299ea2163adcdba37899a4fb12ffb"
+    url "https://files.pythonhosted.org/packages/ce/19/fa55962e25ecd5e897310590262162001f34e4e3b2f411864d1da59e66e1/anyio-4.17.0.tar.gz"
+    sha256 "2515199c94f945303809de7ec0437b677bee5d6e3900542e3b2d3c437aa39a87"
   end
 
   resource "beautifulsoup4" do
@@ -166,8 +168,8 @@ class Mastui < Formula
   end
 
   resource "python-dotenv" do
-    url "https://files.pythonhosted.org/packages/74/26/2fbeedb218a787a5eea551c7532cac4e009f83d689dd2faa0d0353473f86/python_dotenv-1.2.4.tar.gz"
-    sha256 "f0d53e69935a851c0dcc78f3ab7aaccd8cabef0b92382b576b824212902873c0"
+    url "https://files.pythonhosted.org/packages/82/6c/4ad2b1fd498588b670e69dede1e18e9e12674789105b7bf0e373abbd06f2/python_dotenv-1.2.5.tar.gz"
+    sha256 "1167a9181eac99aaee333b23145ef2c9c4f616bb079738aa7f4ccd2bbcaac245"
   end
 
   resource "python-sbom-backend" do
