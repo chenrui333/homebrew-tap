@@ -1,8 +1,8 @@
 class LeanCtx < Formula
   desc "Context compression, memory, and routing engine for AI agents"
   homepage "https://leanctx.com"
-  url "https://github.com/yvgude/lean-ctx/archive/refs/tags/v3.12.31.tar.gz"
-  sha256 "4f7dbd0ca0062bb8a6f776f9791cf95307e4fcc3bdff7ba4fe4dc1784641a8de"
+  url "https://github.com/yvgude/lean-ctx/archive/refs/tags/v3.12.32.tar.gz"
+  sha256 "4c0fe4ff374ccb385ec89eaffb42f0760509b857e524f83c4f1cecdc31f387f8"
   license "Apache-2.0"
   head "https://github.com/yvgude/lean-ctx.git", branch: "main"
 
@@ -14,11 +14,11 @@ class LeanCtx < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "95314fd1a7a9c67a66c2597dd4c6b8292cd9c3d0d8331661f0d03eac903d8ee6"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "06605caa71756ac2c8d461816dff412cc957ce31cc7d18569b9860446deeeee6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "499b86c36d82455a7b0e367bc20a9eaa15d2f953172908a89dad408c033b1879"
-    sha256 cellar: :any,                 arm64_linux:   "406b24ed928400700c25ca80cb184e90ffcb3124f63eed75b7a2411775787141"
-    sha256 cellar: :any,                 x86_64_linux:  "eb784b02f3f6ec4f1aec7c2ba919745a3eece59b6b23a72790e1faf9d7fee4af"
+    manifest_sha256 "71a8eb77993527a77ba8f4fbb1fa0e3ae93047ece42ebcecdfec9b000564bcd2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "6c424f287b543f295be82f6c8be372741735fc82060259f13fcdf1602491d769"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "99b6888e9418a62bf9daf52c30b1962a64c77945161d7b82cbfa99a6db47c92a"
+    sha256 cellar: :any,                 arm64_linux:   "ed2b19ab802b69cdd92ba1109d6bec8a7a1b44ab78c4ba6f3f7f742f30002418"
+    sha256 cellar: :any,                 x86_64_linux:  "017ce9adfd3fe55dfe42b07bb8a29424e4e6b1721cc2ca6811920da1ee7a6eea"
   end
 
   depends_on "cmake" => :build
