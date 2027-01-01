@@ -3,18 +3,18 @@ class Llmswap < Formula
 
   desc "Switch between Anthropic, OpenAI, Google, Ollama, Watsonx, etc"
   homepage "https://github.com/sreenathmmenon/llmswap"
-  url "https://files.pythonhosted.org/packages/f7/f2/af42e0e9f6c0d82f0b8768479b80ac6fb15163050e8a0a6f1c2bca661e24/llmswap-6.0.3.tar.gz"
-  sha256 "b1fc47a490ecfa9ee438fe70db1b1de2a9a97fe1017afebe2f14deb2718fe918"
+  url "https://files.pythonhosted.org/packages/5b/bc/246c897783796a53169586f3d752cf2f2f1e717aed39aca71750e30fe557/llmswap-6.0.4.tar.gz"
+  sha256 "fb6a116a2fa3b3528eaa4b942fea13acac0fdc18cb6cd922641552f9fd36b180"
   license "MIT"
   head "https://github.com/sreenathmmenon/llmswap.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "ab5870c1ff35ce882320ca631bf34e6e00ed79519ca40ab567072aaf3b74c9a1"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "82cfb2a1994050cde44e17fceea6560f5451c60593e2a5f155bf832f7e711d3b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "b16852cfdf8bb5ba997f9a66587f8ca007bd74f0cf783a3e068578839a2f9bbb"
-    sha256 cellar: :any,                 arm64_linux:   "a91b3aaf574db8e793d3a0cdc8996dedb598d7362206c0c4ba84d07d7e0f3dad"
-    sha256 cellar: :any,                 x86_64_linux:  "3382773451bff06a2b9f069e1875724f278950f55b16e3e63f6ea955a538dedc"
+    manifest_sha256 "d3fcb8044087a41b0c098da9277513fd29434d709531528c0d955508ee747134"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "9837ef4d14c6bf83c5e6374ef7b5a4143657f6e54b88108e9438112b40c3f739"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "4004a7628b6d6981f2b7c9ac28e24c567f4be38dfa10aa95065c8a40fca7126e"
+    sha256 cellar: :any,                 arm64_linux:   "550d15fbb354d622f21cce4087609f2c25c3968384d4ff276ae663a4c584a345"
+    sha256 cellar: :any,                 x86_64_linux:  "8a42d4ac643c17f8087e6d94d052ce6cc064569a2ee6929328508c1ccf57cc10"
   end
 
   depends_on "certifi" => :no_linkage
@@ -30,8 +30,8 @@ class Llmswap < Formula
                 ]
 
   resource "anyio" do
-    url "https://files.pythonhosted.org/packages/a1/98/7e457a3b014976887a050561955c0b76e1e7e2d6e27b78ecef2ef80518f2/anyio-4.16.0.tar.gz"
-    sha256 "59bb03251907983d1603d27c3087ddb1e93299ea2163adcdba37899a4fb12ffb"
+    url "https://files.pythonhosted.org/packages/ce/19/fa55962e25ecd5e897310590262162001f34e4e3b2f411864d1da59e66e1/anyio-4.17.0.tar.gz"
+    sha256 "2515199c94f945303809de7ec0437b677bee5d6e3900542e3b2d3c437aa39a87"
   end
 
   resource "attrs" do
