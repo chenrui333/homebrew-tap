@@ -1,18 +1,18 @@
 class Updo < Formula
   desc "Website monitoring tool with a terminal interface"
   homepage "https://github.com/Owloops/updo"
-  url "https://github.com/Owloops/updo/archive/refs/tags/v0.6.3.tar.gz"
-  sha256 "98a11d602d3345fa3bff30520ee166fae2cf6b584e8a61484f594050f3457721"
+  url "https://github.com/Owloops/updo/archive/refs/tags/v0.7.0.tar.gz"
+  sha256 "e5733e9095f97f53fa8200d4905f5b5989d343b58c0ffefa7180f9c56edc9c06"
   license "MIT"
   head "https://github.com/Owloops/updo.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "2d925a93aab8b957f65e21575d1d902a9fc4cdd4dc43f64fc725b0226ad9ecf2"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "3c9ea15c06665bc0a6a72f2edbaf76c8e5957b412614544900c0aa2d5f284c10"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "3c9ea15c06665bc0a6a72f2edbaf76c8e5957b412614544900c0aa2d5f284c10"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "18d0b17a92152bca137eb38a8bd37bacd7f0af12b2a35606c2fe68dd88f932c8"
-    sha256 cellar: :any,                 x86_64_linux:  "bb5312e9051aa8128d038020e5911f1bd408b2878c8b5a8962ddfabe140d5e0e"
+    manifest_sha256 "8652be80d949b043d7f137b81e7037ee400ba2c44e5b1c6853ac2770603b2f26"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "ba7f76a705e148cc48fd4b14cb0188231bddca36406f7c01418f98629e512f19"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ba7f76a705e148cc48fd4b14cb0188231bddca36406f7c01418f98629e512f19"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "ccace072d348641fb0b007835284f9775a12ebb64d99d7f4439bc75ca06b4099"
+    sha256 cellar: :any,                 x86_64_linux:  "dd443cf68fa7b13f798d69bb670da2ab0e86bc68a27717691558b35cd214ba64"
   end
 
   depends_on "go" => :build
@@ -57,8 +57,8 @@ class Updo < Formula
     TOML
 
     output = shell_output("#{bin}/updo monitor --simple --config updo.toml --skip Skipped", 1)
-    assert_match "UPDO http://127.0.0.1:1:", output
-    assert_match "status=0 (DOWN)", output
+    assert_match "updo http://127.0.0.1:1\n", output
+    assert_match(/^down seq=1 time=\d+ms status=0 uptime=0\.0%$/, output)
     assert_match "1 checks, 0 successful (0.0%)", output
     refute_match "127.0.0.1:2", output
   end
