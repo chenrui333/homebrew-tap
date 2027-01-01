@@ -1,18 +1,18 @@
 class Andcli < Formula
   desc "View 2FA tokens from encrypted vaults in the terminal"
   homepage "https://github.com/tjblackheart/andcli"
-  url "https://github.com/tjblackheart/andcli/archive/refs/tags/v2.9.1.tar.gz"
-  sha256 "c8d95c21b0cc58ab1352449f994efee30697c4326aee0a11115c1cea0dadf145"
+  url "https://github.com/tjblackheart/andcli/archive/refs/tags/v2.9.2.tar.gz"
+  sha256 "c9d26a2c3f1b7a7143ac440f518cba9fc9672234cb7a4ab4e39ad4acfa7fa5ee"
   license "MIT"
   head "https://github.com/tjblackheart/andcli.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "3564ca09fba3cbbb57e9d9a19982f395091ae7c68c05b5c6d6f880a48f913f16"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "8ff19fd5f8101908fcae3fe7de29606f211b991c9c3042fae1d29f444d83fd9a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "8ff19fd5f8101908fcae3fe7de29606f211b991c9c3042fae1d29f444d83fd9a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "8825cd5cafc85963e794f387bab85e452a7ca0aaf47ebe95300871033e90ef49"
-    sha256 cellar: :any,                 x86_64_linux:  "be84fb23752d9b9962f1448c21c12b47c902a17f7002e81635f73e84ecee6193"
+    manifest_sha256 "6f5f4d755c4564f9e1aba7ab36f54685c63df27ce95e69c3eaa70e6874d70ac3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "522b4e5a219a6cff161f926d5c290687d1e64c3d7ce78a9546ceaf4c85269f2f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "522b4e5a219a6cff161f926d5c290687d1e64c3d7ce78a9546ceaf4c85269f2f"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "09f4c6713738daa773969494e517ae5de18efbfbb55bf6eb667e5d9ad6eb6734"
+    sha256 cellar: :any,                 x86_64_linux:  "e53f10cfc33ca4edecfb1c99369e6ed475c134159679046defe56146bf8b2c6c"
   end
 
   depends_on "go" => :build
