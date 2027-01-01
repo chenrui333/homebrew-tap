@@ -1,8 +1,8 @@
 class Gobgp < Formula
   desc "CLI tool for GoBGP"
   homepage "https://osrg.github.io/gobgp/"
-  url "https://github.com/osrg/gobgp/archive/refs/tags/v4.12.0.tar.gz"
-  sha256 "f461d12c3660130d49bcf7635ce5cf21e238c344a1f01c038b7801b37cadc96c"
+  url "https://github.com/osrg/gobgp/archive/refs/tags/v4.13.0.tar.gz"
+  sha256 "151d2858bace6354dc3c27dfd2ef00e252dfc559cfd0459f4ee7459cfa5db0d5"
   license "Apache-2.0"
   head "https://github.com/osrg/gobgp.git", branch: "master"
 
