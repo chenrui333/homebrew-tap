@@ -10,8 +10,11 @@ class KanbanTui < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "26727fa653020e226cce75138b1b994089f4de6e31ae5803b81dee3583a62b9a"
-    sha256 cellar: :any_skip_relocation, all: "cf605328f7728122f8505b4f816a21186703a9fef66868f155d8dcc7b8295880"
+    manifest_sha256 "2e4b67be2c8189c24e6725a2010ab986acd2ace8b1d5cdeda634c6588385001d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "385efdd3b8ac800f855543467ad2ca4e170d0878d5fefca98456362cb10e47d5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "385efdd3b8ac800f855543467ad2ca4e170d0878d5fefca98456362cb10e47d5"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "7dc1d11e7a2c4442414ee9055c103ee70be2c2b49bc2a52b834a1ca088e9deb7"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "385efdd3b8ac800f855543467ad2ca4e170d0878d5fefca98456362cb10e47d5"
   end
 
   depends_on "python-setuptools" => :build
