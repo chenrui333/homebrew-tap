@@ -5,6 +5,7 @@ class Pipeform < Formula
   url "https://github.com/magodo/pipeform/archive/refs/tags/v0.2.1.tar.gz"
   sha256 "0b251f3d0d259b0e3d15b08b95567f3eef123afae9c3d0e20107cd6f08aa6278"
   license "MPL-2.0"
+  revision 1
   head "https://github.com/magodo/pipeform.git", branch: "main"
 
   bottle do
@@ -19,7 +20,7 @@ class Pipeform < Formula
   depends_on "go" => :build
 
   on_linux do
-    depends_on "libx11" => :build # headers for golang.design/x/clipboard (dlopens libX11 at runtime)
+    depends_on "libx11" # loaded at runtime by golang.design/x/clipboard
   end
 
   deny_network_access!
@@ -29,6 +30,8 @@ class Pipeform < Formula
   end
 
   def install
+    ENV["CGO_ENABLED"] = "1" if OS.linux? && Hardware::CPU.arm?
+
     system "go", "build", *std_go_args
   end
 
