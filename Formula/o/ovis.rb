@@ -14,11 +14,11 @@ class Ovis < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "80070bb47ed285cd1d585cb6fbbc08a019590c95bef734c50a7b88296e3b96cd"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "0e585d60856e31dea7560b732fe9f4e63cd0e5c31a15b707f9b664e0b37163ac"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "c6b06df167c333ddcdfe6dc207ac4dd4d60c27629141bfc449fc02a7262d3e53"
-    sha256 cellar: :any,                 arm64_linux:   "5753cf6bdd126fd6ac00b64c46d2823faec9855fae24eea3d167462186fb5168"
-    sha256 cellar: :any,                 x86_64_linux:  "37d3feab2ec15faea85d31b0da03f59ea34fda02d4bb986480cd8b5cdbf0791c"
+    manifest_sha256 "a44edf538f366dca425ed72dab510c9abb2f890f1c7da67ce87bc27e7e0c74ab"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "1306e4acf5f50d74458ee6ada359a89e8bf1d0fbea3c18f80ff466ceed39c527"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "775ebc7fadaf4dd0592f52431ecb6246d1ed38be51c3d911cfdd57c76d83d087"
+    sha256 cellar: :any,                 arm64_linux:   "1f1c81baf7b4774cd9b29348760cb91b17e99ddbb165d806173455d7a96382b3"
+    sha256 cellar: :any,                 x86_64_linux:  "6bcd71ab66ffc33af30d12d8dad4920147d8599b3064cc77ace95f391403637a"
   end
 
   depends_on "rust" => :build
