@@ -3,7 +3,7 @@ class KubeRoleGen < Formula
   homepage "https://github.com/coopernetes/kube-role-gen"
   url "https://github.com/coopernetes/kube-role-gen/archive/refs/tags/v0.0.7.tar.gz"
   sha256 "a1602a053e5f4d4424ea01295956ec8eaef53ce2b59c6eddee1d076631946b5d"
-  license "Apache-2.0"
+  license "MIT"
   head "https://github.com/coopernetes/kube-role-gen.git", branch: "main"
 
   bottle do
