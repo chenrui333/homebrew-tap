@@ -1,8 +1,8 @@
 class Siggy < Formula
   desc "Terminal-based Signal messenger client with vim keybindings"
   homepage "https://github.com/johnsideserf/siggy"
-  url "https://github.com/johnsideserf/siggy/archive/refs/tags/v1.20.0.tar.gz"
-  sha256 "a08174d2ef4afaf8eb26dab097c9eb92161aaee67f415a3e95f8831e91e6a4a5"
+  url "https://github.com/johnsideserf/siggy/archive/refs/tags/v1.21.1.tar.gz"
+  sha256 "a8072240addfd8a38538b7b69a59faa04bcbd26a333a2d71e6c8e38eef27657f"
   license "AGPL-3.0-only"
   head "https://github.com/johnsideserf/siggy.git", branch: "master"
 
