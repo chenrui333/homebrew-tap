@@ -1,8 +1,8 @@
 class ClawCode < Formula
   desc "Claude-compatible coding agent built from the Claw Rust workspace"
   homepage "https://github.com/ultraworkers/claw-code"
-  url "https://github.com/ultraworkers/claw-code/archive/refs/tags/v0.1.373.tar.gz"
-  sha256 "601f7d650bf3c3cb97048a99d5c86fe01c56becd4f00fea39ea9751c4d238903"
+  url "https://github.com/ultraworkers/claw-code/archive/refs/tags/v0.1.386.tar.gz"
+  sha256 "dc2776896c397023fac760460f290dce747b61224401109ee49a30a3f179a199"
   license "MIT"
   head "https://github.com/ultraworkers/claw-code.git", branch: "main"
 
