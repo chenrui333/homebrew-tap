@@ -9,12 +9,11 @@ class Discordo < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "666008d62a081fd307ea9490f00bdf351febbff41637faa924e9a6a161a83b47"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "4fa22e1ffddefb17c1acbde14fc9a92bace7f47fe9b9bf3c4b384f681602b74b"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:  "222692b1aa73873cf4f83083a6f03f31d21118b8ed32aeb457b1c01a47a688c3"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "0acfdc46aa2329d4a7bfb9d296286bc024137f7ba8f4bc6de1af3e60ae3931da"
-    sha256 cellar: :any,                 x86_64_linux:  "4f7f785d96beee578bf20cb739e43c8961ce07f9f5a5361a14295ad95ba5738a"
+    manifest_sha256 "1165bd7c6ab8525e704da7a8e4183a10cbc1133c177c3b5b7bcad4d8a029578c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "4de781dc2d30fc87d8ee6cda876e494c92fa00d8b31073e6ed3fdd096afa44f1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "635052ca791dd121994119ae39e5258d2e8aff746f4c560416d034e1773515af"
+    sha256 cellar: :any,                 arm64_linux:   "1fd5e73684bb8d728221a4d1b5c42420ddfa95ae6216bc16c144d49729cb4648"
+    sha256 cellar: :any,                 x86_64_linux:  "e78c903a048a70fb819e9662e8f526fbd3003a9127e881e3d2f00e2f16288480"
   end
 
   depends_on "go" => :build
