@@ -3,8 +3,8 @@ class Llmswap < Formula
 
   desc "Switch between Anthropic, OpenAI, Google, Ollama, Watsonx, etc"
   homepage "https://github.com/sreenathmmenon/llmswap"
-  url "https://files.pythonhosted.org/packages/f7/f2/af42e0e9f6c0d82f0b8768479b80ac6fb15163050e8a0a6f1c2bca661e24/llmswap-6.0.3.tar.gz"
-  sha256 "b1fc47a490ecfa9ee438fe70db1b1de2a9a97fe1017afebe2f14deb2718fe918"
+  url "https://files.pythonhosted.org/packages/5b/bc/246c897783796a53169586f3d752cf2f2f1e717aed39aca71750e30fe557/llmswap-6.0.4.tar.gz"
+  sha256 "fb6a116a2fa3b3528eaa4b942fea13acac0fdc18cb6cd922641552f9fd36b180"
   license "MIT"
   head "https://github.com/sreenathmmenon/llmswap.git", branch: "main"
 
@@ -30,8 +30,8 @@ class Llmswap < Formula
                 ]
 
   resource "anyio" do
-    url "https://files.pythonhosted.org/packages/a1/98/7e457a3b014976887a050561955c0b76e1e7e2d6e27b78ecef2ef80518f2/anyio-4.16.0.tar.gz"
-    sha256 "59bb03251907983d1603d27c3087ddb1e93299ea2163adcdba37899a4fb12ffb"
+    url "https://files.pythonhosted.org/packages/ce/19/fa55962e25ecd5e897310590262162001f34e4e3b2f411864d1da59e66e1/anyio-4.17.0.tar.gz"
+    sha256 "2515199c94f945303809de7ec0437b677bee5d6e3900542e3b2d3c437aa39a87"
   end
 
   resource "attrs" do
