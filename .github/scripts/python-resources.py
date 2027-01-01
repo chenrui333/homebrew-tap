@@ -875,6 +875,8 @@ class Checker:
             if re.search(r"[<>~!]=?[^=]*[._]", entry):
                 add("range", entry, entry, f"brew passes the extra_packages entry {entry} to pip as "
                                            f"{re.sub('[-_.]+', '-', entry)}: use `==` or a bound without dots")
+        if not formula.refreshed:
+            self.check_runtime(add)
         kept = self.kept_by_bump() if formula.refreshed else None
         self.notes += [f"`brew bump` stops with an error: {blocker}" for blocker in formula.blockers(kept)]
         if replaced := [r.label for r in formula.resources if not r.pypi and not r.kept and r.label in (kept or ())]:
@@ -886,6 +888,29 @@ class Checker:
         if not formula.ordered:
             self.notes.append("install is not a plain list of resources, so the order was not checked")
         return list(found.values())
+
+    def check_runtime(self, add):
+        """Compare what the program needs at run time with the resources of a formula that brew does not refresh.
+
+        brew resolves the others itself, and leaves out what comes with a shared formula or what install adds.
+        """
+        formula, main = self.formula, self.formula.main
+        for platform in PLATFORMS:
+            requirements = self.main_requirements(platform)
+            if requirements is None:
+                self.notes.append("`brew bump` does not refresh the resources, and the main source does not state its "
+                                  "runtime dependencies, so they were not checked")
+                return
+            for name, requirement in requirements:
+                have = [r.version for r in self.by_name[name] if r.on(platform)]
+                if name in formula.brewed or self.rewritten(main, name) or \
+                        any(v is None or requirement.specifier.contains(v, prereleases=True) for v in have):
+                    continue
+                state = f"but the resource is {name} {', '.join(have)}" if have else \
+                    "and there is no resource or formula for it"
+                add("runtime", main.name, name,
+                    f"the main source needs {requirement} at run time, {state}: `brew bump` does not refresh the "
+                    "resources of this formula, so update them by hand")
 
     def check_platform(self, platform, add):
         formula = self.formula

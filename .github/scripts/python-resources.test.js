@@ -757,6 +757,70 @@ test("a resource that is there twice for another reason is refused", t => {
   assert.doesNotMatch(run(t, "check", variants, "").output, /more than once/)
 })
 
+// cartography 0.147.0 (#17380): without pypi_packages brew leaves the resources of a GitHub source alone.
+function cartography(version, resources, { pypi = "" } = {}) {
+  const dist = {
+    "0.146.0": ["boto3>=1.15.1", "aioboto3>=15.0.0", "cryptography>=45.0.0"],
+    "0.147.0": ["boto3>=1.40.68", "aiobotocore>=2.26.0", "cryptography>=45.0.0", 'pywin32>=300; sys_platform == "win32"'],
+  }
+  const data = invent(Object.fromEntries(["boto3@1.40.61", "boto3@1.44.23", "aioboto3@15.5.0", "aiobotocore@2.25.1", "aiobotocore@3.11.0"].map(id => [id, {}])))
+  for (const [release, requirements] of Object.entries(dist)) {
+    data.facts[`https://github.com/o/cartography/archive/refs/tags/${release}.tar.gz`] =
+      { requires: [], dist: requirements, backend: "setuptools.build_meta", own_backend: false, imports: [], empty: false }
+  }
+  const text = formula({ url: `https://github.com/o/cartography/archive/refs/tags/${version}.tar.gz`, build: "", pypi,
+    resources: resources.map(id => resource(id, undefined, "", data)) })
+    .replace("  depends_on", `  depends_on "cryptography"\n  depends_on`)
+  return { text, data }
+}
+
+test("cartography 0.147.0: resources that brew did not refresh have to satisfy the new version", t => {
+  const { text: old } = cartography("0.146.0", ["aioboto3@15.5.0", "aiobotocore@2.25.1", "boto3@1.40.61"])
+  const { text: bumped, data } = cartography("0.147.0", ["aioboto3@15.5.0", "aiobotocore@2.25.1", "boto3@1.40.61"])
+  const reason = "`brew bump` does not refresh the resources of this formula, so update them by hand"
+  const messages = [
+    `the main source needs boto3>=1.40.68 at run time, but the resource is boto3 1.40.61: ${reason}`,
+    `the main source needs aiobotocore>=2.26.0 at run time, but the resource is aiobotocore 2.25.1: ${reason}`,
+  ]
+  const checked = run(t, "check", bumped, old, data)
+  assert.equal(checked.status, 1)
+  assert.deepEqual(checked.output.match(/^error: .*$/gm), messages.map(message => `error: ${message}`))
+  // Autobump opens no pull request and gives the same reasons.
+  const repaired = run(t, "repair", bumped, old, data)
+  assert.equal(repaired.status, 1)
+  assert.equal(repaired.output, messages.map(message => `${message}\n`).join(""))
+  assert.equal(repaired.text, bumped)
+  // An old problem does not fail a pull request.
+  assert.equal(run(t, "check", bumped, bumped, data).status, 0)
+})
+
+test("cartography: the previous version and the repaired bump have no finding", t => {
+  for (const [version, ...resources] of [["0.146.0", "aioboto3@15.5.0", "aiobotocore@2.25.1", "boto3@1.40.61"],
+    ["0.147.0", "aiobotocore@3.11.0", "boto3@1.44.23"]]) {
+    const { text, data } = cartography(version, resources)
+    const { status, output } = run(t, "check", text, "", data)
+    assert.equal(status, 0, output)
+    assert.doesNotMatch(output, /at run time/)
+  }
+})
+
+test("a runtime requirement without a resource is reported, but only when brew does not refresh the formula", t => {
+  const missing = cartography("0.147.0", ["boto3@1.44.23"])
+  assert.match(run(t, "check", missing.text, "", missing.data).output,
+    /^error: the main source needs aiobotocore>=2\.26\.0 at run time, and there is no resource or formula for it: /m)
+  // A formula can share packages that brew then leaves out, as mlx-audio does.
+  const refreshed = cartography("0.147.0", ["boto3@1.44.23"], { pypi: "exclude_packages: %w[aiobotocore cryptography]" })
+  refreshed.data.releases.cryptography = refreshed.data.releases.boto3
+  refreshed.data.dist["cryptography==1.44.23"] = []
+  assert.doesNotMatch(run(t, "check", refreshed.text, "", refreshed.data).output, /at run time/)
+  // cmake-init and magic-mcp-server: nothing to compare with.
+  const silent = cartography("0.147.0", ["boto3@1.40.61"])
+  silent.data.facts["https://github.com/o/cartography/archive/refs/tags/0.147.0.tar.gz"].dist = null
+  const unknown = run(t, "check", silent.text, "", silent.data)
+  assert.equal(unknown.status, 0)
+  assert.match(unknown.output, /^note: `brew bump` does not refresh the resources, and the main source does not state/m)
+})
+
 test("CI compares changed Python formulae with the first parent", t => {
   const directory = mkdtempSync(join(tmpdir(), "python-resources-"))
   t.after(() => rmSync(directory, { recursive: true, force: true }))
