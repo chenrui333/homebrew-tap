@@ -3,7 +3,7 @@ class MdnsScanner < Formula
   homepage "https://github.com/CramBK/mdns-scanner"
   url "https://github.com/CramBK/mdns-scanner/archive/refs/tags/v1.0.2.tar.gz"
   sha256 "44126fa4c8ee783a427c5edbea3422c04d82671583668d363091c43515949165"
-  license "MIT"
+  license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/CramBK/mdns-scanner.git", branch: "trunk"
 
   bottle do
