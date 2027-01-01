@@ -3,17 +3,17 @@ class ArxivMcpServer < Formula
 
   desc "MCP Server for ArXiv"
   homepage "https://github.com/blazickjp/arxiv-mcp-server"
-  url "https://files.pythonhosted.org/packages/5a/af/e42ea7d2c3f8168ee735aea67dcbc38c9d14850b92bb552777007826099f/arxiv_mcp_server-0.8.4.tar.gz"
-  sha256 "28aa05599255082d6e5f739138b4823769bd8cf391fea7788b42f522484251f6"
+  url "https://files.pythonhosted.org/packages/ce/e8/524729fe1409cd197e236a5713872dbe9f17afa7a4605135a83b2a96c43d/arxiv_mcp_server-0.8.5.tar.gz"
+  sha256 "bb11d331f99f046df64038ea4db6e9f907c534f4d84c526d48fd9a4eb0a88e62"
   license "Apache-2.0"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "097b5cef0b2338e9b077854e54266aeae372ade5dd815cd87ae0fecba66e4c38"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "0df3d2cdf7dafcd0c8ac7df4048b08c2f7b0c423905c3b47a7962ce0e48c5bab"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "bb229eab96dde69ab2b39d73ea17fb23212b65e65998f06d52c3bac8162585b9"
-    sha256 cellar: :any,                 arm64_linux:   "5982b228daf2eda626f4f2804c83db6f7dc66292c072e59ba26574b172b599c2"
-    sha256 cellar: :any,                 x86_64_linux:  "231f94603c4ba873abf9f275f65fd95472ea3f194ff44601282a654b5d80c806"
+    manifest_sha256 "e4c2f1d57274be958087d5bffcbd8b0dbe1ef414f39b74442afeca1633c460bc"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d9156716bcfac77dcc0ca015fefb3fa6233337aec8c59d60f35f354feff46439"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "0aea872a93307bf226c75609f9b156ea213c20330826dff81cebad118d165347"
+    sha256 cellar: :any,                 arm64_linux:   "90a4cc3558b976dd2bf83874e84b1dec499594d1f3ead46cf14885d184c4952a"
+    sha256 cellar: :any,                 x86_64_linux:  "a6a99b19a062e3da48cfcfef1d997917e6e4619598fc0be4e447c1f1b84d4d5e"
   end
 
   depends_on "pkgconf" => :build
@@ -255,8 +255,8 @@ class ArxivMcpServer < Formula
   end
 
   resource "sse-starlette" do
-    url "https://files.pythonhosted.org/packages/78/4b/365ff3ce41d855993c3d8df8e1f1961810464cc68716a322408f39777b92/sse_starlette-5.0.0.tar.gz"
-    sha256 "de880ef8eb8e4385ef5eac4f45a6a017096635e50a18853d4b14cbf8de205695"
+    url "https://files.pythonhosted.org/packages/36/52/46ebdd901cbd91ff03a000a10ab632d2b97a57aff59c712e981f23f24ee8/sse_starlette-5.0.1.tar.gz"
+    sha256 "78e5b6f2924cc1a2879421048b418fad44e67ed3a099f27154a2ba3628976990"
   end
 
   resource "starlette" do
