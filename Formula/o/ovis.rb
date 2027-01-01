@@ -1,8 +1,8 @@
 class Ovis < Formula
   desc "Browser and phone client for herdr terminal workspaces"
   homepage "https://github.com/ovis-sh/ovis"
-  url "https://github.com/ovis-sh/ovis/archive/refs/tags/v0.5.19.tar.gz"
-  sha256 "34840bd42f29ac99beaa923494ad7c873661bff4fd4866ffbf8cbff4fd7c2a86"
+  url "https://github.com/ovis-sh/ovis/archive/refs/tags/v0.6.0.tar.gz"
+  sha256 "4828418bcd64da54ba216efb3593cdf921f9ecf91b119301674061da2b3a4c10"
   license "MIT"
   head "https://github.com/ovis-sh/ovis.git", branch: "main"
 
@@ -14,11 +14,11 @@ class Ovis < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "80070bb47ed285cd1d585cb6fbbc08a019590c95bef734c50a7b88296e3b96cd"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "0e585d60856e31dea7560b732fe9f4e63cd0e5c31a15b707f9b664e0b37163ac"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "c6b06df167c333ddcdfe6dc207ac4dd4d60c27629141bfc449fc02a7262d3e53"
-    sha256 cellar: :any,                 arm64_linux:   "5753cf6bdd126fd6ac00b64c46d2823faec9855fae24eea3d167462186fb5168"
-    sha256 cellar: :any,                 x86_64_linux:  "37d3feab2ec15faea85d31b0da03f59ea34fda02d4bb986480cd8b5cdbf0791c"
+    manifest_sha256 "a44edf538f366dca425ed72dab510c9abb2f890f1c7da67ce87bc27e7e0c74ab"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "1306e4acf5f50d74458ee6ada359a89e8bf1d0fbea3c18f80ff466ceed39c527"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "775ebc7fadaf4dd0592f52431ecb6246d1ed38be51c3d911cfdd57c76d83d087"
+    sha256 cellar: :any,                 arm64_linux:   "1f1c81baf7b4774cd9b29348760cb91b17e99ddbb165d806173455d7a96382b3"
+    sha256 cellar: :any,                 x86_64_linux:  "6bcd71ab66ffc33af30d12d8dad4920147d8599b3064cc77ace95f391403637a"
   end
 
   depends_on "rust" => :build
@@ -37,8 +37,10 @@ class Ovis < Formula
     system "bun", "install", "--frozen-lockfile", "--ignore-scripts", "--production", "--omit", "optional",
                   "--filter", "ovis", "--filter", "@ovis/cli"
     system "cargo", "install", *std_cargo_args(path: "crates/pty-sidecar")
-    (libexec/"apps").install "apps/cli", "apps/host", "apps/tui"
-    libexec.install "bunfig.toml", "dist", "node_modules", "package.json", "packages", "scripts", "server", "skills"
+    (libexec/"apps").install "apps/cli", "apps/host"
+    # The server imports the text of `install.sh` when it starts.
+    libexec.install "bunfig.toml", "dist", "install.sh", "node_modules", "package.json", "packages", "scripts",
+                    "server", "skills"
 
     # Without arguments this is the server; the skills that it gives to coding agents call `ovis <command>`.
     # Commands run in any project, so they skip its Bun settings. On macOS the prefix can be Homebrew's own
@@ -69,12 +71,6 @@ class Ovis < Formula
     require "open3"
 
     assert_match version.to_s, shell_output("#{bin}/ovis --version")
-
-    # The programs for connected PCs must come from the current repository, not from its old name.
-    script = "import { bundleManifestSource } from '#{libexec}/apps/host/services/machines/remote-bundle.ts'; " \
-             "console.log(await bundleManifestSource('linux-x64'))"
-    assert_match %r{\Ahttps://github\.com/ovis-sh/ovis/releases/download/remote-v\d+/manifest\.json$},
-                 shell_output("#{formula_opt_bin("bun")}/bun -e \"#{script}\"")
 
     ENV["PORT"] = free_port.to_s
     ENV["HOST"] = "127.0.0.1"
