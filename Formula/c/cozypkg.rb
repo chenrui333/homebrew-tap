@@ -15,6 +15,9 @@ class Cozypkg < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:  "bfa240c1a2204a19d0ed825325c4289f385a23b340babe88e6febd05f6160139"
   end
 
+  # A tap migration cannot be used: homebrew/core has an unrelated formula named `cozypkg`.
+  deprecate! date: "2027-01-01", because: "is available in homebrew/core as `cozyhr`", replacement_formula: "cozyhr"
+
   depends_on "go" => :build
 
   deny_network_access!
