@@ -1,18 +1,18 @@
 class Codemark < Formula
   desc "Structural code bookmarks"
   homepage "https://github.com/DanielCardonaRojas/codemark"
-  url "https://github.com/DanielCardonaRojas/codemark/archive/refs/tags/0.10.1.tar.gz"
-  sha256 "19250277abacc19d2795f1616c85ed723708cc383c89fe1a65bdef9e0a87e271"
+  url "https://github.com/DanielCardonaRojas/codemark/archive/refs/tags/0.11.0.tar.gz"
+  sha256 "ad908fb6aaa21b5852d650d858b1c468e435e9717663d97bb49635098ab5c778"
   license "MIT"
   head "https://github.com/DanielCardonaRojas/codemark.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "dfc8e862b65f4007366dd02c93f549e25f9ae4b9bbae7426ac10b991ad4bfd85"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "6c21bedf38b0d4853cca20af5ac07be4902410c0b8d855caa782f2309810972d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "d33e19d0f891f4ce9846534f0f49ab28a75f84ccfb70aeb1ac935eed3948d6ec"
-    sha256 cellar: :any,                 arm64_linux:   "d0c0df8254955ab62af9a977b6deee040430a13d0080536a96fe3b550ff255d3"
-    sha256 cellar: :any,                 x86_64_linux:  "8e652dbff8ae9ca8f442b90f498fb41b5eb46c9074fdfa3a803d9a0495d47c48"
+    manifest_sha256 "d5f5b7ac2f2dce548c1a77aece0a2b5a977b157421fddbb1e134f1bc5cebb137"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "44508677c3dc2a2dce69fc328ab79b73c41d7355b440f96554e67bde793091cb"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "b221710b6536dec4cfee48240c3480f9bbf347faa0ca943e8a42f267bb8a2897"
+    sha256 cellar: :any,                 arm64_linux:   "385014fe29aba85b7f73b9d27f821c3e65cdf93e20093629459555ec56b8b0e2"
+    sha256 cellar: :any,                 x86_64_linux:  "d03a6a352c566c4c8764380c21ab976b713ca9b6b4b7482f4919d04228ce803b"
   end
 
   depends_on "cmake" => :build
