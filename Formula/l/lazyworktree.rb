@@ -8,11 +8,11 @@ class Lazyworktree < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "2f1fd23a9e7377d9a2043c9b7df3608109c66ebba8ab1602de29615e48fa2bf8"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "8833041a285bcf8e20b0f200e8280f030dddcc701feeb04800ab25ec3418f468"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "8833041a285bcf8e20b0f200e8280f030dddcc701feeb04800ab25ec3418f468"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "35a5220050793c46a550eb8b3eae8eaf426bad2cb4d4b5581b6023be2e70cca3"
-    sha256 cellar: :any,                 x86_64_linux:  "d266ba4d5e4e64f01ed3e8dbf842f5451d451f50d98d505ac73724c9b061668a"
+    manifest_sha256 "99dc43c9c9362cd0e8dccb45e77910d9f7fa1aa5372b2b1d8c5f5b8dabe73b81"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "4b22dd24e1ba2387c2e09579b274f87cd82a31fd716edbf4031f350fbe971ed6"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "4b22dd24e1ba2387c2e09579b274f87cd82a31fd716edbf4031f350fbe971ed6"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "b37a1b594510c9b7af945b61a2cf38afa72f9512db3162382e5b759be503a6a0"
+    sha256 cellar: :any,                 x86_64_linux:  "47b07bc1aee813d8f0c845bbb7c4ea432943b01d319520d37bf4db6b3e2d3c08"
   end
 
   depends_on "go" => :build
