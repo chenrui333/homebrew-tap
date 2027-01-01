@@ -13,11 +13,11 @@ class Haloy < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "ccc8af46b802c74524dd7081dc5acbff9c65c258dcabe01d495b798de3df70d3"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "2711b1447ed72a2c58058bad24ce161b10016e7f38af592464a23ea0ae029356"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2711b1447ed72a2c58058bad24ce161b10016e7f38af592464a23ea0ae029356"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "fdfcae3499ba099d82c94ba61c13504d2e8670b7523ebc1b6f54be12214dc5c9"
-    sha256 cellar: :any,                 x86_64_linux:  "b01a2a65d22edc18d8e0e910f3b45a045b84db24e979ed3f5db3d4a077f8eca1"
+    manifest_sha256 "bcb22d9c5920081e48a01db1f3781278b3b7cc85452d2c8262482f4bf40e6f47"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "6d2638148972ad04251e86eb6576d0617ab66a2f17f42a29463bc194c7dad93f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "6d2638148972ad04251e86eb6576d0617ab66a2f17f42a29463bc194c7dad93f"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "9a3e71acc04d542d91206bd66dc4f1677eb432de192b9ba555ccf989801324ac"
+    sha256 cellar: :any,                 x86_64_linux:  "41e8170c36e29d6c8d89ee11a92797befb177029c3d679b65f63558f99064397"
   end
 
   depends_on "go" => :build
