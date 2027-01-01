@@ -10,11 +10,11 @@ class Ministack < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "cf82ee3ec079a7e46345379d59d8eb6781c06a0a043ab7472928c4650d4f056d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "7e0642d2e8338a4a042f4daffb3f5dc3f5321b2cd4f811910cee0736b5c7d0a7"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "d12f296ed2a0f2a724f85e5ca4ef849a9617fe4d0d55d0123c4c350a894905f1"
-    sha256 cellar: :any,                 arm64_linux:   "4a369be07b33e0de0f6d429971db928e3d75236a3714b5c623545bf8ee59b2f7"
-    sha256 cellar: :any,                 x86_64_linux:  "946dd3c44fbd5d37a2d60bfbd39c75b4cc41bc9b9cb3a3d1984e10ce5c21e88c"
+    manifest_sha256 "dfd41bb95552694a57f40aa182f0179122e4c519f8ecfc9891d19ecda38dbdaf"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e0ea8d5656b2a660d137abd304593c1a645f4c9d27ce5793cc1cd573e023c354"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "1a60ffaef6a4db56552c4a28cb4740c5ffdae0835e33972d6ada9cb0015fdb64"
+    sha256 cellar: :any,                 arm64_linux:   "2d5a959fbc93dd0954eb9c47a662db8799c1171b1f9febec4b35e3cebf496774"
+    sha256 cellar: :any,                 x86_64_linux:  "95aa141e4f1c2de53cf3478177db9092ecea6b347828c51e1ff341d6915cdce3"
   end
 
   depends_on "libyaml"
