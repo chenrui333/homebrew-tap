@@ -4,6 +4,7 @@ class MinimaxCode < Formula
   url "https://github.com/MiniMax-AI/minimax-code/archive/refs/tags/v0.9.4.tar.gz"
   sha256 "0b9ceb9adb19b5599bac730246b725fd1ab7daaaa7806103c34cc3219a760205"
   license "MIT"
+  revision 1
   head "https://github.com/MiniMax-AI/minimax-code.git", branch: "main"
 
   bottle do
@@ -47,27 +48,19 @@ class MinimaxCode < Formula
     ENV["npm_config_build_from_source"] = "true"
     ENV["JAVA_HOME"] = formula_opt_prefix("openjdk")/"libexec/openjdk.jdk/Contents/Home" if OS.mac?
     ENV["JAVA_HOME"] = formula_opt_prefix("openjdk")/"libexec" if OS.linux?
-    # Compile the two required native addons explicitly, without download/install-script fallbacks.
+    # Compile the native addon explicitly, without download/install-script fallbacks.
     node_gyp = formula_opt_libexec("node")/"lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js"
-    %w[better-sqlite3 node-pty].each do |addon|
-      cd "node_modules/#{addon}" do
-        inreplace "binding.gyp", "c++17", "c++20" if File.read("binding.gyp").include?("c++17")
-        system formula_opt_bin("node")/"node", node_gyp, "rebuild", "--release",
-               "--nodedir=#{formula_opt_prefix("node")}", "--jobs=#{ENV.make_jobs}"
-      end
+    cd "node_modules/better-sqlite3" do
+      inreplace "binding.gyp", "c++17", "c++20" if File.read("binding.gyp").include?("c++17")
+      system formula_opt_bin("node")/"node", node_gyp, "rebuild", "--release",
+             "--nodedir=#{formula_opt_prefix("node")}", "--jobs=#{ENV.make_jobs}"
     end
 
-    # Replace the release's executable dependencies with source-built Homebrew tools.
-    rg = buildpath/"node_modules/@vscode/ripgrep/bin/rg"
-    rg.dirname.mkpath
-    rm rg if rg.exist?
-    ln_s formula_opt_bin("ripgrep")/"rg", rg
     platform = OS.mac? ? "darwin" : "linux"
     arch = Hardware::CPU.arm? ? "arm64" : "x64"
     host = "#{platform}-#{arch}"
     rm_r buildpath.glob("packages/tui/native/*/prebuilds/*")
     rm_r buildpath.glob("third_party/pi-mono/packages/tui/native/*/prebuilds/*")
-    rm_r buildpath/"node_modules/node-pty/prebuilds"
     if OS.mac?
       native = buildpath/"packages/tui/native/darwin/prebuilds/#{host}"
       native.mkpath
@@ -88,27 +81,52 @@ class MinimaxCode < Formula
     cp resource("mcode-tools-javascript").cached_download, buildpath/".cache/artifacts/code-0.3.11.tgz"
     system "node", "scripts/build.mjs"
 
-    # External imports in dist must resolve to the exact installed workspace dependency closure.
-    %w[better-sqlite3 @mariozechner/clipboard @vscode/ripgrep @larksuiteoapi/node-sdk].each do |name|
-      # Upstream's .npmrc explicitly uses pnpm's hoisted node linker.
-      dependency = buildpath/"node_modules"/name
-      odie "Missing runtime dependency: #{name}" unless dependency.directory?
-      target = buildpath/"dist/node_modules/#{name}"
-      target.dirname.mkpath
-      ln_s dependency.relative_path_from(target.dirname), target
+    libexec.install "dist", "LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md"
+
+    # Like upstream's release, ship only the modules that stay outside the bundle and their dependencies.
+    # prebuild-install only downloads binaries at install time.
+    modules = libexec/"dist/node_modules"
+    external = %w[better-sqlite3 @mariozechner/clipboard @vscode/ripgrep @larksuiteoapi/node-sdk]
+    external.each do |name|
+      odie "Missing runtime dependency: #{name}" unless (buildpath/"node_modules"/name).directory?
     end
-    buildpath.glob("node_modules/**/prebuilds/[!.]*", File::FNM_DOTMATCH).each do |dir|
-      rm_r dir unless [host, "#{host}-gnu"].include?(dir.basename.to_s)
-    end
-    if OS.linux?
-      # These loaders select the retained -gnu packages on Homebrew's glibc hosts.
-      # Their separately packaged musl variants are not under prebuilds/ and require libc.so.
-      %w[@oxc-parser/binding @oxc-resolver/binding @rollup/rollup].each do |addon|
-        rm_r buildpath/"node_modules/#{addon}-#{host}-musl"
+    until external.empty?
+      name = external.shift
+      source = buildpath/"node_modules"/name
+      next if name == "prebuild-install" || name.end_with?("-musl")
+      next if (modules/name).exist? || !source.directory?
+
+      (modules/name).dirname.mkpath
+      cp_r source, modules/name
+      [source, *source.glob("node_modules/{[!@]*,@*/*}")].each do |package|
+        manifest = JSON.parse((package/"package.json").read)
+        external += manifest.fetch("dependencies", {}).keys + manifest.fetch("optionalDependencies", {}).keys
       end
     end
-    libexec.install "dist", "node_modules", "packages", "third_party", "package.json",
-                    "LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md"
+
+    # @vscode/ripgrep runs the program in its platform package.
+    rg = modules/"@vscode/ripgrep-#{host}/bin/rg"
+    rm rg
+    ln_s formula_opt_bin("ripgrep")/"rg", rg
+
+    # Keep the license texts of the packages that are compiled into the bundle.
+    metafile = libexec/"dist/metafile.json"
+    bundled = JSON.parse(metafile.read).fetch("inputs").keys.filter_map do |path|
+      path[%r{.*node_modules/(?:@[^/]+/)?[^/]+}]
+    end
+    bundled.uniq.each do |package|
+      texts = buildpath.glob("#{package}/{LICENSE,LICENCE,COPYING,NOTICE}*", File::FNM_CASEFOLD)
+      (libexec/"licenses"/package.delete_prefix("node_modules/").tr("/", "+")).install texts if texts.any?
+    end
+    rm metafile
+    %w[pi-mono sandbox-runtime].each do |name|
+      (libexec/"licenses"/name).install "third_party/#{name}/LICENSE"
+    end
+    %w[agent-core local-runtime-v2 tui].each do |name|
+      (libexec/"licenses"/name).install "packages/#{name}/THIRD_PARTY_NOTICES.md"
+    end
+    (libexec/"licenses").install "release/dependency-licenses.json"
+
     { "mcode" => "cli.js", "mcode-tools" => "mcode-tools.js" }.each do |command, entrypoint|
       (bin/command).write <<~SH
         #!/bin/bash
@@ -125,5 +143,10 @@ class MinimaxCode < Formula
                           "--model brew --api-key-env HOMEBREW_MCODE_MISSING_KEY 2>&1", 1)
     assert_match "Provider API key is missing. Set HOMEBREW_MCODE_MISSING_KEY", output
     assert_path_exists bin/"mcode-tools"
+
+    # mcode gets the path of ripgrep from this module.
+    ripgrep = libexec/"dist/node_modules/@vscode/ripgrep"
+    rg = shell_output("#{formula_opt_bin("node")}/node --print 'require(\"#{ripgrep}\").rgPath'").chomp
+    assert_equal (formula_opt_bin("ripgrep")/"rg").realpath.to_s, rg
   end
 end
