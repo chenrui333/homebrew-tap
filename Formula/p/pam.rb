@@ -4,6 +4,7 @@ class Pam < Formula
   url "https://github.com/eduardofuncao/squix/archive/refs/tags/v0.6.0-beta.tar.gz"
   sha256 "99beae92c03e61c8d1b21f966f6b3f724f566be53aef54ded185c2011938d9c4"
   license "MIT"
+  revision 1
   head "https://github.com/eduardofuncao/squix.git", branch: "main"
 
   livecheck do
@@ -29,6 +30,8 @@ class Pam < Formula
   end
 
   def install
+    ENV["CGO_ENABLED"] = "1" if OS.linux? && Hardware::CPU.arm?
+
     # Upstream renamed the project from pam to squix; keep a pam shim for this tap formula name.
     ldflags = "-X main.Version=#{version}"
     system "go", "build", *std_go_args(output: bin/"squix", ldflags:), "./cmd/squix"
@@ -41,5 +44,9 @@ class Pam < Formula
     output = shell_output("#{bin}/pam list connections")
     assert_match "No connections configured", output
     assert_equal shell_output("#{bin}/squix --version").strip, shell_output("#{bin}/pam --version").strip
+
+    # DuckDB is only included in builds with cgo.
+    system bin/"squix", "init", "local", "duckdb", testpath/"test.duckdb"
+    assert_match "7006652", shell_output("#{bin}/squix run 'select 1234 * 5678 as answer' --format csv")
   end
 end
