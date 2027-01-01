@@ -3,8 +3,8 @@ class Ministack < Formula
 
   desc "Local AWS service emulator and LocalStack replacement"
   homepage "https://github.com/ministackorg/ministack"
-  url "https://files.pythonhosted.org/packages/24/fa/2e3d46dbf97422b8c7f9b6f8073ce355f41d5266ede85c21b4310c4bf425/ministack-1.6.5.tar.gz"
-  sha256 "c0641b817fc459f8e4f1f950c3459f53cc8abf0e00778a13b3306f87d70bd9c8"
+  url "https://files.pythonhosted.org/packages/0e/30/fff4c9aabb03a325989ece62a83a6b7c599f75d8c92267d5e8312817449d/ministack-1.6.6.tar.gz"
+  sha256 "94589f62360d61e59fb20d3dc30021f5d2749da823411b4520f8abc393b2608c"
   license "MIT"
   head "https://github.com/ministackorg/ministack.git", branch: "main"
 
@@ -82,8 +82,8 @@ class Ministack < Formula
   end
 
   resource "hypercorn" do
-    url "https://files.pythonhosted.org/packages/44/01/39f41a014b83dd5c795217362f2ca9071cf243e6a75bdcd6cd5b944658cc/hypercorn-0.18.0.tar.gz"
-    sha256 "d63267548939c46b0247dc8e5b45a9947590e35e64ee73a23c074aa3cf88e9da"
+    url "https://files.pythonhosted.org/packages/49/72/16a2ccc7a3184615929d17bbd104541cb1bf962e705c48861a667c17f8de/hypercorn-0.19.2.tar.gz"
+    sha256 "b21647f5d29fcf71fbdae3d569174754a23ab2732bdd38a9f5c4c1d1571eebef"
   end
 
   resource "hyperframe" do
