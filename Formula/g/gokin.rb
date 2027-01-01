@@ -1,18 +1,18 @@
 class Gokin < Formula
   desc "AI-powered CLI assistant for code"
   homepage "https://gokin.ginkida.dev"
-  url "https://github.com/ginkida/gokin/archive/refs/tags/v0.104.1.tar.gz"
-  sha256 "5d3571acead439456b122f2742522c0d48cc3bf4c9955e0e2a2f3ad76159e767"
+  url "https://github.com/ginkida/gokin/archive/refs/tags/v0.105.2.tar.gz"
+  sha256 "5cdc493a7c306940b87d3c71e6e8c51c6d924315eed24db66d4f917d26af846a"
   license "MIT"
   head "https://github.com/ginkida/gokin.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "fe3a72d9257a37cf75b4dfdd52bf78fcc914237179933e9da30920f78c69d068"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e29ae1781a56756afa1aaf8a036c9cabe0883c94ea121b00cf1418a74d87c2e2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "47941495bf15939052338c7c376c3036295d5add52a4cb5e1bf227a02823742a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "47ec108ffbca8c6d36326adefbd395ea86eb88d67419ce4cec49303b67e7b188"
-    sha256 cellar: :any,                 x86_64_linux:  "08c754d5fd423f1d9f4179bea75579798c1be66a360d2dc63213f1cd79eabea7"
+    manifest_sha256 "320b38e7225a9c184da2af771367f1ccabc7b5f575ed41e1e9c3a6a932af6513"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "f64455898e644938bcceec7df6e1b2a4433aa5342172086b3db773d6ab6731cd"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "c0d033aea4bdccec0358eb74b72b20a915e3bf157a3a0d96399fe8e270fd5e4e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "5e794ea1c3468b9b33603261c5db15c85f81867b3d9c6b72150d1d356a13fd63"
+    sha256 cellar: :any,                 x86_64_linux:  "fdb8fe3f1c431748dcd484d151cb73001012dff03fb9f14ede3cd3f6ceb2678e"
   end
 
   depends_on "go" => :build
