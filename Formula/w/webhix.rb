@@ -9,11 +9,11 @@ class Webhix < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e7aad3b19452c2e7d065b942876d4064e86e786eb133cd97aec5db04ede16eda"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "34dbb1dcb2093644a86a72f03167d085368b8da932092b2f3ba515013ea5ad1b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "39a22423f98babb2dc592b5f18bf3d261556bcdcd06443fbab2e6f2ba3f16789"
-    sha256 cellar: :any,                 x86_64_linux:  "1c62d320ce69d27d56ba892eee54b0c7e931f8db3516878aaf1143a939d193cb"
+    manifest_sha256 "30c96cd4052b94c6cb12550a21793739f779b1739193f92adc46812855437e71"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b2daac7dd621a6c51501bf2796922ef875d34aaa103dc44ec247f9aeb38cf6f8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "01ee43c7201c8afbca0c77f070a5703cfcf2010f16b5133916937eae35b62519"
+    sha256 cellar: :any,                 arm64_linux:   "12f95516fca957c35675eda8560c1300b460528ea80cfee32602c4c2ba32bbbb"
+    sha256 cellar: :any,                 x86_64_linux:  "a60c8622c136a3a7316ceadd9e217c59173fc33d5de9a092ebb191bc7c1f7ff2"
   end
 
   depends_on "go" => :build
