@@ -4,6 +4,7 @@ class Graphjin < Formula
   url "https://github.com/dosco/deeporg/archive/refs/tags/v4.0.20.tar.gz"
   sha256 "bffd13970440fb205da51d0af1c06c9bcd7aa7fcb38da917f394060d73398f12"
   license "Apache-2.0"
+  revision 1
   head "https://github.com/dosco/deeporg.git", branch: "master"
 
   bottle do
@@ -17,7 +18,8 @@ class Graphjin < Formula
 
   depends_on "go" => :build
 
-  deny_network_access!
+  # The test reaches the server over a loopback HTTP socket.
+  allow_network_access! :test
 
   def fetch
     cd "cmd" do
@@ -26,6 +28,9 @@ class Graphjin < Formula
   end
 
   def install
+    # Code indexing and the DuckDB backend need cgo.
+    ENV["CGO_ENABLED"] = "1" if OS.linux? && Hardware::CPU.arm?
+
     ldflags = %W[
       -s -w
       -X main.version=#{version}
@@ -82,5 +87,35 @@ class Graphjin < Formula
 
     ENV["DEEPORG_SECRET_KEY"] = "another-test-key-with-32-characters"
     assert_match "different one", shell_output("#{bin}/deeporg config export 2>&1", 1)
+
+    # Index a source folder, which fails in a build without cgo.
+    (testpath/"src/marker.go").write <<~GO
+      package brew
+
+      func HomebrewMarker() int { return 42 }
+    GO
+    port = free_port
+    log = testpath/"server.log"
+    mkdir "code"
+    touch "code/store.db"
+    ENV["DEEPORG_STORE"] = testpath/"code/store.db"
+    ENV["DEEPORG_LISTEN"] = "127.0.0.1:#{port}"
+    settings = <<~YAML
+      sources:
+        - name: source
+          kind: code
+          path: #{testpath}/src
+    YAML
+    pipe_output("#{bin}/deeporg config apply", settings, 0)
+
+    pid = spawn bin/"deeporg", "serve", [:out, :err] => log.to_s
+    begin
+      shell_output("curl --silent --retry 30 --retry-delay 1 --retry-connrefused http://127.0.0.1:#{port}/health")
+      index = testpath.glob("code/codesql/source-*.sqlite*").map(&:binread).join
+      assert_match "HomebrewMarker", index, log.read
+    ensure
+      Process.kill "TERM", pid
+      Process.wait pid
+    end
   end
 end
