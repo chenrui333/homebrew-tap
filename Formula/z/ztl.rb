@@ -1,8 +1,8 @@
 class Ztl < Formula
   desc "Terminal tool for visually comparing time zones"
   homepage "https://github.com/findyourexit/zonetimeline-tui"
-  url "https://github.com/findyourexit/zonetimeline-tui/archive/refs/tags/v0.10.0.tar.gz"
-  sha256 "6f75e9ba20f89e46b16ffd1354694ac72b3ac5d30c172442e59597f06f18fec8"
+  url "https://github.com/findyourexit/zonetimeline-tui/archive/refs/tags/v0.13.0.tar.gz"
+  sha256 "8e2eb61675821807969d2932e85dea6d09dc4b9e52ac44292cbb21e72a119448"
   license all_of: [
     "MIT",
     "CC-BY-4.0", # city data from GeoNames
