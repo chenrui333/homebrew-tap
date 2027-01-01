@@ -1,9 +1,10 @@
 class Herald < Formula
   desc "Terminal email and calendar client"
   homepage "https://github.com/herald-email/herald-mail-app"
-  url "https://github.com/herald-email/herald-mail-app/archive/refs/tags/v0.16.1-beta.1.tar.gz"
-  sha256 "5b291474c24f99a96db46512b7c17e467fc9f6a44ff428cd1d7fb74f833a636d"
-  license "FSL-1.1-ALv2"
+  url "https://github.com/herald-email/herald-mail-app/archive/refs/tags/v0.17.0-beta.1.tar.gz"
+  sha256 "1a8fdeb05a8b562c7ed5df13f385b0cb5a3f6ec404706fe426a7f94feb871493"
+  # BSD-3-Clause covers the bundled SQLCipher.
+  license all_of: ["FSL-1.1-ALv2", "BSD-3-Clause"]
   head "https://github.com/herald-email/herald-mail-app.git", branch: "main"
 
   livecheck do
@@ -23,6 +24,11 @@ class Herald < Formula
 
   depends_on "go" => :build
 
+  # The bundled SQLCipher uses CommonCrypto on macOS.
+  on_linux do
+    depends_on "openssl@4"
+  end
+
   deny_network_access!
 
   def fetch
@@ -34,6 +40,22 @@ class Herald < Formula
     ENV["CGO_ENABLED"] = "1"
     ldflags = "-X github.com/herald-email/herald-mail-app/internal/version.Version=#{version}"
     system "go", "build", *std_go_args(ldflags:), "./cmd/herald"
+    doc.install "third_party/go-sqlite3/SQLCIPHER_LICENSE.md" => "LICENSE.sqlcipher",
+                "third_party/go-sqlite3/LICENSE"              => "LICENSE.go-sqlite3"
+  end
+
+  def caveats
+    <<~EOS
+      Since 0.17, the first start encrypts an existing mail cache. Before that, stop
+      herald (also `brew services stop herald`) and back up ~/.herald.
+
+      The key is in the system's credential store, or comes from HERALD_TOKEN_STORE_KEY
+      if that is set. Without either, as on many headless Linux systems, herald does
+      not start. The service and the terminal client must use the same one; the service
+      does not see variables set in your shell.
+
+      If the key is lost, the local mail cache and memory data cannot be read.
+    EOS
   end
 
   service do
