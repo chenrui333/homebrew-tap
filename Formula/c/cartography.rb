@@ -3,8 +3,8 @@ class Cartography < Formula
 
   desc "Pull infrastructure assets and relationships into a Neo4j graph database"
   homepage "https://github.com/cartography-cncf/cartography"
-  url "https://github.com/cartography-cncf/cartography/archive/refs/tags/0.146.0.tar.gz"
-  sha256 "656807a9b213ebe93e4ac76646528573ef272047495318b3ced35401ee22db1f"
+  url "https://github.com/cartography-cncf/cartography/archive/refs/tags/0.147.0.tar.gz"
+  sha256 "c5a90fdda21011d1d0f378753882e3fc0698ffa0c8fe5863db9f85db405a5ba1"
   license "Apache-2.0"
   head "https://github.com/cartography-cncf/cartography.git", branch: "master"
 
@@ -15,11 +15,11 @@ class Cartography < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "4f73671836fbd6c0e53f062ddee3ec05d29815fdafe718b306e62f2c7d30bcfb"
-    sha256 cellar: :any, arm64_tahoe:   "42eac86caecdafac4f24a34719f85894f8cbb8af4de5d907e13232ba969dfdea"
-    sha256 cellar: :any, arm64_sequoia: "445b6977cabb50c43c46b33186eb4ecf812c06af65751c076d5fe662246bd7ab"
-    sha256 cellar: :any, arm64_linux:   "9a7733d6220475ed6b784c0ee52ac6dfe6ed53555cc6b175de3d2c87e36ec929"
-    sha256 cellar: :any, x86_64_linux:  "08b7cf3c21f42a568a47adf0ae9c0920a6f6fc6491ab76ac34a0493bb3647a6f"
+    manifest_sha256 "af80a566cc141c736b249a9fef5ef7f0652061924bce10b8730a415dd4494310"
+    sha256 cellar: :any, arm64_tahoe:   "72d3cf89690d5f535ef9adbe58604527974d9fc47fe8ba72f794369f41d60575"
+    sha256 cellar: :any, arm64_sequoia: "f49bba77aac92411829bb1ce3b4cc382ca8fc5ee6b66c4b0814c781f3051dcd2"
+    sha256 cellar: :any, arm64_linux:   "afba9c4ef430ff05dc78517ef50e92994b886f9b74e42e492ae39c311a690640"
+    sha256 cellar: :any, x86_64_linux:  "927d796004f3a16b73cccff7183f682223474a4c54402fa60a606cc6891c4cb3"
   end
 
   depends_on "maturin" => :build
@@ -47,19 +47,9 @@ class Cartography < Formula
     sha256 "a969a4516b194895de72c875ece355f17c0d272146f7fda346ef74f93cf4d5ba"
   end
 
-  resource "aioboto3" do
-    url "https://files.pythonhosted.org/packages/a2/01/92e9ab00f36e2899315f49eefcd5b4685fbb19016c7f19a9edf06da80bb0/aioboto3-15.5.0.tar.gz"
-    sha256 "ea8d8787d315594842fbfcf2c4dce3bac2ad61be275bc8584b2ce9a3402a6979"
-  end
-
   resource "aiobotocore" do
-    url "https://files.pythonhosted.org/packages/62/94/2e4ec48cf1abb89971cb2612d86f979a6240520f0a659b53a43116d344dc/aiobotocore-2.25.1.tar.gz"
-    sha256 "ea9be739bfd7ece8864f072ec99bb9ed5c7e78ebb2b0b15f29781fbe02daedbc"
-  end
-
-  resource "aiofiles" do
-    url "https://files.pythonhosted.org/packages/41/c3/534eac40372d8ee36ef40df62ec129bee4fdb5ad9706e58a29be53b2c970/aiofiles-25.1.0.tar.gz"
-    sha256 "a8d728f0a29de45dc521f18f07297428d56992a742f0cd2701ba86e44d23d5b2"
+    url "https://files.pythonhosted.org/packages/71/fa/4e7f0f1dc80d8923a1e9d49a3ed5deff28890927507117c5c56a2cb5e957/aiobotocore-3.11.0.tar.gz"
+    sha256 "210a7068fb89d968efe133a3927c161911ff3539aed22b5811dfb2c68ee3ab00"
   end
 
   resource "aiohappyeyeballs" do
@@ -278,13 +268,13 @@ class Cartography < Formula
   end
 
   resource "boto3" do
-    url "https://files.pythonhosted.org/packages/ed/f9/6ef8feb52c3cce5ec3967a535a6114b57ac7949fd166b0f3090c2b06e4e5/boto3-1.40.61.tar.gz"
-    sha256 "d6c56277251adf6c2bdd25249feae625abe4966831676689ff23b4694dea5b12"
+    url "https://files.pythonhosted.org/packages/3a/94/f7e2a3f9fa00a4e25d2e7be96ae13748c354713e88646a3d53295d009742/boto3-1.44.23.tar.gz"
+    sha256 "9f0b1f57a34c8d134fd2ad8913c143c9e9ba472cbe32259ae0a19b0fe67b003e"
   end
 
   resource "botocore" do
-    url "https://files.pythonhosted.org/packages/28/a3/81d3a47c2dbfd76f185d3b894f2ad01a75096c006a2dd91f237dca182188/botocore-1.40.61.tar.gz"
-    sha256 "a2487ad69b090f9cccd64cf07c7021cd80ee9c0655ad974f87045b02f3ef52cd"
+    url "https://files.pythonhosted.org/packages/7a/a0/ae8430c1282830e1e8dc23f34f56b15325389fec8ee0e975b44513c1b576/botocore-1.44.23.tar.gz"
+    sha256 "839b05f77d46b7c2fda003c7274ae55bc3751516ad6213b707abf1687c3a6f4b"
   end
 
   resource "calver" do
@@ -923,8 +913,8 @@ class Cartography < Formula
   end
 
   resource "s3transfer" do
-    url "https://files.pythonhosted.org/packages/62/74/8d69dcb7a9efe8baa2046891735e5dfe433ad558ae23d9e3c14c633d1d58/s3transfer-0.14.0.tar.gz"
-    sha256 "eff12264e7c8b4985074ccce27a3b38a485bb7f7422cc8046fee9be4983e4125"
+    url "https://files.pythonhosted.org/packages/47/f9/03a60ad391a66115dd45ffc4b34195d472db5722918aef9e097714fa05e4/s3transfer-0.19.5.tar.gz"
+    sha256 "7678443a7355e24cf8ccd23626211aa95080518465c5a89e8b2e74e3989e40bb"
   end
 
   resource "scaleway" do
