@@ -1,11 +1,10 @@
 class Paseo < Formula
   desc "Control your AI coding agents from the command-line"
   homepage "https://github.com/getpaseo/paseo"
-  url "https://registry.npmjs.org/@getpaseo/cli/-/cli-0.23.0.tgz"
-  sha256 "c8e9b56dc81130c1b1948d69d0a7331d574e0b747aed6b745e11e215f4c3dfe3"
+  url "https://registry.npmjs.org/@getpaseo/cli/-/cli-0.23.2.tgz"
+  sha256 "2cab36abb481b33426975ae1a886baa8aac02648a7b4a84b3ec5e1375a77b288"
   # The bundled @anthropic-ai/claude-agent-sdk is "All rights reserved" by Anthropic.
   license all_of: ["Apache-2.0", :cannot_represent]
-  revision 1
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
