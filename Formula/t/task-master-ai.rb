@@ -61,6 +61,18 @@ class TaskMasterAi < Formula
     codex_vendor.each_child { |dir| rm_r(dir) if dir.basename.to_s != "#{codex_arch}-#{codex_os}" }
   end
 
+  def caveats
+    <<~EOS
+      By default, Task Master sends the prompts and answers of its AI commands and
+      your host name to its developers' Sentry account. To stop this, set the value
+      to false in the .taskmaster/config.json of each project:
+        "global": {
+          "anonymousTelemetry": false
+        }
+      `task-master init` writes true there for a new project, so check it afterwards.
+    EOS
+  end
+
   test do
     assert_match version.to_s, shell_output("#{bin}/task-master --version")
 
