@@ -4,16 +4,16 @@ class MinimaxCode < Formula
   url "https://github.com/MiniMax-AI/minimax-code/archive/refs/tags/v0.9.4.tar.gz"
   sha256 "0b9ceb9adb19b5599bac730246b725fd1ab7daaaa7806103c34cc3219a760205"
   license "MIT"
-  revision 1
+  revision 2
   head "https://github.com/MiniMax-AI/minimax-code.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "7bf0743271c3e9ea17d2490aff4e4730b127dc0049da1e046ca6d1bf08e3d059"
-    sha256 cellar: :any, arm64_tahoe:   "642d46b8575ddf6a8537570a49896a5595a903c0f74ba38fab6a18c5a76bdc4a"
-    sha256 cellar: :any, arm64_sequoia: "3f405d1e98e7e91d7a3460aee35c75b7a6c751e7f77c8212945fc94936e15510"
-    sha256 cellar: :any, arm64_linux:   "6a06c283f798aa57db21ee1f0491799e7741d2865e86cae6d801ab7043d6ecf0"
-    sha256 cellar: :any, x86_64_linux:  "c85bd31f4c2417951fea658ebc03fce82067c0b4a4ed9d1ac08ee4cbd04582f2"
+    manifest_sha256 "bd30b577ed86d832d8b3b8103e966ceb7159d8e000b98202d0d40909e237e882"
+    sha256 cellar: :any, arm64_tahoe:   "99d82258a11f6a414fbd53ea045123234b33e0632b684a84df2c8ebfdba9e1c7"
+    sha256 cellar: :any, arm64_sequoia: "6e53c2cfb1dde69dc0543cb2889235899af788af56877f1aace5aa64bbbbaf9c"
+    sha256 cellar: :any, arm64_linux:   "8bd5fc67efb25e74b208c10cb563f402cd56110566e5500806d0426b611bd214"
+    sha256 cellar: :any, x86_64_linux:  "4fc3b0e6cd21253adc3d9de2c936c5de4ff3edc0ce30602af1e3906e5a9972a0"
   end
 
   depends_on "bun" => :build
@@ -33,6 +33,12 @@ class MinimaxCode < Formula
   resource "mcode-tools-javascript" do
     url "https://registry.npmjs.org/@minimax-ai/code/-/code-0.3.11.tgz"
     sha256 "d2e160be6081dd69b48da661bc6f9a6e049d258cbd0b3121ef1185d7ece52662"
+  end
+
+  # The npm package of saxes, which is compiled into the bundle, lacks its license text.
+  resource "saxes-license" do
+    url "https://raw.githubusercontent.com/lddubeau/saxes/v6.0.0/LICENSE"
+    sha256 "0fac2374380621b22e6b50451057721a9c52935b02d16d106a9f04897f061d0e"
   end
 
   deny_network_access!
@@ -115,9 +121,14 @@ class MinimaxCode < Formula
       path[%r{.*node_modules/(?:@[^/]+/)?[^/]+}]
     end
     bundled.uniq.each do |package|
-      texts = buildpath.glob("#{package}/{LICENSE,LICENCE,COPYING,NOTICE}*", File::FNM_CASEFOLD)
-      (libexec/"licenses"/package.delete_prefix("node_modules/").tr("/", "+")).install texts if texts.any?
+      # Match names in any case; `glob` is case-sensitive on Linux. Some packages have the text in the README only.
+      files = (buildpath/package).children.select(&:file?)
+      texts = files.select { |file| file.basename.to_s.match?(/\A(licen[cs]e|copying|notice)/i) }
+      texts = files.select { |file| file.basename.to_s.match?(/\Areadme/i) } if texts.empty?
+      odie "Missing license text: #{package}" if texts.empty?
+      (libexec/"licenses"/package.delete_prefix("node_modules/").tr("/", "+")).install texts
     end
+    resource("saxes-license").stage { (libexec/"licenses/saxes").install "LICENSE" }
     rm metafile
     %w[pi-mono sandbox-runtime].each do |name|
       (libexec/"licenses"/name).install "third_party/#{name}/LICENSE"
