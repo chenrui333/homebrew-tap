@@ -7,11 +7,11 @@ class Ktx < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "041312ae221de0aa56435b58c07d969dbf92312f44694b8f97b758030bc19939"
-    sha256               arm64_tahoe:   "c907488b261e259ebb0bbf97c08c9a924566aabbae042a3853f35187169787ef"
-    sha256               arm64_sequoia: "c907488b261e259ebb0bbf97c08c9a924566aabbae042a3853f35187169787ef"
-    sha256 cellar: :any, arm64_linux:   "d577918f38e9c2a67fe09904fc681dd54bc78bdd8d4750adba82fe25c0272824"
-    sha256 cellar: :any, x86_64_linux:  "4f1705f7afdd598b38c625bf7ae15c092a272d6d959712b5fceb43aa8af3aae2"
+    manifest_sha256 "ff309801f9d2e0d7cf48cdba21de97965a96dee510e50c4d2c2e3f34ffcd4f1c"
+    sha256               arm64_tahoe:   "8592dbef387e44de070a9664466dafe27b002ab39128fd49acd4d173b3c2b223"
+    sha256               arm64_sequoia: "8592dbef387e44de070a9664466dafe27b002ab39128fd49acd4d173b3c2b223"
+    sha256 cellar: :any, arm64_linux:   "c5b275df3267a05cd1b11cf9a3ee484c03738a6fab9ae55fda6fe407430359bc"
+    sha256 cellar: :any, x86_64_linux:  "83e2162d341f129051384912aea959745cf1b9cfe534b2d15e818a81acab5fbc"
   end
 
   depends_on "node"
