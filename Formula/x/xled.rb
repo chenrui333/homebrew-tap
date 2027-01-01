@@ -1,8 +1,8 @@
 class Xled < Formula
   desc "Transform tabular data using regular expressions"
   homepage "https://github.com/excelano/xled"
-  url "https://github.com/excelano/xled/archive/refs/tags/v0.13.2.tar.gz"
-  sha256 "19298b6005dd1c2d64aeec7ebdf27272f54bb5ca4b41251f96f195665c796790"
+  url "https://github.com/excelano/xled/archive/refs/tags/v0.13.3.tar.gz"
+  sha256 "e31a0be6c6bb2d0527058ecb52cbeda085bc1a6d8157e6c256dafcdcf4dca122"
   license "MIT"
   head "https://github.com/excelano/xled.git", branch: "main"
 
