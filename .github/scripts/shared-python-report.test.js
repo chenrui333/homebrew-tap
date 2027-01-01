@@ -375,6 +375,86 @@ test("fails when the registry is unreachable, also if a formula is affected", (t
   assert.equal(status, 75)
 })
 
+// Runs the whole report for openspecui 25.0.0 with the given core version. sources: { version: its openspec-compat.ts }.
+function openspec(t, current, sources, latest = "25.0.0") {
+  const root = mkdtempSync(join(tmpdir(), "openspec-"))
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  mkdirSync(join(root, "Formula"))
+  writeFileSync(join(root, "Formula/openspecui.rb"), `  url "https://github.com/jixoai/openspecui/archive/refs/tags/openspecui%4025.0.0.tar.gz"\n`)
+  writeFileSync(join(root, "core.json"), JSON.stringify([{ name: "openspec", versions: { stable: current }, bottle: {} }]))
+  const { status, stdout, stderr } = spawnSync("python3", ["-c", `
+import importlib.util, io, json, sys
+spec = importlib.util.spec_from_file_location("report", sys.argv[1])
+report = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(report)
+sources, latest = json.loads(sys.argv[2])
+pages = {report.OPENSPEC_RANGE.format(v): text for v, text in sources.items()}
+pages[report.OPENSPECUI_LATEST] = json.dumps({"version": latest})
+def fetch(url, read, accept=None):
+    if url == report.OPENSPECUI_LATEST and latest is None:
+        raise ConnectionError(f"{url}: timed out")
+    if url not in pages:
+        raise report.Private(url)
+    return read(io.BytesIO(pages[url].encode()))
+report.fetch = fetch
+sys.argv[1:] = sys.argv[3:]
+sys.exit(report.main())`, tool, JSON.stringify([sources, latest]), "--core", join(root, "core.json"), root], { encoding: "utf8" })
+  assert.equal(stderr, "")
+  return { status, stdout }
+}
+const accepts = range => `export const OPENSPEC_CLI_MIN_VERSION = '1.0.0'\nexport const OPENSPEC_CLI_ACCEPTED_RANGE = '${range}'\n`
+const sources = { "25.0.0": accepts(">=2.5.0 <2.10.0") }
+
+test("accepts every openspec inside the range of the packaged openspecui", (t) => {
+  for (const current of ["2.5.0", "2.9.12"]) {
+    const { status, stdout } = openspec(t, current, sources, "26.0.0")
+    assert.match(stdout, new RegExp(`^openspecui 25\\.0\\.0 accepts openspec ${current} of core\\.$`, "m"))
+    assert.equal(status, 0)
+  }
+})
+
+test("reports an openspec outside the range, and whether a bump helps", (t) => {
+  const outside = (version, advice) => `openspecui 25.0.0 accepts openspec \`>=2.5.0 <2.10.0\`, but core has ${version}. ${advice}`
+  const newer = openspec(t, "2.10.0", { ...sources, "26.0.0": accepts(">=2.10.0 <2.11.0") }, "26.0.0")
+  assert.ok(newer.stdout.includes(outside("2.10.0", "openspecui 26.0.0 accepts it: bump the formula.")), newer.stdout)
+  assert.equal(newer.status, 3)
+  for (const [current, more, latest] of [
+    ["2.4.9", {}, "25.0.0"], ["2.10.0", { "25.0.1": sources["25.0.0"] }, "25.0.1"],
+  ]) {
+    const { status, stdout } = openspec(t, current, { ...sources, ...more }, latest)
+    assert.ok(stdout.includes(outside(current, `The latest openspecui, ${latest}, does not accept it either: wait for upstream.`)), stdout)
+    assert.equal(status, 3)
+  }
+})
+
+test("still reports the mismatch when the latest openspecui cannot be checked", (t) => {
+  for (const [latest, reason] of [
+    [null, /registry\.npmjs\.org\/openspecui\/latest: timed out/], ["26.0.0", /openspecui%4026\.0\.0/],
+    ["26.0.0-beta.1", /cannot order the version 26\.0\.0-beta\.1/],
+  ]) {
+    const { status, stdout } = openspec(t, "2.10.0", sources, latest)
+    assert.match(stdout, /but core has 2\.10\.0\. The latest openspecui could not be checked: /)
+    assert.match(stdout, reason)
+    assert.equal(status, 3)
+  }
+})
+
+test("does not compare a prerelease in core, and still finishes the report", (t) => {
+  const { status, stdout } = openspec(t, "2.6.0-beta.1", sources)
+  assert.match(stdout, /^Could not compare the versions: this check cannot order the version 2\.6\.0-beta\.1$/m)
+  assert.match(stdout, /^## Bottles and the libraries of core$/m)
+  assert.equal(status, 75)
+})
+
+test("fails when the range of openspecui cannot be found, and still finishes the report", (t) => {
+  for (const text of ["export const OPENSPEC_CLI_TARGET_SERIES = '2.5'\n", accepts("^2.5.0"), undefined]) {
+    const { status, stdout } = openspec(t, "2.5.0", { "25.0.0": text })
+    assert.match(stdout, /^Could not compare the versions: .*openspecui/m)
+    assert.match(stdout, /^## Bottles and the libraries of core$/m)
+    assert.equal(status, 75)
+  }
+})
+
 // Runs the workflow's own step, with the script replaced by a call that reads the given core list.
 function step(t, event, core, formula = `  depends_on "pytorch"\n  depends_on "python@3.14"\n`) {
   const root = mkdtempSync(join(tmpdir(), "shared-python-"))

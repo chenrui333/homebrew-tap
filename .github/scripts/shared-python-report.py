@@ -12,10 +12,12 @@ It also compares bottles with a core dependency whose compatibility_version chan
 bottle is affected when it needs a library or a symbol version that core no longer has. Other bottles that link to
 such a library, or contain Node.js addons for another major version, are only listed as candidates.
 
+openspecui only works with the `openspec` versions that its source names, so that range is compared with core too.
+
 --cache keeps what was read from each bottle, by digest, so that a later run only downloads new ones.
 
-Exit status: 0 no formula is affected at run time, 3 at least one is, 75 core or a bottle was unreachable
-(also when another part of the report is complete).
+Exit status: 0 no formula is affected at run time, 3 at least one is, 75 core, a bottle or the range of openspecui
+could not be read (also when another part of the report is complete).
 Python itself exits with 1 when this script crashes, so 1 never means a result.
 """
 import argparse
@@ -36,6 +38,10 @@ import urllib.request
 DAMAGED = (struct.error, ValueError, IndexError)
 MACHO = b"\xcf\xfa\xed\xfe"
 CORE = "https://formulae.brew.sh/api/formula.json"
+# Each release of openspecui names the `openspec` versions that it accepts here.
+OPENSPEC_RANGE = ("https://raw.githubusercontent.com/jixoai/openspecui/refs/tags/openspecui%40{}"
+                  "/packages/core/src/openspec-compat.ts")
+OPENSPECUI_LATEST = "https://registry.npmjs.org/openspecui/latest"
 # Build tools that formulae only run as a command, which brings its own Python.
 COMMANDS = {"meson"}
 # How a formula says that it builds an extension against the libraries of a core formula.
@@ -67,7 +73,7 @@ def fetch(url, read, accept="*/*"):
         request.add_unredirected_header("Authorization", "Bearer QQ==")  # anonymous access
     for delay in (2, 10, None):
         try:
-            with urllib.request.urlopen(request, timeout=120) as response:
+            with urllib.request.urlopen(request, timeout=30) as response:
                 return read(response)
         except (OSError, EOFError, ValueError, tarfile.TarError) as error:
             if isinstance(error, urllib.error.HTTPError) and error.code in (401, 403, 404):
@@ -392,6 +398,42 @@ def drift(tap, core, memory):
     return [row for broken, row in rows if broken], [row for broken, row in rows if not broken], private
 
 
+def openspec_range(tap, core):
+    """(whether openspecui accepts core's openspec, what to do), or None without such a formula."""
+    formula = next(tap.glob("Formula/**/openspecui.rb"), None)
+    if not formula:
+        return None
+
+    def numbers(version):
+        if not re.fullmatch(r"\d+(\.\d+)*", version):
+            raise LookupError(f"this check cannot order the version {version}")
+        return [int(n) for n in version.split(".")]
+
+    def accepted(version):
+        source = fetch(OPENSPEC_RANGE.format(version), lambda response: response.read().decode())
+        line = re.search(r"^export const OPENSPEC_CLI_ACCEPTED_RANGE = '(>=([\d.]+) <([\d.]+))'", source, re.M)
+        if not line:
+            raise LookupError(f"openspecui {version} has no OPENSPEC_CLI_ACCEPTED_RANGE that this check can read")
+        return line[1], numbers(line[2]) <= numbers(current) < numbers(line[3])
+
+    current = next((entry["versions"]["stable"] for entry in core if entry["name"] == "openspec"), None)
+    packaged = re.search(r'^  url "\S+/openspecui%40([\d.]+)\.tar\.gz"', formula.read_text(), re.M)
+    if not current or not packaged:
+        raise LookupError("openspec is not in core, or the formula of openspecui has another URL")
+    versions, fits = accepted(packaged[1])
+    if fits:
+        return True, f"openspecui {packaged[1]} accepts openspec {current} of core."
+    try:
+        latest = fetch(OPENSPECUI_LATEST, json.load)["version"]
+        if numbers(latest) > numbers(packaged[1]) and accepted(latest)[1]:
+            advice = f"openspecui {latest} accepts it: bump the formula."
+        else:
+            advice = f"The latest openspecui, {latest}, does not accept it either: wait for upstream."
+    except (ConnectionError, Private, LookupError) as error:
+        advice = f"The latest openspecui could not be checked: {error}"
+    return False, f"openspecui {packaged[1]} accepts openspec `{versions}`, but core has {current}. {advice}"
+
+
 def table(rows, columns=("formula", "has", "shared formula", "supports")):
     lines = [f"| {' | '.join(columns)} |", f"|{' --- |' * len(columns)}"]
     return "\n".join(lines + [f"| {' | '.join(row)} |" for row in sorted(rows)])
@@ -426,6 +468,14 @@ def compare_all(args, memory):
     if found[False]:
         print("The next build of these does not find a build tool. Vendor it as a resource with the next change; "
               f"it is harmless when the sdist does not need it.\n\n{table(found[False])}\n")
+    unreadable = mismatch = False
+    try:
+        if result := openspec_range(args.tap, core):
+            mismatch = not result[0]
+            print(f"## openspecui and openspec\n\n{result[1]}\n")
+    except (ConnectionError, Private, LookupError) as error:
+        unreadable = True
+        print(f"## openspecui and openspec\n\nCould not compare the versions: {error}\n")
     print("## Bottles and the libraries of core\n")
     try:
         broken, candidates, private = drift(args.tap, core, memory)
@@ -444,7 +494,9 @@ def compare_all(args, memory):
               f"{table(candidates, columns)}\n")
     if private:
         print(f"{private} formulae with a private package were not compared.")
-    return 3 if found[True] or broken else 0
+    if unreadable:
+        return 75
+    return 3 if found[True] or broken or mismatch else 0
 
 
 if __name__ == "__main__":
