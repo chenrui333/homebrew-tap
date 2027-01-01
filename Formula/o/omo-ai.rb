@@ -1,8 +1,8 @@
 class OmoAi < Formula
   desc "Standalone Oh My OpenAgent coding agent, Senpi edition"
   homepage "https://github.com/code-yeongyu/oh-my-openagent"
-  url "https://github.com/code-yeongyu/oh-my-openagent/archive/refs/tags/v5.1.203.tar.gz"
-  sha256 "7175422b914ec2e084f743f7214176cf7f75f425d577292f1ae532c81f322bb0"
+  url "https://github.com/code-yeongyu/oh-my-openagent/archive/refs/tags/v5.1.207.tar.gz"
+  sha256 "11f2172a075eb5f350f80e13eb2762cffcc9d43ff75403681246ef4560fad5af"
   # The launcher/engine are MIT; the bundled OpenAgent plugin is SUL-1.0.
   license :cannot_represent
   head "https://github.com/code-yeongyu/oh-my-openagent.git", branch: "dev"
@@ -53,8 +53,8 @@ class OmoAi < Formula
   # Upstream builds each @code-yeongyu/senpi npm release from its v<version> tag.
   # `brew bump` re-pins this resource to the release the new launcher locks.
   resource "senpi" do
-    url "https://github.com/code-yeongyu/senpi/archive/refs/tags/v2026.12.29-3.tar.gz"
-    sha256 "27348d49011d65e5b9541917ee0a21a42b5c306e71836b0fcc6138dea34945c8"
+    url "https://github.com/code-yeongyu/senpi/archive/refs/tags/v2026.12.30-9.tar.gz"
+    sha256 "ec0f3985a7d3029846950461e299572755885ee5190dc701c5c6b3a6cd3e2ffc"
 
     livecheck do
       url "https://raw.githubusercontent.com/code-yeongyu/oh-my-openagent/refs/tags/v#{LATEST_VERSION}/packages/omo-native/package.json"
