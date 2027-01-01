@@ -3,8 +3,8 @@ class Mcptoon < Formula
 
   desc "Token-efficient MCP client and tool gateway"
   homepage "https://github.com/activeing123/mcptoon"
-  url "https://files.pythonhosted.org/packages/62/58/d8f954fd24488da7f8be844ffffecbbffd91e2a2a34c62e9bae24be1cf82/mcptoon-0.8.61.tar.gz"
-  sha256 "ef9e1b2a91d269d5dafdfc5fabc83eecc9decfa591d8c0e074de94ec8b5f33d0"
+  url "https://files.pythonhosted.org/packages/18/07/70c197bc72fe3988240cc4ffdbcea8862b4644b98a0ef310a51bcf4ed70d/mcptoon-0.8.65.tar.gz"
+  sha256 "2a333349ed9082ea9f34b28ed3779f320c25136267fc3b963dc2066fdf182006"
   license "Apache-2.0"
   head "https://github.com/activeing123/mcptoon.git", branch: "main"
 
