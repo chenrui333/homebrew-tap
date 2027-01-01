@@ -1,8 +1,8 @@
 class TcpingGo < Formula
-  desc "Ping TCP ports and report latency, packet loss and uptime"
+  desc "Ping TCP, UDP and HTTP(S) targets and report latency, failures and uptime"
   homepage "https://github.com/pouriyajamshidi/tcping"
-  url "https://github.com/pouriyajamshidi/tcping/archive/refs/tags/v2.8.0.tar.gz"
-  sha256 "dc736e38202236b3bd49ce9610429d2ad79937ba641f202fbf01bf75ae10515a"
+  url "https://github.com/pouriyajamshidi/tcping/archive/refs/tags/v3.0.0.tar.gz"
+  sha256 "039eb0b5d366bfcbc048a53ff1e807aca7c9a7d24b60633555d2c67682ceac17"
   license "MIT"
   head "https://github.com/pouriyajamshidi/tcping.git", branch: "master"
 
@@ -27,20 +27,21 @@ class TcpingGo < Formula
   end
 
   def install
-    ldflags = "-s -w -X main.version=#{version}"
-    system "go", "build", *std_go_args(ldflags:, output: bin/"tcping")
+    system "go", "build", *std_go_args(ldflags: "-s -w", output: bin/"tcping"), "./cmd/tcping"
+
+    generate_completions_from_executable(bin/"tcping", "--completions")
   end
 
   test do
     require "socket"
 
-    assert_match version.to_s, shell_output("#{bin}/tcping -v")
+    assert_match version.to_s, shell_output("#{bin}/tcping --version")
 
     server = TCPServer.new("127.0.0.1", 0)
     port = server.addr[1]
     output = shell_output("#{bin}/tcping --no-color -c 2 -i 0.1 127.0.0.1 #{port}")
     assert_match "TCP_conn=2", output
-    assert_match "2 probes transmitted on port #{port} | 2 received, 0.00% packet loss", output
+    assert_match "2 TCP probes sent to port #{port}, 0.00% failed", output
   ensure
     server&.close
   end
