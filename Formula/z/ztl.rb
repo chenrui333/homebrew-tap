@@ -1,9 +1,13 @@
 class Ztl < Formula
   desc "Terminal tool for visually comparing time zones"
   homepage "https://github.com/findyourexit/zonetimeline-tui"
-  url "https://github.com/findyourexit/zonetimeline-tui/archive/refs/tags/v0.4.1.tar.gz"
-  sha256 "60171d6eb5aeabaa3d9470f7cb2efef7ddcd258ac417185812a9f35697877a35"
-  license "MIT"
+  url "https://github.com/findyourexit/zonetimeline-tui/archive/refs/tags/v0.10.0.tar.gz"
+  sha256 "6f75e9ba20f89e46b16ffd1354694ac72b3ac5d30c172442e59597f06f18fec8"
+  license all_of: [
+    "MIT",
+    "CC-BY-4.0", # city data from GeoNames
+    "ODbL-1.0", # time zone borders from OpenStreetMap
+  ]
   head "https://github.com/findyourexit/zonetimeline-tui.git", branch: "main"
 
   bottle do
@@ -35,6 +39,6 @@ class Ztl < Formula
     assert_match(/^UTC-4:\s+\d{4}-\d{2}-\d{2} 03:30:00$/, output)
 
     output = shell_output("#{bin}/ztl --plain --zone Mars/Olympus 2>&1", 1)
-    assert_match "unknown timezone: Mars/Olympus", output
+    assert_match "unknown place or timezone: Mars/Olympus", output
   end
 end
