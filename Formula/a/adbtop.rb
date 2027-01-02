@@ -1,8 +1,8 @@
 class Adbtop < Formula
   desc "Monitor Android app performance over ADB from the terminal"
   homepage "https://github.com/aabolfazl/adbtop"
-  url "https://github.com/aabolfazl/adbtop/archive/refs/tags/v0.3.0.tar.gz"
-  sha256 "5e9bb8536c3f105614b8462b95b5fbe964705ecd582852227bbcd2359c377b6e"
+  url "https://github.com/aabolfazl/adbtop/archive/refs/tags/v0.3.1.tar.gz"
+  sha256 "f6672b379e5716b2d2a8907fb5aa6a9a78dce6ab2b6e6307dc4cca9c4900520f"
   license "MIT"
   head "https://github.com/aabolfazl/adbtop.git", branch: "master"
 
