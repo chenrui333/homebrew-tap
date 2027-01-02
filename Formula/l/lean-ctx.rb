@@ -1,8 +1,8 @@
 class LeanCtx < Formula
   desc "Context compression, memory, and routing engine for AI agents"
   homepage "https://leanctx.com"
-  url "https://github.com/yvgude/lean-ctx/archive/refs/tags/v3.12.32.tar.gz"
-  sha256 "4c0fe4ff374ccb385ec89eaffb42f0760509b857e524f83c4f1cecdc31f387f8"
+  url "https://github.com/yvgude/lean-ctx/archive/refs/tags/v3.12.33.tar.gz"
+  sha256 "4d9b913a282dd34221aaf097e5fb4e62658d1a2e1dbda9b582e0c51d278fda28"
   license "Apache-2.0"
   head "https://github.com/yvgude/lean-ctx.git", branch: "main"
 
