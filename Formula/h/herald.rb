@@ -55,6 +55,10 @@ class Herald < Formula
       does not see variables set in your shell.
 
       If the key is lost, the local mail cache and memory data cannot be read.
+
+      An unencrypted copy of the old cache can remain in
+      ~/.herald/*.migration/cache-*.db. Once herald works, you can delete it;
+      `herald migrate --rollback` then no longer works.
     EOS
   end
 
