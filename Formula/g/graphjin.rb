@@ -1,19 +1,18 @@
 class Graphjin < Formula
   desc "AI agent for your databases, APIs, files and code"
   homepage "https://deeporg.io/"
-  url "https://github.com/dosco/deeporg/archive/refs/tags/v4.0.20.tar.gz"
-  sha256 "bffd13970440fb205da51d0af1c06c9bcd7aa7fcb38da917f394060d73398f12"
+  url "https://github.com/dosco/deeporg/archive/refs/tags/v4.0.21.tar.gz"
+  sha256 "b77d32dbcf32ad3b09af70170c09ffe1befe46c380d13d91902fe11b9da8a480"
   license "Apache-2.0"
-  revision 1
   head "https://github.com/dosco/deeporg.git", branch: "master"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "d4fd51ecad564890b1ca9b84a242f047096ed9e4b798b79471958c6105c7bf28"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c8d587b32b724d606d25a3db6ff0e212f61f8a6e08706c63cc3b12cfbaceeb0e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e73a44287ce857db43f74d35aa131d9c163e73bd7d5f21891e1cc85a458a56da"
-    sha256 cellar: :any,                 arm64_linux:   "cbe70fc12d33dd48456b9de0b92af236fdeca7bdb325d127e9a77f5b7f1d8714"
-    sha256 cellar: :any,                 x86_64_linux:  "7ec8e40b3831fec263e8974a00d0d397b8eda1da2364f61cccfd1debfb3094c8"
+    manifest_sha256 "96ffe5ec6c5eb326ead4e4e32224d588e10ff553b49d6965ded94b0e71d4e990"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "44e7b6b334a6bcc43ef1678a0ae27660e703ba149f21c091cee6b4887ef24acf"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ca780616a842f049142b6d08d821f372cf9f5286bf2ce95c9d821eaa1070bee5"
+    sha256 cellar: :any,                 arm64_linux:   "6df0e159d45a6924abeb470f10ce909f0c72ad7db9cf3a164bfe3fa418370b91"
+    sha256 cellar: :any,                 x86_64_linux:  "85f44ef31ef5cbaae4f45910676f3cf93e22c503a12986f03ace57380ca60270"
   end
 
   depends_on "go" => :build
