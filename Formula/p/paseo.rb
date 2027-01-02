@@ -1,18 +1,18 @@
 class Paseo < Formula
   desc "Control your AI coding agents from the command-line"
   homepage "https://github.com/getpaseo/paseo"
-  url "https://registry.npmjs.org/@getpaseo/cli/-/cli-0.23.2.tgz"
-  sha256 "2cab36abb481b33426975ae1a886baa8aac02648a7b4a84b3ec5e1375a77b288"
+  url "https://registry.npmjs.org/@getpaseo/cli/-/cli-0.23.3.tgz"
+  sha256 "4158f1c1a7d701ed1030e66be5e9da4f8f9bcc26bbd3a85fcf927933bc917e5e"
   # The bundled @anthropic-ai/claude-agent-sdk is "All rights reserved" by Anthropic.
   license all_of: ["Apache-2.0", :cannot_represent]
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "4e26cef67631eef1b3da9bb2d566d0f6aee789d20825f6e424b9c9ac6daec79e"
-    sha256 cellar: :any, arm64_tahoe:   "d25d3cf8f7b2ed3ca0da4ed002f7d3c484bd7d314cbca4fc5aaf7669b741da19"
-    sha256 cellar: :any, arm64_sequoia: "d25d3cf8f7b2ed3ca0da4ed002f7d3c484bd7d314cbca4fc5aaf7669b741da19"
-    sha256 cellar: :any, arm64_linux:   "e2564bdc59b4d0beb18487565ae2fa8160a08dad10aedc5976e69ecfe7e0f3fe"
-    sha256 cellar: :any, x86_64_linux:  "5c5c3a03214a8df4338c55817861f7dc9d159c502d8823dfd3bd983f2d3f5173"
+    manifest_sha256 "04abf85f38c9fcbf9f0e86902f46c826feb1f7c180e3dc28d5866def48a8357d"
+    sha256 cellar: :any, arm64_tahoe:   "7e1534b93d5d8e4c1ebabfda1559c483b5b7e022126921c69fdd238a0909d2f4"
+    sha256 cellar: :any, arm64_sequoia: "7e1534b93d5d8e4c1ebabfda1559c483b5b7e022126921c69fdd238a0909d2f4"
+    sha256 cellar: :any, arm64_linux:   "1fd183196ce06edadd1571419335d1005a77e117cb0b05b71c672907acc3afc0"
+    sha256 cellar: :any, x86_64_linux:  "9a00ded0ca59064742a91f907561cbd4ce69d2cda358f328b031890b3a3b4bb6"
   end
 
   depends_on "node"
