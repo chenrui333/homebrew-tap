@@ -3,9 +3,10 @@ class Agentty < Formula
   homepage "https://github.com/xibe-ai/xibe"
   # Upstream renamed agentty to xibe; the old repository no longer contains the source.
   url "https://github.com/xibe-ai/xibe.git",
-      tag:      "v0.9.88",
-      revision: "811052ea7471e01e00d2fdccede1873f8c561207"
-  license "MIT"
+      tag:      "v0.9.89",
+      revision: "6f2d9606d812997cf439f813b5c0fee7947991ef"
+  # Apache-2.0: acp-cpp, jsonrpc-cpp and mcp-cpp; Unicode-DFS-2016: the ICU headers in tree-sitter.
+  license all_of: ["MIT", "Apache-2.0", "Unicode-DFS-2016"]
   head "https://github.com/xibe-ai/xibe.git", branch: "master"
 
   livecheck do
@@ -75,6 +76,23 @@ class Agentty < Formula
     system "cmake", "--build", "build", "--target", "xibe"
     bin.install "build/xibe"
     bin.install_symlink "xibe" => "agentty"
+
+    # These parts are compiled into the program.
+    %w[
+      acp-cpp
+      claybin
+      jsonrpc-cpp
+      maya
+      maya/third_party/jaal
+      mcp-cpp
+      mcp-cpp/third_party/tree-sitter
+      mcp-cpp/third_party/tree-sitter-bash
+      mcp-cpp/third_party/tree-sitter/src/unicode
+      rag-cpp
+      richpaste
+    ].each do |dir|
+      doc.install "third_party/#{dir}/LICENSE" => "LICENSE.#{File.basename(dir)}"
+    end
   end
 
   test do
