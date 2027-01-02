@@ -8,9 +8,9 @@ class Simtool < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "02b7f16576d4cfad491eef4ad7632af53d7413cb9da3ce903e3d69a31a8529e3"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "0485989b5f3217ac5ed5a249b7fa50e29212617b746d3aa0813a1b8951b9cfbf"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "0a8069ffb107c24e8b9ed26766f7c3eac65cbe9e6eb9cb1d6b8b151697f9e7cb"
+    manifest_sha256 "5ea39a1b75dd58f991ffbb39e7f3a9131d96cc52432c7c0c823665fcab87c5dd"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "7bc5c7a57fc4e56677d56d2178d19486bc259f564513340b7a7c6dad8cec55e7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "031f9140e3eaebb8b28bf4be4fd8b319925ea567724a262d7f20df10b832bdc4"
   end
 
   depends_on "go" => :build
