@@ -1,8 +1,8 @@
 class Codemap < Formula
   desc "Generate a brain map of a codebase for LLM context"
   homepage "https://github.com/JordanCoin/codemap"
-  url "https://github.com/JordanCoin/codemap/archive/refs/tags/v4.11.0.tar.gz"
-  sha256 "f429c5c4f66acef885f92b026dfb893ef36ffabc12441647624e9e385eabc701"
+  url "https://github.com/JordanCoin/codemap/archive/refs/tags/v4.12.0.tar.gz"
+  sha256 "e5479019d6cb1260775cdfc863e2aeed45037b9e8c4b60e9d98e23ceff6f97b4"
   license "MIT"
   head "https://github.com/JordanCoin/codemap.git", branch: "main"
 
