@@ -1,22 +1,21 @@
 class Podliner < Formula
   desc "Podcast player for the terminal with offline queue and gPodder sync"
   homepage "https://github.com/timkicker/podliner"
-  url "https://github.com/timkicker/podliner/archive/refs/tags/v2.5.1.tar.gz"
-  sha256 "cab818d440ffc9a58a76ca596d8d5034b3d71bbdffcd768cd757baad7747a779"
+  url "https://github.com/timkicker/podliner/archive/refs/tags/v2.5.2.tar.gz"
+  sha256 "4686a161cf98b7f957574848ee0a04254c21fec0ae11ad5c119cdf600620186e"
   license all_of: [
     "GPL-3.0-only",
     "LGPL-2.1-or-later", # LibVLCSharp
   ]
-  revision 1
   head "https://github.com/timkicker/podliner.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "c6cdff356f823827bd05cb059ac4863664a7639e568e366a6da9ef260452dc4a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "bbf9e7e1917982631c6f641ce8f9fff510afc2f70e62ddb3da75dafe1f2d8d76"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "bbf9e7e1917982631c6f641ce8f9fff510afc2f70e62ddb3da75dafe1f2d8d76"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "8ffd3bf31393e0621331d4606925baf5464dc3d2d947de15525cbea4f558dd1e"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "0217d42c3a361b5bd3d2a0320daf7cdc2a9c4ee9b72b209b023f5631dc30bf82"
+    manifest_sha256 "9e01b67bbde72c84a4e960c246cde7493e901c7f3effe8fe3fefa85aadabe3f6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "18e12bdca571be2338fb90d417fe16b074876826939df84850cb91a70a51026f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "36c4b3a16f22e90e8d970ab00487146fb5dd091da82a8d40d6a9c1a53d7fb365"
+    sha256 cellar: :any,                 arm64_linux:   "404dc9c7ce387b642dfdb60f2fc709ac9abf719eea5df6c170abd5b2282179a9"
+    sha256 cellar: :any,                 x86_64_linux:  "a7d55c94c68ffb8aad3011dfe0d68e39fc028bda5fbd2fc02fb875c5ed303cb5"
   end
 
   depends_on "dotnet@10"
@@ -58,13 +57,10 @@ class Podliner < Formula
       --output #{libexec}
       --use-current-runtime
       -p:DebugType=None
-      -p:UseAppHost=false
       -p:Version=#{version}
     ]
     system "dotnet", "publish", "Podliner.App/Podliner.App.csproj", *args
-    # macOS kills executables whose name ends in `.app`: https://github.com/dotnet/sdk/issues/45541
-    (bin/"podliner").write_env_script formula_dotnet.opt_bin/"dotnet", libexec/"Podliner.App.dll",
-                                      DOTNET_ROOT: formula_dotnet.opt_libexec
+    (bin/"podliner").write_env_script libexec/"podliner", DOTNET_ROOT: formula_dotnet.opt_libexec
 
     doc.install "THIRD_PARTY_NOTICES.md"
     resource("libvlcsharp-license").stage { (doc/"licenses/LibVLCSharp").install "LICENSE" }
@@ -84,8 +80,7 @@ class Podliner < Formula
   test do
     ENV["DOTNET_SYSTEM_GLOBALIZATION_INVARIANT"] = "1"
     assert_match version.to_s, shell_output("#{bin}/podliner --version")
-    refute_path_exists libexec/"Podliner.App"
-    refute_match(/miniaudio|skeychain/, (libexec/"Podliner.App.deps.json").read)
+    refute_match(/miniaudio|skeychain/, (libexec/"podliner.deps.json").read)
     assert_empty libexec.glob("**/*.{dylib,so}")
 
     # Without a terminal, the OPML options run on their own and exit.
