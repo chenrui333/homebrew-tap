@@ -1,8 +1,10 @@
 class Laser < Formula
   desc "Readable ls alternative with colors, Git status and Lua filters"
   homepage "https://github.com/jmattaa/laser"
-  url "https://github.com/jmattaa/laser/archive/refs/tags/v1.7.8.tar.gz"
-  sha256 "4166d9da88d274777e10ae9da81a9c58ad99d74a03c19bb54add1913b7db32c1"
+  # v1.7.9 was re-tagged upstream (only the `update-homebrew.yml` workflow changed); pin the tag commit
+  url "https://github.com/jmattaa/laser.git",
+      tag:      "v1.7.9",
+      revision: "ad3f9fb71fe3675ce7fde3a9c96447f158bc323c"
   license "MIT"
   head "https://github.com/jmattaa/laser.git", branch: "main"
 
@@ -40,5 +42,10 @@ class Laser < Formula
     output = shell_output("#{bin}/lsr --no-lua --filter=large files")
     assert_match "large.txt", output
     refute_match "small.txt", output
+
+    # libgit2 reads the status.
+    system "git", "init", "--quiet", "files"
+    output = shell_output("#{bin}/lsr --no-lua --git-status=files files")
+    assert_match(/small\.txt\S* \[a\]/, output)
   end
 end
