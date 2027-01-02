@@ -8,11 +8,11 @@ class AiMemory < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "e73a5391c36a0eb979c84fb3d1833ccb7ddbc4e96a5bd6955cf576c766f389be"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "95e5c3a46899832ee907ce984d22d1fbd3445851a82a60b8d95f98e493834646"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "05ae0ab5ecd90358608e94833bcf17dfa7232f1cfa4498dfb9e7ec0483ae7424"
-    sha256 cellar: :any,                 arm64_linux:   "46d9c1860ac3c63ba4fe6644e1c213177a38120624f00d536f29e837fa0cd405"
-    sha256 cellar: :any,                 x86_64_linux:  "ea450797e716efac15c97f2413c16a623af07f4aedaba1052095a4a5dd5641dc"
+    manifest_sha256 "c921d4fba18ea9393bbce73fc496c848898671c3443cff707f69d1433295b496"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "fede5d2ebb5b384e9674d570d895a9869f78565de6a2ac586cd9c4234670f0c0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "15c089c105ceef14cf999bb1e4e407e2c66aad26657eabb8daf9c84761d81ed5"
+    sha256 cellar: :any,                 arm64_linux:   "26a2ba36fbb92d8ffcbdf8cc8625a58d2339d5ce7b251d9528503e3246c72619"
+    sha256 cellar: :any,                 x86_64_linux:  "4ca9cf23e862fad1417b86105d4d06141d696d9fbe1e7f8dfb9830d8ae827d60"
   end
 
   depends_on "pkgconf" => :build
