@@ -1,18 +1,18 @@
 class Octocov < Formula
   desc "Toolkit for collecting code metrics"
   homepage "https://github.com/k1LoW/octocov"
-  url "https://github.com/k1LoW/octocov/archive/refs/tags/v0.83.5.tar.gz"
-  sha256 "d66ea377da210c955c352e5ad1bfefaa1eb1169eaad8f3750b0eb907ec849a3e"
+  url "https://github.com/k1LoW/octocov/archive/refs/tags/v0.83.6.tar.gz"
+  sha256 "e50972101b9711420b109cf9f1cb292526cd2714158dfc7fe941971b32797f58"
   license "MIT"
   head "https://github.com/k1LoW/octocov.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "7477da6c7c295e60ddcc805ef1ba4b6e1ac12712ac512bb3038347a6ddc27917"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "abd8a82ba3287150d03015632d5686f8aef4cd8c9661cf9c02ef2a96d1885416"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "abd8a82ba3287150d03015632d5686f8aef4cd8c9661cf9c02ef2a96d1885416"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "c2e29df7a7f92f6013697325b2c50233b1f2155f59e71f31087e24318d16a8c4"
-    sha256 cellar: :any,                 x86_64_linux:  "8d325f176ec3c616905703c0b04d7e4328bf7f0bbef7db6d446929b5c07562da"
+    manifest_sha256 "081e5cfcdbb9c078f29791e9f447276895033603544670ae8c4c222e03540efd"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c0f67f939337288767e777ff3484b893589a8633bafc4d48562388f432de07bf"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "c0f67f939337288767e777ff3484b893589a8633bafc4d48562388f432de07bf"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "1d9535b0ddc8f80b1d0c955445afed8c560fe9ecc61b9b3ae38f3c81117aae68"
+    sha256 cellar: :any,                 x86_64_linux:  "c8ae52515346686009f128c5b783dfcb19ff2b172669ea0cc9b26a25e027f2ca"
   end
 
   depends_on "go" => :build
