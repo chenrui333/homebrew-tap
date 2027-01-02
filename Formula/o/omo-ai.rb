@@ -15,11 +15,11 @@ class OmoAi < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "8c29c977e2c47e26ea120cc97d459193152ef65d0ff42c7f27372239a1566dd3"
-    sha256 cellar: :any, arm64_tahoe:   "b819c4b378e716d08f9907d15e7a202312b8efa322aaea05fc9fed6728a3fe08"
-    sha256 cellar: :any, arm64_sequoia: "b2e59dd0efd20daeb219c645c7577aab93a101aa897c85df53d0ceefaeb49046"
-    sha256 cellar: :any, arm64_linux:   "e8bb037335c2c50d683d45aa5e02140f9b3c39247bca0af985ed4efc152035f6"
-    sha256 cellar: :any, x86_64_linux:  "f05a9a47127ab19e454fcead2bd870da6747e3096283dc63a42ad2f706876071"
+    manifest_sha256 "1a54e99fa87c685ebf10d98b34429d98afba6f22627ce172818e694310a80291"
+    sha256 cellar: :any, arm64_tahoe:   "595fce6b8112339f333f2ff82fe23068ac2f9df158af53806c5a90610a04ad6e"
+    sha256 cellar: :any, arm64_sequoia: "ea857ec9a55c2f090d09ec83a9d46f1c4aeaf8ccf6ba074cfa12dc66611aef3e"
+    sha256 cellar: :any, arm64_linux:   "f948b4b3ee84e7e8dd4e2d762ec61ca9dc1f5a4c5824054f683ab7d5c60f0500"
+    sha256 cellar: :any, x86_64_linux:  "ab879d491c7999e8ead8cf57d758dd5fc358895b2001f1a1289727e91e75084f"
   end
 
   depends_on "pkgconf" => :build
