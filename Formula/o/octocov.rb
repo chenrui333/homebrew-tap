@@ -1,8 +1,8 @@
 class Octocov < Formula
   desc "Toolkit for collecting code metrics"
   homepage "https://github.com/k1LoW/octocov"
-  url "https://github.com/k1LoW/octocov/archive/refs/tags/v0.83.5.tar.gz"
-  sha256 "d66ea377da210c955c352e5ad1bfefaa1eb1169eaad8f3750b0eb907ec849a3e"
+  url "https://github.com/k1LoW/octocov/archive/refs/tags/v0.83.6.tar.gz"
+  sha256 "e50972101b9711420b109cf9f1cb292526cd2714158dfc7fe941971b32797f58"
   license "MIT"
   head "https://github.com/k1LoW/octocov.git", branch: "main"
 
