@@ -1,18 +1,20 @@
 class Laser < Formula
   desc "Readable ls alternative with colors, Git status and Lua filters"
   homepage "https://github.com/jmattaa/laser"
-  url "https://github.com/jmattaa/laser/archive/refs/tags/v1.7.8.tar.gz"
-  sha256 "4166d9da88d274777e10ae9da81a9c58ad99d74a03c19bb54add1913b7db32c1"
+  # v1.7.9 was re-tagged upstream (only the `update-homebrew.yml` workflow changed); pin the tag commit
+  url "https://github.com/jmattaa/laser.git",
+      tag:      "v1.7.9",
+      revision: "ad3f9fb71fe3675ce7fde3a9c96447f158bc323c"
   license "MIT"
   head "https://github.com/jmattaa/laser.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "36e434fcb1e887c30fcbb2782ed490fa1b2bcdae5e72c1cdb735f402aff0f13b"
-    sha256 arm64_tahoe:   "8d40e6419c81dd3ed38f6772368c9b1f653cf55bafcf82af9bf3973f7e7e02c4"
-    sha256 arm64_sequoia: "7486abaf4dfad242f77dade0e8e63395d7d18d4aaf3c6b116d8c9ae92de0f321"
-    sha256 arm64_linux:   "1c2391d4bf01b8ef46ddcbab5506ca6c7f3c89d5f6842390f6716591f983c393"
-    sha256 x86_64_linux:  "368df49ef04a8f0a72ca83dc065e6125955a124a36ca953ac4fa75ab3b843004"
+    manifest_sha256 "6b148c3ea14b4edaffc1334c635e7d6c4c5b7236cdde15ef22150875c75010ee"
+    sha256 arm64_tahoe:   "ccaf1401b1c1054845d6e6f65cdb408bd8b0f4cb828192e09aff9ec5a57f5725"
+    sha256 arm64_sequoia: "a94b58a41bc429d6345564af6ee8009551a834db70265b1a3fd8a3634e2b709a"
+    sha256 arm64_linux:   "ade02060386de941f5401bd38f6de0a7e261d0477910119cbbbd6c3530ad63eb"
+    sha256 x86_64_linux:  "84451ff9dc832802eeef8865e54f605c5b2633bac2f6150b3b9156638b15d57c"
   end
 
   depends_on "cmake" => :build
@@ -40,5 +42,10 @@ class Laser < Formula
     output = shell_output("#{bin}/lsr --no-lua --filter=large files")
     assert_match "large.txt", output
     refute_match "small.txt", output
+
+    # libgit2 reads the status.
+    system "git", "init", "--quiet", "files"
+    output = shell_output("#{bin}/lsr --no-lua --git-status=files files")
+    assert_match(/small\.txt\S* \[a\]/, output)
   end
 end
