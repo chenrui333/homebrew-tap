@@ -3,8 +3,8 @@ class Agentty < Formula
   homepage "https://github.com/xibe-ai/xibe"
   # Upstream renamed agentty to xibe; the old repository no longer contains the source.
   url "https://github.com/xibe-ai/xibe.git",
-      tag:      "v0.9.89",
-      revision: "6f2d9606d812997cf439f813b5c0fee7947991ef"
+      tag:      "v0.9.90",
+      revision: "1f829064122aede2542bed00395bdb59eb667f2e"
   # Apache-2.0: acp-cpp, jsonrpc-cpp and mcp-cpp; Unicode-DFS-2016: the ICU headers in tree-sitter.
   license all_of: ["MIT", "Apache-2.0", "Unicode-DFS-2016"]
   head "https://github.com/xibe-ai/xibe.git", branch: "master"
@@ -106,13 +106,23 @@ class Agentty < Formula
       { jsonrpc: "2.0", id: 2, method: "tools/call",
         params: { name: "read", arguments: { path: (testpath/"fixture.txt").to_s } } },
     ]
-    output = pipe_output("#{bin}/agentty mcp-serve 2>#{testpath}/mcp.log",
-                         messages.map(&:to_json).join("\n") + "\n", 0)
-    responses = output.lines.map { |line| JSON.parse(line) }
-    response = responses.find { |entry| entry["id"] == 2 }
-    refute_nil response
-    result = response.fetch("result")
-    refute result["isError"]
-    assert_match "Homebrew native file tool fixture", result.fetch("content").first.fetch("text")
+    Open3.popen2(bin/"agentty", "mcp-serve", err: (testpath/"mcp.log").to_s) do |stdin, stdout, server|
+      stdin.puts messages.map(&:to_json)
+      stdin.flush
+      # The server drops unanswered calls when stdin closes, so wait for the answer first.
+      response = Timeout.timeout(30) do
+        stdout.each_line.lazy.map { |line| JSON.parse(line) }.find { |entry| entry["id"] == 2 }
+      end
+      refute_nil response
+      result = response.fetch("result")
+      refute result["isError"]
+      assert_match "Homebrew native file tool fixture", result.fetch("content").first.fetch("text")
+
+      stdin.close
+      assert server.join(30), "The server did not exit after stdin closed"
+      assert_predicate server.value, :success?
+    ensure
+      Process.kill("KILL", server.pid) unless server.join(1)
+    end
   end
 end
