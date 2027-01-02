@@ -1,8 +1,8 @@
 class Simtool < Formula
   desc "TUI for browsing iOS simulators, Android emulators, apps and files"
   homepage "https://github.com/azizuysal/simtool"
-  url "https://github.com/azizuysal/simtool/archive/refs/tags/v1.3.4.tar.gz"
-  sha256 "c5c76904dc372b3e8d7b9bc9f58d8a59605a7b27039eb5d7da6b33feadfe2378"
+  url "https://github.com/azizuysal/simtool/archive/refs/tags/v1.3.5.tar.gz"
+  sha256 "e032687c30b44a9b638751e804efa73e3b5c5a397a999f0964174b3df27d1c30"
   license "MIT"
   head "https://github.com/azizuysal/simtool.git", branch: "main"
 
