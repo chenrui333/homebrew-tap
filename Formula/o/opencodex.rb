@@ -3,8 +3,8 @@ class Opencodex < Formula
   homepage "https://github.com/lidge-jun/opencodex"
   # The compatibility manifest hashes Git-tracked source files.
   url "https://github.com/lidge-jun/opencodex.git",
-      tag:      "v2.100.42",
-      revision: "c620a44046aeaac618d1eb86feeffc93e739d4ad"
+      tag:      "v2.100.43",
+      revision: "21c092f650db2db84404eebf3c22c052b71528c3"
   license "MIT"
   head "https://github.com/lidge-jun/opencodex.git", branch: "main"
 
@@ -16,11 +16,11 @@ class Opencodex < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/chenrui333/tap"
-    manifest_sha256 "3b772acf4f129d640c2c059bedbecd5e801392e74834e970ad314853fdad2431"
-    sha256 cellar: :any, arm64_tahoe:   "482012aa09f43f9630aa741b6c818c8eec22bb22d2901f089c1b252a8ef54ece"
-    sha256 cellar: :any, arm64_sequoia: "52808e766992ad46e49b2ffd8849695b0b0634408bde5d8429acfde9c2362292"
-    sha256 cellar: :any, arm64_linux:   "39245f3e49906a001f52148d7ddea23271ebbdb5949afe7ed6d557fb8d871bda"
-    sha256 cellar: :any, x86_64_linux:  "cb062ede7833c3407da0efad60bb3fe92f92d76fa6f40452b2d994d190e8a337"
+    manifest_sha256 "6167bde818121d5d15a8a9375bdd7bcfc187e8ddb90fa0a43cb6ce2e2cafaa4a"
+    sha256 cellar: :any, arm64_tahoe:   "29127137b5cb0b4e0633fa2de84a4dcac7550673674c7a380b47dd824fa09d33"
+    sha256 cellar: :any, arm64_sequoia: "ca2c78ce33af11ece6eab5e92c92c908b18e9bcfe098420a1738a44e9194ba1b"
+    sha256 cellar: :any, arm64_linux:   "5bc5b4fd2cc39bfb4410dc73eb9e3691c282d88e08b73fc453d820074b6d427b"
+    sha256 cellar: :any, x86_64_linux:  "ace1b8f62d4f4e0ed5db1a9113853b6ec41143cf6d2690d65da17efc0d47e244"
   end
 
   depends_on "cmake" => :build
