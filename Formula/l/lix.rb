@@ -3,7 +3,7 @@ class Lix < Formula
   homepage "https://github.com/lix-pm/lix.client"
   url "https://registry.npmjs.org/lix/-/lix-17.1.0.tgz"
   sha256 "99a8de978fcc3ef1a27ea2f5bbcdc4578cdfd92b4df042a7a45a51bbe9903b2f"
-  license "MIT"
+  license "Unlicense"
   head "https://github.com/lix-pm/lix.client.git", branch: "master"
 
   bottle do
