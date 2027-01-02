@@ -1,13 +1,12 @@
 class Podliner < Formula
   desc "Podcast player for the terminal with offline queue and gPodder sync"
   homepage "https://github.com/timkicker/podliner"
-  url "https://github.com/timkicker/podliner/archive/refs/tags/v2.5.1.tar.gz"
-  sha256 "cab818d440ffc9a58a76ca596d8d5034b3d71bbdffcd768cd757baad7747a779"
+  url "https://github.com/timkicker/podliner/archive/refs/tags/v2.5.2.tar.gz"
+  sha256 "4686a161cf98b7f957574848ee0a04254c21fec0ae11ad5c119cdf600620186e"
   license all_of: [
     "GPL-3.0-only",
     "LGPL-2.1-or-later", # LibVLCSharp
   ]
-  revision 1
   head "https://github.com/timkicker/podliner.git", branch: "main"
 
   bottle do
@@ -58,13 +57,10 @@ class Podliner < Formula
       --output #{libexec}
       --use-current-runtime
       -p:DebugType=None
-      -p:UseAppHost=false
       -p:Version=#{version}
     ]
     system "dotnet", "publish", "Podliner.App/Podliner.App.csproj", *args
-    # macOS kills executables whose name ends in `.app`: https://github.com/dotnet/sdk/issues/45541
-    (bin/"podliner").write_env_script formula_dotnet.opt_bin/"dotnet", libexec/"Podliner.App.dll",
-                                      DOTNET_ROOT: formula_dotnet.opt_libexec
+    (bin/"podliner").write_env_script libexec/"podliner", DOTNET_ROOT: formula_dotnet.opt_libexec
 
     doc.install "THIRD_PARTY_NOTICES.md"
     resource("libvlcsharp-license").stage { (doc/"licenses/LibVLCSharp").install "LICENSE" }
@@ -84,8 +80,7 @@ class Podliner < Formula
   test do
     ENV["DOTNET_SYSTEM_GLOBALIZATION_INVARIANT"] = "1"
     assert_match version.to_s, shell_output("#{bin}/podliner --version")
-    refute_path_exists libexec/"Podliner.App"
-    refute_match(/miniaudio|skeychain/, (libexec/"Podliner.App.deps.json").read)
+    refute_match(/miniaudio|skeychain/, (libexec/"podliner.deps.json").read)
     assert_empty libexec.glob("**/*.{dylib,so}")
 
     # Without a terminal, the OPML options run on their own and exit.
